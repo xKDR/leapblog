@@ -1,0 +1,25 @@
+---
+# COPY of this file is created by scripts/new-post.py — do not publish as-is.
+# Files starting with "_" are ignored by Quarto's render.
+title: "TITLE HERE"
+author:
+  - name: "AUTHOR NAME"
+date: 9999-01-01
+abstract: >
+  TWO TO FOUR SENTENCES. This is the abstract shown in the article header
+  and, later, in the citable PDF. Keep it self-contained.
+description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
+image: thumbnail.png          # 16:9 image in this folder; delete line to use placeholder
+categories: [TOPIC ONE, TOPIC TWO]
+draft: true                   # flip to false when ready to publish
+---
+
+Opening paragraph: state the takeaway plainly — answer engines and busy
+readers both quote the first paragraph.
+
+## A section heading
+
+Body text. Cite with links for now; the `refs.bib` citation machinery
+arrives with the ingestion pipeline.
+
+> A pull quote gets the yellow treatment automatically.

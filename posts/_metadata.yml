@@ -1,0 +1,5 @@
+# Applies to every article under posts/.
+# `leap-article: true` switches on the split Figma article header
+# (theme/partials/title-block.html).
+leap-article: true
+title-block-banner: false
