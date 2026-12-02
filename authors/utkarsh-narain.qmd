@@ -1,0 +1,29 @@
+---
+title: "Utkarsh Narain"
+toc: false
+listing:
+  id: author-articles
+  contents: ../posts/*/*/*/index.qmd
+  include:
+    author: "Utkarsh Narain"
+  sort: "date desc"
+  type: custom
+  template: ../ejs/article-cards.ejs
+---
+
+```{=html}
+<div class="leap-author-header">
+  <img class="leap-author-photo" src="/authors/img/utkarsh-narain.png" alt="Utkarsh Narain" />
+  <div>
+    <p class="leap-author-role">Researcher, XKDR Forum</p>
+    <p class="leap-author-bio">Bio to come — this is a placeholder author
+    page. Each author's page lists everything they have written for The
+    Leap Journal, newest first.</p>
+  </div>
+</div>
+<h2 class="leap-author-section">Articles by Utkarsh Narain</h2>
+```
+
+::: {#author-articles .leap-section-tight}
+Loading articles…
+:::

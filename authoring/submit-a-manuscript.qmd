@@ -1,6 +1,28 @@
 ---
 title: "Submit a Manuscript"
+toc: false
 ---
 
-*(Stub. Submission flow to be wired per the Figma "Submit a manuscript"
-screen — until then, submissions by email to the editors.)*
+The Leap Journal publishes original work in law, economics and policy. We
+welcome submissions from researchers and practitioners.
+
+## What to send
+
+- The **draft** — a Word document, Markdown/Quarto file, or (for
+  mathematical pieces) a LaTeX kit with its `.bib` and figures.
+- Your **images and data** alongside, in their original resolution.
+- Your **sources** — hyperlinks in the text are fine; a plain list of
+  references works too.
+
+## How it works
+
+1. Email the draft folder to the editors.
+2. The editorial desk converts it to the house format, verifies every
+   reference, and sends it back for your review — nothing is published
+   without your approval.
+3. On publication, the article appears in HTML with a typeset PDF, is
+   indexed for search, and goes out to subscribers.
+
+*(Placeholder page: the submission address and the author kit templates
+land with the ingestion pipeline. Editorial contact remains as it is
+today.)*

@@ -137,20 +137,30 @@ $footer-bg: $leap-black;
     align-items: center;
     justify-content: center;
     padding: 4rem 2rem;
-    a { text-decoration: none; color: $leap-black; text-align: center; }
-    img { max-width: 480px; width: 100%; height: auto; }
+    // Quarto wraps the injected listing in .quarto-listing — let it inherit
+    .quarto-listing { display: flex; flex-direction: column;
+                      align-items: center; width: 100%; margin: 0; }
+    .leap-hero-slide {
+      display: none;
+      text-decoration: none; color: $leap-black; text-align: center;
+      &.is-on { display: block; }
+      img { max-width: 480px; width: 100%; height: auto;
+            aspect-ratio: 16 / 9; object-fit: cover; }
+    }
     .leap-hero-caption {
       font-family: $font-body;
       font-size: 1.125rem;
       margin-top: 2rem;
     }
     .leap-hero-dashes {
-      display: flex; gap: 1rem; margin-top: 1.5rem;
-      // flexible dashes: fixed 72px widths gave the hero a ~400px minimum
-      // content width, which forced horizontal overflow on phones
-      span { flex: 0 1 72px; min-width: 20px; height: 2px;
+      display: flex; gap: 1rem; margin-top: 1.5rem; width: 100%;
+      max-width: 480px; justify-content: center;
+      // flexible dashes: fixed widths would give the hero a rigid minimum
+      // content width and force horizontal overflow on phones
+      .leap-hero-dash { flex: 0 1 72px; min-width: 20px; height: 3px;
+             border: none; padding: 0; cursor: pointer;
              background: rgba($leap-grey, 0.4); }
-      span.is-active { background: $leap-grey; }
+      .leap-hero-dash.is-active { background: $leap-grey; }
     }
   }
 
@@ -385,6 +395,66 @@ main.content {
 .leap-page-title {
   max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 0 2rem;
   h1 { font-size: 3rem; }
+}
+
+// =====================================================================
+// 7b. Authors — index grid and per-author pages
+// =====================================================================
+.leap-author-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin: 2rem 0;
+  .leap-author-card {
+    border: 1px solid rgba($leap-grey, 0.45);
+    padding: 1.5rem;
+    text-decoration: none;
+    color: $leap-black;
+    text-align: center;
+    img { width: 140px; height: 140px; object-fit: cover; margin-bottom: 1.25rem; }
+    h3 { font-size: 1.375rem; margin: 0 0 0.35rem 0; }
+    p { font-family: $font-ui; font-weight: 300; font-size: 0.9375rem;
+        color: $leap-grey; margin: 0; }
+    &:hover { border-color: $leap-black; }
+  }
+}
+.leap-author-header {
+  display: flex; gap: 2.5rem; align-items: flex-start;
+  margin: 2rem 0 1rem 0;
+  .leap-author-photo { width: 180px; height: 180px; object-fit: cover; flex: none; }
+  .leap-author-role { font-family: $font-ui; font-weight: 300;
+    font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase;
+    color: $leap-grey; margin-bottom: 0.75rem; }
+  .leap-author-bio { font-size: 1.125rem; max-width: 40rem; }
+}
+.leap-author-section {
+  font-size: 1.75rem;
+  border-bottom: 1px solid rgba($leap-grey, 0.4) !important;
+  padding-bottom: 0.75rem !important;
+  margin: 2.5rem 0 0.5rem 0;
+}
+@media (max-width: 991px) {
+  .leap-author-grid { grid-template-columns: 1fr; }
+  .leap-author-header { flex-direction: column; gap: 1.25rem; }
+}
+
+// =====================================================================
+// 7c. Subscribe box
+// =====================================================================
+.leap-subscribe-box {
+  border: 1px solid rgba($leap-grey, 0.45);
+  background: $leap-cream;
+  padding: 2rem;
+  margin: 2rem 0;
+  form { display: flex; gap: 1rem; flex-wrap: wrap; }
+  input[type="email"] {
+    flex: 1 1 260px; min-width: 0;
+    border: 1px solid $leap-grey; background: $leap-white;
+    font-family: $font-ui; font-size: 1.0625rem; padding: 1rem 1.25rem;
+  }
+  button.btn-leap { cursor: not-allowed; opacity: 0.75; }
+  .leap-subscribe-note { font-family: $font-ui; font-weight: 300;
+    font-size: 0.9375rem; color: $leap-grey; margin: 1rem 0 0 0; }
 }
 
 // =====================================================================

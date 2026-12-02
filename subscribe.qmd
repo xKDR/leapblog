@@ -1,9 +1,30 @@
 ---
 title: "Subscribe"
+toc: false
 ---
 
-Get new articles by email.
+Get every new article by email — no noise, no tracking, unsubscribe any
+time.
 
-*(Stub. The subscription box goes live with the listmonk deployment —
-Phase 5 of the migration plan. Until then, subscribe via the
-[RSS feed](/index.xml).)*
+```{=html}
+<div class="leap-subscribe-box">
+  <form onsubmit="return false;">
+    <input type="email" placeholder="your@email.org" aria-label="Email address" disabled />
+    <button class="btn-leap btn-leap-yellow" type="submit" disabled>Subscribe&ensp;&rarr;</button>
+  </form>
+  <p class="leap-subscribe-note">Email subscriptions open soon — the
+  self-hosted mailing system (listmonk) arrives in a later phase of the
+  rebuild. This form is a working placeholder.</p>
+</div>
+```
+
+Until then, two ways to follow the journal:
+
+- **RSS** — point any feed reader at [`/index.xml`](/index.xml). New
+  articles appear the moment they are published.
+- **The old mailing list** continues to operate until the new one takes
+  over; existing subscribers lose nothing.
+
+Your address will only ever be used to send new articles. The list lives on
+our own server, never with a marketing company, and every email carries a
+one-click unsubscribe.
