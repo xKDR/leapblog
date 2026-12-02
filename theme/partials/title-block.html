@@ -14,6 +14,9 @@ $if(date)$
     <p class="leap-kicker">$date$</p>
 $endif$
     <h1 class="title">$title$</h1>
+$if(subtitle)$
+    <p class="leap-subtitle">$subtitle$</p>
+$endif$
 $if(by-author)$
     <p class="leap-authors">$for(by-author)$$it.name.literal$$sep$, $endfor$.</p>
 $endif$

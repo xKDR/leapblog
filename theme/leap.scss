@@ -315,6 +315,14 @@ $footer-bg: $leap-black;
       line-height: 1.1;
       margin: 0.5rem 0 1.5rem 0;
     }
+    .leap-subtitle {
+      font-family: $font-body;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.25rem;
+      color: $leap-grey;
+      margin: -0.5rem 0 1.25rem 0;
+    }
     .leap-authors {
       font-family: $font-body;
       font-weight: 300;
