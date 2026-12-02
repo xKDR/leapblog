@@ -1,0 +1,155 @@
+---
+title: "Financing Better Public Parks in Indian Cities"
+author:
+  - name: Anirudh Burman
+date: 2026-11-18
+abstract: >
+  Indian cities struggle to fund the unglamorous, recurring costs of public
+  parks — gardeners, water, cleaning, repairs — while keeping entry free.
+  Drawing on how New York's Central Park and London's Royal Parks mobilise
+  private money under public safeguards, this essay asks what it would take
+  for adoptions, donations and commercial licences to actually pay for
+  maintenance in Delhi, Mumbai, Kolkata, Bengaluru and Chennai.
+description: "What New York and London can teach Indian cities about paying for park maintenance without charging for entry."
+image: thumbnail.png
+categories: [Public Finance, Cities]
+aliases:
+  - /2026/11/financing-better-public-parks-in-indian.html
+---
+
+<!-- MIGRATION PLACEHOLDER: condensed from the live Blogger post for
+     platform demonstration. The real migration will carry the full text
+     verbatim; verify before launch. -->
+
+Parks generate benefits well beyond their direct users — shade, cooler
+streets, cleaner air — yet municipal budgets struggle to fund the
+unglamorous continuing costs: gardeners' wages, cleaning, water, repairs.
+Indian cities have experimented with park adoptions, donated facilities and
+commercial arrangements, but these often change *who does the work* without
+securing *who pays, for how long*. Public finance should help mobilise
+private resources through commitments that contributors, park managers and
+public authorities can honour.
+
+## The problem has two halves
+
+Workable funding arrangements must meet two distinct needs:
+
+1. **Capital resources** — rehabilitation work: path repairs, toilets,
+   replacing playground equipment.
+2. **Recurring resources** — wages, cleaning, water, electricity, repairs,
+   and eventual asset replacement.
+
+A donated toilet illustrates the distinction: construction may be fully
+financed while nothing provides for cleaning, water supply and repairs — a
+general phenomenon in Indian city infrastructure.
+
+## What New York and London demonstrate
+
+**New York** combines public ownership with multiple management models. The
+Central Park Conservancy operates under a formal city agreement: the city
+pays the Conservancy $16 million annually for specified services, and the
+Conservancy must raise and spend at least $16 million annually on
+designated work. Donors fund memberships, commemorative benches,
+restorations and endowments; recognition and negotiated naming provide
+incentives without transferring ownership. Bryant Park adds business
+improvement district assessments and concession income.
+
+**London's** eight Royal Parks moved in 2017 to a charitable company
+holding a ten-year management licence. The structure let the parks retain
+income, hold reserves, and plan beyond annual budget cycles.
+
+```{python}
+#| label: fig-royal-parks
+#| fig-cap: "The Royal Parks' 2024–25 revenue model: commercial income dwarfs the government service fee. Source: The Royal Parks Limited annual report."
+#| echo: false
+import matplotlib.pyplot as plt
+import matplotlib
+
+matplotlib.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Public Sans", "Helvetica Neue", "Arial"],
+    "text.color": "#161615", "axes.edgecolor": "#8E8E88",
+    "axes.labelcolor": "#161615", "xtick.color": "#161615",
+    "ytick.color": "#161615", "figure.facecolor": "#FFFEFA",
+    "axes.facecolor": "#FFFEFA",
+})
+
+sources = ["Trading activities\n(events, catering,\nparking, filming)",
+           "DCMS service fee", "Donations & grants"]
+values = [46.3, 11.0, 3.0]
+colors = ["#13A555", "#FFCE00", "#00B7E2"]
+
+fig, ax = plt.subplots(figsize=(8, 3.6))
+bars = ax.barh(sources, values, color=colors)
+ax.bar_label(bars, fmt="£%.1fm", padding=6)
+ax.set_xlabel("Revenue, 2024–25 (£ million)")
+ax.set_xlim(0, 52)
+ax.spines[["top", "right"]].set_visible(False)
+ax.invert_yaxis()
+plt.tight_layout()
+plt.show()
+```
+
+The contract also allocates risk sensibly: the charity bears ordinary
+operating and maintenance risk; the government retains major asset-failure
+risk.
+
+## Where Indian cities stand
+
+**Delhi.** The DDA's 2020 adoption policy puts the full cost of agreed
+improvements and maintenance on adopters, with three-year terms renewable
+up to twelve years, acknowledgement signs, and assets vesting in the DDA on
+exit. The MCD's revived RWA scheme (February 2026) pays residents'
+associations ₹13,500 per acre monthly for routine care — outsourcing, not
+private revenue mobilisation.
+
+**Mumbai.** The BMC budgeted ₹220.12 crore for its Garden Department in
+2025–26 and procures maintenance through ward-level contracts; its adoption
+experiments were withdrawn after public objections about access and
+possession of parkland.
+
+**Kolkata.** Commercial use has occurred without clear links to
+maintenance funding — club rentals at Vivekananda Park alongside damaged
+paths and unclear revenue allocation.
+
+**Bengaluru.** BBMP's 2024 community-involvement policy accepts facilities
+and services from companies and RWAs — but on eleven-month terms, and it
+prohibits accepting cash.
+
+**Chennai.** Of 702 parks, GCC maintains 76 with its own labour, outsources
+533, and has 93 adopted; 2023 reforms linked a quarter of contractor
+payments to inspections.
+
+## Five dimensions of comparison
+
+| Dimension | Central Park | DDA adoption | Royal Parks |
+|---|---|---|---|
+| Operating funding | City pays $16m/yr alongside Conservancy fundraising | Adopter bears all agreed costs | DCMS fee plus retained commercial income |
+| Tenure | Ten-year management agreement | 3 years, renewable to 12 | Ten-year licence |
+| Donor benefits | Recognition, memorials, negotiated naming | Acknowledgement signs, limited events | Trustee-managed fundraising offers |
+| Revenue rights | Concessions under separate authorisations | Kiosk permission, no automatic retention | Charity retains and spends income |
+| Public safeguards | City ownership and approvals | DDA control, access and handback duties | Government retains public powers |
+
+: How the arrangements compare {#tbl-parks}
+
+## What public finance should do
+
+Five principles emerge. Mobilise **additional income for recurring care**,
+not just capital gifts — a gift that cannot pay a gardener's wage does not
+solve the problem. Pair **capital contributions with continuing care**
+obligations of compatible duration. **Match contributions to what each
+participant values** — recognition for donors, eligible CSR work for
+companies, defined revenue rights for operators. Build **recipient
+capacity** to raise, hold and account for funds across years. And support
+**differentiated models**: destination parks can blend concessions and
+fundraising; parks with little commercial pull must remain predominantly
+publicly financed, so that donor-scarce neighbourhoods do not get poorer
+care.
+
+Permission to adopt a park, install a facility or run a kiosk leaves the
+important financial questions unresolved. If public finance supports
+credible commitments instead, private resources can fund rehabilitation
+and sustain better horticulture, cleaning and repairs — without charging
+anyone at the gate.
+
+*Anirudh Burman is a researcher at XKDR Forum.*
