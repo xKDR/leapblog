@@ -49,8 +49,6 @@ format:
     anchor-sections: false
     link-external-newwindow: true
     date-format: "MMMM DD, YYYY"
-    grid:
-      body-width: 900px
 
 execute:
   freeze: auto
