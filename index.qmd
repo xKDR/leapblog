@@ -1,18 +1,17 @@
 ---
-title: "The Leap Journal"
 pagetitle: "The Leap Journal"
 page-layout: custom
 toc: false
 listing:
   - id: latest-articles
-    contents: posts/**/index.qmd
+    contents: posts/*/*/*/index.qmd
     sort: "date desc"
     type: custom
     template: ejs/article-cards.ejs
     max-items: 4
     feed: true
   - id: announcement-band
-    contents: announcements/**/index.qmd
+    contents: announcements/*/*/*/index.qmd
     sort: "date desc"
     type: custom
     template: ejs/announcement-band.ejs
