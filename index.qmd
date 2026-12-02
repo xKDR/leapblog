@@ -1,0 +1,61 @@
+---
+title: "The Leap Journal"
+pagetitle: "The Leap Journal"
+page-layout: custom
+toc: false
+listing:
+  - id: latest-articles
+    contents: posts/**/index.qmd
+    sort: "date desc"
+    type: custom
+    template: ejs/article-cards.ejs
+    max-items: 4
+    feed: true
+  - id: announcement-band
+    contents: announcements/**/index.qmd
+    sort: "date desc"
+    type: custom
+    template: ejs/announcement-band.ejs
+    max-items: 1
+---
+
+```{=html}
+<section class="leap-hero">
+  <div class="leap-hero-media">
+    <a href="/posts/2026/12/welcome-to-the-new-leap-journal/index.html">
+      <img src="/posts/2026/12/welcome-to-the-new-leap-journal/thumbnail.png" alt="" />
+      <p class="leap-hero-caption">Welcome to the new Leap Journal</p>
+    </a>
+    <div class="leap-hero-dashes">
+      <span class="is-active"></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="leap-hero-panel">
+    <h1>Welcome to the Leap Journal</h1>
+    <p>A place for original work in law, economics and policy. Articles here
+    are novel, and reflect curiosity about the world with an interest in
+    building the Republic.</p>
+  </div>
+</section>
+
+<div class="leap-section">
+  <div class="leap-section-head">
+    <h2>Latest Articles</h2>
+  </div>
+</div>
+```
+
+::: {#latest-articles .leap-section .leap-section-tight}
+Loading articles…
+:::
+
+```{=html}
+<div class="leap-button-row">
+  <a class="btn-leap btn-leap-yellow" href="/articles/index.html">Read all articles&ensp;&rarr;</a>
+  <a class="btn-leap btn-leap-grey" href="/authors/index.html">See all authors&ensp;&rarr;</a>
+</div>
+```
+
+::: {#announcement-band}
+Loading announcements…
+:::

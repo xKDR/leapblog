@@ -1,0 +1,17 @@
+---
+title: "Articles"
+toc: false
+listing:
+  id: all-articles
+  contents: ../posts/**/index.qmd
+  sort: "date desc"
+  type: custom
+  template: ../ejs/article-cards.ejs
+  page-size: 12
+  feed:
+    title: "The Leap Journal"
+---
+
+::: {#all-articles .leap-section .leap-section-tight}
+Loading articles…
+:::

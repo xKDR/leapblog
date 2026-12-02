@@ -1,0 +1,14 @@
+---
+title: "Announcements"
+toc: false
+listing:
+  id: all-announcements
+  contents: ./**/index.qmd
+  sort: "date desc"
+  type: custom
+  template: ../ejs/announcement-band.ejs
+---
+
+::: {#all-announcements}
+Loading announcements…
+:::
