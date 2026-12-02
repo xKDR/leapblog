@@ -1,0 +1,21 @@
+---
+title: "Page not found"
+toc: false
+---
+
+The page you were looking for does not exist at this address — or has not
+been migrated yet.
+
+If you followed an old Leap Blog link, the archive migration is still in
+progress and the article will appear at its original address when it lands.
+Meanwhile:
+
+```{=html}
+<div class="leap-button-row" style="padding-left: 0;">
+  <a class="btn-leap btn-leap-yellow" href="/index.html">Go to the homepage&ensp;&rarr;</a>
+  <a class="btn-leap btn-leap-grey" href="/articles/index.html">Browse all articles&ensp;&rarr;</a>
+</div>
+```
+
+Or use the search (magnifying glass, top right) — it covers the full text
+of every article on the site.

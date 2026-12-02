@@ -1,0 +1,29 @@
+---
+title: "The Leap Journal Editors"
+toc: false
+listing:
+  id: author-articles
+  contents: ../posts/*/*/*/index.qmd
+  include:
+    author: "The Leap Journal Editors"
+  sort: "date desc"
+  type: custom
+  template: ../ejs/article-cards.ejs
+---
+
+```{=html}
+<div class="leap-author-header">
+  <img class="leap-author-photo" src="/authors/img/leap-journal-editors.png" alt="The Leap Journal Editors" />
+  <div>
+    <p class="leap-author-role">Editorial desk</p>
+    <p class="leap-author-bio">Bio to come — this is a placeholder author
+    page. Each author's page lists everything they have written for The
+    Leap Journal, newest first.</p>
+  </div>
+</div>
+<h2 class="leap-author-section">Articles by The Leap Journal Editors</h2>
+```
+
+::: {#author-articles .leap-section-tight}
+Loading articles…
+:::

@@ -1,6 +1,21 @@
 ---
 title: "Rules for Syndication"
+toc: false
 ---
 
-*(Stub. Syndication and republication policy is editorial content to be
-supplied, per the Figma "Rules for Syndication" screen.)*
+We want the journal's work to travel — on fair terms.
+
+1. **Excerpts are free.** Quote up to 200 words with attribution and a
+   link to the original article. No permission needed.
+2. **Full republication requires permission** from the editors, and must
+   carry the authors' names, the original publication date, and a
+   prominent link back to the canonical article on this site.
+3. **The canonical version lives here.** Republished copies should carry
+   a `rel="canonical"` reference to the original URL, so search engines
+   and citation tools attribute the work correctly.
+4. **Charts and figures** may be reused with attribution — each carries
+   the journal's name for exactly this reason.
+5. **No paywalling** of republished material: work published free here
+   stays free wherever it travels.
+
+*(Placeholder page: final policy text pending editorial sign-off.)*

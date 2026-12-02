@@ -1,6 +1,33 @@
 ---
 title: "Authors"
+toc: false
 ---
 
-*(Stub. One page per author, each listing that author's articles, is
-generated once the archive migration lands — plan item 4f.)*
+```{=html}
+<div class="leap-author-grid">
+  <a class="leap-author-card" href="/authors/ajay-shah.html">
+    <img src="/authors/img/ajay-shah.png" alt="" />
+    <h3>Ajay Shah</h3><p>Researcher, XKDR Forum</p></a>
+  <a class="leap-author-card" href="/authors/aditi-mascarenhas.html">
+    <img src="/authors/img/aditi-mascarenhas.png" alt="" />
+    <h3>Aditi Mascarenhas</h3><p>Researcher, XKDR Forum</p></a>
+  <a class="leap-author-card" href="/authors/ayush-patnaik.html">
+    <img src="/authors/img/ayush-patnaik.png" alt="" />
+    <h3>Ayush Patnaik</h3><p>Researcher, XKDR Forum</p></a>
+  <a class="leap-author-card" href="/authors/anirudh-burman.html">
+    <img src="/authors/img/anirudh-burman.png" alt="" />
+    <h3>Anirudh Burman</h3><p>Researcher, XKDR Forum</p></a>
+  <a class="leap-author-card" href="/authors/rounak-hande.html">
+    <img src="/authors/img/rounak-hande.png" alt="" />
+    <h3>Rounak Hande</h3><p>Researcher, XKDR Forum</p></a>
+  <a class="leap-author-card" href="/authors/utkarsh-narain.html">
+    <img src="/authors/img/utkarsh-narain.png" alt="" />
+    <h3>Utkarsh Narain</h3><p>Researcher, XKDR Forum</p></a>
+  <a class="leap-author-card" href="/authors/leap-journal-editors.html">
+    <img src="/authors/img/leap-journal-editors.png" alt="" />
+    <h3>The Leap Journal Editors</h3><p>Editorial desk</p></a>
+</div>
+```
+
+*Placeholder headshots — real photographs go in `authors/img/`, same
+filenames, when available.*

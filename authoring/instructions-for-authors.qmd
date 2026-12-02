@@ -1,10 +1,29 @@
 ---
 title: "Instructions for Authors"
+toc: false
 ---
 
-The Leap Journal publishes original work in law, economics and policy.
+What makes a Leap Journal article:
 
-*(Stub. The full instructions — manuscript format, the Markdown and LaTeX
-submission kits, citation requirements — are editorial content to be
-supplied, per the Figma "Instructions for Authors" screen and the ingestion
-spec in the planning repo.)*
+**Original and curious.** We publish analysis that is novel — a question
+asked freshly, a dataset examined carefully, an institution understood
+deeply. Opinion columns and reheated takes belong elsewhere.
+
+**Readable by the intelligent non-specialist.** Write for a smart reader
+outside your field. State the takeaway in the opening paragraph. Prefer
+plain words to jargon; where a technical term is necessary, earn it.
+
+**Evidenced.** Claims link to sources. Charts show their data source.
+Numbers are reproducible — if your figures come from code, send the code,
+and the platform will keep figure and data permanently in sync.
+
+**Practically:**
+
+- Length: most articles run 800–2,500 words; data-rich pieces may run longer.
+- Figures: send images at full resolution; charts built from code are
+  preferred (we run Python and R natively).
+- Mathematics: standard LaTeX, inline or display, both work.
+- References: hyperlinks in text, a reference list, or BibTeX — all accepted.
+
+*(Placeholder page: the full style guide and the `CONTRIBUTING`
+author-kit documentation arrive with the ingestion pipeline.)*

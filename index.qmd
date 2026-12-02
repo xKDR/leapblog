@@ -3,6 +3,12 @@ pagetitle: "The Leap Journal"
 page-layout: custom
 toc: false
 listing:
+  - id: hero-carousel
+    contents: posts/*/*/*/index.qmd
+    sort: "date desc"
+    type: custom
+    template: ejs/hero-carousel.ejs
+    max-items: 4
   - id: latest-articles
     contents: posts/*/*/*/index.qmd
     sort: "date desc"
@@ -18,25 +24,24 @@ listing:
     max-items: 1
 ---
 
-```{=html}
-<section class="leap-hero">
-  <div class="leap-hero-media">
-    <a href="/posts/2026/11/let-there-be-light-hansalpur/index.html">
-      <img src="/posts/2026/11/let-there-be-light-hansalpur/thumbnail.png" alt="" />
-      <p class="leap-hero-caption">Let there be light</p>
-    </a>
-    <div class="leap-hero-dashes">
-      <span class="is-active"></span><span></span><span></span><span></span>
-    </div>
-  </div>
-  <div class="leap-hero-panel">
-    <h1>Welcome to the Leap Journal</h1>
-    <p>A place for original work in law, economics and policy. Articles here
-    are novel, and reflect curiosity about the world with an interest in
-    building the Republic.</p>
-  </div>
-</section>
+::::: {.leap-hero}
 
+:::: {#hero-carousel .leap-hero-media}
+Loading featured articles…
+::::
+
+```{=html}
+<div class="leap-hero-panel">
+  <h1>Welcome to the Leap Journal</h1>
+  <p>A place for original work in law, economics and policy. Articles here
+  are novel, and reflect curiosity about the world with an interest in
+  building the Republic.</p>
+</div>
+```
+
+:::::
+
+```{=html}
 <div class="leap-section">
   <div class="leap-section-head">
     <h2>Latest Articles</h2>

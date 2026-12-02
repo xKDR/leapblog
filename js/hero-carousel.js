@@ -1,0 +1,25 @@
+// Homepage hero carousel: rotates the featured-article slides rendered by
+// ejs/hero-carousel.ejs. No library; pauses on hover; dashes jump.
+document.addEventListener("DOMContentLoaded", function () {
+  var media = document.querySelector(".leap-hero-media");
+  if (!media) return;
+  var slides = media.querySelectorAll(".leap-hero-slide");
+  var dashes = media.querySelectorAll(".leap-hero-dash");
+  if (slides.length < 2) return;
+  var i = 0, timer = null;
+
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle("is-on", k === i); });
+    dashes.forEach(function (d, k) { d.classList.toggle("is-active", k === i); });
+  }
+  function start() { timer = setInterval(function () { show(i + 1); }, 6000); }
+  function stop() { if (timer) clearInterval(timer); }
+
+  dashes.forEach(function (d, k) {
+    d.addEventListener("click", function () { stop(); show(k); start(); });
+  });
+  media.addEventListener("mouseenter", stop);
+  media.addEventListener("mouseleave", start);
+  start();
+});

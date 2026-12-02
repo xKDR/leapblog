@@ -8,7 +8,7 @@ website:
   title: "The Leap Journal"
   site-url: "https://blog.theleapjournal.org"
   description: "A place for original work in law, economics and policy."
-  favicon: assets/logo/leap-logo.svg
+  favicon: assets/logo/leap-logomark.svg
   navbar:
     logo: assets/logo/leap-logo.svg
     logo-alt: "The Leap Journal"
