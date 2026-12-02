@@ -1,0 +1,128 @@
+---
+title: "How much renewable energy capacity does India have?"
+author:
+  - name: Rounak Hande
+  - name: Utkarsh Narain
+  - name: Ajay Shah
+date: 2026-12-01
+abstract: >
+  Official statistics, satellite detection and project-level databases give
+  materially different answers to a basic question — how much solar and wind
+  capacity India actually has. We compare the three sources, reconcile what
+  can be reconciled, and argue that a public plant-level dataset would put
+  the energy transition on firmer ground.
+description: "CEA, satellite and project databases disagree on India's solar and wind capacity — here is how much, and why it matters."
+image: thumbnail.png
+categories: [Economics, Energy]
+aliases:
+  - /2026/12/how-much-renewable-energy-capacity-does.html
+---
+
+<!-- MIGRATION PLACEHOLDER: reconstructed from the live Blogger post for
+     platform demonstration. Verify text verbatim against the original
+     before launch; the figures below are rebuilt from the article's
+     published numbers as executable code. -->
+
+How much renewable energy capacity does India actually have? Reliable
+answers matter for planning investment in generation and transmission,
+assessing the energy transition, and conducting research. Yet three
+reasonable sources give three different answers.
+
+## Three ways of counting
+
+We compare estimates from the **Central Electricity Authority** (CEA, the
+official statistics), **Global Renewables Watch** (GRW, satellite-based
+detection) and the **CMIE Capex database** (project-level investment
+tracking).
+
+Each approach has distinct limitations. The CEA publishes aggregate figures
+without releasing the underlying plant-level data. CMIE tracks individual
+projects but can miss small or unreported facilities. Satellite imagery
+identifies major installations but struggles with smaller ones, and
+requires assumptions about technical specifications.
+
+Since rooftop solar is not comprehensively captured by the alternative
+sources, we add the CEA's rooftop solar figure (32.6 GW for September
+2026) to the GRW and CMIE estimates for comparability.
+
+```{python}
+#| label: fig-capacity-comparison
+#| fig-cap: "Estimated installed capacity in September 2026, by data source. Solar figures include 32.6 GW of rooftop solar added to GRW and CMIE for comparability. Hover for exact values."
+#| echo: false
+import plotly.express as px
+import plotly.io as pio
+import pandas as pd
+
+# House chart style — colours and type from the Leap design tokens
+import plotly.graph_objects as go
+pio.templates["leap"] = go.layout.Template(
+    layout=dict(
+        font=dict(family="Public Sans, Arial, sans-serif", size=14, color="#161615"),
+        paper_bgcolor="#FFFEFA", plot_bgcolor="#FFFEFA",
+        colorway=["#13A555", "#00B7E2", "#FFCE00", "#FF5F57"],
+        xaxis=dict(gridcolor="#F0EDE0", zerolinecolor="#8E8E88"),
+        yaxis=dict(gridcolor="#F0EDE0", zerolinecolor="#8E8E88"),
+        hovermode="x unified",
+    )
+)
+pio.templates.default = "leap"
+
+df = pd.DataFrame({
+    "Technology": ["Solar", "Solar", "Solar", "Wind", "Wind"],
+    "Source": ["CEA", "GRW", "CMIE Capex", "CEA", "CMIE Capex"],
+    "Capacity (GW)": [171.1, 163.3, 129.0, 59.2, 31.3],
+})
+
+fig = px.bar(df, x="Technology", y="Capacity (GW)", color="Source",
+             barmode="group", text="Capacity (GW)")
+fig.update_traces(textposition="outside")
+fig.update_layout(height=420, margin=dict(t=30, b=10),
+                  legend=dict(orientation="h", y=1.08))
+fig.show()
+```
+
+The chart above is not a picture: it is **computed at build time** from the
+numbers in the article, and readers can hover for exact values. The
+divergence it shows is the story.
+
+## What the sources say
+
+| Technology | CEA | GRW (satellite) | CMIE Capex |
+|---|---:|---:|---:|
+| Solar (incl. rooftop) | 171.1 GW | 163.3 GW | 129.0 GW |
+| Wind | 59.2 GW | ~24% above CEA (to early 2024) | 31.3 GW |
+
+: Installed capacity estimates, September 2026 {#tbl-capacity}
+
+We extended the GRW solar estimates using a hybrid OpenStreetMap–GRW
+approach, applying detection models to recent imagery at mapped project
+locations. A December 2023 calibration check came within 1.7% of the
+published GRW estimates.
+
+## Solar reconciles; wind does not
+
+Solar shows reasonable agreement across sources: the satellite-based
+estimate places total solar capacity around 163 GW in September 2026 after
+rooftop adjustments, within about 5% of the official figure.
+
+Wind is harder. Project coverage is incomplete, and GRW's assumption of
+3 MW per turbine likely overstates Indian capacity, given the country's
+preference for smaller turbines.
+
+> Satellite imagery can show that panels exist, but cannot establish
+> whether they are connected to the grid.
+
+## What should change
+
+These measurement discrepancies carry real consequences for transmission
+planning, private investment decisions, and electricity market regulation.
+Energy sector participants should triangulate official statistics with
+project records and satellite evidence when assessing capacity and
+investment risk.
+
+The durable fix is for the CEA to publish a public dataset with
+plant-level location, capacity, and operational status. That would let
+anyone verify the aggregate figures, reconcile the sources, and put
+India's energy transition on a firmer statistical foundation.
+
+*The authors are researchers at XKDR Forum, Mumbai.*
