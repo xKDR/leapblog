@@ -1,0 +1,14 @@
+<svg viewBox="0 0 170 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Redrawn from the Figma Articles banner illustration (brand Sky + Black).
+       Swap for the exact Figma export when the connector is re-authorised. -->
+  <rect x="81" y="6" width="8" height="108" fill="#00B7E2"/>
+  <rect x="77" y="0" width="16" height="10" fill="#161615"/>
+  <rect x="55" y="114" width="60" height="8" fill="#00B7E2"/>
+  <rect x="49" y="112" width="12" height="12" fill="#161615"/>
+  <rect x="109" y="112" width="12" height="12" fill="#161615"/>
+  <rect x="12" y="34" width="146" height="8" fill="#00B7E2"/>
+  <path d="M32 44 L12 82 H52 Z" stroke="#00B7E2" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="32" cy="68" r="11" stroke="#00B7E2" stroke-width="8"/>
+  <path d="M138 44 L118 82 H158 Z" stroke="#00B7E2" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="138" cy="68" r="11" stroke="#00B7E2" stroke-width="8"/>
+</svg>

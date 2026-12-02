@@ -1,6 +1,7 @@
 ---
-title: "Announcements"
+pagetitle: "Announcements"
 toc: false
+hide-title: true
 listing:
   id: all-announcements
   contents: ./*/*/*/index.qmd
@@ -8,6 +9,14 @@ listing:
   type: custom
   template: ../ejs/announcement-band.ejs
 ---
+
+```{=html}
+<div class="leap-page-banner">
+  <div class="leap-page-banner-inner">
+    <span class="leap-banner-title" role="heading" aria-level="1">Announcements</span>
+  </div>
+</div>
+```
 
 ::: {#all-announcements}
 Loading announcements…

@@ -38,6 +38,8 @@ $endif$
   </div>
 </header>
 $else$
+$if(hide-title)$
+$else$
 $if(title)$
 <header id="title-block-header" class="quarto-title-block leap-page-title">
   <h1 class="title">$title$</h1>
@@ -45,5 +47,6 @@ $if(subtitle)$
   <p class="subtitle lead">$subtitle$</p>
 $endif$
 </header>
+$endif$
 $endif$
 $endif$

@@ -44,6 +44,7 @@ Loading featured articles…
 ```{=html}
 <div class="leap-section">
   <div class="leap-section-head">
+    <img src="/assets/icons/scales.svg" alt="" />
     <h2>Latest Articles</h2>
   </div>
 </div>
