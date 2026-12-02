@@ -1,17 +1,38 @@
 ---
-title: "Articles"
+pagetitle: "Articles"
 toc: false
+hide-title: true
 listing:
   id: all-articles
   contents: ../posts/*/*/*/index.qmd
   sort: "date desc"
   type: custom
-  template: ../ejs/article-cards.ejs
-  page-size: 12
+  template: ../ejs/article-rows.ejs
+  page-size: 100
   feed:
     title: "The Leap Journal"
 ---
 
-::: {#all-articles .leap-section .leap-section-tight}
+```{=html}
+<div class="leap-page-banner">
+  <div class="leap-page-banner-inner">
+    <span class="leap-banner-title" role="heading" aria-level="1">Articles</span>
+    <img src="/assets/icons/scales.svg" alt="" />
+  </div>
+</div>
+<div class="leap-sort-row">
+  <span class="leap-sort-label">Sort by:</span>
+  <select id="leap-sort" aria-label="Sort articles">
+    <option value="latest">Latest</option>
+    <option value="oldest">Oldest</option>
+    <option value="title">Title A&ndash;Z</option>
+  </select>
+  <select id="leap-tags" aria-label="Filter by tag">
+    <option value="">Tags</option>
+  </select>
+</div>
+```
+
+::: {#all-articles}
 Loading articles…
 :::

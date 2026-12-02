@@ -390,11 +390,90 @@ main.content {
 }
 
 // =====================================================================
-// 7. Listing pages (Articles, Announcements) — plain headers
+// 7. Listing pages (Articles, Announcements, Authors)
 // =====================================================================
 .leap-page-title {
   max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 0 2rem;
   h1 { font-size: 3rem; }
+}
+
+// Beige full-bleed banner with title left, section illustration right (Figma)
+.leap-page-banner {
+  background: $leap-beige;
+  border-bottom: 1px solid rgba($leap-grey, 0.3);
+  width: 100vw; position: relative; left: 50%; margin-left: -50vw;
+  .leap-page-banner-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 4.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 300px;
+    // span, not h1: Quarto hoists a body-leading <h1> into its title block
+    .leap-banner-title { display: block; font-family: $font-heading;
+      font-weight: 500; font-size: 4rem; line-height: 1.1; color: $leap-black; }
+    img { height: 140px; width: auto; }
+  }
+}
+
+// "Sort by: | Latest ▾ | Tags ▾" segmented control row (Figma Articles)
+.leap-sort-row {
+  max-width: 1200px; margin: 2.5rem auto 0 auto;
+  display: flex; align-items: stretch;
+  border-top: 1px solid rgba($leap-grey, 0.4);
+  border-bottom: 1px solid rgba($leap-grey, 0.4);
+  font-family: $font-ui;
+  .leap-sort-label {
+    display: flex; align-items: center;
+    padding: 1.1rem 1.5rem;
+    border-right: 1px solid rgba($leap-grey, 0.4);
+    font-weight: 400;
+  }
+  select {
+    appearance: none; -webkit-appearance: none;
+    border: none; border-right: 1px solid rgba($leap-grey, 0.4);
+    background: transparent;
+    font-family: $font-ui; font-size: 1rem; color: $leap-black;
+    padding: 1.1rem 2.75rem 1.1rem 1.5rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23161615' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.1rem center;
+  }
+}
+
+// Row cards: image left, text right (Figma Articles list)
+.leap-row-list {
+  max-width: 1200px; margin: 1.5rem auto 0 auto;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.leap-row-card {
+  border: 1px solid rgba($leap-grey, 0.45);
+  background: $leap-white;
+  .leap-row-link {
+    display: flex; gap: 2rem;
+    padding: 1.5rem;
+    text-decoration: none; color: $leap-black;
+  }
+  .leap-row-image {
+    flex: 0 0 270px;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  }
+  .leap-row-body {
+    display: flex; flex-direction: column; min-width: 0;
+    .leap-card-title { font-size: 1.625rem; line-height: 1.25; }
+    .leap-card-date { margin-top: auto; }
+  }
+}
+@media (max-width: 991px) {
+  .leap-page-banner .leap-page-banner-inner {
+    min-height: 0; padding: 2.5rem 2rem;
+    h1 { font-size: 1.75rem; }
+    img { height: 72px; }
+  }
+  .leap-sort-row { margin-top: 1.5rem; flex-wrap: wrap; }
+  .leap-row-card .leap-row-link { flex-direction: column; gap: 1.25rem; }
+  .leap-row-card .leap-row-image { flex: none; aspect-ratio: 16 / 9; }
 }
 
 // =====================================================================
@@ -518,6 +597,26 @@ img { max-width: 100%; height: auto; }
 // Quarto's default theme underlines h2 — the Figma design has no rules
 // under body headings (section-head draws its own)
 h2 { border-bottom: none; padding-bottom: 0; }
+
+// The article-measure rule (main.content p gets auto side margins) must not
+// leak into listing cards and banners, where it centres text.
+// main.content prefix needed to out-rank that rule's specificity.
+main.content .leap-row-card p, main.content .leap-card p,
+main.content .leap-announcement-band p, main.content .leap-author-header p,
+main.content .leap-subscribe-box p,
+main.content .leap-row-card h3, main.content .leap-card h3,
+main.content .leap-announcement-band h2,
+.leap-row-card p, .leap-card p, .leap-announcement-band p,
+.leap-author-header p, .leap-subscribe-box p {
+  max-width: none; margin-left: 0; margin-right: 0;
+}
+
+// Quarto emits an empty #title-block-header even when the partial renders
+// nothing (hide-title pages) — its margins leave a white strip over banners
+header#title-block-header:empty { display: none; margin: 0; }
+.quarto-title-block:not(.leap-article-header):not(.leap-page-title) { margin: 0; }
+// Banner pages: content sits flush under the navbar
+main.content { padding-top: 0; }
 
 // Grid/flex children must be allowed to shrink below their content size,
 // or long titles force horizontal page scroll on phones

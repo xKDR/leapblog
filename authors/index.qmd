@@ -1,9 +1,15 @@
 ---
-title: "Authors"
+pagetitle: "Authors"
 toc: false
+hide-title: true
 ---
 
 ```{=html}
+<div class="leap-page-banner">
+  <div class="leap-page-banner-inner">
+    <span class="leap-banner-title" role="heading" aria-level="1">Authors</span>
+  </div>
+</div>
 <div class="leap-author-grid">
   <a class="leap-author-card" href="/authors/ajay-shah.html">
     <img src="/authors/img/ajay-shah.png" alt="" />
