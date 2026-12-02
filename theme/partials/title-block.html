@@ -1,0 +1,46 @@
+<!-- Custom Quarto title-block partial.
+     Articles (posts/ sets `leap-article: true` in _metadata.yml) get the
+     Figma split header: image left, date/title/authors/abstract/PDF/chips right.
+     Every other page gets a plain title. -->
+$if(leap-article)$
+<header id="title-block-header" class="quarto-title-block leap-article-header">
+  <div class="leap-article-header-media">
+$if(image)$
+    <img src="$image$" alt="" />
+$endif$
+  </div>
+  <div class="leap-article-header-text">
+$if(date)$
+    <p class="leap-kicker">$date$</p>
+$endif$
+    <h1 class="title">$title$</h1>
+$if(by-author)$
+    <p class="leap-authors">$for(by-author)$$it.name.literal$$sep$, $endfor$.</p>
+$endif$
+$if(abstract)$
+    <hr class="leap-rule" />
+    <p class="leap-kicker">Abstract</p>
+    <div class="leap-abstract">$abstract$</div>
+$endif$
+$if(pdf-url)$
+    <a class="btn-leap btn-leap-outline" href="$pdf-url$">Download PDF</a>
+$endif$
+$if(categories)$
+    <div class="leap-chips">
+$for(categories)$
+      <span class="leap-chip">$it$</span>
+$endfor$
+    </div>
+$endif$
+  </div>
+</header>
+$else$
+$if(title)$
+<header id="title-block-header" class="quarto-title-block leap-page-title">
+  <h1 class="title">$title$</h1>
+$if(subtitle)$
+  <p class="subtitle lead">$subtitle$</p>
+$endif$
+</header>
+$endif$
+$endif$
