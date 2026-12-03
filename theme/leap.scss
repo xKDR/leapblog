@@ -375,17 +375,56 @@ main.content {
     }
   }
 
-  // House figure block — grey header band above the figure (Figma chart style)
+  // House figure block (Figma chart style): beige card holding a Loretta
+  // title + Public Sans subtitle, a white plot panel, and a notes strip
   .leap-figure {
     background: $leap-beige;
     max-width: 60rem;
     margin: 3rem auto;
-    .leap-figure-head { padding: 2rem 2.5rem 1.5rem 2.5rem;
-      h4 { font-family: $font-heading; font-size: 1.75rem; margin: 0 0 0.5rem 0; }
-      p  { font-family: $font-ui; font-weight: 300; font-size: 0.9375rem; margin: 0; } }
-    .leap-figure-body { background: $leap-white;
-      border: 1px solid rgba($leap-grey, 0.4); padding: 1.5rem;
-      img { max-width: 100%; } }
+    .leap-figure-head {
+      padding: 2.25rem 2.5rem 1.5rem 2.5rem;
+      h4, .leap-figure-title {
+        display: block; font-family: $font-heading; font-weight: 500;
+        font-size: 2rem; line-height: 1.2; color: $leap-black;
+        margin: 0 0 0.6rem 0; border: none; padding: 0; max-width: none;
+      }
+      p { font-family: $font-body; font-weight: 300; font-size: 1.0625rem;
+          line-height: 1.5; margin: 0; max-width: none; }
+    }
+    .leap-figure-body {
+      background: $leap-white;
+      padding: 1.5rem 1.5rem 0.75rem 1.5rem;
+      img { max-width: 100%; }
+      // Quarto cell/figure chrome inside the panel: no extra margins/captions
+      .cell, .quarto-figure, p { margin: 0; max-width: none; }
+      figcaption { display: none; }
+    }
+    .leap-figure-notes {
+      padding: 1.25rem 2.5rem 1.5rem 2.5rem;
+      font-family: $font-ui; font-weight: 300; font-size: 0.875rem;
+      line-height: 1.5; color: $leap-black; max-width: none; margin: 0;
+    }
+  }
+
+  // Code blocks per the design: beige card, caps language label, mono body
+  div.sourceCode {
+    background: $leap-beige;
+    border: none; border-radius: 0;
+    margin: 2.5rem auto; max-width: 60rem;
+    position: relative;
+    padding: 3rem 2rem 1.5rem 2rem;
+    &::before {
+      content: "Code";
+      position: absolute; top: 1.1rem; left: 2rem;
+      font-family: $font-ui; font-weight: 300; font-size: 0.8125rem;
+      letter-spacing: 0.06em; text-transform: uppercase; color: $leap-grey;
+    }
+    &:has(code.python)::before { content: "Python"; }
+    &:has(code.r)::before      { content: "R"; }
+    &:has(code.julia)::before  { content: "Julia"; }
+    &:has(code.yaml)::before   { content: "YAML"; }
+    &:has(code.bash)::before   { content: "Shell"; }
+    pre { background: transparent; border: none; margin: 0; padding: 0; }
   }
 }
 
