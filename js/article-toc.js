@@ -47,9 +47,19 @@ document.addEventListener("DOMContentLoaded", function () {
   var header = document.querySelector(".leap-article-header");
   header.insertAdjacentElement("afterend", disc);
 
-  // Scrollspy
+  // The rail stays hidden while the title/abstract header is in view and
+  // fades in once the reader reaches the article body. IntersectionObserver
+  // (not a scroll handler) so it also fires on #fragment jumps and reloads.
+  new IntersectionObserver(function (entries) {
+    rail.classList.toggle("is-visible", !entries[0].isIntersecting);
+  }, { rootMargin: "-110px 0px 0px 0px" }).observe(header);
+
+  // Scrollspy (also re-checks rail visibility as a fallback for
+  // environments where IntersectionObserver delivery lags)
   var links = rail.querySelectorAll("a");
   function spy() {
+    rail.classList.toggle("is-visible",
+      header.getBoundingClientRect().bottom < 110);
     var current = heads[0];
     for (var i = 0; i < heads.length; i++) {
       if (heads[i].el.getBoundingClientRect().top < 140) current = heads[i];
@@ -60,5 +70,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   document.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("scroll", spy, { passive: true });
+  // heartbeat fallback: scroll events are suppressed in some embedded /
+  // virtualised contexts; a twice-a-second geometry check costs nothing
+  setInterval(spy, 500);
   spy();
 });
