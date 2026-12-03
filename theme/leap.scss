@@ -455,7 +455,12 @@ main.content {
   a:hover { color: #00B7E2; }
   a.is-active { color: #00B7E2; border-left-color: #00B7E2; font-weight: 600; }
 }
-@media (min-width: 1440px) { .leap-toc { display: block; } }
+@media (min-width: 1440px) {
+  // present only once the reader scrolls past the title/abstract header
+  .leap-toc { display: block; opacity: 0; pointer-events: none;
+              transition: opacity 0.25s ease; }
+  .leap-toc.is-visible { opacity: 1; pointer-events: auto; }
+}
 
 .leap-toc-mobile {
   max-width: 54rem;
