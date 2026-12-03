@@ -7,3 +7,15 @@ _site/
 /.quarto/
 **/*.quarto_ipynb
 .venv/
+
+# Licensed webfonts and their paperwork — NEVER commit to this public repo.
+# Committing them would redistribute the font to anyone who clones it, which
+# no NovaType licence permits. They are served from the built site instead
+# (deploy injects them from a private source at build time).
+assets/fonts/loretta/*.woff2
+assets/fonts/loretta/*.woff
+assets/fonts/loretta/*.otf
+assets/fonts/loretta/*.ttf
+# root-level drop folder for the licensed zip + EULA:
+/fonts/
+*EULA*
