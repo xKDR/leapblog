@@ -3,7 +3,7 @@
      Figma split header: image left, date/title/authors/abstract/PDF/chips right.
      Every other page gets a plain title. -->
 $if(leap-article)$
-<header id="title-block-header" class="quarto-title-block leap-article-header">
+<header id="title-block-header" class="quarto-title-block leap-article-header column-screen">
   <div class="leap-article-header-media">
 $if(image)$
     <img src="$image$" alt="" />
@@ -23,7 +23,7 @@ $endif$
 $if(abstract)$
     <hr class="leap-rule" />
     <div class="leap-gist">
-      <p class="leap-kicker">Abstract</p>
+      <p class="leap-kicker">The Gist</p>
       <div class="leap-gist-body">$abstract$</div>
     </div>
 $endif$

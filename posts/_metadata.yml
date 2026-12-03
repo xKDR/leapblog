@@ -3,3 +3,20 @@
 # (theme/partials/title-block.html).
 leap-article: true
 title-block-banner: false
+# The Download PDF button in the article header links here; the pdf format
+# below generates it. (The working-paper LaTeX template upgrades this later.)
+pdf-url: index.pdf
+format:
+  html: default
+  pdf:
+    pdf-engine: xelatex
+    documentclass: article
+    geometry: margin=2.6cm
+    fontsize: 11pt
+    colorlinks: true
+    linkcolor: leapsapphire
+    urlcolor: leapsapphire
+    include-in-header:
+      text: |
+        \usepackage{xcolor}
+        \definecolor{leapsapphire}{HTML}{002668}

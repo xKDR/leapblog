@@ -97,7 +97,7 @@ $footer-bg: $leap-black;
   border-bottom: 1px solid rgba($leap-grey, 0.5);
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
-  .navbar-brand img { height: 61px; width: auto; }   // full Figma logo size
+  .navbar-brand img { height: 76px; width: auto; }   // oversized per request
   .nav-link {
     font-family: $font-ui;
     font-weight: 400;
@@ -294,11 +294,6 @@ $footer-bg: $leap-black;
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-bottom: 1px solid $leap-hairline;
-  // full-bleed out of Quarto's content column
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  margin-left: -50vw;
   margin-top: 0;
 
   .leap-article-header-media {
@@ -432,6 +427,53 @@ main.content {
     code span { font-weight: 400; }
   }
 }
+
+// =====================================================================
+// 6b. Article table of contents (custom component: js/article-toc.js)
+// =====================================================================
+.leap-toc {
+  display: none;                       // shown only on wide viewports below
+  position: fixed;
+  top: 10.5rem;
+  right: 2rem;
+  width: 230px;
+  max-height: calc(100vh - 13rem);
+  overflow-y: auto;
+  font-family: $font-ui;
+  font-size: 0.875rem;
+  .leap-toc-title { font-weight: 600; font-size: 0.8125rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: $leap-grey; margin: 0 0 0.75rem 0; }
+  ul { list-style: none; margin: 0; padding: 0;
+       border-left: 1px solid $leap-hairline; }
+  li { padding: 0; }
+  li.leap-toc-h3 a { padding-left: 1.75rem; font-size: 0.8125rem; }
+  a { display: block; padding: 0.3rem 0 0.3rem 0.9rem;
+      color: $leap-black; text-decoration: none;
+      border-left: 2px solid transparent; margin-left: -1px;
+      line-height: 1.35; }
+  a:hover { color: #00B7E2; }
+  a.is-active { color: #00B7E2; border-left-color: #00B7E2; font-weight: 600; }
+}
+@media (min-width: 1440px) { .leap-toc { display: block; } }
+
+.leap-toc-mobile {
+  max-width: 54rem;
+  margin: 1.5rem auto 2rem auto;
+  border: 1px solid $leap-hairline;
+  font-family: $font-ui;
+  summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600;
+    font-size: 0.8125rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: $leap-black; list-style: none;
+    &::after { content: "\25BE"; float: right; color: $leap-grey; } }
+  &[open] summary::after { content: "\25B4"; }
+  ul { list-style: none; margin: 0; padding: 0 1.25rem 1rem 1.25rem; }
+  li.leap-toc-h3 a { padding-left: 1rem; font-size: 0.875rem; }
+  a { display: block; padding: 0.35rem 0; color: $leap-black;
+      text-decoration: none; }
+  a:hover { color: #00B7E2; }
+}
+@media (min-width: 1440px) { .leap-toc-mobile { display: none; } }
 
 // =====================================================================
 // 7. Listing pages (Articles, Announcements, Authors)
