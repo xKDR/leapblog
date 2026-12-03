@@ -45,7 +45,7 @@ format:
   html:
     theme:
       - brand                  # _brand.yml — official palette + typography
-      - theme/leap-fonts.scss  # Loretta @font-face (awaits webfont license)
+      - theme/leap-fonts.scss  # Loretta @font-face (licensed, self-hosted)
       - theme/leap.scss        # component layer built on the brand
     template-partials:
       - theme/partials/title-block.html

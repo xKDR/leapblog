@@ -1,3 +1,3 @@
-Loretta woff2 files go here once the webfont license is confirmed:
-Loretta-Medium.woff2, Loretta-MediumItalic.woff2, Loretta-Bold.woff2, Loretta-BoldItalic.woff2
-See theme/leap-fonts.scss and _design/code-package/README.md.
+Loretta webfonts (NovaType order a-554) — licensed, self-hosted.
+Declared in theme/leap-fonts.scss: Light/Medium/Bold + italics.
+EULA and the full original zip (incl. Regular, SemiBold, ExtraBold cuts) live in fonts/.
