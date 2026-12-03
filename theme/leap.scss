@@ -63,9 +63,9 @@ $footer-bg: $leap-black;
   gap: 0.75rem;
   font-family: $font-ui;
   font-weight: 400;
-  font-size: 1.125rem;
-  line-height: 1.17;
-  padding: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: 1.1rem 1.25rem;
   text-decoration: none;
   border: none;
   color: $leap-black;
@@ -95,13 +95,14 @@ $footer-bg: $leap-black;
 .navbar {
   background: $leap-white;
   border-bottom: 1px solid rgba($leap-grey, 0.5);
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  .navbar-brand img { height: 76px; width: auto; }   // oversized per request
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  // Quarto pins .navbar-logo to max-height 48px — lift the cap
+  img.navbar-logo { height: 64px; max-height: none; width: auto; }
   .nav-link {
     font-family: $font-ui;
     font-weight: 400;
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: $leap-black;
     text-decoration: none;
     margin-left: 0.5rem;
@@ -109,11 +110,19 @@ $footer-bg: $leap-black;
   // The Subscribe item is a yellow square button (per Figma)
   .nav-item a.nav-link[href$="subscribe.html"] {
     background: $leap-yellow;
-    padding: 0.9rem 1.5rem;
+    padding: 0.7rem 1.25rem;
     margin-left: 1rem;
     span { color: $leap-black; }
   }
   #quarto-search { margin-left: 0.75rem; }
+  // the search overlay's detached button paints a bordered empty pill —
+  // reduce it to the magnifier icon alone
+  .aa-DetachedSearchButton {
+    border: none !important; background: transparent !important;
+    padding: 0 !important;
+  }
+  .aa-DetachedSearchButtonPlaceholder,
+  .aa-DetachedSearchButtonQuery { display: none !important; }
 }
 
 // =====================================================================
@@ -122,7 +131,7 @@ $footer-bg: $leap-black;
 .leap-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 680px;
+  min-height: 580px;
 
   .leap-hero-media {
     background: $leap-beige;
@@ -168,15 +177,15 @@ $footer-bg: $leap-black;
     h1 {
       font-family: $font-heading;
       font-weight: 500;
-      font-size: 4rem;               // Desktop H1 64
-      line-height: 1.2;
+      font-size: 3.25rem;
+      line-height: 1.15;
       color: $leap-white;
       margin-bottom: 1.5rem;
     }
     p {
       font-family: $font-body;
       font-weight: 300;
-      font-size: 1.375rem;
+      font-size: 1.1875rem;
       line-height: 1.45;
       max-width: 34rem;
       color: $leap-white;
@@ -199,7 +208,7 @@ $footer-bg: $leap-black;
   border-bottom: 1px solid $leap-hairline;
   padding-bottom: 1rem;
   margin-bottom: 0.5rem;
-  h2 { font-size: 2.25rem; margin: 0; }           // Desktop H2 36
+  h2 { font-size: 1.875rem; margin: 0; }
   img, svg { height: 44px; width: auto; }
 }
 .leap-section-tight { padding-top: 0; }
@@ -301,31 +310,31 @@ $footer-bg: $leap-black;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5rem 3rem;
+    padding: 3.5rem 3rem;
     img { max-width: 480px; width: 100%; height: auto; position: sticky; top: 8rem; }
   }
   .leap-article-header-text {
-    padding: 5rem 7rem 4rem 2rem;
-    max-width: 640px;
+    padding: 3.5rem 4rem 3rem 2rem;
+    max-width: 620px;
     h1.title {
       font-family: $font-heading;
       font-weight: 500;
-      font-size: 4rem;
+      font-size: 3.125rem;
       line-height: 1.1;
-      margin: 0.5rem 0 1.5rem 0;
+      margin: 0.5rem 0 1.25rem 0;
     }
     .leap-subtitle {
       font-family: $font-body;
       font-style: italic;
       font-weight: 300;
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       color: $leap-grey;
       margin: -0.5rem 0 1.25rem 0;
     }
     .leap-authors {
       font-family: $font-body;
       font-weight: 300;
-      font-size: 1.375rem;
+      font-size: 1.1875rem;
       margin-bottom: 2rem;
     }
     .leap-rule { border: 0; border-top: 1px solid $leap-hairline;
@@ -345,10 +354,10 @@ $footer-bg: $leap-black;
 // Body of an article: measured serif column
 main.content {
   font-family: $font-body;            // Spectral for article prose (Figma);
-  font-size: 1.1875rem;               // UI text stays Public Sans via brand
+  font-size: 1.125rem;                // UI text stays Public Sans via brand
   line-height: 1.6;
   p, ul, ol { max-width: 54rem; margin-left: auto; margin-right: auto; }
-  h2 { font-size: 2rem; margin: 3rem auto 1rem auto; max-width: 54rem; }
+  h2 { font-size: 1.75rem; margin: 2.5rem auto 1rem auto; max-width: 54rem; }
   h3 { font-size: 1.5rem; max-width: 54rem; margin-left: auto; margin-right: auto; }
 
   // Pull quote — yellow left bar + yellow baseline (Figma)
@@ -434,7 +443,7 @@ main.content {
 .leap-toc {
   display: none;                       // shown only on wide viewports below
   position: fixed;
-  top: 10.5rem;
+  top: 8.5rem;
   right: 2rem;
   width: 230px;
   max-height: calc(100vh - 13rem);
@@ -495,13 +504,13 @@ main.content {
   width: 100vw; position: relative; left: 50%; margin-left: -50vw;
   .leap-page-banner-inner {
     max-width: 1200px; margin: 0 auto;
-    padding: 4.5rem 2rem;
+    padding: 3rem 2rem;
     display: flex; align-items: center; justify-content: space-between;
-    min-height: 300px;
+    min-height: 240px;
     // span, not h1: Quarto hoists a body-leading <h1> into its title block
     .leap-banner-title { display: block; font-family: $font-heading;
-      font-weight: 500; font-size: 4rem; line-height: 1.1; color: $leap-black; }
-    img { height: 140px; width: auto; }
+      font-weight: 500; font-size: 3rem; line-height: 1.1; color: $leap-black; }
+    img { height: 120px; width: auto; }
   }
 }
 
@@ -717,6 +726,10 @@ header#title-block-header:empty { display: none; margin: 0; }
 .quarto-title-block:not(.leap-article-header):not(.leap-page-title) { margin: 0; }
 // Banner pages: content sits flush under the navbar
 main.content { padding-top: 0; }
+
+// Quarto still emits its (empty) margin sidebar although the native TOC is
+// off — it paints a stray bordered box top-right. Our TOC is js/article-toc.js.
+#quarto-margin-sidebar { display: none !important; }
 
 // Grid/flex children must be allowed to shrink below their content size,
 // or long titles force horizontal page scroll on phones
