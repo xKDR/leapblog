@@ -1,0 +1,16 @@
+/*-- scss:rules --*/
+/*----------------------------------------------------------------------------
+  Leap Journal — self-hosted Loretta (display serif).  LICENSE PENDING.
+
+  The @font-face blocks are intentionally absent: Quarto verifies every
+  url() target at build time, and the woff2 files cannot ship until the
+  foundry webfont license is confirmed (see _design/code-package/README.md).
+  Until then the display stack ("Loretta, Spectral, ...") falls back to
+  Spectral automatically — nothing breaks.
+
+  WHEN THE FILES ARRIVE: drop the four cuts into assets/fonts/loretta/
+  (Loretta-Medium / MediumItalic / Bold / BoldItalic .woff2) and restore the
+  @font-face blocks from the designer's original at
+  _design/code-package/leap-brand-foundation/leap-brand/leap-fonts.scss,
+  pointing src at /assets/fonts/loretta/.
+----------------------------------------------------------------------------*/

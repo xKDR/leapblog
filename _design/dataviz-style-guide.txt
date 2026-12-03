@@ -1,0 +1,668 @@
+
+
+Leap Journal — Data Visualisation Style Guide
+
+  
+    
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      
+      
+        
+        
+        
+        
+        
+        
+        
+      
+    
+    
+Data Visualisation Style Guide
+    
+How every chart, table and figure published by Leap Journal should look. Built so a designer or an AI tool can produce on-brand output from one consistent specification.
+    
+Leap Journal · Sane Difference · working draft v1
+  
+
+  
+    
+      
+Foundations: colour & type
+      
+Category colour system
+      
+Anatomy of a Leap chart
+      
+Time series (line)
+      
+Diverging bars (flows)
+      
+Grouped comparison bars
+      
+100% stacked bars
+      
+Dark-background charts
+      
+Data tables
+      
+Numbers & labels
+      
+Branding every figure
+      
+Accessibility & do/don't
+    
+  
+
+  
+  
+    01
+    
+
+## Foundations: colour and type
+    
+Charts use the full brand palette, not a muted version. Colour does real work here: it separates categories, marks direction, and ties the figure back to Leap Journal at a glance. The discipline is not in dulling the colour but in using few colours per chart and letting neutrals carry everything that is not data.
+
+    
+
+### Category palette
+    
+The three research verticals each own a colour and a darker shade. Yellow represents Leap itself and is reserved for brand furniture (marks, highlights, the logo), not as a data series.
+    
+      Leapbrand / accent#FFCE00
+      Lawpeach#FF5F57
+      Economicsjade#13A555
+      Policysky#00B7E2
+    
+    
+      Leap darkink#161615
+      Mudlaw dark#87270E
+      Forestecon dark#003F24
+      Sapphirepolicy dark#002668
+    
+
+    
+
+### Supplementary tints
+    
+Pale fills for bands, area shading, secondary series and table highlights. Never for a primary data series that needs to read strongly.
+    
+      Cream#FFF9E0
+      Blush#FED2D1
+      Mint#BFF9D8
+      Ice#C4F7FF
+    
+
+    
+
+### Chart furniture (neutrals)
+    
+Everything that is not data. These are the same on every chart so the eye learns to ignore them.
+    
+      Canvasbackground#FFFEFA
+      Gridlinehorizontal rules#E8E6DF
+      Greylabels, source#8E8E88
+      Inktitles, axis#161615
+    
+
+    
+
+### Typography
+    
+Two families, clearly distinct. Spectral (serif) for anything editorial: chart titles and the takeaway line. Public Sans for everything functional: axis labels, values, legends, source notes. Loretta is the owned display serif for print and covers; on the web Spectral stands in.
+
+    
+      Chart title — Spectral SemiBold
+      Foreign investment in India is stable
+    
+    
+      Takeaway / subtitle — Spectral Italic
+      A one-quarter exit of ₹1 trillion is under 2% of the outstanding stock
+    
+    
+      Axis & legend labels — Public Sans SemiBold
+      2008  2012  2016  2020  2024    All listed · Nifty 50
+    
+    
+      Data value — Public Sans Bold, tabular
+      ₹75.2 tn
+    
+    
+      Source line — Public Sans Regular
+      Source: ProwessDx, NSE. Leap Journal.
+    
+  
+
+  
+  
+    02
+    
+
+## Category colour system
+    
+Leap Journal publishes across three verticals. Where a chart is about a vertical, or compares the verticals, colour maps to category. This is the primary colour logic.
+    
+      
+Law uses peach #FF5F57, dark mud #87270E for emphasis.
+      
+Economics uses jade #13A555, dark forest #003F24.
+      
+Policy uses sky #00B7E2, dark sapphire #002668.
+    
+    
+When a chart is not about category comparison (a single time series, a flow chart of money in and out), colour instead carries the chart's own meaning: direction, in the diverging case, or a single vertical's colour used consistently through the article. Two rules hold in every case: never more than one meaning per colour in a single chart, and never use yellow as a data series (it belongs to the brand, and it fails on a light canvas).
+  
+
+  
+  
+    03
+    
+
+## Anatomy of a Leap chart
+    
+Every figure shares one frame, so a Leap chart is recognisable before you read it. The five parts, top to bottom:
+
+    
+      
+        
+        
+        
+        Foreign investment in India is stable
+        
+        Rupee value of FPI equity holdings has grown from ₹5 tn to over ₹75 tn
+        
+        
+          
+          
+          
+          
+        
+        
+        
+        
+          8060
+          4020
+          0
+        
+        ₹ trillion
+        
+        
+        
+        
+        ₹75.2 tn
+        
+        
+          20082013
+          20182023
+        
+        
+        
+        Source: ProwessDx, NSE.
+        
+        
+        
+        
+          1
+          2
+          3
+          4
+          5
+        
+      
+      
+The standard frame. Every published figure carries all six parts.
+    
+
+    
+      1Title. Spectral SemiBold, a statement not a label. Says what the chart shows.
+      2Takeaway. Spectral Italic. The finding, in one line. Optional but preferred.
+      3Direct label. Key value labelled on the mark, not left to the axis.
+      4Source line. Public Sans, grey. Always present.
+      5Icon. The Leap burst mark, bottom-right. The branding on every graph.
+    
+
+    
+Fixed measurements
+    
+      Aspect ratio5:3 default (800×480). 1:1 for social.
+      Outer margin48px left/right to title and source.
+      Plot insetY-axis labels sit outside the plot; baseline is ink, gridlines are the pale rule colour.
+      GridlinesHorizontal only. No vertical grid. No box around the plot.
+      BaselineZero line is 1.5px ink; all other gridlines 1px #E8E6DF.
+      Title size26px display / 16px takeaway at 800px wide. Scale with width.
+      Label size12px axis, 11px axis unit caption.
+    
+  
+
+  
+  
+    04
+    
+
+## Time series
+    
+The workhorse. Used for anything tracked over time: the FPI stock, exchange-rate volatility, RBI intervention. One vertical's colour, 3px line, no markers except an optional labelled endpoint. Two related series are shown as one full-colour line and one in its darker shade, labelled directly at the line end rather than in a legend.
+
+    
+      
+        
+        The stock of foreign equity keeps rising
+        Investment has broadened well beyond the Nifty 50 since about 2022
+        
+          
+          
+        
+        
+        
+          806040200
+        
+        ₹ trillion
+        
+        
+        
+        
+        All listed
+        Nifty 50
+        
+          2008201420202026
+        
+        
+        Source: ProwessDx, NSE. Quarterly, market value.
+        
+      
+      
+Two-series line. Direct end-labels, no legend box. Policy colours because the piece sits in the Economics/Policy space; use one vertical's family consistently.
+    
+
+    
+      Line weight3px, round joins. Secondary series same weight, darker shade.
+      MarkersNone along the line. One filled endpoint dot only if labelling the last value.
+      LegendDirect labels at line ends. No separate legend unless lines cross repeatedly.
+      Area fillOptional supplementary tint at 100% under a single line. Never under two.
+    
+  
+
+  
+  
+    05
+    
+
+## Diverging bars
+    
+For values that go two ways: money in versus out, upheld versus quashed. This is exactly the FPI net-flow chart in the blog, where inflow quarters are one colour and outflow quarters another. Positive uses policy sky, negative uses law peach, sharing a zero baseline. The pairing is deliberate: it reuses two brand colours rather than inventing a red/green that would clash with the palette.
+
+    
+      
+        
+        Quarterly net FPI equity flows
+        The largest exits, after 2022, reach only ₹1 to 1.5 trillion in a quarter
+        
+        
+          
+          
+        
+        
+        
+        
+          1.51.00-1.0-1.5
+        
+        ₹ trillion
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+        
+        
+        Net inflow
+        
+        Net outflow
+        
+          201520192023
+        
+        
+        Source: NSDL / CDSL depository data. Illustrative shape.
+        
+      
+      
+Diverging bars around a shared zero line. Sky for inflow, peach for outflow. A small inline legend is allowed here because the two colours carry meaning, not category.
+    
+  
+
+  
+  
+    06
+    
+
+## Grouped comparison bars
+    
+For comparing categories across two moments: the reassessment outcomes at ITAT, 2019 against 2025, straight from the blog's tax piece. Two periods, paired bars, the earlier period in the lighter tint and the later in full colour so the direction of change is obvious. Values labelled on the bar; no y-axis needed when every bar is labelled.
+
+    
+      
+        
+        More reassessments are struck down after 2021
+        ITAT outcomes, share of assessment years, 2019 versus 2025
+        
+        
+        
+        
+          
+          
+          
+          20.6
+          1.8
+          Upheld
+          
+          
+          
+          72.8
+          80.6
+          Quashed
+          
+          
+          
+          2.9
+          13.4
+          Remanded
+          
+          
+          
+          3.7
+          4.1
+          Misc.
+        
+        
+        
+        2019 (n=136)
+        
+        2025 (n=217)
+        
+        Source: ITAT orders on Manupatra, Bhandari, Narang & Pandey (2026).
+        
+      
+      
+Grouped bars, Law colours because this is a legal-system piece. Earlier period in blush tint, later in full peach. Values sit on the bars so no y-axis is drawn.
+    
+  
+
+  
+  
+    07
+    
+
+## 100% stacked bars
+    
+For composition that sums to a whole: cooking fuel by region, from the brand manual's own sample. Horizontal bars, each summing to 100%, segments ordered largest-to-smallest and coloured across the category palette. Used sparingly, since more than three segments gets hard to read.
+
+    
+      
+        
+        Fuel used for household cooking, 2024
+        Most urban homes use LPG; rural homes split between LPG and firewood
+        
+        Urban
+        
+          
+          
+          
+          LPG 72%
+          17%
+          11%
+        
+        
+        Rural
+        
+          
+          
+          
+          LPG 44%
+          Firewood 43%
+          13%
+        
+        
+        
+          0%50%100%
+        
+        
+        LPG
+        Firewood
+        Other
+        
+        Source: Illustrative, per brand manual sample.
+        
+      
+      
+Horizontal 100% bars. Labels inside segments when they fit, on white. Grey always takes the "other" bucket so category colours stay meaningful.
+    
+  
+
+  
+  
+    08
+    
+
+## Dark-background charts
+    
+For social cards and section dividers, the same chart runs on ink #161615. The category colours hold; only the furniture inverts. Gridlines become a faint light rule, text goes to canvas white, and the logo switches to its white lockup.
+
+    
+      
+        
+        USD/INR volatility, by regime
+        A true float ran near 7.4%; the recent peg fell to 1.4%
+        
+        
+          
+        
+        
+          0358
+        
+        annualised %
+        
+        
+        7.4
+        Float
+        2009-11
+        
+        1.4
+        USD peg
+        2023-24
+        
+        5.0
+        Current
+        2024-26
+        
+        Source: Hande, Sengupta & Shah (2026).
+        
+      
+      
+On ink: category colours unchanged, furniture inverted, white logo lockup. Here each bar takes a different vertical's colour because they are independent regimes, not a series.
+    
+  
+
+  
+  
+    09
+    
+
+## Data tables
+    
+Leap articles carry dense regression and outcome tables. These get the same discipline: Spectral caption, ink header rule, hairline row rules, tabular figures aligned right, labels left. No vertical rules, no zebra fill. Group headers in small grey caps break long tables into sections, as in the exchange-rate piece.
+
+    
+      Exchange-rate regime characteristics
+      
+        
+Metric | Float 2009-11 | Peg 2023-24 | Current 2024-26 | 
+      
+      
+        
+Volatility | 
+        
+USD/INR vol (%) | 7.40 | 1.43 | 4.98 | 
+        
+Exchange-rate regression | 
+        
+USD | 0.66 | 0.89 | 0.79 | 
+        
+EUR | 0.20 | 0.05 | 0.11 | 
+        
+JPY | -0.15 | -0.01 | -0.08 | 
+        
+R-squared | 0.75 | 0.98 | 0.76 | 
+        
+Variance ratio | 
+        
+VR(5), daily | 0.99 | 0.67 | 0.96 | 
+        
+VR(4), weekly | 1.07 | 0.64 | 0.76 | 
+      
+    
+    
+Highlight a decisive row or cell with a cream or the vertical's tint fill, never a saturated brand colour behind text.
+  
+
+  
+  
+    10
+    
+
+## Numbers and labels
+    
+      
+Indian number system in prose and labels: lakh, crore, and ₹1,00,000 grouping where the audience expects it. For large financial series prefer ₹ trillion as the article set does, stated in the axis caption.
+      
+Always tabular figures (font-variant-numeric: tabular-nums) so columns and stacked labels align.
+      
+Percentages to one decimal unless the source is whole-number. Keep decimal places consistent down a column.
+      
+Label the axis unit once, top-left of the plot, not on every tick.
+      
+Direct-label the value that matters (endpoint, peak, the number the title claims) rather than making the reader read it off the axis.
+      
+Round in labels, keep precision in tables. A headline chart says ₹75 tn; the table says 75.2.
+    
+  
+
+  
+  
+    11
+    
+
+## Branding every figure
+    
+The client's core ask: every graph carries Leap Journal. The icon mark does this, always bottom-right in the source row.
+    
+      
+Icon. The Leap burst mark, roughly 26px tall on a 480px-high chart, aligned to the right edge of the source row. Ink #161615 on light charts, white #FFFEFA on dark.
+      
+Use the single-colour solid version of the icon (Black / White SVG), not the two-colour yellow-and-black version. At chart scale the multi-piece yellow burst crowds into noise; the solid path stays crisp. The yellow lockup is for cover and section-header sizes only, where the mark has room.
+      
+No wordmark and no full lockup on charts. The icon alone is the signal at this size.
+    
+    
+Do not place the full logo lockup inside the plot, watermark it behind data, or tint the whole chart yellow. The brand shows up in the frame, not over the data.
+  
+
+  
+  
+    12
+    
+
+## Accessibility and do / don't
+    
+One real risk with full-colour category coding: peach, jade and sky are distinguishable in hue but two of them sit close in lightness. For any chart where colour is the only thing separating series, add a second cue (direct labels, order, or the darker shade) so it survives greyscale and colour-blindness.
+
+    
+      
+        Do
+        
+          
+Limit to two or three data colours per chart.
+          
+Direct-label series; drop the legend box where you can.
+          
+Use the darker shade for the emphasised series.
+          
+Keep grey for "other" and non-data furniture.
+          
+Check every chart in greyscale before publishing.
+        
+      
+      
+        Don't
+        
+          
+Use yellow as a data series on a light canvas.
+          
+Rely on hue alone to separate peach and jade.
+          
+Add vertical gridlines or a plot border box.
+          
+Introduce colours outside the brand palette.
+          
+Watermark the logo behind the data.
+        
+      
+    
+
+    
+Contrast targets: title and data marks meet WCAG AA against their background. Grey #8E8E88 is for non-essential furniture only, never for a value the reader must read.
+  
+
+  
+    Leap Journal — Data Visualisation Style Guide · working draft for review
+    
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      
+      
+        
+        
+        
+      
+    
+  
+

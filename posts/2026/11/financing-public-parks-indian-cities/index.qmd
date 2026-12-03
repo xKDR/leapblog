@@ -73,7 +73,7 @@ import matplotlib.pyplot as plt
 sources = ["Trading activities\n(events, catering,\nparking, filming)",
            "DCMS service fee", "Donations & grants"]
 values = [46.3, 11.0, 3.0]
-colors = [leaptheme.SAPPHIRE, leaptheme.YELLOW, leaptheme.MUD]
+colors = [leaptheme.SAPPHIRE, leaptheme.SKY, leaptheme.PEACH]
 
 fig, ax = plt.subplots(figsize=(8, 3.6))
 bars = ax.barh(sources, values, color=colors)
