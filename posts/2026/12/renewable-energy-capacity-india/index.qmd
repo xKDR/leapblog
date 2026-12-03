@@ -45,27 +45,18 @@ Since rooftop solar is not comprehensively captured by the alternative
 sources, we add the CEA's rooftop solar figure (32.6 GW for September
 2026) to the GRW and CMIE estimates for comparability.
 
-```{python}
-#| label: fig-capacity-comparison
-#| fig-cap: "Estimated installed capacity in September 2026, by data source. Solar figures include 32.6 GW of rooftop solar added to GRW and CMIE for comparability. Hover for exact values."
-#| echo: false
-import plotly.express as px
-import plotly.io as pio
-import pandas as pd
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Three sources, three answers</span><p>Estimated installed renewable capacity in September 2026, by data source. Hover for exact values.</p></div><div class="leap-figure-body">
+```
 
-# House chart style — colours and type from the Leap design tokens
-import plotly.graph_objects as go
-pio.templates["leap"] = go.layout.Template(
-    layout=dict(
-        font=dict(family="Public Sans, Arial, sans-serif", size=14, color="#161615"),
-        paper_bgcolor="#FFFEFA", plot_bgcolor="#FFFEFA",
-        colorway=["#13A555", "#00B7E2", "#FFCE00", "#FF5F57"],
-        xaxis=dict(gridcolor="#F0EDE0", zerolinecolor="#8E8E88"),
-        yaxis=dict(gridcolor="#F0EDE0", zerolinecolor="#8E8E88"),
-        hovermode="x unified",
-    )
-)
-pio.templates.default = "leap"
+```{python}
+#| echo: false
+import sys; sys.path.insert(0, "../../../../theme/charts")
+import leaptheme
+leaptheme.use_plotly()
+
+import plotly.express as px
+import pandas as pd
 
 df = pd.DataFrame({
     "Technology": ["Solar", "Solar", "Solar", "Wind", "Wind"],
@@ -76,9 +67,12 @@ df = pd.DataFrame({
 fig = px.bar(df, x="Technology", y="Capacity (GW)", color="Source",
              barmode="group", text="Capacity (GW)")
 fig.update_traces(textposition="outside")
-fig.update_layout(height=420, margin=dict(t=30, b=10),
-                  legend=dict(orientation="h", y=1.08))
+fig.update_layout(height=430)
 fig.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Solar figures include 32.6&nbsp;GW of rooftop solar added to the GRW and CMIE estimates for comparability. Sources: Central Electricity Authority; Global Renewables Watch; CMIE CapEx.</figcaption></figure>
 ```
 
 The chart above is not a picture: it is **computed at build time** from the

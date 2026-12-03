@@ -23,3 +23,31 @@ Body text. Cite with links for now; the `refs.bib` citation machinery
 arrives with the ingestion pipeline.
 
 > A pull quote gets the yellow treatment automatically.
+
+<!-- CHARTS — the house style. One import styles plotly AND matplotlib
+     (fonts, palette, gridlines, all from the design tokens):
+
+```{python}
+import sys; sys.path.insert(0, "../../../../theme/charts")
+import leaptheme
+leaptheme.use()
+# ...build your figure `fig` here, with NO styling arguments...
+```
+
+     Then wrap the figure in the design's figure card — title band,
+     white panel, notes/source strip:
+
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Chart title, Economist-style</span><p>One-sentence subtitle saying what the reader is looking at.</p></div><div class="leap-figure-body">
+```
+
+```{python}
+#| echo: false
+fig.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Notes and definitions. Source: name the data source.</figcaption></figure>
+```
+-->
+

@@ -58,36 +58,37 @@ improvement district assessments and concession income.
 holding a ten-year management licence. The structure let the parks retain
 income, hold reserves, and plan beyond annual budget cycles.
 
-```{python}
-#| label: fig-royal-parks
-#| fig-cap: "The Royal Parks' 2024–25 revenue model: commercial income dwarfs the government service fee. Source: The Royal Parks Limited annual report."
-#| echo: false
-import matplotlib.pyplot as plt
-import matplotlib
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Who pays for the Royal Parks</span><p>The charity's 2024&ndash;25 revenue: commercial income dwarfs the government service fee.</p></div><div class="leap-figure-body">
+```
 
-matplotlib.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Public Sans", "Helvetica Neue", "Arial"],
-    "text.color": "#161615", "axes.edgecolor": "#8E8E88",
-    "axes.labelcolor": "#161615", "xtick.color": "#161615",
-    "ytick.color": "#161615", "figure.facecolor": "#FFFEFA",
-    "axes.facecolor": "#FFFEFA",
-})
+```{python}
+#| echo: false
+import sys; sys.path.insert(0, "../../../../theme/charts")
+import leaptheme
+leaptheme.use_matplotlib()
+
+import matplotlib.pyplot as plt
 
 sources = ["Trading activities\n(events, catering,\nparking, filming)",
            "DCMS service fee", "Donations & grants"]
 values = [46.3, 11.0, 3.0]
-colors = ["#13A555", "#FFCE00", "#00B7E2"]
+colors = [leaptheme.SAPPHIRE, leaptheme.YELLOW, leaptheme.MUD]
 
 fig, ax = plt.subplots(figsize=(8, 3.6))
 bars = ax.barh(sources, values, color=colors)
 ax.bar_label(bars, fmt="£%.1fm", padding=6)
 ax.set_xlabel("Revenue, 2024–25 (£ million)")
 ax.set_xlim(0, 52)
-ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="x")           # horizontal bars: gridlines run vertically
+ax.grid(axis="y", visible=False)
 ax.invert_yaxis()
 plt.tight_layout()
 plt.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Trustees additionally hold &pound;23&nbsp;million in general reserves. Source: The Royal Parks Limited annual report, 2024&ndash;25.</figcaption></figure>
 ```
 
 The contract also allocates risk sensibly: the charity bears ordinary
