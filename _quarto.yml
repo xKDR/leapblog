@@ -3,6 +3,12 @@ project:
   output-dir: _site
   render:
     - "**/*.qmd"   # repo docs (README.md, NAMING.md) are not site pages
+  resources:
+    - js/vendor/
+    - assets/   # referenced only by the post-render hook, so Quarto's
+                   # resource discovery would otherwise skip it
+  post-render:
+    - scripts/localize-plotly.py   # self-host plotly.js — no CDN dependency
 
 website:
   title: "The Leap Journal"
@@ -38,13 +44,15 @@ website:
 format:
   html:
     theme:
-      - default
-      - theme/leap.scss
+      - brand                  # _brand.yml — official palette + typography
+      - theme/leap-fonts.scss  # Loretta @font-face (awaits webfont license)
+      - theme/leap.scss        # component layer built on the brand
     template-partials:
       - theme/partials/title-block.html
     include-in-header: includes/fonts.html
     include-after-body: includes/site-footer.html
-    mainfont: "Spectral"
+    code-fold: true          # code collapsed by default; readers opt in
+    code-summary: "Show the code"
     toc: false
     anchor-sections: false
     link-external-newwindow: true

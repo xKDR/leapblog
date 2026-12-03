@@ -1,0 +1,85 @@
+// ===========================================================================
+// Leap Journal — Design Tokens
+// Single source of truth for colour, type, and spacing values.
+// Import this into any SCSS that needs brand values:  @use "leap-tokens" as *;
+// Change a value here once; everything downstream inherits it.
+//
+// These mirror the values in _brand.yml. Keep the two in sync — _brand.yml
+// feeds Quarto's native theming; this file feeds the dev team's custom SCSS.
+// ===========================================================================
+
+// --- CATEGORY -------------------------------------------------------------
+// Each research vertical owns a colour + a darker shade for emphasis.
+$law:            #FF5F57;   // peach
+$law-dark:       #87270E;   // mud
+$economics:      #13A555;   // jade
+$economics-dark: #003F24;   // forest
+$policy:         #00B7E2;   // sky
+$policy-dark:    #002668;   // sapphire
+
+// Map so components can look up a vertical by name.
+$categories: (
+  "law":       ($law,       $law-dark),
+  "economics": ($economics, $economics-dark),
+  "policy":    ($policy,    $policy-dark),
+);
+
+// --- BRAND ACCENT ---------------------------------------------------------
+// Leap yellow. Furniture, highlights, the logo — NEVER body text or a data
+// series on light backgrounds (it fails contrast).
+$leap:           #FFCE00;
+
+// --- SUPPLEMENTARY TINTS --------------------------------------------------
+// Pale fills: bands, highlights, secondary surfaces.
+$cream:          #FFF9E0;
+$blush:          #FED2D1;
+$mint:           #BFF9D8;
+$ice:            #C4F7FF;
+
+// --- NEUTRAL --------------------------------------------------------------
+$white:          #FFFEFA;   // canvas / background
+$grey:           #8E8E88;   // secondary text, captions
+$black:          #161615;   // ink: body text, headings
+$hairline:       #E8E6DF;   // rules, borders (derived, not in manual)
+
+// --- TYPE FAMILIES --------------------------------------------------------
+// Loretta leads the display stack; Spectral is the fallback (metrics differ,
+// so size against Loretta and accept slight reflow on fallback). See README.
+$font-display:   "Loretta, Spectral, Georgia, serif";
+$font-serif:     "Spectral, Georgia, serif";        // editorial body / italics
+$font-sans:      "'Public Sans', system-ui, -apple-system, sans-serif";
+
+// --- TYPE SCALE -----------------------------------------------------------
+// Roles, not pixel-perfect rules — the dev team maps these to their layout.
+$fs-display:     2.75rem;   // page / cover headings   (Loretta Medium)
+$fs-h1:          2.125rem;
+$fs-h2:          1.5rem;
+$fs-h3:          1.1875rem;
+$fs-body:        1rem;      // Public Sans
+$fs-small:       0.8125rem; // captions, source lines
+$fs-label:       0.75rem;
+
+$fw-medium:      500;       // Loretta Medium / Spectral Medium
+$fw-semibold:    600;
+$fw-bold:        700;       // Loretta Bold
+$lh-tight:       1.1;
+$lh-body:        1.55;
+
+// --- SPACING --------------------------------------------------------------
+// 4px base step. Use these instead of ad-hoc values for rhythm.
+$space-1:  0.25rem;   //  4px
+$space-2:  0.5rem;    //  8px
+$space-3:  0.75rem;   // 12px
+$space-4:  1rem;      // 16px
+$space-6:  1.5rem;    // 24px
+$space-8:  2rem;      // 32px
+$space-12: 3rem;      // 48px   ← standard outer margin in the brand system
+
+// --- LOGO RULES (from the brand manual) -----------------------------------
+// Safe space = 2× the pixel-square unit around the lockup.
+// Minimum sizes, digital: primary 60px, secondary 100px, icon 60px, wordmark 47px.
+$logo-min-primary:   60px;
+$logo-min-secondary: 100px;
+$logo-min-icon:      60px;
+$logo-min-wordmark:  47px;
+$logo-safe-factor:   2;     // multiply by the logo's unit square for clear space

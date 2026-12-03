@@ -12,7 +12,6 @@ abstract: >
 description: "A living tour of the new platform: executable charts, computed tables, mathematics, and reproducible analysis."
 image: thumbnail.png
 categories: [Demonstration]
-code-fold: show
 ---
 
 <!-- DEMONSTRATION ARTICLE: synthetic data throughout. Delete or set
@@ -73,7 +72,188 @@ on-brand, and a palette change is a one-file edit. The figure's title band,
 white panel and source strip are the design's figure card; authors wrap
 their chart in it with a few lines of boilerplate from the article template.
 
-## 2. Tables computed from data
+## 2. The same style, across chart forms
+
+One theme, every form an article needs. The series colours follow a fixed
+order — sky, peach, then the darker shades; never brand yellow — machine-validated for colour-vision
+separation, and each colour stays glued to its entity (coal is always
+mud, never "whatever came third"). All data below is simulated.
+
+**Grouped bars** — comparing two entities across periods:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: grouped bars"
+#| output: false
+import plotly.graph_objects as go
+years = ["FY23", "FY24", "FY25", "FY26"]
+bars = go.Figure([
+    go.Bar(name="Public banks", x=years, y=[8.2, 9.1, 11.4, 12.0],
+           text=[8.2, 9.1, 11.4, 12.0], textposition="outside"),
+    go.Bar(name="Private banks", x=years, y=[13.5, 15.2, 16.8, 14.9],
+           text=[13.5, 15.2, 16.8, 14.9], textposition="outside"),
+])
+bars.update_layout(barmode="group", height=400,
+                   yaxis_title="Credit growth, y-o-y %")
+```
+
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Two speeds of credit</span><p>Simulated year-on-year credit growth by bank ownership, FY23&ndash;FY26.</p></div><div class="leap-figure-body">
+```
+
+```{python}
+#| echo: false
+bars.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Synthetic data. Source: simulation.</figcaption></figure>
+```
+
+**Stacked areas** — composition over time, each fuel keeping its own colour:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: stacked areas"
+#| output: false
+import numpy as np
+import pandas as pd
+yrs = np.arange(2010, 2027)
+mix = pd.DataFrame({
+    "Coal":  np.linspace(68, 49, len(yrs)) + rng.normal(0, 0.6, len(yrs)),
+    "Hydro": np.linspace(12, 9, len(yrs)) + rng.normal(0, 0.4, len(yrs)),
+    "Wind":  np.linspace(4, 10, len(yrs)) + rng.normal(0, 0.4, len(yrs)),
+    "Solar": np.linspace(0.3, 20, len(yrs)) + rng.normal(0, 0.5, len(yrs)),
+}, index=yrs)
+fuel_colors = {"Coal": leaptheme.MUD, "Hydro": leaptheme.SAPPHIRE,
+               "Wind": leaptheme.SKY, "Solar": leaptheme.JADE}
+area = go.Figure()
+for fuel in ["Coal", "Hydro", "Wind", "Solar"]:
+    area.add_trace(go.Scatter(
+        x=yrs, y=mix[fuel], name=fuel, stackgroup="mix",
+        mode="lines", line=dict(width=1.5, color="#FFFEFA"),
+        fillcolor=fuel_colors[fuel]))
+area.update_layout(height=420, yaxis_title="Share of generation, %")
+```
+
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">The generation mix tilts</span><p>Simulated shares of electricity generation by fuel, 2010&ndash;2026. Colour follows the fuel: solar is always yellow.</p></div><div class="leap-figure-body">
+```
+
+```{python}
+#| echo: false
+area.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Synthetic data; shares do not sum to 100 because other fuels are omitted. Source: simulation.</figcaption></figure>
+```
+
+**Scatter with a fitted line** — a relationship and its summary:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: scatter + fit"
+#| output: false
+x = rng.uniform(55, 100, 60)
+y = 0.9 * x + rng.normal(0, 7, 60) - 20
+coef = np.polyfit(x, y, 1)
+xs = np.linspace(x.min(), x.max(), 10)
+sc = go.Figure([
+    go.Scatter(x=x, y=y, mode="markers", name="States",
+               marker=dict(size=9, color=leaptheme.SAPPHIRE, opacity=0.75)),
+    go.Scatter(x=xs, y=np.polyval(coef, xs), mode="lines", name="Fit",
+               line=dict(color=leaptheme.MUD, width=2.2, dash="dot")),
+])
+sc.add_annotation(x=xs[-2], y=np.polyval(coef, xs[-2]) - 8,
+                  text="OLS fit", showarrow=False,
+                  font=dict(color=leaptheme.MUD))
+sc.update_layout(height=430, showlegend=False,
+                 xaxis_title="Electrification, %",
+                 yaxis_title="Output per head, index")
+```
+
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Power and prosperity move together</span><p>Simulated state-level electrification against output per head; the dotted line is an OLS fit.</p></div><div class="leap-figure-body">
+```
+
+```{python}
+#| echo: false
+sc.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Synthetic cross-section, n&nbsp;=&nbsp;60. A fitted line summarises association, not causation. Source: simulation.</figcaption></figure>
+```
+
+**A heatmap** — magnitude on a single-hue scale, light to dark:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: heatmap"
+#| output: false
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+hyrs = [str(y) for y in range(2019, 2027)]
+z = 4.5 + rng.normal(0, 1.1, (len(hyrs), 12)) \
+    + np.linspace(1.5, -0.5, len(hyrs))[:, None] \
+    + np.sin(np.arange(12) / 12 * 2 * np.pi) * 0.8
+hm = go.Figure(go.Heatmap(
+    z=np.round(z, 1), x=months, y=hyrs,
+    colorscale=[list(t) for t in leaptheme.SEQUENTIAL],
+    colorbar=dict(title="y-o-y %", outlinewidth=0),
+    xgap=2, ygap=2))
+hm.update_layout(height=430, yaxis_autorange="reversed")
+```
+
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Where the hot months hide</span><p>Simulated monthly inflation, 2019&ndash;2026. One blue family, light to dark &mdash; darker is higher.</p></div><div class="leap-figure-body">
+```
+
+```{python}
+#| echo: false
+hm.show()
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Synthetic data on the house sequential scale. Source: simulation.</figcaption></figure>
+```
+
+**A ranked horizontal bar** — matplotlib this time, same tokens, static image:
+
+```{python}
+#| code-fold: true
+#| code-summary: "Code: ranked bars (matplotlib)"
+#| output: false
+import matplotlib.pyplot as plt
+states = ["Rajasthan", "Gujarat", "Karnataka", "Tamil Nadu",
+          "Maharashtra", "Telangana", "Madhya Pradesh"]
+vals = sorted(rng.uniform(5, 26, len(states)))[::-1]
+cols = [leaptheme.SAPPHIRE] + [leaptheme.SKY] * (len(states) - 1)
+figm, ax = plt.subplots(figsize=(8, 4))
+rects = ax.barh(states, vals, color=cols)
+ax.bar_label(rects, fmt="%.1f GW", padding=6, fontsize=10)
+ax.invert_yaxis()
+ax.set_xlim(0, 30)
+ax.set_xlabel("Installed solar capacity (GW)")
+ax.grid(axis="x"); ax.grid(axis="y", visible=False)
+plt.tight_layout()
+```
+
+```{=html}
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">One state out in front</span><p>Simulated installed solar capacity, top seven states. The leader takes the darker shade.</p></div><div class="leap-figure-body">
+```
+
+```{python}
+#| echo: false
+figm
+```
+
+```{=html}
+</div><figcaption class="leap-figure-notes">Synthetic ranking with direct value labels &mdash; no gridline hunting. Source: simulation.</figcaption></figure>
+```
+
+## 3. Tables computed from data
 
 The same dataset, summarised by period — the table is calculated when the
 site builds, so it can never disagree with the chart:
@@ -101,7 +281,7 @@ Hand-written Markdown tables work too, of course:
 
 : The authoring contract in four rows {#tbl-contract}
 
-## 3. Mathematics, typeset natively
+## 4. Mathematics, typeset natively
 
 Inline mathematics sits in running text — the Fisher relation
 $i \approx r + \pi^e$ — and display equations get their own line:
@@ -114,7 +294,7 @@ $$
 LaTeX in, typeset mathematics out — in the web page and, later, in the
 article's working-paper PDF from the same source.
 
-## 4. The furniture of an argument
+## 5. The furniture of an argument
 
 Footnotes behave properly.^[Click the marker: the browser scrolls here and
 offers the way back.] Pull quotes take the house yellow rule:
@@ -131,7 +311,7 @@ library(ggplot2)
 ggplot(cpi, aes(month, index)) + geom_line() + theme_leap()
 ```
 
-## 5. What this adds up to
+## 6. What this adds up to
 
 An article here is one folder: text, data, code, images, travelling
 together in version control. Rebuild the site in ten years and every figure

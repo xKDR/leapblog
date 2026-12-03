@@ -29,17 +29,11 @@ $font-body:    "Spectral", Georgia, serif;
 $font-ui:      "Public Sans", "Helvetica Neue", Arial, sans-serif;
 
 // ---- Bootstrap wiring ----
-$body-bg: $leap-white;
-$body-color: $leap-black;
-$link-color: $leap-black;
+// Body family/weight, link colour (primary = policy sky) and heading stack
+// now come from _brand.yml — only layout-level type choices live here.
+$leap-hairline: #E8E6DF;              // official rule/border token
 $link-decoration: underline;
-$font-family-base: $font-body;
-$font-family-sans-serif: $font-ui;
-$headings-font-family: $font-heading;
-$headings-font-weight: 500;
-$font-weight-base: 300;
-$font-size-base: 1.125rem;            // Body 2: 18px
-$line-height-base: 1.45;
+$font-size-base: 1.0625rem;
 $enable-rounded: false;               // square corners everywhere — design law
 $btn-border-radius: 0;
 $border-radius: 0;
@@ -103,7 +97,7 @@ $footer-bg: $leap-black;
   border-bottom: 1px solid rgba($leap-grey, 0.5);
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
-  .navbar-brand img { height: 46px; width: auto; }
+  .navbar-brand img { height: 61px; width: auto; }   // full Figma logo size
   .nav-link {
     font-family: $font-ui;
     font-weight: 400;
@@ -159,7 +153,7 @@ $footer-bg: $leap-black;
       // content width and force horizontal overflow on phones
       .leap-hero-dash { flex: 0 1 72px; min-width: 20px; height: 3px;
              border: none; padding: 0; cursor: pointer;
-             background: rgba($leap-grey, 0.4); }
+             background: $leap-hairline; }
       .leap-hero-dash.is-active { background: $leap-grey; }
     }
   }
@@ -202,7 +196,7 @@ $footer-bg: $leap-black;
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  border-bottom: 1px solid rgba($leap-grey, 0.4);
+  border-bottom: 1px solid $leap-hairline;
   padding-bottom: 1rem;
   margin-bottom: 0.5rem;
   h2 { font-size: 2.25rem; margin: 0; }           // Desktop H2 36
@@ -227,7 +221,7 @@ $footer-bg: $leap-black;
   padding-top: 1.5rem;
 }
 .leap-card {
-  border: 1px solid rgba($leap-grey, 0.45);
+  border: 1px solid $leap-hairline;
   background: $leap-white;
   padding: 1.5rem 1.5rem 1.75rem 1.5rem;
 
@@ -268,8 +262,8 @@ $footer-bg: $leap-black;
 // =====================================================================
 .leap-announcement-band {
   background: $leap-cream;
-  border-top: 1px solid rgba($leap-grey, 0.3);
-  border-bottom: 1px solid rgba($leap-grey, 0.3);
+  border-top: 1px solid $leap-hairline;
+  border-bottom: 1px solid $leap-hairline;
   margin: 2rem 0;
   .leap-announcement-inner {
     max-width: 1200px;
@@ -299,7 +293,7 @@ $footer-bg: $leap-black;
 .leap-article-header {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid rgba($leap-grey, 0.4);
+  border-bottom: 1px solid $leap-hairline;
   // full-bleed out of Quarto's content column
   width: 100vw;
   position: relative;
@@ -308,7 +302,7 @@ $footer-bg: $leap-black;
   margin-top: 0;
 
   .leap-article-header-media {
-    border-right: 1px solid rgba($leap-grey, 0.4);
+    border-right: 1px solid $leap-hairline;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -339,14 +333,15 @@ $footer-bg: $leap-black;
       font-size: 1.375rem;
       margin-bottom: 2rem;
     }
-    .leap-rule { border: 0; border-top: 1px solid rgba($leap-grey, 0.4);
+    .leap-rule { border: 0; border-top: 1px solid $leap-hairline;
                  margin: 0 0 1.5rem 0; opacity: 1; }
-    .leap-abstract {
-      font-family: $font-body;
-      font-weight: 300;
-      font-size: 1.0625rem;
-      line-height: 1.55;
+    .leap-gist {
+      border: 1px solid $leap-hairline;
+      padding: 1.25rem 1.5rem;
       margin-bottom: 2rem;
+      .leap-kicker { margin-bottom: 0.5rem; }
+      .leap-gist-body { font-family: $font-body; font-weight: 400;
+        font-size: 1.0625rem; line-height: 1.55; p { margin: 0; max-width: none; } }
     }
     .btn-leap-outline { margin-bottom: 2rem; }
   }
@@ -354,7 +349,8 @@ $footer-bg: $leap-black;
 
 // Body of an article: measured serif column
 main.content {
-  font-size: 1.25rem;                 // between Body 1 and Body 2, per mocks
+  font-family: $font-body;            // Spectral for article prose (Figma);
+  font-size: 1.1875rem;               // UI text stays Public Sans via brand
   line-height: 1.6;
   p, ul, ol { max-width: 54rem; margin-left: auto; margin-right: auto; }
   h2 { font-size: 2rem; margin: 3rem auto 1rem auto; max-width: 54rem; }
@@ -384,12 +380,12 @@ main.content {
     .leap-figure-head {
       padding: 2.25rem 2.5rem 1.5rem 2.5rem;
       h4, .leap-figure-title {
-        display: block; font-family: $font-heading; font-weight: 500;
-        font-size: 2rem; line-height: 1.2; color: $leap-black;
-        margin: 0 0 0.6rem 0; border: none; padding: 0; max-width: none;
+        display: block; font-family: $font-body; font-weight: 600;  // Spectral
+        font-size: 1.625rem; line-height: 1.25; color: $leap-black; // SemiBold
+        margin: 0 0 0.5rem 0; border: none; padding: 0; max-width: none;
       }
-      p { font-family: $font-body; font-weight: 300; font-size: 1.0625rem;
-          line-height: 1.5; margin: 0; max-width: none; }
+      p { font-family: $font-body; font-style: italic; font-weight: 400;
+          font-size: 1.0625rem; line-height: 1.5; margin: 0; max-width: none; }
     }
     .leap-figure-body {
       background: $leap-white;
@@ -401,8 +397,14 @@ main.content {
     }
     .leap-figure-notes {
       padding: 1.25rem 2.5rem 1.5rem 2.5rem;
-      font-family: $font-ui; font-weight: 300; font-size: 0.875rem;
+      font-family: $font-ui; font-weight: 400; font-size: 0.875rem;
       line-height: 1.5; color: $leap-black; max-width: none; margin: 0;
+      display: flex; align-items: flex-end; gap: 1.5rem;
+      &::after {                       // the Leap burst, ink, bottom-right
+        content: ""; flex: none; margin-left: auto;
+        width: 18px; height: 28px;
+        background: url("/assets/logo/leap-mark-ink.svg") no-repeat center / contain;
+      }
     }
   }
 
@@ -425,6 +427,9 @@ main.content {
     &:has(code.yaml)::before   { content: "YAML"; }
     &:has(code.bash)::before   { content: "Shell"; }
     pre { background: transparent; border: none; margin: 0; padding: 0; }
+    // quieter code type: smaller, never bold (syntax themes bold keywords)
+    code { font-size: 0.8125rem; line-height: 1.55; font-weight: 400; }
+    code span { font-weight: 400; }
   }
 }
 
@@ -439,7 +444,7 @@ main.content {
 // Beige full-bleed banner with title left, section illustration right (Figma)
 .leap-page-banner {
   background: $leap-beige;
-  border-bottom: 1px solid rgba($leap-grey, 0.3);
+  border-bottom: 1px solid $leap-hairline;
   width: 100vw; position: relative; left: 50%; margin-left: -50vw;
   .leap-page-banner-inner {
     max-width: 1200px; margin: 0 auto;
@@ -457,18 +462,18 @@ main.content {
 .leap-sort-row {
   max-width: 1200px; margin: 2.5rem auto 0 auto;
   display: flex; align-items: stretch;
-  border-top: 1px solid rgba($leap-grey, 0.4);
-  border-bottom: 1px solid rgba($leap-grey, 0.4);
+  border-top: 1px solid $leap-hairline;
+  border-bottom: 1px solid $leap-hairline;
   font-family: $font-ui;
   .leap-sort-label {
     display: flex; align-items: center;
     padding: 1.1rem 1.5rem;
-    border-right: 1px solid rgba($leap-grey, 0.4);
+    border-right: 1px solid $leap-hairline;
     font-weight: 400;
   }
   select {
     appearance: none; -webkit-appearance: none;
-    border: none; border-right: 1px solid rgba($leap-grey, 0.4);
+    border: none; border-right: 1px solid $leap-hairline;
     background: transparent;
     font-family: $font-ui; font-size: 1rem; color: $leap-black;
     padding: 1.1rem 2.75rem 1.1rem 1.5rem;
@@ -485,7 +490,7 @@ main.content {
   display: flex; flex-direction: column; gap: 1.5rem;
 }
 .leap-row-card {
-  border: 1px solid rgba($leap-grey, 0.45);
+  border: 1px solid $leap-hairline;
   background: $leap-white;
   .leap-row-link {
     display: flex; gap: 2rem;
@@ -524,7 +529,7 @@ main.content {
   gap: 1.75rem;
   margin: 2rem 0;
   .leap-author-card {
-    border: 1px solid rgba($leap-grey, 0.45);
+    border: 1px solid $leap-hairline;
     padding: 1.5rem;
     text-decoration: none;
     color: $leap-black;
@@ -537,7 +542,8 @@ main.content {
   }
 }
 .leap-author-header {
-  display: flex; gap: 2.5rem; align-items: flex-start;
+  display: flex; flex-direction: row-reverse;   // photo right (design system)
+  gap: 2.5rem; align-items: flex-start; justify-content: flex-end;
   margin: 2rem 0 1rem 0;
   .leap-author-photo { width: 180px; height: 180px; object-fit: cover; flex: none; }
   .leap-author-role { font-family: $font-ui; font-weight: 300;
@@ -547,7 +553,7 @@ main.content {
 }
 .leap-author-section {
   font-size: 1.75rem;
-  border-bottom: 1px solid rgba($leap-grey, 0.4) !important;
+  border-bottom: 1px solid $leap-hairline !important;
   padding-bottom: 0.75rem !important;
   margin: 2.5rem 0 0.5rem 0;
 }
@@ -560,7 +566,7 @@ main.content {
 // 7c. Subscribe box
 // =====================================================================
 .leap-subscribe-box {
-  border: 1px solid rgba($leap-grey, 0.45);
+  border: 1px solid $leap-hairline;
   background: $leap-cream;
   padding: 2rem;
   margin: 2rem 0;
@@ -619,7 +625,7 @@ main.content {
   .leap-announcement-band .leap-announcement-inner { grid-template-columns: 1fr; gap: 1.5rem; }
   .leap-article-header { grid-template-columns: 1fr;
     .leap-article-header-media { border-right: none;
-      border-bottom: 1px solid rgba($leap-grey, 0.4); padding: 3rem 2rem; }
+      border-bottom: 1px solid $leap-hairline; padding: 3rem 2rem; }
     .leap-article-header-text { padding: 2.5rem 2rem;
       h1.title { font-size: 1.75rem; } } }
   main.content { font-size: 1rem; }
@@ -628,8 +634,16 @@ main.content {
   .leap-button-row { flex-direction: column; align-items: flex-start; }
 }
 
-// Keep tables/code from forcing horizontal page scroll (plan rule)
-main.content table { display: block; overflow-x: auto; }
+// Tables per the dataviz guide: Spectral caption, ink header rule, hairline
+// row rules, tabular figures, no vertical rules, no zebra
+main.content table {
+  display: block; overflow-x: auto;
+  caption { font-family: $font-body; color: $leap-black; }
+  thead th { border-bottom: 1.5px solid $leap-black; font-family: $font-ui;
+             font-weight: 600; }
+  td, th { border-top: none; border-bottom: 1px solid $leap-hairline; }
+  tbody td { font-variant-numeric: tabular-nums; }
+}
 main.content pre   { overflow-x: auto; }
 img { max-width: 100%; height: auto; }
 

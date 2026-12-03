@@ -1,0 +1,86 @@
+## ---------------------------------------------------------------------------
+## Leap Journal — Quarto brand file
+## Drop this at the project root as `_brand.yml`. Quarto reads it natively and
+## applies colour + typography across the whole site.
+## Docs: https://quarto.org/docs/authoring/brand.html
+##
+## Font note: Spectral and Public Sans are Google Fonts (auto-fetched below).
+## Loretta is a PAID display face and is NOT fetched here — it is declared via
+## @font-face in `leap-fonts.scss` and self-hosted. See that file + README.
+## Until Loretta is web-licensed and its woff2 files are in place, the display
+## stack falls back to Spectral automatically. Nothing breaks.
+## ---------------------------------------------------------------------------
+
+meta:
+  name: Leap Journal
+  link:
+    home: https://theleapjournal.org
+
+color:
+  palette:
+    ## Category — each vertical owns a colour + a darker shade
+    law:          "#FF5F57"   # peach
+    law-dark:     "#87270E"   # mud
+    economics:    "#13A555"   # jade
+    economics-dark: "#003F24" # forest
+    policy:       "#00B7E2"   # sky
+    policy-dark:  "#002668"   # sapphire
+
+    ## Brand accent — Leap yellow. Furniture/highlights only, never body text.
+    leap:         "#FFCE00"
+
+    ## Supplementary tints — bands, highlights, secondary fills
+    cream:        "#FFF9E0"
+    blush:        "#FED2D1"
+    mint:         "#BFF9D8"
+    ice:          "#C4F7FF"
+
+    ## Neutral
+    white:        "#FFFEFA"
+    grey:         "#8E8E88"
+    black:        "#161615"
+
+  ## Semantic roles Quarto uses site-wide
+  foreground: black
+  background: white
+  primary:    policy       # links, active states (sky reads well on cream)
+  secondary:  grey
+  ## `leap` (yellow) is intentionally NOT a semantic role — it fails as text
+  ## on the light background. Use it in SCSS for accents only.
+
+typography:
+  fonts:
+    ## Google Fonts — fetched automatically by Quarto
+    - family: Spectral
+      source: google
+      weight: [400, 500, 600, 700]
+      style: [normal, italic]
+    - family: Public Sans
+      source: google
+      weight: [400, 500, 600, 700]
+      style: [normal, italic]
+    ## Loretta — self-hosted, declared in leap-fonts.scss (NOT fetched here)
+
+  ## Loretta is primary display; Spectral is the fallback in the same stack.
+  headings:
+    family: "Loretta, Spectral, Georgia, serif"
+    weight: 500          # Loretta Medium
+    line-height: 1.1
+  base:
+    family: "Public Sans, system-ui, -apple-system, sans-serif"
+    weight: 400
+    line-height: 1.55
+  monospace:
+    family: "'Public Sans', ui-monospace, monospace"
+
+## ---------------------------------------------------------------------------
+## Bring the visual layer (font-face + tokens + component styles) into the
+## theme via your _quarto.yml, e.g.:
+##
+## format:
+##   html:
+##     theme:
+##       - brand           # this file
+##       - leap-fonts.scss # @font-face for Loretta (self-hosted)
+##       - leap-theme.scss # dev team's component styles, built on the tokens
+## ---------------------------------------------------------------------------

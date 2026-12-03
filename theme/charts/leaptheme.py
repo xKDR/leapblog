@@ -23,9 +23,20 @@ GREY, BEIGE = "#8E8E88", "#F0EDE0"
 YELLOW, SAPPHIRE, MUD, FOREST = "#FFCE00", "#002668", "#87270E", "#003F24"
 SKY, PEACH, JADE = "#00B7E2", "#FF5F57", "#13A555"
 
-#: Line/series order per the design's poverty chart: yellow, then darks.
-SERIES = [YELLOW, SAPPHIRE, MUD, FOREST, SKY, PEACH, JADE]
-GRID = "#DED9CC"          # hairline gridlines on the white panel
+#: Fixed categorical order — never cycled, never re-ranked per chart.
+#: Per the official dataviz style guide: YELLOW IS NEVER A DATA SERIES
+#: (it belongs to the brand and fails on a light canvas). Sky+peach lead —
+#: they are also the diverging pair (positive/negative). Order is machine-
+#: validated for colour-vision separation (worst adjacent dE 18.0, protan).
+SERIES = [SKY, PEACH, FOREST, JADE, SAPPHIRE, MUD]
+#: Where a chart belongs to a research vertical, use its family:
+VERTICALS = {"law": (PEACH, MUD), "economics": (JADE, FOREST),
+             "policy": (SKY, SAPPHIRE)}
+#: Diverging values (in/out, up/down): positive sky, negative peach (guide).
+DIVERGING = (SKY, PEACH)
+#: Sequential (magnitude) scale: one blue family, light to dark.
+SEQUENTIAL = [(0.0, WHITE), (0.33, "#C4F7FF"), (0.66, SKY), (1.0, SAPPHIRE)]
+GRID = "#E8E6DF"          # official hairline — horizontal gridlines only
 
 _FONTS_DIR = Path(__file__).resolve().parent.parent.parent / "assets" / "fonts"
 FONT_UI = "Public Sans, Helvetica Neue, Arial, sans-serif"
@@ -42,12 +53,13 @@ def use_plotly():
             paper_bgcolor=WHITE,
             plot_bgcolor=WHITE,
             colorway=SERIES,
-            xaxis=dict(showgrid=False, linecolor=BLACK, linewidth=1,
+            xaxis=dict(showgrid=False, linecolor=BLACK, linewidth=1.5,
                        ticks="outside", tickcolor=GREY, ticklen=4,
                        showspikes=True, spikemode="across",
                        spikedash="dot", spikethickness=1, spikecolor=GREY),
             yaxis=dict(showgrid=True, gridcolor=GRID, gridwidth=1,
-                       zeroline=False, showline=False,
+                       zeroline=True, zerolinecolor=BLACK, zerolinewidth=1.5,
+                       showline=False,
                        showspikes=True, spikemode="across",
                        spikedash="dot", spikethickness=1, spikecolor=GREY),
             hovermode="x unified",
@@ -98,7 +110,7 @@ def use_matplotlib():
         "xtick.labelsize": 11,
         "ytick.labelsize": 11,
         "axes.axisbelow": True,
-        "lines.linewidth": 2.2,
+        "lines.linewidth": 3,
         "lines.markersize": 5,
         "legend.frameon": False,
         "legend.fontsize": 11,
