@@ -2,8 +2,8 @@
 title: "Let there be light"
 subtitle: "A case study of the Maruti Suzuki automobile manufacturing factory in Hansalpur, GJ"
 author:
-  - name: Ayush Patnaik
   - name: Aditi Mascarenhas
+  - name: Ayush Patnaik
 date: 2026-11-23
 abstract: >
   What does $3.1 billion of deployed capital actually look like? Using
@@ -227,7 +227,7 @@ That steady climb is the physical signature of the ecosystem filling in: supplie
 
 Third, the decay curve answers our central question: how far does the shockwave travel? We see that the spillover is intense, but tightly concentrated. Light growth is massive within the first three kilometers of the factory fence; past that, the curve drops off sharply, settling back to normal highway and village electrification. This steep decay matches what economists find elsewhere: the benefits of proximity fade within a few miles (Rosenthal and Strange 2003).
 
-![The distance decay curve: the radiance each 1 km band gained between 2014 and 2023, against distance from the plant, with supplier Rings 1–3 marked](figures/s4_distance_decay.png){#fig-decay}
+![The distance decay curve: the radiance each 1 km band gained between 2014 and 2023, against distance from the plant, on a linear scale from zero](figures/s4_distance_decay.png){#fig-decay}
 
 ## 5. Zooming Out: Hansalpur in the Global Perspective
 
