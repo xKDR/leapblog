@@ -18,7 +18,7 @@ categories: [Economics, Manufacturing]
 
 India has long sought to build complex manufacturing at scale. Economists usually study this through abstract aggregates. Investment outlay. Installed manufacturing capacity. While these are useful and important, the bare numbers do not tell us the whole story. And the whole story is a whole lot more interesting.
 
-On querying the CMIE CapEx database for the most capital intensive private manufacturing projects in India, out popped the Maruti Suzuki car manufacturing plant in Hansalpur, Gujarat. The plant has a cumulative outlay (not investment!) of ₹283.7 billion (\~\$3.1 billion at \$1 = ₹92) across 9 projects spanning 12 years. As of 2026, it has a production capacity of 1 million units of automobiles per year (this is, on average, a car every 31.5 seconds!).
+On querying the CMIE CapEx database (CMIE 2026) for the most capital intensive private manufacturing projects in India, out popped the Maruti Suzuki car manufacturing plant in Hansalpur, Gujarat. The plant has a cumulative outlay (not investment!) of ₹283.7 billion (\~\$3.1 billion at \$1 = ₹92) across 9 projects spanning 12 years. As of 2026, it has a production capacity of 1 million units of automobiles per year (this is, on average, a car every 31.5 seconds!).
 
 For context, the largest car factory in the world, Hyundai's Ulsan complex in South Korea, manufactures about 1.5 million a year (that's a car every 21 seconds), while a typical car plant builds 200,000 to 250,000 cars a year (a car every 2 minutes or so)
 
@@ -88,7 +88,7 @@ The third wave (2022–2026) pivots the complex from petrol hybrids to full batt
 
 ![Wave 3: the south edge of the plant in November 2023 and September 2026, before and after the halls of Plant D (EV Line) went up](figures/s1_wave3_plant_d.png){#fig-wave3}
 
-Because a pure electric vehicle requires a massive battery pack (it accounts for nearly 40% of the car's cost, and holds roughly a hundred times the energy of the small hybrid packs made at TDS), Maruti Suzuki simultaneously launched its largest single capital project at the site: a standalone ₹73 billion (\~\$795 million) EV Batteries Manufacturing Plant right beside Plant D, currently under implementation in the CMIE pipeline for completion in December 2026.
+Because a pure electric vehicle requires a massive battery pack (it accounts for nearly 40% of the car's cost, and holds roughly a hundred times the energy of the small hybrid packs made at TDS), Maruti Suzuki simultaneously launched its largest single capital project at the site: a standalone ₹73 billion (\~\$795 million) EV Batteries Manufacturing Plant right beside Plant D, currently under implementation in the CMIE pipeline for completion in December 2026 (CMIE 2026).
 
 ## 2. The Ripple Effect: How an Ecosystem Grows Around the Fence
 
@@ -104,7 +104,7 @@ Right on the edge of the main Suzuki campus sits a dedicated supplier park. The 
 
 ![Ring 1 (within 1 km): the supplier park against the fence, and, on the right, where it sits inside one kilometre of the plant](figures/s2_ring1_supplier_park.png){#fig-ring1}
 
-From CMIE Capex, we see:
+From CMIE CapEx, we see:
 
 | Company | What It Makes |
 | :--- | :--- |
@@ -116,7 +116,9 @@ From CMIE Capex, we see:
 | **Uno Minda** | Wheel assemblies, from its wheel assembly division. |
 | **Plastic Omnium Auto Inergy** | Plastic fuel tanks and fuel systems, in a joint venture with Maruti Suzuki and Suzuki. |
 
-: Ring 1: suppliers against the fence {#tbl-ring1}
+: Ring 1: suppliers against the fence {#tbl-ring1 .small}
+
+[Source: CMIE CapEx (CMIE 2026).]{.small}
 
 ### Ring 2: Down the Highway (4 to 12 km)
 
@@ -124,23 +126,25 @@ A few kilometers down the road, a second ring of factories popped up in the surr
 
 ![Rings 2, 3 and 4, down the highway from the plant. Ring 2's factories are in rust (4 to 12 km), Ring 3's in teal (13 to 17 km) and Ring 4's Japanese hotels in green (10 to 13 km). The key gives each site's distance from the plant](figures/s2_rings234_map.png){#fig-rings234}
 
-Once again CMIE Capex shows us:
+Once again CMIE CapEx shows us:
 
-| Company | What It Makes |
-| :--- | :--- |
-| **Bharat Seats and NDR Auto Components (Naviyani)** | Car seats, seat frames and trims |
-| **Yazaki India (Jalisana)** | Automotive wiring harnesses, including cabling for electric vehicles |
-| **JTEKT India (Jalisana)** | Electric power steering, steering gears, CV joints and hub bearings; plant under construction, due 2027 |
-| **Krishna Maruti (Chandroda)** | Moulded plastic interior and trim parts |
-| **Uniproducts India (Jalisana)** | Floor carpets, felts and sound insulation |
-| **CMR Nikkei India (Vanod)** | Aluminium alloy, as ingots and molten metal |
-| **Technico Industries (Vanod)** | Sheet-metal parts such as hinges, pedals and brackets |
+| Company | Location | What It Makes |
+| :------------ | :------ | :--------------------- |
+| **Bharat Seats and NDR Auto Components** | Naviyani | Car seats, seat frames and trims |
+| **Yazaki India** | Jalisana | Automotive wiring harnesses, including cabling for electric vehicles |
+| **JTEKT India** | Jalisana | Electric power steering, steering gears, CV joints and hub bearings; plant under construction, due 2027 |
+| **Krishna Maruti** | Chandroda | Moulded plastic interior and trim parts |
+| **Uniproducts India** | Jalisana | Floor carpets, felts and sound insulation |
+| **CMR Nikkei India** | Vanod | Aluminium alloy, as ingots and molten metal |
+| **Technico Industries** | Vanod | Sheet-metal parts such as hinges, pedals and brackets |
 
-: Ring 2: the highway belt {#tbl-ring2}
+: Ring 2: the highway belt {#tbl-ring2 .small}
+
+[Source: CMIE CapEx (CMIE 2026).]{.small}
 
 ### Ring 3: The Second Anchor and the Japanese Park (13 to 17 km)
 
-After the state government built wide roads, water pipelines, and power lines for Suzuki, a second major automaker moved in down the highway. In February 2016, Honda opened the world's largest scooter-only factory at Vithalapur.
+After the state government built wide roads, water pipelines, and power lines for Suzuki, a second major automaker moved in down the highway. In February 2016, Honda opened the world's largest scooter-only factory at Vithalapur. It makes 1.85 million scooters a year, with 2.61 million planned by 2027 (CMIE 2026).
 
 This is the pattern Marshall (1890, bk. 4, chap. 10) described: once firms are neighbours they share suppliers, workers and know-how, so new firms in the same trade gain from settling next to the first. A very large plant also makes the plants already around it more productive (Greenstone, Hornbeck, and Moretti 2010).
 
@@ -148,26 +152,9 @@ Together, Suzuki and Honda created enough demand for an entire Japanese Industri
 
 <!-- Maybe we can show this on the map -->
 
-| Company | What It Makes |
-| :--- | :--- |
-| **Honda Scooter Plant (HMSI)** | Co-anchor plant: 1.85 million scooters a year (2.61M planned by 2027) |
-| **Jay Bharat Maruti (JBML)** | Stamped body panels, underbodies and axles |
-| **Subros Ltd. (Karsanpura)** | Car air-conditioning and engine cooling |
-| **Toyota Tsusho AutoPark** | Plug-and-play rental factories for Japanese suppliers |
-| **Topre India** | High-strength pressed body parts |
-
-: Ring 3: the second anchor and the Japanese industrial park {#tbl-ring3}
-
 ### Ring 4: “Little Tokyo” in Rural Gujarat (10 to 13 km)
 
 Factories don’t just attract other factories; they also change the local towns (Moretti 2010). With hundreds of Japanese engineers visiting or living in the area and thousands of workers moving in, new businesses appeared along the rural highway. In the middle of what used to be cotton and castor fields, you now find multi-story apartment blocks for workers and authentic Japanese *ryokan* hotels, with *tatami* dining rooms, Japanese chefs, and also traditional bathhouses.
-
-| Venue | What It Provides |
-| :--- | :--- |
-| **Hotel Mizuki Ryokan (Jalisana)** | Japanese hotel, restaurant, and traditional bathhouse for visiting engineers |
-| **Mikado Japanese Hotel (Vithalapur)** | Long-stay Japanese hotel and dining along the highway |
-
-: Ring 4: Japanese hospitality along the highway {#tbl-ring4}
 
 ## 3. How the State Set the Stage for Agglomeration
 
@@ -307,7 +294,7 @@ The same ground, before and after, at the plants in @tbl-global. Source: Google 
 | VW Wolfsburg, Germany | \~1,600 acres | \~815,000 cars | 1938 |
 | BYD Zhengzhou, China | \~2,640 acres (core plant) | \~545,000 cars (2024); 1.8 million planned | 2021 |
 
-: Hansalpur beside four of the world's largest car plants. BYD Zhengzhou's core plant is 10.67 sq km; its whole campus, with room to expand, is about 130 sq km ([Autopunditz 2026](https://www.autopunditz.com/post/byd-zhengzhou-megafactory-130-sq-km-paris)) {#tbl-global}
+: Hansalpur beside four of the world's largest car plants. BYD Zhengzhou's core plant is 10.67 sq km; its whole campus, with room to expand, is about 130 sq km ([Autopunditz 2026](https://www.autopunditz.com/post/byd-zhengzhou-megafactory-130-sq-km-paris)) {#tbl-global .small}
 
 ## 6. Conclusion
 
@@ -329,11 +316,13 @@ Autopunditz. 2026. “BYD’s Zhengzhou Megafactory: Reports Put Wider Industria
 
 *Business Standard*. 2013. “Maruti Suzuki’s Hansalpur Plant to Focus on Exports.” January 14, 2013. <https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html>
 
+CMIE (Centre for Monitoring Indian Economy). 2026. *CapEx*. Database. Mumbai: CMIE. <https://capex.cmie.com/>
+
 DeshGujarat. 2013. “36 Villages to Be Excluded from Proposed Mandal-Becharaji SIR.” August 14, 2013. <https://deshgujarat.com/2013/08/14/36-villages-to-be-excluded-from-proposed-mandal-becharaji-sir/>
 
-Greenstone, Michael, Richard Hornbeck, and Enrico Moretti. 2010. “Identifying Agglomeration Spillovers: Evidence from Winners and Losers of Large Plant Openings.” *Journal of Political Economy* 118 (3): 536–98.
+Greenstone, Michael, Richard Hornbeck, and Enrico Moretti. 2010. “Identifying Agglomeration Spillovers: Evidence from Winners and Losers of Large Plant Openings.” *Journal of Political Economy* 118 (3): 536–98. <https://doi.org/10.1086/653714>
 
-Henderson, J. Vernon, Adam Storeygard, and David N. Weil. 2012. “Measuring Economic Growth from Outer Space.” *American Economic Review* 102 (2): 994–1028.
+Henderson, J. Vernon, Adam Storeygard, and David N. Weil. 2012. “Measuring Economic Growth from Outer Space.” *American Economic Review* 102 (2): 994–1028. <https://doi.org/10.1257/aer.102.2.994>
 
 Hirschman, Albert O. 1958. “Interdependence and Industrialization.” Chap. 6 in *The Strategy of Economic Development*. New Haven: Yale University Press.
 
@@ -349,11 +338,11 @@ Maruti Suzuki. 2026. “Maruti Suzuki’s Hansalpur Facility Attains 1 Million A
 
 Mascarenhas, Aditi. 2026. *satgif*. Computer software. <https://github.com/cynicalcyanide/satellite-gif>
 
-Moretti, Enrico. 2010. “Local Multipliers.” *American Economic Review* 100 (2): 373–77.
+Moretti, Enrico. 2010. “Local Multipliers.” *American Economic Review* 100 (2): 373–77. <https://doi.org/10.1257/aer.100.2.373>
 
 Press Trust of India. 2013. “Farmers Rally against Gujarat’s Plans to Develop Mandal SIR.” *Business Standard*, June 18, 2013. <https://business-standard.com/amp/article/pti-stories/farmers-rally-against-gujarat-s-plans-to-develop-mandal-sir-113061800868_1.html>
 
-Rosenthal, Stuart S., and William C. Strange. 2003. “Geography, Industrial Organization, and Agglomeration.” *Review of Economics and Statistics* 85 (2): 377–93.
+Rosenthal, Stuart S., and William C. Strange. 2003. “Geography, Industrial Organization, and Agglomeration.” *Review of Economics and Statistics* 85 (2): 377–93. <https://doi.org/10.1162/003465303765299882>
 
 Shah, Ajay. 2023. “The Path to Capable Indian Firms.” *Business Standard*. <https://www.mayin.org/ajayshah/MEDIA/2023/globalised_firms.html>
 
@@ -369,4 +358,4 @@ Tata Motors. 2008a. “Tata Motors to Relocate Nano Project from Singur.” Pres
 
 Tata Motors. 2008b. “Tata Motors’ New Plant for Nano to Come Up in Gujarat.” Press release, October 7, 2008. <https://www.tatamotors.com/?p=31128>
 
-Sturgeon, Timothy, Johannes Van Biesebroeck, and Gary Gereffi. 2008. “Value Chains, Networks and Clusters: Reframing the Global Automotive Industry.” *Journal of Economic Geography* 8 (3): 297–321.
+Sturgeon, Timothy, Johannes Van Biesebroeck, and Gary Gereffi. 2008. “Value Chains, Networks and Clusters: Reframing the Global Automotive Industry.” *Journal of Economic Geography* 8 (3): 297–321. <https://doi.org/10.1093/jeg/lbn007>
