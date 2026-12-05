@@ -44,7 +44,7 @@ Using Google Earth's Historical Imagery feature, we construct a time-lapse GIF (
 ![The first and last frames of the time-lapse: Hansalpur in 2013 (above) and 2026 (below). Source: Google Earth](figures/intro_before_after.png){#fig-before-after}
 :::
 
-## 1. Wave by Wave: How a Mega-Factory is Built
+## 1. Wave by Wave: How a Mega-Factory Is Built
 
 A \$3.1 billion industrial complex does not appear overnight. Firms deploy capital on this scale in phases, not in one go.
 
@@ -70,7 +70,7 @@ Meanwhile, tightening fuel-efficiency norms meant Suzuki was pairing its petrol 
 ![Wave 1 (2015–2021): Plant A, Plant B with the Powertrain Plant, Plant C, and the TDSG battery plant](figures/s1_wave1_buildout_grid.png){#fig-wave1-grid}
 :::
 
-### Wave 2: The Logistics Spine (2022–2024)
+### Wave 2: Train Kept A-Rollin', the Rail and Logistics Spine (2022–2024)
 
 With 750,000 cars rolling off the lines each year, Hansalpur became the anchor for Maruti Suzuki's global export surge. Getting cars to port became the bottleneck. This triggered a second wave of industrial buildout: a logistics spine.
 
@@ -96,7 +96,7 @@ A factory producing a car every thirty seconds does not operate as an island. Th
 
 When a giant factory sets up in an empty field, it acts like a magnet. Economists call this a backward linkage: a large plant's demand for inputs is itself the inducement for suppliers to invest nearby (Hirschman 1958, chap. 6).
 
-Before 2012, this belt had no car factories at all. Once Suzuki bought land and the state government set up the special investment region, an entire industrial ecosystem grew outward in four rings:
+Before 2012, this belt had no car factories at all. Once Suzuki bought land and the state government set up the special investment region, an entire industrial ecosystem grew outwards in four rings:
 
 ### Ring 1: Right Against the Fence (Within 1 km)
 
@@ -146,7 +146,7 @@ Once again, CMIE CapEx shows us:
 
 After the state government built wide roads, water pipelines, and power lines for Suzuki, a second major automaker moved in down the highway. In February 2016, Honda opened the world's largest scooter-only factory at Vithalapur. It makes 1.85 million scooters a year, with 2.61 million planned by 2027 (CMIE 2026).
 
-This is the pattern Marshall (1890, bk. 4, chap. 10) described: once firms are neighbours they share suppliers, workers, and know-how, so new firms in the same trade gain from settling next to the first. A very large plant can also lift the plants already around it. One example: in US counties that won a very large new plant, the plants already there were 12% more productive five years later (Greenstone, Hornbeck, and Moretti 2010).
+This is the pattern Marshall (1890, bk. 4, chap. 10) described: once firms are neighbours, they share suppliers, workers, and know-how, so new firms in the same trade gain from settling next to the first.
 
 Together, Suzuki and Honda created enough demand for an entire Japanese Industrial Park to take shape in and around Hansalpur and Vithalapur. Heavy steel-stamping plants and air-conditioning factories set up shop alongside a “plug-and-play” factory park built by Toyota Tsusho. Here smaller Japanese suppliers could rent ready-made factory sheds with power and water already hooked up, instead of building from scratch.
 
@@ -154,11 +154,11 @@ Together, Suzuki and Honda created enough demand for an entire Japanese Industri
 
 ### Ring 4: “Little Tokyo” in Rural Gujarat (10 to 13 km)
 
-Ring 4 is not really a ring. It sits at the same distance from the plant as the factories of Rings 2 and 3. We set it apart because what grew here is not factories but the services around them.
+Ring 4 isn't really a ring (it sits among the factories of Rings 2 and 3), but it is where the towns changed.
 
 Factories don’t just attract other factories; they also change the local towns (Moretti 2010). With hundreds of Japanese engineers visiting or living in the area and thousands of workers moving in, new businesses appeared along the rural highway. In the middle of what used to be cotton and castor fields, you now find multi-storey apartment blocks for workers and authentic Japanese *ryokan* hotels, with *tatami* dining rooms, Japanese chefs, and also traditional bathhouses.
 
-## 3. How the State Set the Stage for Agglomeration
+## 3. With a Little Help from My Friends: What the State Did
 
 A car factory is anchored in physical plumbing. It requires contiguous land, reliable utilities (power, water), roads, and freight links to ports.
 
@@ -184,9 +184,9 @@ Two bottlenecks remained in this agrarian belt:
 
 Here the Centre shows up. A 2016 skills agreement between Japan's Ministry of Economy, Trade and Industry and India's Ministry of Skill Development and Entrepreneurship led to Japan-India Institutes for Manufacturing, and Maruti runs the one in Mehsana ([Maruti Suzuki 2016](https://www.marutisuzuki.com/corporate/media/press-releases/2016/november/maruti-suzuki-to-set-up-a-japan-india-institute-of-manufacturing-jim-in-mehsana-gujarat)). The in-plant railway siding was built by Gujarat Rail Infrastructure Development (G-RIDE), a partnership of the Gujarat government and Indian Railways, with the Gujarat Industrial Development Corporation (GIDC) and Maruti Suzuki ([Maruti Suzuki 2024](https://marutisuzuki.com/corporate/media/press-releases/2024/march/honourable-prime-minister-of-india-12-march2024)). And the Japan External Trade Organization (JETRO), Japan's trade promotion agency, worked to draw mid-sized Japanese firms to about 500 hectares the state set aside near the plant ([Business Standard 2013](https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html)).
 
-Land, a tax rule, a redrawn investment region, a skills institute, a rail line, and a park for Japanese suppliers: that was the stage. What grew on it is what the satellites measured.
+That was the state's part. To see whether the plant's growth spread to the villages around it, we look at nighttime lights.
 
-## 4. Measuring the Shockwave: What Nighttime Lights Reveal
+## 4. All the Light We Can See: Evidence from Nighttime Lights
 
 How do we quantify the economic spillover of a mega-factory when official GDP statistics do not exist at the village or kilometre level? Turns out nighttime light radiance is a good proxy for economic density (Henderson, Storeygard, and Weil 2012).
 
@@ -329,8 +329,6 @@ Autopunditz. 2026. “BYD’s Zhengzhou Megafactory: Reports Put Wider Industria
 CMIE (Centre for Monitoring Indian Economy). 2026. *CapEx*. Database. Mumbai: CMIE. <https://capex.cmie.com/>
 
 DeshGujarat. 2013. “36 Villages to Be Excluded from Proposed Mandal-Becharaji SIR.” August 14, 2013. <https://deshgujarat.com/2013/08/14/36-villages-to-be-excluded-from-proposed-mandal-becharaji-sir/>
-
-Greenstone, Michael, Richard Hornbeck, and Enrico Moretti. 2010. “Identifying Agglomeration Spillovers: Evidence from Winners and Losers of Large Plant Openings.” *Journal of Political Economy* 118 (3): 536–98. <https://doi.org/10.1086/653714>
 
 Henderson, J. Vernon, Adam Storeygard, and David N. Weil. 2012. “Measuring Economic Growth from Outer Space.” *American Economic Review* 102 (2): 994–1028. <https://doi.org/10.1257/aer.102.2.994>
 
