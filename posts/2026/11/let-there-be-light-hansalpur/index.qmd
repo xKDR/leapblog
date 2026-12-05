@@ -18,7 +18,7 @@ categories: [Economics, Manufacturing]
 
 India has long sought to build complex manufacturing at scale. Economists usually study this through abstract aggregates. Investment outlay. Installed manufacturing capacity. While these are useful and important, the bare numbers do not tell us the whole story. And the whole story is a whole lot more interesting.
 
-On querying the CMIE CapEx database for the most capital intensive private manufacturing projects in India, out popped the Maruti Suzuki car manufacturing plant in Hansalpur, Gujarat. The plant has a cumulative outlay (not investment!) of Rs. 283.7 billion (\~\$3.1 billion @ Rs. 92=1USD) across 9 projects spanning 12 years. As of 2026, it has a production capacity of 1 million units of automobiles per year (this is, on average, a car every 31.5 seconds!).
+On querying the CMIE CapEx database for the most capital intensive private manufacturing projects in India, out popped the Maruti Suzuki car manufacturing plant in Hansalpur, Gujarat. The plant has a cumulative outlay (not investment!) of ₹283.7 billion (\~\$3.1 billion at \$1 = ₹92) across 9 projects spanning 12 years. As of 2026, it has a production capacity of 1 million units of automobiles per year (this is, on average, a car every 31.5 seconds!).
 
 For context, the largest car factory in the world, Hyundai's Ulsan complex in South Korea, manufactures about 1.5 million a year (that's a car every 21 seconds), while a typical car plant builds 200,000 to 250,000 cars a year (a car every 2 minutes or so)
 
@@ -50,7 +50,7 @@ A \$3.1 billion industrial complex does not appear overnight. Capital of this sc
 
 Tracking the CMIE CapEx records alongside historical satellite imagery shows how the Hansalpur complex was constructed in three distinct waves.
 
-![The phased buildout of the Hansalpur complex, 2015–2026: Rs. 283.7 billion (\~\$3.1 billion) across nine CMIE projects, in three waves](figures/s1_buildout_timeline.png){#fig-timeline}
+![The phased buildout of the Hansalpur complex, 2015–2026: ₹283.7 billion (\~\$3.1 billion) across nine CMIE projects, in three waves](figures/s1_buildout_timeline.png){#fig-timeline}
 
 ### Wave 1: The Combustion and Hybrid Core (2015–2021)
 
@@ -84,11 +84,11 @@ Double-decker freight trains now pull right inside the factory fence. These are 
 
 ### Wave 3: Electric Cars and Batteries (2022–2026)
 
-The third wave (2022–2026) pivots the complex from petrol hybrids to full battery-electric vehicles. In July 2026, Maruti Suzuki completed Plant D—a Rs. 39 billion (\~\$425 million) dedicated electric vehicle assembly line, capable of producing 250,000 EVs a year (This is the e VITARA, which as of 2026 is more than 90% of India's electric car exports. 50,000 cars exported in the last year). This pushed Hansalpur's total capacity to the one-million mark.
+The third wave (2022–2026) pivots the complex from petrol hybrids to full battery-electric vehicles. In July 2026, Maruti Suzuki completed Plant D, a ₹39 billion (\~\$425 million) dedicated electric vehicle assembly line, capable of producing 250,000 EVs a year (This is the e VITARA, which as of 2026 is more than 90% of India's electric car exports. 50,000 cars exported in the last year). This pushed Hansalpur's total capacity to the one-million mark.
 
 ![Wave 3: the south edge of the plant in November 2023 and September 2026, before and after the halls of Plant D (EV Line) went up](figures/s1_wave3_plant_d.png){#fig-wave3}
 
-Because a pure electric vehicle requires a massive battery pack (it accounts for nearly 40% of the car's cost, and holds roughly a hundred times the energy of the small hybrid packs made at TDS), Maruti Suzuki simultaneously launched its largest single capital project at the site: a standalone Rs. 73 billion (\~\$795 million) EV Batteries Manufacturing Plant right beside Plant D, currently under implementation in the CMIE pipeline for completion in December 2026.
+Because a pure electric vehicle requires a massive battery pack (it accounts for nearly 40% of the car's cost, and holds roughly a hundred times the energy of the small hybrid packs made at TDS), Maruti Suzuki simultaneously launched its largest single capital project at the site: a standalone ₹73 billion (\~\$795 million) EV Batteries Manufacturing Plant right beside Plant D, currently under implementation in the CMIE pipeline for completion in December 2026.
 
 ## 2. The Ripple Effect: How an Ecosystem Grows Around the Fence
 
@@ -160,7 +160,7 @@ Together, Suzuki and Honda created enough demand for an entire Japanese Industri
 
 ### Ring 4: “Little Tokyo” in Rural Gujarat (10 to 13 km)
 
-Factories don’t just attract other factories; they also change the local towns (Moretti 2010). With hundreds of Japanese engineers visiting or living in the area and thousands of workers moving in, new businesses appeared along the rural highway. In the middle of what used to be cotton and castor fields, you now find multi-story apartment blocks for workers and authentic Japanese *ryokan* hotels— with *tatami* dining rooms, Japanese chefs, and also traditional bathhouses.
+Factories don’t just attract other factories; they also change the local towns (Moretti 2010). With hundreds of Japanese engineers visiting or living in the area and thousands of workers moving in, new businesses appeared along the rural highway. In the middle of what used to be cotton and castor fields, you now find multi-story apartment blocks for workers and authentic Japanese *ryokan* hotels, with *tatami* dining rooms, Japanese chefs, and also traditional bathhouses.
 
 | Venue | What It Provides |
 | :--- | :--- |
@@ -177,7 +177,7 @@ Suzuki was not the first carmaker to choose Gujarat. In 2008, Tata Motors moved 
 
 So how did Suzuki end up in a field in Hansalpur? There was no tender. For Suzuki the appeal was the coast: Hansalpur is close to Mundra port, so exporting from there saves on logistics and transport costs ([Business Standard 2013](https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html)). A State Support Agreement (SSA) with the state was signed in June 2012 ([Maruti Suzuki 2012](https://www.marutisuzuki.com/corporate/media/press-releases/2012/june/signing-of-the-land-acquisition-in-gujarat)).
 
-Under its 2009 industrial policy, any project above Rs. 1,000 crore could negotiate a package. Suzuki's had two parts:
+Under its 2009 industrial policy, any project above ₹1,000 crore could negotiate a package. Suzuki's had two parts:
 
 1. about 700 acres of land, and
 2. a refund of state VAT for 15 years, capped at what the firm invested ([Business Standard 2012](https://www.business-standard.com/article/companies/gujarat-offers-vat-refund-to-maruti-112082500037_1.html)).
@@ -213,7 +213,7 @@ The satellite data tells a clear three-part story:
 
 First, we see the factory switch on. In 2014, the site was pitch-black farmland. The first glow appears in 2015 as construction floodlights turned on, followed by a sharp jump to near-peak brightness in 2017 the moment the first car line started running.
 
-Second, we see the spillover ring come to life with a lag. After 2017, the brightness of the main Suzuki plant plateaued—new assembly lines were simply filling in an already-lit compound.
+Second, we see the spillover ring come to life with a lag. After 2017, the brightness of the main Suzuki plant plateaued: new assembly lines were simply filling in an already-lit compound.
 
 Yet in the ring immediately outside the fence, the lights kept getting brighter year after year, more than doubling between 2017 and 2023.
 
@@ -317,7 +317,7 @@ So why did it work here? Our reading is that the state simply did the things no 
 
 Heavy-handed industrial policy, where the state plans clusters and pushes firms into them, usually works poorly (Shah and Varma 2025a). We think a light touch creates a fertile bed for firms to act in their own interest and set up shop because it makes sense to do so (Shah and Varma 2025a).
 
-And we can watch it all happen from the sky. Pairing bottom-up project records from CMIE CapEx with satellite imagery and nighttime lights gives us a physical microscope on the economy. Instead of reading a dry report that Rs. 283.7 billion (\~\$3.1 billion) was spent, you can watch a field become a million-car export machine -- and watch a halo of light grow around it.
+And we can watch it all happen from the sky. Pairing bottom-up project records from CMIE CapEx with satellite imagery and nighttime lights gives us a physical microscope on the economy. Instead of reading a dry report that ₹283.7 billion (\~\$3.1 billion) was spent, you can watch a field become a million-car export machine, and watch a halo of light grow around it.
 
 *This is the first of a series of articles where we curiously look at the world from the sky and tell stories about the economy. Thank you to Ajay Shah, Kapilan Mahalingam, Gokul Sanoj and CMIE for the meticulous emails, conversation and moral support.*
 
