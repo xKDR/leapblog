@@ -1,6 +1,5 @@
 ---
-title: "Let there be light"
-subtitle: "A case study of the Maruti Suzuki automobile manufacturing factory in Hansalpur, Gujarat"
+title: "The Local Economic Effects of the Maruti Suzuki Plant at Hansalpur"
 author:
   - name: Aditi Mascarenhas
   - name: Ayush Patnaik
@@ -16,25 +15,25 @@ image: thumbnail.png
 categories: [Economics, Manufacturing]
 ---
 
-India has long sought to build complex manufacturing at scale. Economists usually study this through abstract aggregates. Investment outlay. Installed manufacturing capacity. While these are useful and important, the bare numbers do not tell us the whole story. And the whole story is a whole lot more interesting.
+India has long sought to build complex manufacturing at scale. Economists usually study investment through abstract aggregates such as investment expenditure or installed manufacturing capacity. While these are useful and important, the bare numbers do not tell us the whole story. And the whole story is a whole lot more interesting.
 
-On querying the CMIE CapEx database for the largest private manufacturing projects in India by cost, out popped the Maruti Suzuki car manufacturing plant in Hansalpur, Gujarat. The plant has a cumulative outlay (not investment!) of ₹283.7 billion (\~\$3.1 billion at \$1 = ₹92) across nine projects spanning 12 years. As of 2026, it has a production capacity of 1 million cars a year (this is, on average, a car every 31.5 seconds!).
+One of the largest private manufacturing projects in India by cost in the CMIE CapEx database is the Maruti Suzuki car manufacturing plant in Hansalpur, Gujarat. The plant has a cumulative outlay of ₹283.7 billion (about \$3.1 billion at \$1 = ₹92) across nine projects between 2015 and 2026 (CMIE CapEx 2026). As of 2026, it has a production capacity of 1 million cars a year (this is, on average, a car every 31.5 seconds).
 
-For context, the largest car factory in the world, Hyundai's Ulsan complex in South Korea, manufactures about 1.5 million cars a year (that's a car every 21 seconds), while a typical car plant builds 200,000 to 250,000 cars a year (a car every two minutes or so).
+For context, the largest car factory in the world, Hyundai's Ulsan complex in South Korea ([Hyundai 2023](https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-advances-electrification-vision-with-new-ev-dedicated-plant-in-ulsan%2C-building-on-its-brand-heritage-0000000353)), has an installed capacity of about 1.5 million cars a year (that's a car every 21 seconds), while a typical car plant has a capacity of 200,000 to 250,000 cars a year (a car every two minutes or so). So this is not just a big manufacturing investment by Indian standards; it is a seriously large plant by world standards.
 
-Numbers like these are hard to visualise. It is useful to wonder: what does \~\$3.1 billion of deployed capital actually look like? How does it reshape the earth? And how far do the economic shockwaves travel?
+Numbers like these are hard to visualise. It is useful to wonder: what does \~\$3.1 billion of deployed capital actually look like? How does it reshape the earth? And how far do the economic shockwaves travel? This calls for an exercise in economic history and economic geography.
 
-This project gives us a rare opportunity because it was a factory built bang in the middle of nowhere (unlike manufacturing plants on the fringes of big cities where industrial growth bleeds into existing urban sprawl). There was no industrial base here. It was flat, rain-fed farmland. Everything that has been built, paved, or lit up over the past decade followed this one anchor investment.
+This project gives us a rare opportunity for observation because it was a factory built in the middle of nowhere (unlike manufacturing plants on the fringes of big cities where industrial growth bleeds into existing urban sprawl). There was no industrial base here. It was flat, rain-fed farmland. Everything that has been built, paved, or lit up over the past decade followed this one anchor investment.
 
-Using high-resolution optical imagery, nighttime lights, and bottom-up project data from CMIE CapEx, we aim to tell the story of
+The article asks five questions:
 
-1. wave by wave, how this factory was rooted and built,
-2. how an entire ecosystem of suppliers and townships sprouted from this seed investment, and
-3. how far its local economic tendrils extend.
+1. How was capital on this scale deployed over time?
+2. Which firms located around the plant, and why there?
+3. How much did economic activity around the plant grow, and how far from the plant does that growth extend?
+4. What did the state contribute?
+5. How does the plant compare with other large car plants in the world? Does it hold its own by global standards?
 
-It is also interesting to ask: how does this particular factory compare to other super-factories of the world? Does it hold its own by global standards? Does it look the same?
-
-Using Google Earth's Historical Imagery feature, we construct a time-lapse GIF (Mascarenhas 2026) to watch the piece of farmland in Hansalpur morph into an industrial park that produces 1 million cars a year.
+Using Google Earth's Historical Imagery feature, we construct a time-lapse GIF (Mascarenhas 2026) to watch the piece of farmland in Hansalpur morph into an industrial park that can produce 1 million cars a year.
 
 ::: {.content-visible when-format="html"}
 ![Hansalpur, 2013–2026: farmland to a million-car factory. Source: Google Earth historical imagery](figures/intro_timelapse.gif){#fig-timelapse}
@@ -44,11 +43,11 @@ Using Google Earth's Historical Imagery feature, we construct a time-lapse GIF (
 ![The first and last frames of the time-lapse: Hansalpur in 2013 (above) and 2026 (below). Source: Google Earth](figures/intro_before_after.png){#fig-before-after}
 :::
 
-## 1. Wave by Wave: How a Mega-Factory Is Built
+## 1. Wave by Wave: How a Mega-Factory Was Built
 
 A \$3.1 billion industrial complex does not appear overnight. Firms deploy capital on this scale in phases, not in one go.
 
-Tracking the CMIE CapEx records alongside historical satellite imagery shows how the Hansalpur complex was constructed in three distinct waves.
+Tracking the CMIE CapEx records alongside historical satellite imagery shows how the Hansalpur complex was constructed in three phases. They overlap in time, and what separates them is function: the first built the capacity to make cars, the second the capacity to move them, and the third the capacity to make electric cars.
 
 ![The phased buildout of the Hansalpur complex, 2015–2026: ₹283.7 billion (\~\$3.1 billion) across nine CMIE projects, in three waves](figures/s1_buildout_timeline.png){#fig-timeline}
 
@@ -56,11 +55,11 @@ Tracking the CMIE CapEx records alongside historical satellite imagery shows how
 
 The first wave established the internal combustion and hybrid core. The foundation stone was laid in January 2015, and Maruti Suzuki built out its first three assembly lines, adding 250,000 units of annual capacity at each step.
 
-Plant A (Line 1) built a small hatchback, the Baleno, including export models and versions sold under the Toyota badge. Plant B (Line 2) followed in January 2019 and Plant C (Line 3) in April 2021, adding compact SUVs that are exported to Japan, Latin America, and the Middle East.
+Plant A (Line 1) built a small hatchback, the Baleno, including export models sold under the Toyota badge. Plant B (Line 2) followed in January 2019 and Plant C (Line 3) in April 2021, adding compact SUVs that are exported to Japan, Latin America, and the Middle East.
 
-To keep these three car lines fed without having to truck heavy machinery parts from all over, an on-site Powertrain Plant was built too. This machined 250,000 petrol engines and 160,000 each of manual and automated transmissions a year, directly inside the complex.
+To keep these three car lines fed without having to truck heavy machinery parts from all over, an on-site Powertrain Plant was built too. This has the capacity to machine 250,000 petrol engines and 160,000 each of manual and automated transmissions a year, directly inside the complex.
 
-Meanwhile, tightening fuel-efficiency norms meant Suzuki was pairing its petrol engines with hybrid systems. Rather than importing small lithium-ion hybrid batteries from Japan, Suzuki partnered with Toshiba and Denso to build a lithium-ion battery factory (TDSG) right next door. Since opening, it has made 18 million small-format lithium-ion cells a year for the battery packs that go into Suzuki's hybrid fleet. The Phase 2 expansion of this project will bump that up to 30 million.
+Meanwhile, tightening fuel-efficiency norms meant Suzuki was pairing its petrol engines with hybrid systems. Rather than importing small lithium-ion hybrid batteries from Japan, Suzuki partnered with Toshiba and Denso to build a lithium-ion battery factory (TDSG) right next door. It has an estimated capacity of 0.23 GWh a year (18 million cells, from CMIE CapEx, at about 12.5 Wh a cell), in small-format lithium-ion cells for the battery packs that go into Suzuki's hybrid fleet. The Phase 2 expansion of this project will take this to about 0.38 GWh (30 million cells).
 
 ::: {.content-visible when-format="html"}
 ![Wave 1 (2015–2021), animated: Plant A, Plant B with the Powertrain Plant, Plant C, and the TDSG battery plant filling in the same frame](figures/s1_wave1_buildout.gif){#fig-wave1}
@@ -70,33 +69,35 @@ Meanwhile, tightening fuel-efficiency norms meant Suzuki was pairing its petrol 
 ![Wave 1 (2015–2021): Plant A, Plant B with the Powertrain Plant, Plant C, and the TDSG battery plant](figures/s1_wave1_buildout_grid.png){#fig-wave1-grid}
 :::
 
-### Wave 2: Train Kept A-Rollin' (2022–2024)
+### Wave 2: The Rail Link to Port (2022–2024)
 
-With 750,000 cars rolling off the lines each year, Hansalpur became the anchor for Maruti Suzuki's global export surge. Getting cars to port became the bottleneck. This triggered a second wave of industrial buildout: a logistics spine.
+With three lines able to turn out 750,000 cars a year, Hansalpur became the anchor for Maruti Suzuki's global exports. Getting cars to port became the bottleneck. This triggered a second phase of buildout: a logistics spine.
 
 Maruti Suzuki opened India's first in-plant automobile railway siding in March 2024. From the sky, you can see the rail spur branching off the Becharaji–Ranuj line and running directly into the factory dispatch yard.
 
-Double-decker freight trains now pull right inside the factory fence. These are capable of rolling 300,000 cars a year along the Western Dedicated Freight Corridor straight to Mundra port (about 250 km away) and Pipavav port.
+Double-decker freight trains now pull right inside the factory fence. These are capable of rolling 300,000 cars a year along the Western Dedicated Freight Corridor straight to the Mundra port (about 250 km away) and Pipavav port. While we see Hansalpur as an automobile cluster, it is important to see these larger linkages to the ports and airports as a critical enabling factor. This is harder in the land-locked states, where wages would have to be lower to compensate for higher transportation costs.
 
 ![Wave 2, the logistics spine: the in-plant railway siding, with the directions and crow-flies distances to Mundra and Pipavav ports](figures/s1_wave2_rail_siding.png){#fig-rail}
 
-<!-- TODO: maybe we add images tracing the rails all the way to the ports -->
+### Wave 3: Electric Vehicles and Batteries (2022–2026)
 
-### Wave 3: Electric Avenue (2022–2026)
-
-The third wave (2022–2026) pivots the complex from petrol hybrids to full battery-electric vehicles. In July 2026, Maruti Suzuki completed Plant D, a ₹39 billion (\~\$425 million) dedicated electric vehicle assembly line, capable of producing 250,000 EVs a year. It builds the e VITARA, which as of 2026 is more than 90% of India's electric car exports, with 50,000 cars exported in the last year. Plant D pushed Hansalpur's total capacity to the one-million mark.
+The third wave (2022–2026) pivoted the complex from petrol hybrids to full battery-electric vehicles. In July 2026, Maruti Suzuki completed Plant D, a ₹39 billion (\~\$425 million) dedicated electric vehicle assembly line, capable of producing 250,000 EVs a year. It builds the e VITARA, which made up nearly 93% of India's electric car exports (April to September 2026), with more than 50,000 cars exported since August 2025 ([Maruti Suzuki 2026b](https://www.bseindia.com/xml-data/corpfiling/AttachLive/95d1017a-3e9d-46db-ba54-ca6ae2c6dfbe.pdf)). Plant D pushed Hansalpur's total capacity to the one-million mark.
 
 ![Wave 3: the south edge of the plant in November 2023 and September 2026, before and after the halls of Plant D (EV Line) went up](figures/s1_wave3_plant_d.png){#fig-wave3}
 
-A pure electric vehicle requires a massive battery pack: it accounts for nearly 40% of the car's cost, and holds roughly a hundred times the energy of the small hybrid packs made at TDSG. So Maruti Suzuki simultaneously launched its largest single capital project at the site: a standalone ₹73 billion (\~\$795 million) EV Batteries Manufacturing Plant right beside Plant D (CMIE 2026).
+A pure electric vehicle requires a massive battery pack: it accounts for nearly 40% of the car's cost, and holds roughly a hundred times the energy of the small hybrid packs made at TDSG. So Maruti Suzuki simultaneously launched its largest single capital project at the site: a standalone ₹73 billion (\~\$795 million) EV Batteries Manufacturing Plant right beside Plant D (CMIE CapEx 2026).
 
-## 2. The Ripple Effect: How an Ecosystem Grows Around the Fence
+A plant producing a car every 31.5 seconds consumes parts at the same rate. Engines, gearboxes and batteries are made on site. So where do the rest come from?
 
-A factory producing a car every thirty seconds does not operate as an island. Thousands of parts have to reach the assembly line in the exact right colour and order, just hours before they are bolted onto a car. Bulky parts like car seats, plastic bumpers, and exhaust pipes take up a lot of space on a truck. Trucking them hundreds of kilometres between factories is simply too expensive (Sturgeon, Van Biesebroeck, and Gereffi 2008).
+## 2. How an Ecosystem Grew Around the Fence
 
-When a giant factory sets up in an empty field, it acts like a magnet. Economists call this a backward linkage: a large plant's demand for inputs is itself the inducement for suppliers to invest nearby (Hirschman 1958, chap. 6).
+A factory producing a car every thirty seconds does not operate as an island. Thousands of parts have to reach the assembly line in the exact right colour and order, just hours before they are bolted onto a car. Bulky parts like car seats, plastic bumpers, and exhaust pipes take up a lot of space on a truck. Trucking them hundreds of kilometres between factories is expensive (Sturgeon, Van Biesebroeck, and Gereffi 2008).
 
-Before 2012, this belt had no car factories at all. Once Suzuki bought land and the state government set up the special investment region, an entire industrial ecosystem rippled outwards in four rings:
+When a giant factory sets up in an empty field, it draws other firms to it. Economists call this a backward linkage: a large plant's demand for inputs is itself the inducement for suppliers to invest nearby (Hirschman 1958, chap. 6).
+
+Once firms are neighbours, they share suppliers, workers, and know-how, so new firms in the same trade gain from settling next to the first (Marshall 1890, bk. 4, chap. 10). And factories don't just attract other factories; each manufacturing job also supports further local jobs in services (Moretti 2010).
+
+Before 2012, this belt had no car factories at all. Once Suzuki bought land and the state government set up the special investment region, an entire industrial ecosystem rippled outwards in three rings:
 
 ### Ring 1: Right Against the Fence (Within 1 km)
 
@@ -108,7 +109,7 @@ From CMIE CapEx, we see:
 
 | Company | What It Makes |
 | :--- | :--- |
-| **TDS Lithium-Ion Battery Gujarat (TDSG)** | Toshiba-Denso-Suzuki joint venture making 18 million hybrid battery cells a year. |
+| **TDS Lithium-Ion Battery Gujarat (TDSG)** | Toshiba-Denso-Suzuki joint venture making hybrid battery cells, with an estimated capacity of 0.23 GWh a year (18 million cells at about 12.5 Wh a cell). |
 | **Krishna Maruti** | Car seats, plastic door trims, and moulded interiors delivered in sequence to the car line. |
 | **Bharat Seats** | Seating systems, moulded floor carpets, and NVH components. |
 | **Futaba Industrial** | Exhaust systems, mufflers, rear suspension subframes, and stamped weld assemblies. |
@@ -118,15 +119,13 @@ From CMIE CapEx, we see:
 
 : Ring 1: suppliers against the fence {#tbl-ring1 .small}
 
-[Source: CMIE CapEx (CMIE 2026).]{.small}
+[Source: CMIE CapEx 2026.]{.small}
 
-### Ring 2: Down the Highway (4 to 12 km)
+### Ring 2: Along the Highway (4 to 12 km)
 
-A few kilometres down the road, a second ring of factories bubbled up in the surrounding villages and state industrial estates. These plants focus on parts that need thousands of workers to assemble by hand (wiring and dashboard screens, for example).
+A few kilometres down the road, a second ring of factories emerged in the surrounding villages and state industrial estates. These plants focus on parts that need thousands of workers to assemble by hand (wiring and dashboard screens, for example), and that are light enough to move a few kilometres.
 
-![Rings 2, 3 and 4, down the highway from the plant. Ring 2's factories are in rust (4 to 12 km), Ring 3's in teal (13 to 17 km), and Ring 4's Japanese hotels in green (10 to 13 km). The key gives each site's distance from the plant](figures/s2_rings234_map.png){#fig-rings234}
-
-Poking around CMIE CapEx, we see:
+![Rings 2 and 3, along the highway from the plant, and the Japanese hotels. Ring 2's factories are in rust (4 to 12 km) and Ring 3's in teal (13 to 17 km). The Japanese hotels, in green (10 to 13 km), are not a ring. The key gives each site's distance from the plant](figures/s2_rings23_hotels_map.png){#fig-rings234}
 
 | Company | Location | What It Makes |
 | :------------ | :------ | :--------------------- |
@@ -140,59 +139,40 @@ Poking around CMIE CapEx, we see:
 
 : Ring 2: the highway belt {#tbl-ring2 .small}
 
-[Source: CMIE CapEx (CMIE 2026).]{.small}
+[Source: CMIE CapEx 2026.]{.small}
 
 ### Ring 3: The Second Anchor and the Japanese Park (13 to 17 km)
 
-After the state government built wide roads, water pipelines, and power lines for Suzuki, a second major automaker moved in down the highway. In February 2016, Honda opened the world's largest scooter-only factory at Vithalapur. It makes 1.85 million scooters a year, with 2.61 million planned by 2027 (CMIE 2026).
+After the state government built wide roads, water pipelines, and power lines for Suzuki, a second major automaker moved in down the highway. In February 2016, Honda opened the world's largest scooter-only factory at Vithalapur. It has an installed capacity of 1.85 million scooters a year, with 2.61 million planned by 2027 (CMIE CapEx 2026).
 
-This is the pattern Marshall (1890, bk. 4, chap. 10) described: once firms are neighbours, they share suppliers, workers, and know-how, so new firms in the same trade gain from settling next to the first.
+This is the pattern Marshall described. Together, Suzuki and Honda created enough demand for an entire Japanese Industrial Park to take shape in and around Hansalpur and Vithalapur. Heavy steel-stamping plants and air-conditioning factories located alongside a “plug-and-play” factory park built by Toyota Tsusho. Here smaller Japanese suppliers could rent ready-made factory sheds with power and water already hooked up, instead of needing to build a greenfield factory from scratch.
 
-Together, Suzuki and Honda created enough demand for an entire Japanese Industrial Park to take shape in and around Hansalpur and Vithalapur. Heavy steel-stamping plants and air-conditioning factories set up shop alongside a “plug-and-play” factory park built by Toyota Tsusho. Here smaller Japanese suppliers could rent ready-made factory sheds with power and water already hooked up, instead of building from scratch.
+### In Addition: “Little Tokyo” in Rural Gujarat (10 to 13 km)
 
-<!-- Maybe we can show this on the map -->
+One more development is worth recording. It is not a ring: it sits among the factories of Rings 2 and 3.
 
-### Ring 4: “Little Tokyo” in Rural Gujarat (10 to 13 km)
+Factories don’t just attract other factories; they also change the local towns (Moretti 2010). With hundreds of Japanese engineers visiting or living in the area and thousands of workers moving in, new businesses appeared along the rural highway. In the middle of what used to be cotton and castor fields, you now find multi-storey apartment blocks for workers and even authentic Japanese *ryokan* hotels, with *tatami* dining rooms, Japanese chefs, and also traditional bathhouses. This is a new frontier for Indian food tourism.
 
-Ring 4 isn't really a ring (it sits among the factories of Rings 2 and 3), but it is an interesting development.
+### What Project Records Cannot Show
 
-Factories don’t just attract other factories; they also change the local towns (Moretti 2010). With hundreds of Japanese engineers visiting or living in the area and thousands of workers moving in, new businesses appeared along the rural highway. In the middle of what used to be cotton and castor fields, you now find multi-storey apartment blocks for workers and even authentic Japanese *ryokan* hotels, with *tatami* dining rooms, Japanese chefs, and also traditional bathhouses.
+These records have a limit. CMIE CapEx lists projects large enough to be announced and tracked. It does not show how much economic activity there is around the plant, or how far from the fence it reaches. That needs a measure that covers every square kilometre, every year, whether or not a firm filed a project report.
 
-## 3. With a Little Help from My Friends: What the State Did
+## 3. Evidence from VIIRS Nighttime Lights Data
 
-A car factory is anchored in physical plumbing. It requires contiguous land, reliable utilities, roads, and freight links to ports.
+Nighttime lights are such a measure. Nighttime light radiance is a useful proxy for economic density (Henderson, Storeygard, and Weil 2012). India has no yearly output data for a village or a square kilometre, so lights are the measure available at this scale.
 
-So how did Suzuki end up in a field in Hansalpur? There was no tender.
+Using Google Earth Engine, VIIRS nighttime lights data was pulled for each year from 2014 to 2023, from the annual composites of masked average radiance. Mean radiance, in nW cm^−2^ sr^−1^, was computed in concentric distance bands around the Hansalpur plant: 0 to 1 km, 1 to 3 km, 3 to 7 km and 7 to 15 km. For the distance profile, 1 km bands were used out to 15 km.
 
-Suzuki was not the first carmaker to choose Gujarat. In 2008, Tata Motors moved its Nano plant to Sanand, near Ahmedabad, after protests over land in Singur, West Bengal ([Tata Motors 2008a](https://www.tatamotors.com/?p=31129); [Tata Motors 2008b](https://www.tatamotors.com/?p=31128)). But that is a story for another time.
+| Distance band | Mean radiance, 2014 | Mean radiance, 2023 | Gain | 2023 as a multiple of 2014 |
+| :--- | ---: | ---: | ---: | ---: |
+| 0 to 1 km | 0.40 | 23.66 | 23.26 | 59 |
+| 1 to 3 km | 0.26 | 8.61 | 8.35 | 33 |
+| 3 to 7 km | 0.37 | 1.68 | 1.31 | 4.5 |
+| 7 to 15 km | 0.21 | 0.68 | 0.47 | 3.2 |
 
-For Suzuki, the appeal was the coast: Hansalpur is close to Mundra port, so exporting from there saves on logistics and transport costs ([Business Standard 2013](https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html)). A State Support Agreement with the Gujarat government was signed in June 2012 ([Maruti Suzuki 2012](https://www.marutisuzuki.com/corporate/media/press-releases/2012/june/signing-of-the-land-acquisition-in-gujarat)).
+: Mean nighttime radiance by distance band, nW cm^−2^ sr^−1^ {#tbl-ntl .small}
 
-Under Gujarat's 2009 industrial policy, any project above ₹1,000 crore could negotiate a package. Suzuki's had two parts:
-
-1. about 700 acres of land, and
-2. a refund of state VAT for 15 years, capped at what the firm invested ([Business Standard 2012](https://www.business-standard.com/article/companies/gujarat-offers-vat-refund-to-maruti-112082500037_1.html)).
-
-There was no cash upfront and no cheap loan. The firm earns the refund only by making and selling cars.
-
-The state also had a much bigger plan. In October 2012 it declared the Mandal-Becharaji Special Investment Region (MBSIR): 44 villages and roughly 500 square kilometres, with land to be pooled from farmers for roads and utilities.
-
-Many farmers objected ([Press Trust of India 2013](https://business-standard.com/amp/article/pti-stories/farmers-rally-against-gujarat-s-plans-to-develop-mandal-sir-113061800868_1.html)). The state heard them out, and within months it redrew the region around eight villages ([DeshGujarat 2013](https://deshgujarat.com/2013/08/14/36-villages-to-be-excluded-from-proposed-mandal-becharaji-sir/)).
-
-Two bottlenecks remained in this agrarian belt:
-
-1. where would you find skilled technicians in Middle-of-Nowhere, Gujarat? and
-2. how would you get a million cars a year to port?
-
-Here the Centre shows up. A 2016 skills agreement between Japan's Ministry of Economy, Trade and Industry and India's Ministry of Skill Development and Entrepreneurship led to Japan-India Institutes for Manufacturing, and Maruti runs the one in Mehsana ([Maruti Suzuki 2016](https://www.marutisuzuki.com/corporate/media/press-releases/2016/november/maruti-suzuki-to-set-up-a-japan-india-institute-of-manufacturing-jim-in-mehsana-gujarat)). The in-plant railway siding was built by Gujarat Rail Infrastructure Development (G-RIDE), a partnership of the Gujarat government and Indian Railways, with the Gujarat Industrial Development Corporation (GIDC) and Maruti Suzuki ([Maruti Suzuki 2024](https://marutisuzuki.com/corporate/media/press-releases/2024/march/honourable-prime-minister-of-india-12-march2024)). And the Japan External Trade Organization (JETRO), Japan's trade promotion agency, worked to draw mid-sized Japanese firms to about 500 hectares the state set aside near the plant ([Business Standard 2013](https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html)).
-
-That was the state's part. To see whether the plant's growth spread to the villages around it, we look at nighttime lights.
-
-## 4. And Then There Was Light: Evidence from VIIRS Nighttime Lights Data
-
-How do we quantify the economic spillover of a mega-factory when official GDP statistics do not exist at the village or kilometre level? Turns out nighttime light radiance is a good proxy for economic density (Henderson, Storeygard, and Weil 2012).
-
-Using Google Earth Engine, we pulled VIIRS nighttime lights data across concentric rings around the Hansalpur plant between 2014 and 2023.
+[Source: NOAA VIIRS nighttime lights.]{.small}
 
 ::: {.content-visible when-format="html"}
 ![VIIRS nighttime lights around Hansalpur, year by year from 2014 to 2023, on one logarithmic colour scale. The dashed circles are the 1, 3, 7 and 15 km bands measured in the key](figures/s4_nightlights_2014_2023.gif){#fig-ntl}
@@ -202,7 +182,7 @@ Using Google Earth Engine, we pulled VIIRS nighttime lights data across concentr
 ![VIIRS nighttime lights around Hansalpur, 2014 and 2023, on one logarithmic colour scale. The dashed circles are the 1, 3, 7 and 15 km bands measured in the key](figures/s4_nightlights_2014_2023.png){#fig-ntl-pair}
 :::
 
-The satellite data tells a clear three-part story:
+The satellite data tells a three-part story:
 
 First, we see the factory switch on. In 2014, the site was pitch-black farmland. The first glow appeared in 2015 as construction floodlights turned on, followed by a sharp jump to near-peak brightness in 2017, the year the first car line started running.
 
@@ -212,13 +192,51 @@ Yet in the ring immediately outside the fence, the lights kept getting brighter 
 
 The steady climb is consistent with the ecosystem filling in: supplier factories, truck yards, worker dormitories, and shops in Becharaji town growing alongside the anchor plant.
 
-Third, the decay curve answers our central question: how far does the shockwave travel? We see that the spillover is intense, but tightly concentrated. Light growth is massive within the first three kilometres of the factory fence; past that, the curve drops off sharply, settling back to normal highway and village electrification. This steep decay matches what economists find elsewhere: the benefits of proximity fall off sharply over the first few miles, then much more slowly (Rosenthal and Strange 2003).
+Third, the decay curve helps us understand: how far does the shockwave travel? We see that the spillover is intense, but tightly concentrated. Light growth is massive within the first three kilometres of the factory fence; past that, the curve drops off sharply, settling back to normal highway and village electrification. This steep decay matches what economists find elsewhere: the benefits of proximity fall off sharply over the first few miles, then much more slowly (Rosenthal and Strange 2003).
 
 ![The distance decay curve: the radiance each 1 km band gained between 2014 and 2023, against distance from the plant, on a linear scale from zero](figures/s4_distance_decay.png){#fig-decay}
 
-## 5. Zooming Out: Hansalpur in the Global Perspective
+The lights show that activity grew, where, and when. But why was a plant of this size built in this field? The next section turns to that.
 
-To put Hansalpur's scale in context, we can compare it to the world's most famous automotive mega-factories:
+## 4. With a Little Help from My Friends: What the State Did
+
+A car factory is anchored in physical plumbing. It requires contiguous land, reliable utilities, roads, and freight links to ports. At Hansalpur, the state facilitated each of these.
+
+### The Site and the Package
+
+So how did Suzuki end up in a field in Hansalpur? There was no tender. Gujarat had already drawn Tata Motors' Nano plant to Sanand in 2008, after protests over land in Singur, West Bengal ([Tata Motors 2008a](https://www.tatamotors.com/?p=31129); [Tata Motors 2008b](https://www.tatamotors.com/?p=31128)).
+
+For Suzuki, the appeal was the coast: Hansalpur is close to Mundra, India's largest container-handling port ([APSEZ 2026](https://www.adaniports.com/newsroom/media-releases/apsez-to-start-dedicated-empty-container-yard-operations-at-mundra-port-and-sez)), which cuts the cost of exporting ([Business Standard 2013](https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html)). A State Support Agreement was signed in June 2012 ([Maruti Suzuki 2012](https://www.marutisuzuki.com/corporate/media/press-releases/2012/june/signing-of-the-land-acquisition-in-gujarat)).
+
+Under Gujarat's 2009 industrial policy, any project above ₹1,000 crore could negotiate a package. Suzuki's had two parts:
+
+1. About 700 acres of land; and
+2. A refund of state VAT for 15 years, capped at what the firm invested ([Business Standard 2012](https://www.business-standard.com/article/companies/gujarat-offers-vat-refund-to-maruti-112082500037_1.html)).
+
+### The Investment Region
+
+The state also planned on a much larger scale. In October 2012 it declared the Mandal-Becharaji Special Investment Region (MBSIR): 44 villages and roughly 500 square kilometres, with land to be pooled from farmers.
+
+Many farmers objected ([Press Trust of India 2013](https://business-standard.com/amp/article/pti-stories/farmers-rally-against-gujarat-s-plans-to-develop-mandal-sir-113061800868_1.html)), and within months the government redrew the region around eight villages ([DeshGujarat 2013](https://deshgujarat.com/2013/08/14/36-villages-to-be-excluded-from-proposed-mandal-becharaji-sir/)).
+
+### Skills and Logistics
+
+Two bottlenecks remained in this agrarian belt:
+
+1. Where would you find skilled technicians in Middle-of-Nowhere, Gujarat?
+2. How would you get a million cars a year to port?
+
+Here the union government stepped up. A 2016 skills agreement between Japan's Ministry of Economy, Trade and Industry and India's Ministry of Skill Development and Entrepreneurship led to Japan-India Institutes for Manufacturing, and Maruti runs the one in Mehsana ([Maruti Suzuki 2016](https://www.marutisuzuki.com/corporate/media/press-releases/2016/november/maruti-suzuki-to-set-up-a-japan-india-institute-of-manufacturing-jim-in-mehsana-gujarat)). The in-plant railway siding was built by Gujarat Rail Infrastructure Development (G-RIDE), a partnership of the Gujarat government and Indian Railways, with the Gujarat Industrial Development Corporation (GIDC) and Maruti Suzuki ([Maruti Suzuki 2024a](https://marutisuzuki.com/corporate/media/press-releases/2024/march/honourable-prime-minister-of-india-12-march2024)). And the Japan External Trade Organization (JETRO), Japan's trade promotion agency, worked to draw mid-sized Japanese firms to about 500 hectares the state set aside near the plant ([Business Standard 2013](https://www.business-standard.com/article/companies/maruti-suzuki-s-hansalpur-plant-to-focus-on-exports-113011400045_1.html)).
+
+### What the State Did Not Do
+
+The state's contribution was land, a tax refund, infrastructure and training. The sources available record no state role in what the plant makes, which suppliers it uses, or where they located. Those decisions were made by firms.
+
+The result is a plant with a capacity of 1 million cars a year. Does it hold its own by global standards? The next section turns to that.
+
+## 5. Hansalpur Against Other Large Automobile Manufacturing Plants
+
+To put Hansalpur's scale in context, we can compare it to the world's largest automotive mega-factories:
 
 <!-- carousel:begin (generated by scripts/carousel.py) -->
 ::: {.content-visible when-format="html"}
@@ -246,10 +264,12 @@ To put Hansalpur's scale in context, we can compare it to the world's most famou
     <figure class="hx-slide" data-name="Hyundai Ulsan, South Korea, 1985 and 2026"><img src="figures/s5_ulsan_before_after.png" alt="Hyundai Ulsan, South Korea: the same ground before and after"></figure>
     <figure class="hx-slide" data-name="Hansalpur, India, 2013 and 2026"><img src="figures/s5_hansalpur_before_after.png" alt="Hansalpur, India: the same ground before and after"></figure>
     <figure class="hx-slide" data-name="Tesla Giga Shanghai, China, 2019 and 2025"><img src="figures/s5_giga_shanghai_before_after.png" alt="Tesla Giga Shanghai, China: the same ground before and after"></figure>
+    <figure class="hx-slide" data-name="Maruti Suzuki Manesar, India, 2011 and 2026"><img src="figures/s5_manesar_before_after.png" alt="Maruti Suzuki Manesar, India: the same ground before and after"></figure>
+    <figure class="hx-slide" data-name="Hyundai Chennai, India, 2009 and 2026"><img src="figures/s5_chennai_before_after.png" alt="Hyundai Chennai, India: the same ground before and after"></figure>
     <figure class="hx-slide" data-name="VW Wolfsburg, Germany, 1985 and 2025"><img src="figures/s5_wolfsburg_before_after.png" alt="VW Wolfsburg, Germany: the same ground before and after"></figure>
     <button type="button" class="hx-btn hx-next" aria-label="Next plant">&#8250;</button>
   </div>
-  <div class="hx-bar"><span class="hx-name"></span><span class="hx-dots"><button type="button" class="hx-dot" aria-label="Show Hyundai Ulsan, South Korea"></button><button type="button" class="hx-dot" aria-label="Show Hansalpur, India"></button><button type="button" class="hx-dot" aria-label="Show Tesla Giga Shanghai, China"></button><button type="button" class="hx-dot" aria-label="Show VW Wolfsburg, Germany"></button></span></div>
+  <div class="hx-bar"><span class="hx-name"></span><span class="hx-dots"><button type="button" class="hx-dot" aria-label="Show Hyundai Ulsan, South Korea"></button><button type="button" class="hx-dot" aria-label="Show Hansalpur, India"></button><button type="button" class="hx-dot" aria-label="Show Tesla Giga Shanghai, China"></button><button type="button" class="hx-dot" aria-label="Show Maruti Suzuki Manesar, India"></button><button type="button" class="hx-dot" aria-label="Show Hyundai Chennai, India"></button><button type="button" class="hx-dot" aria-label="Show VW Wolfsburg, Germany"></button></span></div>
 </div>
 <script>
 (function () {
@@ -273,54 +293,62 @@ To put Hansalpur's scale in context, we can compare it to the world's most famou
 </script>
 ```
 
-The same ground, before and after, at the plants in @tbl-global, in the table's order: Hyundai Ulsan; Hansalpur; Tesla Giga Shanghai; VW Wolfsburg. Click the arrows to step through. Source: Google Earth
+The same ground, before and after, at the plants in @tbl-global, in the table's order: Hyundai Ulsan; Hansalpur; Tesla Giga Shanghai; Maruti Suzuki Manesar; Hyundai Chennai; VW Wolfsburg. Click the arrows to step through. Source: Google Earth
 :::
 :::
 
 ::: {.content-visible unless-format="html"}
-::: {#fig-global-print layout-ncol=2}
+::: {#fig-global-print layout-ncol=3}
 ![Hyundai Ulsan, South Korea, 1985 and 2026](figures/s5_ulsan_before_after.png){#fig-global-print-1}
 
 ![Hansalpur, India, 2013 and 2026](figures/s5_hansalpur_before_after.png){#fig-global-print-2}
 
 ![Tesla Giga Shanghai, China, 2019 and 2025](figures/s5_giga_shanghai_before_after.png){#fig-global-print-3}
 
-![VW Wolfsburg, Germany, 1985 and 2025](figures/s5_wolfsburg_before_after.png){#fig-global-print-4}
+![Maruti Suzuki Manesar, India, 2011 and 2026](figures/s5_manesar_before_after.png){#fig-global-print-4}
+
+![Hyundai Chennai, India, 2009 and 2026](figures/s5_chennai_before_after.png){#fig-global-print-5}
+
+![VW Wolfsburg, Germany, 1985 and 2025](figures/s5_wolfsburg_before_after.png){#fig-global-print-6}
 
 The same ground, before and after, at the plants in @tbl-global. Source: Google Earth
 :::
 :::
 <!-- carousel:end -->
 
-| Site | Land | Output a year | Built up since |
+| Site | Land | Installed capacity a year | Built up since |
 | :--- | :--- | :--- | :--- |
 | Hyundai Ulsan, South Korea | \~1,250 acres | 1.5 million cars | 1968 |
 | Hansalpur, India | \~640 acres | 1 million cars | 2015 |
 | Tesla Giga Shanghai, China | \~210 acres | over 950,000 cars | 2019 |
-| VW Wolfsburg, Germany | \~1,600 acres | \~815,000 cars | 1938 |
-| BYD Zhengzhou, China | \~2,640 acres (core plant) | \~545,000 cars (2024); 1.8 million planned | 2021 |
+| Maruti Suzuki Manesar, India | \~600 acres | 900,000 cars | 2007 |
+| Hyundai Chennai, India | \~536 acres | \~824,000 cars | 1998 |
+| VW Wolfsburg, Germany | \~1,600 acres | \~900,000 cars | 1938 |
+| BYD Zhengzhou, China | \~2,640 acres (core plant) | 1.8 million cars planned | 2021 |
 
-: Hansalpur beside four of the world's largest car plants {#tbl-global .small}
+: Hansalpur beside six of the world's largest car plants {#tbl-global .small}
+
+[Sources: Hyundai (2012, 2023); Maruti Suzuki (2014, 2015, 2024b); Tesla (2018, 2026); Hyundai Motor India (2026); Volkswagen (2024, 2026). No official figure was found for BYD Zhengzhou.]{.small}
 
 ## 6. Conclusion
 
-Indian manufacturing has spent three decades trapped at 15–20% of GDP. High tariffs, red tape, rigid labour laws, and expensive land and power keep it there (Shah and Varma 2025b). Hansalpur offers a rare counter-example. It exports cars to Japan and Europe (this plant ships 47% of all Maruti Suzuki's exports; [Maruti Suzuki 2026](https://www.marutisuzuki.com/corporate/media/press-releases/2026/july/maruti-suzukis-hansalpur-facility-attains-1-million-annual-capacity-with-the-start-of-production-at-fourth-plant)), and being able to export is the proof of being world class (Shah 2023; Shah and Varma 2024).
+Indian manufacturing has spent three decades trapped at 15–20% of GDP. High tariffs, red tape, rigid labour laws, and expensive land and power keep it there ([Shah and Varma 2025b](https://www.xkdr.org/viewpoints/what-ails-indian-manufacturing-episode-104-everything-is-everything)). Hansalpur offers a rare counter-example. It exports cars to Japan and Europe (this plant ships 47% of all Maruti Suzuki's exports; [Maruti Suzuki 2026a](https://www.marutisuzuki.com/corporate/media/press-releases/2026/july/maruti-suzukis-hansalpur-facility-attains-1-million-annual-capacity-with-the-start-of-production-at-fourth-plant)), and being able to export is the proof of being world class (Shah 2023; Shah and Varma 2024).
 
 So why did it work here?
 
-The state secured a contiguous plot of land, laid down roads and utilities, helped build the railway spine, and set a predictable tax rule. After that, it stayed out of the way. It did not pick the suppliers, the products, or where the rings of factories would form; private and foreign firms did that (Shah and Varma 2025c).
+The state secured a contiguous plot of land, laid down roads and utilities, and helped build the railway spine. After that, it stayed out of the way. It played no role in questions of what to produce or how to produce. There was no industrial policy in the sense of picking winners. The suppliers, the products, and where the rings of factories would form: private and foreign firms did all that (Shah and Varma 2025c). Forcing industrial policy upon firms usually works poorly (Shah and Varma 2025a). When the state sticks to its lane – doing public goods – the light touch sparks positive spillovers. The state enables a fertile bed for private players to act in their self-interest and set up shop because it makes sense to do so. This is how healthy economies spring up and grow of their own accord as self-organising systems.
 
-We understand why these things should not be centrally planned. Forcing heavy industrial policy down the throats of firms usually works poorly (Shah and Varma 2025a). But perhaps the lightest touch sparks positive spillovers– you want to create a fertile bed for private players to act in their self interest and set up shop because it makes sense to do so. This is how healthy economies spring up and grow of their own accord.
+In this article we have shown the possibilities for economic history and economic geography in the new world of databases about India. Pairing bottom-up project records from CMIE CapEx with satellite imagery and nighttime lights gives us a physical microscope on the economy. Instead of reading a dry report that ₹283.7 billion (\~\$3.1 billion) was spent, you can watch farmland become a million-car export machine, and watch a halo of light grow around it.
 
-And we can watch it all happen from the sky. Pairing bottom-up project records from CMIE CapEx with satellite imagery and nighttime lights gives us a physical microscope on the economy. Instead of reading a dry report that ₹283.7 billion (\~\$3.1 billion) was spent, you can watch farmland become a million-car export machine, and watch a halo of light grow around it.
-
-*This is the first in a series of articles where we look at the world from the sky with curiosity and tell stories about the economy. Thank you to Ajay Shah, Kapilan Mahalingam, and Gokul Sanoj for the meticulous emails, conversation, and moral support.*
+*This is the first in a series of articles where we look at the world from the sky with curiosity and tell stories about the economy. Thank you to Ajay Shah, Mahesh Vyas, Kapilan Mahalingam, and Gokul Sanoj for comments, conversation and critique.*
 
 ::: {.authors}
 Aditi Mascarenhas is a research associate at XKDR Forum, Mumbai, working on AI systems and economics. Ayush Patnaik is a senior research associate at XKDR Forum, where he analyses satellite imagery such as nighttime lights to make economic inferences.
 :::
 
 ## References
+
+APSEZ (Adani Ports and Special Economic Zone). 2026. “APSEZ to Start Dedicated Empty Container Yard Operations at Mundra Port and SEZ.” Media release, September 3, 2026. <https://www.adaniports.com/newsroom/media-releases/apsez-to-start-dedicated-empty-container-yard-operations-at-mundra-port-and-sez>
 
 *Business Standard*. 2012. “Gujarat Offers VAT Refund to Maruti.” August 25, 2012. <https://www.business-standard.com/article/companies/gujarat-offers-vat-refund-to-maruti-112082500037_1.html>
 
@@ -334,15 +362,29 @@ Henderson, J. Vernon, Adam Storeygard, and David N. Weil. 2012. “Measuring Eco
 
 Hirschman, Albert O. 1958. “Interdependence and Industrialization.” Chap. 6 in *The Strategy of Economic Development*. New Haven: Yale University Press.
 
+Hyundai Motor Company. 2012. *Annual Report 2011*. Seoul: Hyundai Motor Company. <https://www.hyundai.com/content/dam/hyundai/ww/en/images/about-hyundai/ir/financial-statements/annual-report/hw039016.pdf>
+
+Hyundai Motor Company. 2023. “Hyundai Motor Advances Electrification Vision with New EV-Dedicated Plant in Ulsan, Building on Its Brand Heritage.” Press release, November 13, 2023. <https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-advances-electrification-vision-with-new-ev-dedicated-plant-in-ulsan%2C-building-on-its-brand-heritage-0000000353>
+
+Hyundai Motor India. 2026. “Production and Quality Assurance.” In *Annual Report 2025–26*. <https://www.hyundai.com/content/dam/hyundai/in/en/images/investor-relations/annual-reports/Production-and-quality-assurance.pdf>
+
 Marshall, Alfred. 1890. “Industrial Organization, Continued. The Concentration of Specialized Industries in Particular Localities.” Bk. 4, chap. 10 in *Principles of Economics*. London: Macmillan.
 
 Maruti Suzuki. 2012. “Signing of the Land Acquisition in Gujarat.” Press release, June 2, 2012. <https://www.marutisuzuki.com/corporate/media/press-releases/2012/june/signing-of-the-land-acquisition-in-gujarat>
 
+Maruti Suzuki. 2014. “Maruti Suzuki’s Manesar Facility Crosses 25 Lakh Production Milestone.” Press release, September 16, 2014. <https://www.marutisuzuki.com/corporate/media/press-releases/2014/september/maruti-suzukis-manesar-facility-crosses-25-lakh-production-milestone>
+
+Maruti Suzuki. 2015. “Foundation Stone Ceremony of Vehicle Manufacturing Plant in Gujarat.” Press release, January 28, 2015. <https://www.marutisuzuki.com/corporate/media/press-releases/2015/january/foundation-stone-ceremony-of-vehicle-manufacturing-plant-in-gujarat>
+
 Maruti Suzuki. 2016. “Maruti Suzuki to Set Up a Japan-India Institute of Manufacturing (JIM) in Mehsana, Gujarat.” Press release, November 15, 2016. <https://www.marutisuzuki.com/corporate/media/press-releases/2016/november/maruti-suzuki-to-set-up-a-japan-india-institute-of-manufacturing-jim-in-mehsana-gujarat>
 
-Maruti Suzuki. 2024. “Honourable Prime Minister of India Inaugurates India’s First Automobile In-Plant Railway Siding Project.” Press release, March 12, 2024. <https://marutisuzuki.com/corporate/media/press-releases/2024/march/honourable-prime-minister-of-india-12-march2024>
+Maruti Suzuki. 2024a. “Honourable Prime Minister of India Inaugurates India’s First Automobile In-Plant Railway Siding Project.” Press release, March 12, 2024. <https://marutisuzuki.com/corporate/media/press-releases/2024/march/honourable-prime-minister-of-india-12-march2024>
 
-Maruti Suzuki. 2026. “Maruti Suzuki’s Hansalpur Facility Attains 1 Million Annual Capacity with the Start of Production at Fourth Plant.” Press release, July 30, 2026. <https://www.marutisuzuki.com/corporate/media/press-releases/2026/july/maruti-suzukis-hansalpur-facility-attains-1-million-annual-capacity-with-the-start-of-production-at-fourth-plant>
+Maruti Suzuki. 2024b. “Maruti Suzuki Expands Manufacturing Capability at Manesar Plant.” Press release, April 9, 2024. <https://www.marutisuzuki.com/corporate/media/press-releases/2024/april/maruti-suzuki-expands-manufacturing-capability-at-manesar-plant-09042024>
+
+Maruti Suzuki. 2026a. “Maruti Suzuki’s Hansalpur Facility Attains 1 Million Annual Capacity with the Start of Production at Fourth Plant.” Press release, July 30, 2026. <https://www.marutisuzuki.com/corporate/media/press-releases/2026/july/maruti-suzukis-hansalpur-facility-attains-1-million-annual-capacity-with-the-start-of-production-at-fourth-plant>
+
+Maruti Suzuki. 2026b. Press release on electric vehicle exports, filed with BSE, October 29, 2026. <https://www.bseindia.com/xml-data/corpfiling/AttachLive/95d1017a-3e9d-46db-ba54-ca6ae2c6dfbe.pdf>
 
 Mascarenhas, Aditi. 2026. *satgif*. Computer software. <https://github.com/cynicalcyanide/satellite-gif>
 
@@ -367,3 +409,11 @@ Sturgeon, Timothy, Johannes Van Biesebroeck, and Gary Gereffi. 2008. “Value Ch
 Tata Motors. 2008a. “Tata Motors to Relocate Nano Project from Singur.” Press release, October 3, 2008. <https://www.tatamotors.com/?p=31129>
 
 Tata Motors. 2008b. “Tata Motors’ New Plant for Nano to Come Up in Gujarat.” Press release, October 7, 2008. <https://www.tatamotors.com/?p=31128>
+
+Tesla. 2018. “Grant Contract for State-Owned Construction Land Use Right.” Shanghai, October 17, 2018. Filed with the US Securities and Exchange Commission. <https://www.sec.gov/Archives/edgar/data/1318605/000156459019026445/tsla-ex102_737.htm>
+
+Tesla. 2026. *Q3 2026 Update*. <https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf>
+
+Volkswagen. 2024. “Wolfsburg Plant: The Heart of the VW Brand.” Fact sheet, March 1, 2024. <https://www.volkswagen-newsroom.com/en/wolfsburg-plant-the-heart-of-the-vw-brand-6811>
+
+Volkswagen. 2026. “‘We Evaluate What Is Best for the Group’: Interview with Christian Vollmer.” July 16, 2026. <https://www.volkswagen-group.com/en/we-evaluate-what-is-best-for-the-group-interview-with-christian-vollmer-20558>
