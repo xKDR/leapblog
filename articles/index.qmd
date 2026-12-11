@@ -1,6 +1,7 @@
 ---
 pagetitle: "Articles"
 toc: false
+page-layout: full    # wide enough for the Figma 952px column
 hide-title: true
 listing:
   id: all-articles

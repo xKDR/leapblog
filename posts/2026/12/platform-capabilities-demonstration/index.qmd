@@ -137,7 +137,7 @@ area.update_layout(height=420, yaxis_title="Share of generation, %")
 ```
 
 ```{=html}
-<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">The generation mix tilts</span><p>Simulated shares of electricity generation by fuel, 2010&ndash;2026. Colour follows the fuel: solar is always yellow.</p></div><div class="leap-figure-body">
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">The generation mix tilts</span><p>Simulated shares of electricity generation by fuel, 2010&ndash;2026. Colour follows the fuel: solar is always green.</p></div><div class="leap-figure-body">
 ```
 
 ```{python}

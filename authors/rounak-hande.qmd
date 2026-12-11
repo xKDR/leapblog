@@ -1,6 +1,8 @@
 ---
 title: "Rounak Hande"
 toc: false
+page-layout: full    # wide enough for the Figma 952px column
+hide-title: true
 listing:
   id: author-articles
   contents: ../posts/*/*/*/index.qmd
@@ -8,22 +10,35 @@ listing:
     author: "Rounak Hande"
   sort: "date desc"
   type: custom
-  template: ../ejs/article-cards.ejs
+  template: ../ejs/article-rows.ejs
 ---
 
 ```{=html}
-<div class="leap-author-header">
-  <img class="leap-author-photo" src="/authors/img/rounak-hande.png" alt="Rounak Hande" />
-  <div>
-    <p class="leap-author-role">Researcher, XKDR Forum</p>
-    <p class="leap-author-bio">Bio to come — this is a placeholder author
+<div class="leap-page-banner leap-author-banner">
+  <div class="leap-page-banner-inner">
+    <div class="leap-author-intro">
+      <span class="leap-banner-title" role="heading" aria-level="1">Rounak Hande</span>
+      <p class="leap-author-role">Researcher, XKDR Forum</p>
+      <p class="leap-author-bio">Bio to come — this is a placeholder author
     page. Each author's page lists everything they have written for The
     Leap Journal, newest first.</p>
+    </div>
+    <img class="leap-author-photo" src="/authors/img/rounak-hande.png" alt="Rounak Hande" />
   </div>
 </div>
-<h2 class="leap-author-section">Articles by Rounak Hande</h2>
+<div class="leap-sort-row">
+  <span class="leap-sort-label">Sort by:</span>
+  <select id="leap-sort" aria-label="Sort articles">
+    <option value="latest">Latest</option>
+    <option value="oldest">Oldest</option>
+    <option value="title">Title A&ndash;Z</option>
+  </select>
+  <select id="leap-tags" aria-label="Filter by tag">
+    <option value="">Tags</option>
+  </select>
+</div>
 ```
 
-::: {#author-articles .leap-section-tight}
+::: {#author-articles}
 Loading articles…
 :::

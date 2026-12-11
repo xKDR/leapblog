@@ -36,3 +36,22 @@ document.addEventListener("DOMContentLoaded", function () {
   sortSel.addEventListener("change", apply);
   tagSel.addEventListener("change", apply);
 });
+
+// Author search (Figma "Authors" screen): filters the card grid by name or
+// designation as you type.
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("leap-author-search");
+  var grid = document.querySelector(".leap-author-grid");
+  if (!box || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".leap-author-card"));
+  var empty = document.querySelector(".leap-search-empty");
+  box.addEventListener("input", function () {
+    var q = box.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  });
+});

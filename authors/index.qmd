@@ -1,6 +1,7 @@
 ---
 pagetitle: "Authors"
 toc: false
+page-layout: full    # wide enough for the Figma 952px column
 hide-title: true
 ---
 
@@ -10,6 +11,11 @@ hide-title: true
     <span class="leap-banner-title" role="heading" aria-level="1">Authors</span>
   </div>
 </div>
+<label class="leap-search-row">
+  <input id="leap-author-search" type="search" placeholder="Search" aria-label="Search authors" autocomplete="off" />
+  <i class="bi bi-search" aria-hidden="true"></i>
+</label>
+<p class="leap-search-empty" hidden>No authors match that search.</p>
 <div class="leap-author-grid">
   <a class="leap-author-card" href="/authors/ajay-shah.html">
     <img src="/authors/img/ajay-shah.png" alt="" />

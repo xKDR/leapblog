@@ -1,5 +1,15 @@
-<!-- Site scripts. Fonts come from _brand.yml (Spectral + Public Sans via
-     Google) and theme/leap-fonts.scss (Loretta, self-hosted, licensed). -->
+<!-- Fonts. Loretta is self-hosted (theme/leap-fonts.scss, licensed). Spectral
+     and Public Sans are declared in _brand.yml, but Quarto does not emit a
+     stylesheet link for them, so without this link every page fell back to
+     Georgia / Helvetica. Weights must stay in step with _brand.yml. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@300..500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap">
+<!-- Site scripts. -->
 <script defer src="/js/hero-carousel.js"></script>
 <script defer src="/js/listing-controls.js"></script>
 <script defer src="/js/article-toc.js"></script>
+<script defer src="/js/highlight-share.js"></script>
+<script defer src="/js/article-cite.js"></script>
+<script defer src="/js/figure-download.js"></script>
+<script defer src="/js/chart-fonts.js"></script>
