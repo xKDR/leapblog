@@ -10,7 +10,8 @@ abstract: >
   citations-grade pull quotes. Everything on this page is reproducible —
   the code that made each figure is right beside it.
 description: "A living tour of the new platform: executable charts, computed tables, mathematics, and reproducible analysis."
-image: thumbnail.png
+image: thumbnail.png              # 16:9 — listings, cards, link previews
+image-square: thumbnail-square.png  # 1:1 — the open article's header
 categories: [Demonstration]
 ---
 

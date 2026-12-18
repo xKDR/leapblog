@@ -8,13 +8,14 @@ listing:
   contents: ./*/*/*/index.qmd
   sort: "date desc"
   type: custom
-  template: ../ejs/announcement-band.ejs
+  template: ../ejs/article-rows.ejs   # Figma 152:1121: same rows as Articles
 ---
 
 ```{=html}
 <div class="leap-page-banner">
   <div class="leap-page-banner-inner">
     <span class="leap-banner-title" role="heading" aria-level="1">Announcements</span>
+    <img src="/assets/icons/banner-announcements.svg" alt="" />
   </div>
 </div>
 ```

@@ -8,7 +8,8 @@ abstract: >
   policy now live on a new, open platform — every old link still works,
   every article is now citable, and the writing continues as before.
 description: "The Leap Blog has moved: a new open platform, every old link preserved, every article citable."
-image: thumbnail.png
+image: thumbnail.png              # 16:9 — listings, cards, link previews
+image-square: thumbnail-square.png  # 1:1 — the open article's header
 categories: [Announcement]
 ---
 

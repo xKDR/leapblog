@@ -1,17 +1,29 @@
 ---
-title: "Subscribe"
+title: "Subscribe to the Leap Journal"
+pagetitle: "Subscribe"
 toc: false
 leap-banner: true   # Figma beige title band
+banner-icon: /assets/icons/banner-subscribe.svg
 ---
 
-Get every new article by email — no noise, no tracking, unsubscribe any
-time.
+Get original writing on law, economics, and policy in your inbox, as it's
+published. No noise, just arguments worth following.
 
 ```{=html}
 <div class="leap-subscribe-box">
-  <form onsubmit="return false;">
-    <input type="email" placeholder="your@email.org" aria-label="Email address" disabled />
-    <button class="btn-leap btn-leap-yellow" type="submit" disabled>Subscribe&ensp;&rarr;</button>
+  <form class="leap-form" onsubmit="return false;">
+    <div class="leap-field">
+      <span class="leap-field-label">Name</span>
+      <div class="leap-field-row">
+        <input type="text" placeholder="First name" aria-label="First name" autocomplete="given-name" disabled />
+        <input type="text" placeholder="Last name" aria-label="Last name" autocomplete="family-name" disabled />
+      </div>
+    </div>
+    <label class="leap-field">
+      <span class="leap-field-label">Email</span>
+      <input type="email" placeholder="Your email" autocomplete="email" disabled />
+    </label>
+    <button class="btn-leap btn-leap-yellow" type="submit" disabled>Submit</button>
   </form>
   <p class="leap-subscribe-note">Email subscriptions open soon — the
   self-hosted mailing system (listmonk) arrives in a later phase of the

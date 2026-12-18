@@ -10,6 +10,7 @@ abstract: >
   and, later, in the citable PDF. Keep it self-contained.
 description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
 image: thumbnail.png          # 16:9 image in this folder; delete line to use placeholder
+image-square: thumbnail-square.png  # 1:1 version, shown in the article's own header
 categories: [TOPIC ONE, TOPIC TWO]
 draft: true                   # flip to false when ready to publish
 ---

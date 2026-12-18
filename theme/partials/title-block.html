@@ -7,8 +7,10 @@
 $if(leap-article)$
 <header id="title-block-header" class="quarto-title-block leap-article-header column-screen">
   <div class="leap-article-header-media">
-$if(image)$
-    <img src="$image$" alt="" />
+$if(image-square)$
+    <img class="leap-article-image" src="$image-square$" alt="" />
+$elseif(image)$
+    <img class="leap-article-image" src="$image$" alt="" />
 $endif$
   </div>
   <div class="leap-article-header-text">

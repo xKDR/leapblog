@@ -12,7 +12,8 @@ abstract: >
   can be reconciled, and argue that a public plant-level dataset would put
   the energy transition on firmer ground.
 description: "CEA, satellite and project databases disagree on India's solar and wind capacity — here is how much, and why it matters."
-image: thumbnail.png
+image: thumbnail.png              # 16:9 — listings, cards, link previews
+image-square: thumbnail-square.png  # 1:1 — the open article's header
 categories: [Economics, Energy]
 aliases:
   - /2026/12/how-much-renewable-energy-capacity-does.html

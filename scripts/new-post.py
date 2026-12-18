@@ -49,7 +49,7 @@ def main() -> int:
     post_dir.mkdir(parents=True)
     (post_dir / "index.qmd").write_text(body)
     print(f"created {post_dir.relative_to(ROOT)}/index.qmd")
-    print("next: write the article, add a 16:9 thumbnail.png beside it,")
+    print("next: write the article, add a 16:9 thumbnail.png and a 1:1 thumbnail-square.png beside it,")
     print("      set draft: false, then `quarto preview` and push.")
     return 0
 

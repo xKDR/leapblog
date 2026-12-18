@@ -11,7 +11,8 @@ abstract: >
   for adoptions, donations and commercial licences to actually pay for
   maintenance in Delhi, Mumbai, Kolkata, Bengaluru and Chennai.
 description: "What New York and London can teach Indian cities about paying for park maintenance without charging for entry."
-image: thumbnail.png
+image: thumbnail.png              # 16:9 — listings, cards, link previews
+image-square: thumbnail-square.png  # 1:1 — the open article's header
 categories: [Public Finance, Cities]
 aliases:
   - /2026/11/financing-better-public-parks-in-indian.html

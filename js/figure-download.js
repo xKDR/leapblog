@@ -7,11 +7,11 @@
 //   title and subtitle      (chart cards: their own; carousel: the slide name)
 //   the figure itself       (Plotly charts are re-rendered at high resolution)
 //   ─────────────────────
-//   caption / source notes                                    [Leap burst]
+//   caption / source notes                                     [Leap logo]
 //   From "<article title>", The Leap Journal · <page link>
 //
-// Branding follows the dataviz style guide (section 11): the solid ink Leap
-// burst, bottom-right in the source row; no wordmark or lockup on the figure.
+// Branding: the yellow Leap logo, bottom-right in the source row (the
+// user's call, overriding the dataviz guide's solid ink burst).
 // Everything is drawn from files on this site, so nothing leaves the browser.
 document.addEventListener("DOMContentLoaded", function () {
   var main = document.querySelector("main.content");
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var INK = "#161615", CANVAS = "#FFFEFA", GREY = "#8E8E88", RULE = "#E8E6DF";
   var SERIF = '"Spectral", Georgia, serif';
   var SANS = '"Public Sans", "Helvetica Neue", Arial, sans-serif';
-  var MARK = "/assets/logo/leap-mark-ink.svg";   // solid burst, 35 x 54
+  var MARK = "/assets/logo/leap-logo.svg";   // yellow Leap logo, 294 x 61
 
   // ---- find the figures ---------------------------------------------------
   var seen = [];
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var k = W / 1000;                              // 1 design px at 1000 wide
     var pad = 48 * k, gap = 24 * k;
     var picH = Math.round(ih * (W / iw));
-    var markH = 40 * k, markW = markH * 35 / 54;
+    var markH = 34 * k, markW = markH * 294 / 61;
 
     var c = document.createElement("canvas"), ctx = c.getContext("2d");
     var F = {
