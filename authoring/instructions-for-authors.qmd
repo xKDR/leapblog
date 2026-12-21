@@ -3,29 +3,303 @@ title: "Instructions for Authors"
 toc: false
 leap-banner: true   # Figma beige title band
 banner-icon: /assets/icons/banner-info.svg
+aliases:
+  - /p/blog-page.html
 ---
 
-What makes a Leap Journal article:
+<!-- The text is the page as published on The Leap Blog (Blogger export of 2026-12-21), converted mechanically. -->
 
-**Original and curious.** We publish analysis that is novel — a question
-asked freshly, a dataset examined carefully, an institution understood
-deeply. Opinion columns and reheated takes belong elsewhere.
+## What constitutes a good article for this blog?
 
-**Readable by the intelligent non-specialist.** Write for a smart reader
-outside your field. State the takeaway in the opening paragraph. Prefer
-plain words to jargon; where a technical term is necessary, earn it.
+There are four tests:
 
-**Evidenced.** Claims link to sources. Charts show their data source.
-Numbers are reproducible — if your figures come from code, send the code,
-and the platform will keep figure and data permanently in sync.
+1.  What is the question? Who cares about this question? Is this an
+    interesting and important question? Is there a clearly posed question and
+    a clear answer, on a question that matters in the world today?
+2.  Is it new? What is common knowledge to the (specialised) readership of
+    this blog is not good enough. It's got to say something new.
+3.  Is it a logically sound argument? Mere assertions do not suffice.
+    Linearity of argument, where facts and arguments are brought together to
+    win an argument, are critical.
+4.  Does it stand a fair chance at persuading a skeptical reader who
+    previously thought otherwise? We do not write for the applause of those
+    who already agree with us; we write in the hope of persuading people who
+    do not agree with us.
 
-**Practically:**
+Generally, your mind will become more clear through the exercise of talking
+through the argument, and debating it, with a few others. At its best, you
+will find a sparring partner who does not agree, and the two of you will write
+two rival blog articles expressing rival points of view.
 
-- Length: most articles run 800–2,500 words; data-rich pieces may run longer.
-- Figures: send images at full resolution; charts built from code are
-  preferred (we run Python and R natively).
-- Mathematics: standard LaTeX, inline or display, both work.
-- References: hyperlinks in text, a reference list, or BibTeX — all accepted.
+Submissions tend to get rejected when: they are essays that meander and do not
+make a point, when novel ideas are not presented, when they contain
+unsubstantiated assertions, when the tight chain of reasoning is not in fact
+present, when they use adjectives and adverbs, when there is lack of clarity
+of thought, when the author uses turgid complex sentences and impenetrable
+prose.
 
-*(Placeholder page: the full style guide and the `CONTRIBUTING`
-author-kit documentation arrive with the ingestion pipeline.)*
+Authors of essays express how they feel. That's not what we do here. Here,
+we're building the research literature. The article has to be a logical
+argument. Ideas invented by others should be clearly acknowledged as being
+invented by them: do not imply they are yours. What is not clearly shown to be
+invented by others is implicitly your claim to a novel contribution, so please
+be careful about your claims of originality. You may offer novel arguments in
+favour of an existing proposition, or you may demonstrate the errors of an
+existing proposition, or you may come up with a new proposition (and rationale
+thereof). But you have to say something new, and sharply locate your novel
+contribution as opposed to the things that were known before you started
+writing.
+
+## Language
+
+Read 10 blog posts that are closest to what you are trying to do so as to get
+the voice right. It must be modern professional English, drawing on the ideas
+of Ernest Hemingway, Raymond Chandler and Strunk-White. It must be of the
+writing quality of *The Economist* and *The New York Times*. Simple words,
+simple sentences, short sentences, direct language. The florid writing of
+creative writing programs is inappropriate here.
+
+It's good to have a quiet, conversational style. Pompous language turns off
+people (e.g. words like "exercise", "rigorous", "first", "contribution").
+Strip out adjectives and adverbs, and that will keep you safe from polemics.
+Most of what we know is wrong, so let's be humble in our claims. But there's
+an important distinction between lack of clarity of thought and lack of
+humility. We should be clear in what we claim: there should be sharp clear
+claims. At the same time, they should be expressed in a quiet, humble way.
+
+Use British spellings.
+
+## Mechanics of submission
+
+Please email your submission to <theleapjournal@gmail.com>. In the email,
+propose a title and supply a list of labels that would be appropriate.
+
+The article must be submitted as a plain, hand-written, HTML file where only
+the following tags are permitted: p, br, i, b, ol, ul, a, li, table,
+blockquote, h3. All other tags are forbidden.
+
+Do not write in Microsoft Word or some such GUI tool and "Save as HTML". This
+does not work. You must write the HTML file by hand.
+
+Generally it's better to italicise what's in the blockquote.
+
+There must be only one kind of subheading: h3. We do not use sections,
+subsections, subsubsections, etc. Only one deep section titles.
+
+Nested lists don't work properly. Just have bare flowing text and one-deep
+lists.
+
+Images must be separately supplied as png files, and in the running text, say
+"Image file xyz.png here". Graphs must satisfy [these
+guidelines](http://www.mayin.org/ajayshah/MISC/charts-etiquette.html). Blogger
+inserts the caption line; the image must have no title on it.
+
+The first sentence must say "by Author1 and Author2.". If you already have an
+author page here, then make this a hyperlink to your author page.
+
+At the end, have a para with one sentence about each author. It would be kind
+to thank a few people there, who helped.
+
+### HTML syntax checking
+
+If you merely look at your .html file in a browser, it may look fine, but
+there can be mistakes embedded therein. The problem is that web browsers try
+to be kind and make things up when you have mistakes. This [\`Do What I Mean'
+(DWIM)](http://www.hacker-dictionary.com/terms/DWIM) behaviour may seem okay
+when you are looking in one browser (it will assuredly break on other
+browsers). Errors in HTML assuredly break blogger.com when it has to process
+the submitted HTML. For blogger's publishing to work, the HTML has to be
+syntactically perfect. Please be super careful about the HTML code that you
+submit. Every minor detail in it has to be pitch perfect.
+
+There are many good syntax checkers. Here's an example of one in action:
+
+\$ [tidy](http://tidy.sourceforge.net/) -e privacy_UID.html
+
+    line 1 column 1 - Warning: missing <!DOCTYPE> declaration
+    line 1 column 1 - Warning: inserting implicit <body>
+    line 3 column 609 - Warning: <a> is probably intended as </a>
+    line 5 column 298 - Warning: <a> is probably intended as </a>
+    line 1 column 1 - Warning: inserting missing 'title' element
+    line 1 column 7 - Warning: <a> attribute "href" lacks value
+    Info: Document content looks like HTML5
+    Tidy found 6 warnings and 0 errors!
+
+If your .html file is approved by tidy in this fashion, this is a necessary
+but not sufficient condition for meeting the submission guidelines. The
+problem is that blogger only works with a restricted set of HTML tags (that
+are listed above), and tidy does not know this. If you mistakenly use a
+broader array of tags, tidy will not complain, but your submission is still
+wrong.
+
+## Typesetting mathematics
+
+LaTeX mathematics typesetting works.  . The following raw text:
+
+> This is an inline equation:
+> \$e\^{i\\pi}+1=\\sqrt{0}\$. And here is a displayed
+> equation:
+>
+> `<center> \( e^{i\pi}+1=\sqrt{0} \) </center>`
+
+generates this result:
+
+This is an inline equation: $e^{i\pi}+1=\sqrt{0}$. And here is a displayed
+equation:
+
+::: {.text-center}
+$e^{i\pi}+1=\sqrt{0}$
+:::
+
+## Typesetting blocks of computer code
+
+Here's a demo of a block of computer code:
+
+```html
+<small><small><pre class="prettyprint">
+# Make the NPV of an annuity p, where people die off based on the
+# survivor function S, when the interest rate is r, l is the number of
+# years the pension has to be paid.
+value.of.pension <- function(p, S, r, l=0) {
+     (1/r)^(1:l) %*% (p * S)
+}
+
+# As an example: Price an annuity of Rs.1 per day at age 60:
+value.of.pension(rep(365,40), a$cooked.60[61:100]/100, 1.07,l=40)
+</pre>
+</small></small>
+```
+
+which gives the nice typesetting of the code blocks in [this example of an
+article](http://ajayshahblog.blogspot.in/2015/07/what-is-cost-of-one-rank-one-pension.html)
+which interweaves code and text.
+
+### Doing references well
+
+1\. For many articles, it's sensible to have a bibliography block at the end
+\[[example](https://ajayshahblog.blogspot.in/2016/08/are-fleeting-orders-by-high-frequency.html)\].
+My thumb rule is that the materials that would be quite interesting and
+valuable to the reader of a given article, and matter most in terms of the
+buildup of knowledge that leads up to this article, should be in the
+bibliography block. Look at the way bibliographies are done in a few articles
+and you will get the hang of it. E.g. put an href on each title, so the reader
+can click on it; this makes eminence sense when reading in a browser even
+though it's not how journal submissions are done.
+
+2\. For the thing which are supporting material but not central to the logic of
+the article, the traditional hypertext style of underlined links is fine,
+e.g.:
+
+> As was argued in [FSLRC](http://www.finmin.nic.in/fslrc/fslrc_index.asp)
+> volume 1, one member of the board of a financial regulator should be the
+> \`administrative law member' (ALM).
+
+Once you have done this, the FSLRC report does not appear in the bibliography
+block.
+
+3\. When you make tangible statements such as the above, or quote from an
+original source, it's important to give the precise location. Example, the
+above should preferably be done as:
+
+> As was argued in [FSLRC](http://www.finmin.nic.in/fslrc/fslrc_index.asp)
+> volume 1 (page 38), one member of the board of a financial regulator should
+> be the \`administrative law member' (ALM).
+
+4\. When you work with legal instruments (the Constitution, Parliamentary law,
+rules, regulations, bye-laws, etc), it's generally a good idea to have a
+quotation from the law. You must always give the precise identifying
+information e.g. S.32(a) of the XXX Act (YYYY), and you must always have a
+hyperlink from the Act to the bare text of the law, where the reader can
+easily cross-check what S.32 says. For example:
+
+> At S.38(1), the [draft Indian Financial Code
+> (2015)](http://finmin.nic.in/suggestion_comments/Revised_Draft_IFC.pdf) says
+> *The board must evaluate the performance of each member*.
+
+This block displays all the required features: It has precise text from the
+law, it has a hyperlink to the law, it accurately identifies the law, and it
+tells the reader that the quotation is from S.38(1).
+
+### Dealing with referee reports
+
+When a referee raises concerns, you should not disambiguate to the editor. You
+should view the referee as a sophisticated reader who did not get what you
+were trying to say. This calls for rewriting your article in a way that gets
+through to him. Most referee comments are useful as a tool for sharpening and
+rewriting in a way that the song that is playing in your head actually plays
+in the head of the reader of the article.
+
+## Frequently asked questions
+
+Who can submit manuscripts for possible publication on this blog?
+:   Anyone.
+
+How will manuscripts be processed?
+:   They will be put into anonymous peer review by one or more experts. This
+    can result in one of three outcomes: a rejection, an acceptance, or a set
+    of comments with a revise-and-resubmit.
+
+What's the typical elapsed time from submission to publication (assuming it's accepted)?
+:   Typically, there are one or two rounds of revise-and-resubmit, and the
+    median delay is 15 days from start to finish. We do have an express
+    service for topical articles. If this is what you require, then say so,
+    and then the median delay is 5 days. The fee for the express service is
+    one samosa.
+
+Do I know who the referees are?
+:   No.
+
+Much later, do I get to know who the referees were?
+:   No.
+
+Do I get paid?
+:   No.
+
+Does The Leap Blog accept a payment in return for which you will take an article that we supply?
+:   No.
+
+Does The Leap Blog accept advertisements?
+:   No.
+
+When do I get an author page for myself?
+:   When you have five published articles.
+
+What happens after an article is published
+:   The world gets free access to resyndicate the article, subject to [rules
+    about fair use](https://blog.theleapjournal.org/p/the-leap-blog.html).
+    Once the article is published, you cannot hold back publication from any
+    outlet as long as it meets these rules of fair use.
+
+Oops, I found a mistake in my published article. What do I do?
+:   Write us email and we will correct it.
+
+Is it okay if I disagree with material published on The Leap Blog?
+:   Yes.
+
+Would The Leap Blog consider a submission which takes up one of its published articles and criticises it?
+:   Yes.
+
+Can I have footnotes in my blog article?
+:   No.
+
+What's the typical word count?
+:   The best readership is obtained by articles which are roughly 1500 words
+    with may be 1 or 2 floating objects (tables / graphs). But good articles
+    go all the way out to 4000 words. There is no rigid rule about what is the
+    required word count; above all it's got to be a good argument.
+
+Why do you not flaunt the greatness of the author?
+:   Too many people assume the oldest guy, the richest guy, or the IIT guy, is
+    right. On this blog, we want the quality of the argument, and nothing
+    else, to matter. We want [to pay less attention to the brand
+    names](http://ajayshahblog.blogspot.in/2015/04/brand-names-versus-reality.html)
+    and more to the content.
+
+I've written many journal articles, is this much the same?
+:   A lot of journal article writing aims for a line in the resume. Here, you
+    run a greater risk of actually being read. And you might get refereed and
+    read by many people who know the subject that you are writing about.
+
+What are some typical article types that fall into a pattern?
+:   [Design patterns for articles
+    here](https://ajayshahblog.blogspot.in/p/design-patterns-for-articles-here.html).

@@ -1,0 +1,44 @@
+---
+title: "Megha Patnaik"
+toc: false
+page-layout: full    # wide enough for the Figma 952px column
+hide-title: true
+listing:
+  id: author-articles
+  contents: ../posts/*/*/*/index.qmd
+  include:
+    author: "Megha Patnaik"
+  sort: "date desc"
+  type: custom
+  template: ../ejs/article-rows.ejs
+---
+
+```{=html}
+<div class="leap-page-banner leap-author-banner">
+  <div class="leap-page-banner-inner">
+    <div class="leap-author-intro">
+      <span class="leap-banner-title" role="heading" aria-level="1">Megha Patnaik</span>
+      <p class="leap-author-role">LUISS University and CEPR; cofounder, LEAP Insights and India Productivity Lab</p>
+      <p class="leap-author-bio">Bio to come — this is a placeholder author
+    page. Each author's page lists everything they have written for The
+    Leap Journal, newest first.</p>
+    </div>
+    <img class="leap-author-photo" src="/authors/img/megha-patnaik.png" alt="Megha Patnaik" />
+  </div>
+</div>
+<div class="leap-sort-row">
+  <span class="leap-sort-label">Sort by:</span>
+  <select id="leap-sort" aria-label="Sort articles">
+    <option value="latest">Latest</option>
+    <option value="oldest">Oldest</option>
+    <option value="title">Title A&ndash;Z</option>
+  </select>
+  <select id="leap-tags" aria-label="Filter by tag">
+    <option value="">Tags</option>
+  </select>
+</div>
+```
+
+::: {#author-articles}
+Loading articles…
+:::

@@ -14,6 +14,8 @@ description: "Satellite imagery, nighttime lights and project data tell the stor
 image: thumbnail.png              # 16:9 — listings, cards, link previews
 image-square: thumbnail-square.png  # 1:1 — the open article's header
 categories: [Economics, Manufacturing]
+aliases:
+  - /2026/12/the-local-economic-effects-of-maruti.html
 ---
 
 India has long sought to build complex manufacturing at scale. Economists usually study investment through abstract aggregates. Investment expenditure. Installed manufacturing capacity. While these are useful and important, the bare numbers do not tell us the whole story. And the whole story is a whole lot more interesting.

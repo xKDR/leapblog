@@ -1,27 +1,31 @@
-// Download any figure as a Leap-branded PNG.
+// Figure tools: the chart card's footer strip, the download menu, and the
+// Leap-branded downloads.
 //
-// Every figure on a page (chart cards, Plotly charts, matplotlib output,
-// images, the before/after carousel) gets a small download button in its
-// top-right corner. Clicking it builds a PNG in the browser:
+// Chart cards (.leap-figure) — Figma "Leap Website", Desktop, 2095:150:
+//   a footer strip under the notes (2187:616) with the Leap logo on the left
+//   and two 32px icon buttons on the right: download and share. Download
+//   opens a menu (Figma "Options", 2190:1048):
+//       Download Image        a PNG laid out as Figma "Downloaded" (2187:652)
+//       Download Chart Data   a CSV of exactly what the chart plots
+//   Share hands the figure's link to the phone's share sheet, or copies it.
 //
-//   title and subtitle      (chart cards: their own; carousel: the slide name)
-//   the figure itself       (Plotly charts are re-rendered at high resolution)
-//   ─────────────────────
-//   caption / source notes                                     [Leap logo]
-//   From "<article title>", The Leap Journal · <page link>
+// Other figures (images, the before/after carousel, plain chart output)
+// keep a small download button in their top-right corner: PNG only.
 //
-// Branding: the yellow Leap logo, bottom-right in the source row (the
-// user's call, overriding the dataviz guide's solid ink burst).
-// Everything is drawn from files on this site, so nothing leaves the browser.
+// The PNG: title band (title + subtitle), the figure, then a band with the
+// notes and the yellow Leap logo beneath them. Everything is drawn from
+// files on this site, so nothing leaves the browser.
 document.addEventListener("DOMContentLoaded", function () {
   var main = document.querySelector("main.content");
   if (!main || !document.createElement("canvas").getContext) return;
 
   // ---- tokens (theme/leap.scss, dataviz guide) ----------------------------
-  var INK = "#161615", CANVAS = "#FFFEFA", GREY = "#8E8E88", RULE = "#E8E6DF";
+  var INK = "#161615", CANVAS = "#FFFEFA", GREY = "#8E8E88", PANEL = "#F2F1EC";
+  var DISPLAY = '"Loretta", "Spectral", Georgia, serif';
   var SERIF = '"Spectral", Georgia, serif';
   var SANS = '"Public Sans", "Helvetica Neue", Arial, sans-serif';
   var MARK = "/assets/logo/leap-logo.svg";   // yellow Leap logo, 294 x 61
+  var ICONS = "/assets/icons/";              // exported from the Figma file
 
   // ---- find the figures ---------------------------------------------------
   // Plotly charts are .plotly-graph-div before js/lazy-load.js draws them
@@ -48,7 +52,9 @@ document.addEventListener("DOMContentLoaded", function () {
     seen.push({ root: out, anchor: out, kind: "output" });
   });
 
+  var closers = [];              // one per card: closes its download menu
   seen.forEach(function (f, n) {
+    if (f.kind === "card") { strip(f, n); return; }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "leap-fig-download";
@@ -57,8 +63,108 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.innerHTML = '<i class="bi bi-download" aria-hidden="true"></i>';
     f.anchor.classList.add("leap-fig-anchor");
     f.anchor.appendChild(btn);
-    btn.addEventListener("click", function () { download(f, n, btn); });
+    btn.addEventListener("click", function () { downloadImage(f, n, btn); });
   });
+
+  // ---- chart cards: footer strip, menu, share -----------------------------
+  function icon(name, w, h) {
+    return '<img src="' + ICONS + name + '.svg" width="' + w + '" height="' + h + '" alt="">';
+  }
+  function strip(f, n) {
+    var card = f.root;
+    var foot = document.createElement("div");
+    foot.className = "leap-figure-foot";
+    foot.innerHTML =
+      '<img class="leap-figure-logo" src="' + MARK + '" alt="The Leap Journal">' +
+      '<div class="leap-figure-actions">' +
+        '<div class="leap-fig-menu-wrap">' +
+          '<button type="button" class="leap-fig-btn leap-fig-dl" title="Download" ' +
+            'aria-label="Download this figure" aria-haspopup="menu" aria-expanded="false">' +
+            icon("download-simple", 32, 32) + '</button>' +
+          '<div class="leap-fig-menu" role="menu" hidden>' +
+            '<button type="button" role="menuitem" data-act="image">' +
+              icon("image-square", 24, 24) + '<span>Download Image</span></button>' +
+            '<button type="button" role="menuitem" data-act="data">' +
+              icon("brackets-square", 24, 24) + '<span>Download Chart Data</span></button>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="leap-fig-btn leap-fig-share" title="Share" ' +
+          'aria-label="Share this figure">' + icon("share-network", 30, 32) + '</button>' +
+      '</div>';
+    card.appendChild(foot);
+    card.classList.add("has-foot");
+
+    var dl = foot.querySelector(".leap-fig-dl"), menu = foot.querySelector(".leap-fig-menu");
+    var dataItem = menu.querySelector('[data-act="data"]');
+    // chart data only where there is a chart to read it from
+    if (!card.querySelector(PLOT)) dataItem.remove();
+
+    function close() {
+      if (menu.hidden) return;
+      menu.hidden = true; dl.setAttribute("aria-expanded", "false");
+    }
+    dl.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = menu.hidden;
+      closeAll();
+      if (open) { menu.hidden = false; dl.setAttribute("aria-expanded", "true"); }
+    });
+    menu.addEventListener("click", function (e) {
+      var item = e.target.closest("[data-act]");
+      if (!item) return;
+      e.stopPropagation();
+      close(); dl.focus();
+      if (item.dataset.act === "image") downloadImage(f, n, dl);
+      else downloadData(f, n, dl);
+    });
+    menu.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll("[data-act]"));
+      var i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    });
+    dl.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (menu.hidden) dl.click();
+        var items = menu.querySelectorAll("[data-act]");
+        items[e.key === "ArrowDown" ? 0 : items.length - 1].focus();
+      }
+    });
+    closers.push(close);
+    foot.querySelector(".leap-fig-share").addEventListener("click", function () { share(f, this); });
+  }
+  function closeAll() { closers.forEach(function (c) { c(); }); }
+  document.addEventListener("click", closeAll);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+
+  // a short message above a button, in the menu's own style ("Link copied")
+  function say(btn, text) {
+    var wrap = btn.closest(".leap-fig-menu-wrap") || btn.parentElement;
+    var old = wrap.querySelector(".leap-fig-said");
+    if (old) old.remove();
+    var el = document.createElement("div");
+    el.className = "leap-fig-said";
+    el.setAttribute("role", "status");
+    el.textContent = text;
+    wrap.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2200);
+  }
+
+  function share(f, btn) {
+    var id = f.root.id || (f.root.querySelector("[id^=fig-]") || {}).id || "";
+    var url = pageHref() + (id ? "#" + id : "");
+    var title = collect(f).title || articleTitle();
+    if (navigator.share) {
+      navigator.share({ title: title, url: url }).catch(function () {});
+      return;
+    }
+    var copied = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(url)
+      : Promise.reject(new Error("no clipboard"));
+    copied.then(function () { say(btn, "Link copied"); })
+      .catch(function () { window.prompt("Copy this link", url); });
+  }
 
   // ---- helpers ------------------------------------------------------------
   function clean(s) { return (s || "").replace(/\s+/g, " ").trim(); }
@@ -86,6 +192,27 @@ document.addEventListener("DOMContentLoaded", function () {
     var cite = document.querySelector(".leap-cite-text a[href^='http'], .quarto-appendix-citeas a[href^='http']");
     var url = (c && c.href) || (cite && cite.href) || location.href.split("#")[0];
     return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  }
+  // the same address, in full, for sharing
+  function pageHref() {
+    var c = document.querySelector('link[rel="canonical"]');
+    var cite = document.querySelector(".leap-cite-text a[href^='http'], .quarto-appendix-citeas a[href^='http']");
+    return ((c && c.href) || (cite && cite.href) || location.href).split("#")[0];
+  }
+  function save(blob, filename) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function fileStem(f, parts, n) {
+    var id = f.root.id || (f.root.querySelector("[id^=fig-]") || {}).id || "";
+    // named after the title, else the caption (without "Figure 2:"), else the id
+    var cap = parts.notes.replace(/^(Figure|Fig\.?)\s*[\d.]+\s*[:.]\s*/i, "").split(/[.:;]| Source/)[0];
+    return "leap-journal-" + (slug(parts.title) || slug(cap) || slug(id) || "figure-" + (n + 1));
   }
   function wrap(ctx, text, width) {
     var words = clean(text).split(" "), lines = [], line = "";
@@ -119,7 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
     out.plot = Array.prototype.find.call(root.querySelectorAll(PLOT), visible);
     out.img = root.querySelector(".hx-slide.is-on img") ||
       Array.prototype.find.call(root.querySelectorAll("img"), function (im) {
-        return visible(im) && !im.closest(".leap-fig-download");
+        return visible(im) && !im.closest(".leap-fig-download, .leap-figure-foot");
       });
     return out;
   }
@@ -143,80 +270,96 @@ document.addEventListener("DOMContentLoaded", function () {
     return Promise.reject(new Error("nothing to draw"));
   }
 
-  // ---- compose the PNG ----------------------------------------------------
+  // ---- compose the PNG — Figma "Downloaded" (2187:652) ----------------------
+  // 863 design px wide. Title band: panel fill, 48px padding, Loretta 36/43.2
+  // title, 14px, Spectral Light 18/27 subtitle. The figure on the canvas
+  // white, 48px in from each side. Notes band: panel fill, 24/48 padding,
+  // Public Sans Light 16/19 notes, 24px, the Leap logo 150 x 31.22. Bands
+  // are ruled off in 0.5px grey.
   function compose(parts, pic, mark) {
     var iw = pic.naturalWidth || pic.width, ih = pic.naturalHeight || pic.height;
-    var W = Math.min(2400, Math.max(1200, iw));   // inner width, in pixels
-    var k = W / 1000;                              // 1 design px at 1000 wide
-    var pad = 48 * k, gap = 24 * k;
-    var picH = Math.round(ih * (W / iw));
-    var markH = 34 * k, markW = markH * 294 / 61;
-
+    var D = 863, PAD = 48, TEXT = D - 2 * PAD;           // design px
+    var k = Math.min(3, Math.max(2, iw / TEXT));        // canvas px per design px
     var c = document.createElement("canvas"), ctx = c.getContext("2d");
     var F = {
-      title: "600 " + 30 * k + "px " + SERIF,
-      sub: "italic 400 " + 18 * k + "px " + SERIF,
-      notes: "400 " + 15 * k + "px " + SANS,
-      credit: "400 " + 13 * k + "px " + SANS
+      title: "400 " + 36 * k + "px " + DISPLAY,
+      sub: "300 " + 18 * k + "px " + SERIF,
+      notes: "300 " + 16 * k + "px " + SANS
     };
-    var textW = W - markW - gap;
-    ctx.font = F.title;  var tl = parts.title ? wrap(ctx, parts.title, W) : [];
-    ctx.font = F.sub;    var sl = parts.subtitle ? wrap(ctx, parts.subtitle, W) : [];
-    ctx.font = F.notes;  var nl = parts.notes ? wrap(ctx, parts.notes, textW) : [];
-    ctx.font = F.credit;
-    var credit = "From “" + articleTitle() + "”, The Leap Journal · " + pageUrl();
-    var cl = wrap(ctx, credit, textW);
+    var LH = { title: 43.2, sub: 27, notes: 19 };
+    ctx.font = F.title;  var tl = parts.title ? wrap(ctx, parts.title, TEXT * k) : [];
+    ctx.font = F.sub;    var sl = parts.subtitle ? wrap(ctx, parts.subtitle, TEXT * k) : [];
+    ctx.font = F.notes;  var nl = parts.notes ? wrap(ctx, parts.notes, TEXT * k) : [];
 
-    var LH = { title: 38 * k, sub: 26 * k, notes: 22 * k, credit: 19 * k };
-    var headH = tl.length * LH.title + (sl.length ? 8 * k + sl.length * LH.sub : 0);
-    var footText = nl.length * LH.notes + (nl.length ? 8 * k : 0) + cl.length * LH.credit;
-    var footH = Math.max(markH, footText);
-    var H = pad + (headH ? headH + gap : 0) + picH + gap + 20 * k + footH + pad;
+    var headH = tl.length || sl.length
+      ? 48 + tl.length * LH.title + (tl.length && sl.length ? 14 : 0) + sl.length * LH.sub + 48 : 0;
+    var picH = ih * (TEXT / iw);
+    var bodyH = 24 + picH + 24;
+    var markW = 150, markH = 31.22;
+    var footH = 24 + nl.length * LH.notes + (nl.length ? 24 : 0) + markH + 24;
+    var H = headH + bodyH + footH;
 
-    c.width = Math.round(W + 2 * pad);
-    c.height = Math.round(H);
-    ctx.fillStyle = CANVAS;
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.textBaseline = "top";
-
-    var y = pad;
-    ctx.fillStyle = INK;
-    ctx.font = F.title;
-    tl.forEach(function (l) { ctx.fillText(l, pad, y + 4 * k); y += LH.title; });
-    if (sl.length) {
-      y += 8 * k; ctx.font = F.sub;
-      sl.forEach(function (l) { ctx.fillText(l, pad, y + 3 * k); y += LH.sub; });
+    c.width = Math.round(D * k);
+    c.height = Math.round(H * k);
+    ctx.scale(k, k);
+    ctx.textBaseline = "alphabetic";
+    function text(lines, font, lh, size, x, y) {      // y: top of the first line box
+      ctx.font = font.replace(/[\d.]+px/, size + "px");
+      lines.forEach(function (l, i) {
+        // baseline: half-leading above, then roughly the ascent of the face
+        ctx.fillText(l, x, y + i * lh + (lh - size) / 2 + size * 0.8);
+      });
     }
-    if (headH) y += gap;
+    ctx.fillStyle = CANVAS; ctx.fillRect(0, 0, D, H);
+    ctx.fillStyle = PANEL;
+    if (headH) ctx.fillRect(0, 0, D, headH);
+    ctx.fillRect(0, headH + bodyH, D, footH);
 
-    ctx.drawImage(pic, pad, y, W, picH);
-    y += picH + gap;
+    ctx.fillStyle = INK;
+    var y = 48;
+    text(tl, F.title, LH.title, 36, PAD, y);
+    y += tl.length * LH.title + (tl.length && sl.length ? 14 : 0);
+    text(sl, F.sub, LH.sub, 18, PAD, y);
 
-    ctx.fillStyle = RULE;                         // hairline above the source row
-    ctx.fillRect(pad, y, W, Math.max(1, Math.round(k)));
-    y += 20 * k;
+    ctx.drawImage(pic, PAD, headH + 24, TEXT, picH);
 
-    var ty = y + (footH - footText);              // text sits on the row's baseline
-    ctx.fillStyle = INK; ctx.font = F.notes;
-    nl.forEach(function (l) { ctx.fillText(l, pad, ty + 2 * k); ty += LH.notes; });
-    if (nl.length) ty += 8 * k;
-    ctx.fillStyle = GREY; ctx.font = F.credit;
-    cl.forEach(function (l) { ctx.fillText(l, pad, ty + 2 * k); ty += LH.credit; });
+    y = headH + bodyH + 24;
+    text(nl, F.notes, LH.notes, 16, PAD, y);
+    y += nl.length * LH.notes + (nl.length ? 24 : 0);
+    ctx.drawImage(mark, PAD, y, markW, markH);
 
-    ctx.drawImage(mark, pad + W - markW, y + footH - markH, markW, markH);
+    // 0.5px rules: around the whole image and between the bands
+    ctx.strokeStyle = GREY; ctx.lineWidth = 0.5;
+    ctx.strokeRect(0.25, 0.25, D - 0.5, H - 0.5);
+    [headH, headH + bodyH].forEach(function (ly) {
+      if (!ly) return;
+      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(D, ly); ctx.stroke();
+    });
     return c;
   }
 
-  function download(f, n, btn) {
+  // the button shows what is happening, then goes back to its icon
+  function busy(btn, state) {
+    var bi = btn.querySelector("i.bi");
+    if (bi) bi.className = "bi " + { work: "bi-hourglass-split", done: "bi-check2",
+      fail: "bi-exclamation-circle", idle: "bi-download" }[state];
+    btn.classList.toggle("is-busy", state === "work");
+    btn.disabled = state === "work";
+  }
+  function settle(btn, ok) {
+    busy(btn, ok ? "done" : "fail");
+    if (!ok && btn.classList.contains("leap-fig-btn")) say(btn, "Download failed");
+    setTimeout(function () { busy(btn, "idle"); }, 1800);
+  }
+
+  function downloadImage(f, n, btn) {
     if (btn.disabled) return;
-    btn.disabled = true;
-    var icon = btn.querySelector("i");
-    icon.className = "bi bi-hourglass-split";
+    busy(btn, "work");
     var parts = collect(f);
     var fonts = document.fonts
       ? Promise.all([
-          document.fonts.load("600 30px Spectral"), document.fonts.load("italic 400 18px Spectral"),
-          document.fonts.load('400 15px "Public Sans"')
+          document.fonts.load("400 36px Loretta"), document.fonts.load("300 18px Spectral"),
+          document.fonts.load('300 16px "Public Sans"')
         ]).catch(function () {})
       : Promise.resolve();
     Promise.all([picture(parts), loadImage(MARK), fonts]).then(function (r) {
@@ -225,28 +368,96 @@ document.addEventListener("DOMContentLoaded", function () {
         canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("toBlob")); }, "image/png");
       });
     }).then(function (blob) {
-      var id = f.root.id || (f.root.querySelector("[id^=fig-]") || {}).id || "";
-      // named after the title, else the caption (without "Figure 2:"), else the id
-      var cap = parts.notes.replace(/^(Figure|Fig\.?)\s*[\d.]+\s*[:.]\s*/i, "").split(/[.:;]| Source/)[0];
-      var name = slug(parts.title) || slug(cap) || slug(id) || "figure-" + (n + 1);
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "leap-journal-" + name + ".png";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      icon.className = "bi bi-check2";
+      save(blob, fileStem(f, parts, n) + ".png");
+      settle(btn, true);
     }).catch(function (e) {
       console.error("Figure download failed:", e);
-      icon.className = "bi bi-exclamation-circle";
-      btn.title = "Download failed";
-    }).then(function () {
-      setTimeout(function () {
-        icon.className = "bi bi-download";
-        btn.title = "Download as PNG";
-        btn.disabled = false;
-      }, 1800);
+      settle(btn, false);
+    });
+  }
+
+  // ---- chart data: a CSV of what the chart plots ---------------------------
+  function list(v) {
+    return v && typeof v !== "string" && typeof v.length === "number"
+      ? Array.prototype.slice.call(v) : null;
+  }
+  function cell(v) {
+    if (v === null || v === undefined || (typeof v === "number" && isNaN(v))) return "";
+    var t = String(v);
+    return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  function axisName(gd, ax, fallback) {
+    var a = gd._fullLayout && gd._fullLayout[ax];
+    var t = a && a.title && a.title.text;
+    return clean(String(t || "").replace(/<[^>]+>/g, "")) || fallback;
+  }
+  function chartCsv(gd) {
+    var traces = (gd._fullData || gd.data || []).filter(function (t) { return t.visible !== false; });
+    var rows = [];
+    var xn = axisName(gd, "xaxis", "x"), yn = axisName(gd, "yaxis", "y");
+    // a grid (heatmap, contour): one row per cell
+    var grids = traces.filter(function (t) { return list(t.z) && list(t.z[0]); });
+    if (grids.length) {
+      rows.push([grids.length > 1 ? "series" : null, xn, yn, "value"].filter(Boolean));
+      grids.forEach(function (t, k) {
+        var xs = list(t.x), ys = list(t.y);
+        list(t.z).forEach(function (zr, i) {
+          list(zr).forEach(function (z, j) {
+            var r = [xs ? xs[j] : j, ys ? ys[i] : i, z];
+            if (grids.length > 1) r.unshift(t.name || "series " + (k + 1));
+            rows.push(r);
+          });
+        });
+      });
+      return rows;
+    }
+    // shares of a whole (pie, donut)
+    var pies = traces.filter(function (t) { return list(t.labels) && list(t.values); });
+    if (pies.length) {
+      rows.push(["label", "value"]);
+      pies.forEach(function (t) {
+        var v = list(t.values);
+        list(t.labels).forEach(function (l, i) { rows.push([l, v[i]]); });
+      });
+      return rows;
+    }
+    var xy = traces.map(function (t, k) {
+      return { name: t.name || "series " + (k + 1), x: list(t.x), y: list(t.y) };
+    }).filter(function (t) { return t.x && t.y; });
+    if (!xy.length) return null;
+    // every series on the same x values: one column each
+    var same = xy.every(function (t) {
+      return t.x.length === xy[0].x.length &&
+        t.x.every(function (v, i) { return String(v) === String(xy[0].x[i]); });
+    });
+    if (same) {
+      rows.push([xn].concat(xy.length === 1 ? [yn] : xy.map(function (t) { return t.name; })));
+      xy[0].x.forEach(function (v, i) {
+        rows.push([v].concat(xy.map(function (t) { return t.y[i]; })));
+      });
+    } else {
+      rows.push(["series", xn, yn]);
+      xy.forEach(function (t) {
+        t.x.forEach(function (v, i) { rows.push([t.name, v, t.y[i]]); });
+      });
+    }
+    return rows;
+  }
+  function downloadData(f, n, btn) {
+    if (btn.disabled) return;
+    busy(btn, "work");
+    var parts = collect(f);
+    var ready = parts.plot && window.leapCharts ? window.leapCharts.ensure(parts.plot) : Promise.resolve();
+    ready.then(function () {
+      var rows = parts.plot && chartCsv(parts.plot);
+      if (!rows) throw new Error("no plotted data to export");
+      var csv = rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n") + "\r\n";
+      // the BOM makes Excel read the file as UTF-8
+      save(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }), fileStem(f, parts, n) + ".csv");
+      settle(btn, true);
+    }).catch(function (e) {
+      console.error("Chart data download failed:", e);
+      settle(btn, false);
     });
   }
 });

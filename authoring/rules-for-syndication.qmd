@@ -5,19 +5,21 @@ leap-banner: true   # Figma beige title band
 banner-icon: /assets/icons/banner-info.svg
 ---
 
-We want the journal's work to travel — on fair terms.
+<!-- The text is the "Rules of syndication" section of The Leap Blog's About page (Blogger export of 2026-12-21), converted mechanically. -->
 
-1. **Excerpts are free.** Quote up to 200 words with attribution and a
-   link to the original article. No permission needed.
-2. **Full republication requires permission** from the editors, and must
-   carry the authors' names, the original publication date, and a
-   prominent link back to the canonical article on this site.
-3. **The canonical version lives here.** Republished copies should carry
-   a `rel="canonical"` reference to the original URL, so search engines
-   and citation tools attribute the work correctly.
-4. **Charts and figures** may be reused with attribution — each carries
-   the journal's name for exactly this reason.
-5. **No paywalling** of republished material: work published free here
-   stays free wherever it travels.
+All the articles here are in the public domain and can be republished subject
+to the following conditions:
 
-*(Placeholder page: final policy text pending editorial sign-off.)*
+1.  Every single letter of the original content must be reproduced, including
+    hyperlinks, tables, graphs, etc. If you are doing something in print
+    format, then exclusion of URLs in the hardcopy is okay. Be sure to show
+    the names of the authors clearly.
+2.  If you wish to add words/sentences in order to explain something, or if
+    you pick a new title and associated sentence(s) that are at the top, you
+    must obtain the approval of the authors of the article.
+3.  You must have a sentence or two describing each authors.
+4.  You must have the full citation information for the article that you have
+    republished. Example: [*A Limiting Principle for the NCLT's New Powers
+    Under the
+    IBC*](https://blog.theleapjournal.org/2018/08/a-limiting-principle-for-nclts-new.html),
+    by Adam Feibelman, The Leap Blog, 1 August 2018.

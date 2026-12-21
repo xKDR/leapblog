@@ -18,7 +18,7 @@ name. Published names never change (a rename after publication requires an
 
 | Thing | Pattern | Example |
 |---|---|---|
-| Article | `posts/YYYY/MM/slug/index.qmd` | `posts/2026/12/welcome-to-the-new-leap-journal/index.qmd` |
+| Article | `posts/YYYY/MM/slug/index.qmd` | `posts/2026/11/who-owns-frontier-technologies/index.qmd` |
 | Article URL | `/posts/YYYY/MM/slug/` | derived from the folder |
 | Article image | `NN-short-description.ext`, in order of appearance | `01-cpi-trend.png` |
 | Thumbnail | `thumbnail.png` in the article folder (16:9) | referenced by `image:` |

@@ -1,0 +1,251 @@
+---
+title: "Design patterns for articles here"
+toc: false
+leap-banner: true   # Figma beige title band
+banner-icon: /assets/icons/banner-info.svg
+aliases:
+  - /p/design-patterns-for-articles-here.html
+---
+
+<!-- The text is the page as published on The Leap Blog (Blogger export of 2026-12-21), converted mechanically. -->
+
+This blog is a technical journal. A wide variety of articles show up here.
+Most articles pitch new ideas in some field or the other. But there are some
+patterns. Recognising these design patterns is useful in parsing and writing
+articles. This article is an attempt at describing some of these design
+patterns.
+
+## Unveiling a paper
+
+This is an article which is a 1000-2000 word summary of a new research paper.
+The summary is written for the (sophisticated) readership of this blog; it is
+not at the level of a newspaper articles. There is the luxury of space
+(1000-2000 words), floating objects (tables, graphs, equations) and links.
+Most readers will stop at reading the summary, a few will click on the link
+and read the paper.
+
+Examples:
+
+-   [*Judicial review of the Speaker's certificate on the Aadhar
+    Bill*](https://ajayshahblog.blogspot.in/2017/03/judicial-review-of-speakers-certificate.html)
+    by Pratik Datta, Shefali Malhotra and Shivangi Tyagi, 1 March 2017.
+-   [*Towards a privacy framework for India in the age of the
+    internet*](https://ajayshahblog.blogspot.in/2016/11/towards-privacy-framework-for-india-in.html)
+    by Vrinda Bhandari and Renuka Sane,  2 November 2016.
+-   [*Legislative strategy for setting up an independent debt management
+    agency*](https://ajayshahblog.blogspot.in/2016/10/legislative-strategy-for-setting-up.html)
+    by Radhika Pandey and Ila Patnaik, 6 October 2016.
+-   [*UIDAI's public policy
+    innovations*](https://ajayshahblog.blogspot.in/2016/09/uidais-public-policy-innovations.html)
+    by Ram Sewak Sharma, 8 September 2016.
+-   [*Dating the Indian business
+    cycle*](https://ajayshahblog.blogspot.in/2016/09/dating-indian-business-cycle.html)
+    by Radhika Pandey, Ila Patnaik and Ajay Shah, 7 September 2016.
+-   [*Measuring the transmission of monetary policy in
+    India*](https://ajayshahblog.blogspot.in/2016/09/measuring-transmission-of-monetary.html)
+    by Rajeswari Sengupta, 1 September 2016.
+-   [*The measurement of Indian manufacturing GDP: problems and some
+    solutions*](https://ajayshahblog.blogspot.in/2016/08/the-measurement-of-indian-manufacturing.html)
+    by Amey Sapre and Pramod Sinha, 30 August 2016.
+-   [*Banks are unfair in their role as financial advisors /
+    distributors*](https://ajayshahblog.blogspot.in/2016/08/banks-are-unfair-in-their-role-as.html)
+    by Monika Halan and Renuka Sane, 13 August 2016.
+-   [*Motivations for capital controls and their
+    effectiveness*](https://ajayshahblog.blogspot.in/2016/04/motivations-for-capital-controls-and.html)
+    by Radhika Pandey, Gurnain K. Pasricha, Ila Patnaik and Ajay Shah, 5 April
+    2016\.
+-   [*Foreign currency borrowing by Indian firms: Towards a new policy
+    framework*](https://ajayshahblog.blogspot.in/2016/04/foreign-currency-borrowing-by-indian.html)
+    by Ila Patnaik, Ajay Shah and Nirvikar Singh, 3 April 2016.
+
+## Analysis of draft law or recently enacted law
+
+In an ideal world, all new law would be preceded by a notice-and-commment
+process. In India, this takes place some times. An important class of articles
+are those that critique draft law or recently enacted law.
+
+Examples:
+
+-   [*Protecting retail investors' interest in the bond
+    market*](https://ajayshahblog.blogspot.in/2017/02/protecting-retail-investors-interest-in.html)
+    by Ritika Chhabra and Anjali Sharma, 27 February 2017.
+-   [*TRAI's consultation towards a net neutrality framework in
+    India*](https://ajayshahblog.blogspot.in/2017/01/trais-consultation-towards-net.html)
+    by Amba Kak, Mayank Mishra and Smriti Parsheera, 23 January 2017.
+-   [*SEBI's proposals on advisors and
+    distributors*](https://ajayshahblog.blogspot.in/2016/11/sebis-proposals-on-advisors-and.html)
+    by Renuka Sane, 22 November 2016.
+-   [*Weaknesses of recent moves on capital controls for outbound capital
+    flows*](https://ajayshahblog.blogspot.in/2016/10/weaknesses-of-recent-moves-on-capital.html)
+    by Gausia Shaikh and Bhargavi Zaveri, 29 October 2016.
+-   [*SEBI's proposal to regulate social media: Where did we go
+    wrong?*](https://ajayshahblog.blogspot.in/2016/10/sebis-proposal-to-regulate-social-media.html)
+    by Ajay Shah and Bhargavi Zaveri, 15 October 2016.
+-   [*Analysis of the recent proposed SARFAESI amendments: are these
+    consistent with the Insolvency and Bankruptcy
+    Code?*](https://ajayshahblog.blogspot.in/2016/05/analysis-of-recent-proposed-sarfaesi.html)
+    by Rajeswari Sengupta and Richa Roy, 29 May 2016.
+-   [*Rajasthan's land title reforms: The need to identify the right
+    interventions*](https://ajayshahblog.blogspot.in/2016/05/rajasthans-land-title-reforms-need-to.html)
+    by Bhargavi Zaveri, 21 May 2016.
+
+## Post-mortem of a new policy initiative
+
+After the fact, it is important to look back at policy initiatives. What was
+the problem in the world that the initiative set out to solve? Did the problem
+get addressed as was originally intended? Under the Indian Financial Code,
+these kinds of post mortems would be mandatory.
+
+Examples:
+
+-   [*Measuring outputs v. outcomes: Did the restriction on foreign investment
+    in rupee-debt
+    work?*](https://ajayshahblog.blogspot.in/2017/01/measuring-outputs-v-outcomes-did.html)
+    by Anurag Dutt, Arpita Pattanaik and Bhargavi Zaveri, 6 January 2017.
+
+## Watching markets work
+
+The market economy bubbles with activity every day. It's often interesting to
+take a deep dive into an event and better understand it. This generally yields
+general insights into how markets work.
+
+Examples:
+
+-   [*Watching markets work: The dramatic events of 8 November
+    2016*](https://ajayshahblog.blogspot.in/2016/12/watching-markets-work-dramatic-events.html)
+    by Anurag Dutt, Sargam Jain, Ajay Shah and Susan Thomas, 4 December 2016.
+-   [*Watching markets work: The \`surgical strikes' of 29 September
+    2016*](https://ajayshahblog.blogspot.in/2016/11/watching-markets-work-surgical-strikes.html)
+    by Susan Thomas, 9 November 2016.
+
+## Unveiling a government committee report
+
+Government committee reports are a vital part of the Indian policy process.
+Many committee reports make novel contributions to the analysis of problems
+and to the range of solutions that are within the realm of possibility. They
+are key pillars of the literature in Indian public policy.
+
+Examples:
+
+-   [*Establishing the Financial Redress
+    Agency*](https://ajayshahblog.blogspot.in/2017/01/establishing-financial-redress-agency.html)
+    by Dhirendra Swarup, 27 January 2017.
+
+## Table of contents
+
+Many times, it is useful to pull together multiple writings into a unified set
+of links, that shine the light on an issue of contemporary interest. The thumb
+rule that is worth applying is: would it make sense to make a mini e-book
+where each of these writings are a chapter?
+
+Examples:
+
+-   [*RBI reforms in the light of the demonetisation
+    episode*](https://ajayshahblog.blogspot.in/2017/02/rbi-reforms-in-light-of-demonetisation.html)
+    by Ajay Shah, 16 February 2017.
+-   [*Questions of law in
+    demonetisation*](https://ajayshahblog.blogspot.in/2016/11/questions-of-law-in-demonetisation.html)
+    by Pratik Datta, Radhika Pandey, Suyash Rai, Shubho Roy, and Ajay Shah, 18
+    November 2016. When this article came up, it only posed three questions.
+    In later days, articles appeared which answered two out of the three
+    questions.
+
+## Policy counterfactuals, alternative histories
+
+How would a recent event have worked out if a hypothetical policy framework
+have been in place? These are very interesting exercises in which we can
+visualise the clanking machinery that is proposed.
+
+Examples:
+
+-   [*How would demonetisation have shaped up under an improved RBI
+    board?*](https://ajayshahblog.blogspot.in/2017/01/how-would-demonetisation-have-shaped-up.html)
+    by Bhargavi Zaveri, 25 January 2017.
+
+## Drafting hall of shame
+
+There are endemically low standards of quality in the drafting of law in
+India. \`Drafting hall of shame' articles show examples of law (either
+Parliamentary law or Subordinate legislation) where there are egregious errors
+in drafting. The articles border on humour, showing outrageously bad examples,
+performing a certain name-and-shame function. They help foster a new culture
+of better drafting of law in India.
+
+Examples:
+
+-   [*Drafting hall of shame: A mistake in the Reserve Bank of India Act,
+    1934*](https://ajayshahblog.blogspot.in/2017/03/drafting-hall-of-shame-mistake-in.html)
+    by Aditya Singh Rajput and Shubho Roy, 30 March 2017.
+-   [*Mistakes in the Insolvency and Bankruptcy
+    Code*](https://ajayshahblog.blogspot.in/2016/11/drafting-hall-of-shame-2-mistakes-in.html)
+    by Shefali Malhotra and Rajeswari Sengupta, 18 November 2016.
+-   [*Criminal sanctions for a new concept of exchange control
+    violations*](https://ajayshahblog.blogspot.in/2015/12/drafting-hall-of-shame-1-criminal.html)
+    by Pratik Datta, 11 December 2015.
+
+## The state of the art
+
+These articles are literature surveys that show what is known and what is not
+known, at a point in time.
+
+Examples:
+
+-   *[*Emerging themes around privacy and data
+    protection*](https://ajayshahblog.blogspot.in/2017/04/emerging-themes-around-privacy-and-data.html),*
+    by Vrinda Bhandari, Amba Kak, Smriti Parsheera and Renuka Sane, 12
+    April 2017.
+-   [*Household finance in India: The state of the
+    art*](https://ajayshahblog.blogspot.in/2016/10/household-finance-in-india-state-of-art.html),
+    2016 by Renuka Sane, 16 October 2016.
+-   [*The great Indian GDP measurement
+    controversy*](https://ajayshahblog.blogspot.in/2016/09/the-great-indian-gdp-measurement.html)
+    by Rajeswari Sengupta, 10 September 2016.
+-   [*Indian bankruptcy reforms: Where we are and where we go
+    next*](https://ajayshahblog.blogspot.in/2016/05/indian-bankruptcy-reforms-where-we-are.html)
+    by Ajay Shah and Susan Thomas, 18 May 2016.
+
+For some conferences/workshops, it's possible to put all the ideas of the
+meeting into your head, and write a state of the art article. Some of the
+articles above have come about in this fashion. When you do this, you must
+ensure that the article is readable and interesting, in and of itself. A log
+of what you heard in the meeting does not pass muster.
+
+## Novel methods and their applications
+
+These articles push on the frontiers of technique.
+
+Examples:
+
+-   [*Sophisticated clustered standard errors using recent R
+    tools*](https://ajayshahblog.blogspot.in/2016/06/sophisticated-clustered-standard-errors.html)
+    by Dhananjay Ghei, 15 June 2016.
+
+## Original quantitative research
+
+These are analytical articles which pose questions and obtain persuasive
+answers to them.
+
+Examples:
+
+-   [*Direct participation in the Indian equity market: First estimates of
+    some basic
+    facts*](https://ajayshahblog.blogspot.in/2016/11/direct-participation-in-indian-equity.html)
+    by Anurag Dutt, Renuka Sane and Susan Thomas, 11 November 2016.
+-   [*Evaluating IRDA's
+    orders*](https://ajayshahblog.blogspot.in/2016/11/evaluating-irdas-orders.html)
+    by Ashish Aggarwal and Rhythm Behl, 2 November 2016.
+-   [*The Diwali effect in Delhi air
+    quality*](https://ajayshahblog.blogspot.in/2016/10/the-diwali-effect-in-delhi-air-quality.html)
+    by Dhananjay Ghei, Arjun Gupta and Renuka Sane, 28 October 2016.
+-   [*Describing Delhi's air quality
+    crisis*](https://ajayshahblog.blogspot.in/2016/10/describing-delhis-air-quality-crisis.html)
+    by Dhananjay Ghei, Arjun Gupta and Renuka Sane, 13 October 2016.
+-   [*Are fleeting orders by high frequency traders a source of market
+    abuse?*](https://ajayshahblog.blogspot.in/2016/08/are-fleeting-orders-by-high-frequency.html)
+    by Nidhi Aggarwal and Chirag Anand, 29 August 2016.
+-   [*The gains to US GDP from a Doing Business score of
+    100*](https://ajayshahblog.blogspot.in/2016/07/the-gains-to-us-gdp-from-doing-business.html)
+    by Dhananjay Ghei and Nikita Singh, 11 July 2016.
+-   [*Understanding judicial delays in India: Evidence from debt recovery
+    tribunals*](https://ajayshahblog.blogspot.in/2016/05/understanding-judicial-delays-in-india.html)
+    by Prasanth Regy, Shubho Roy and Renuka Sane, 18 May 2016.
