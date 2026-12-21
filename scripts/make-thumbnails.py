@@ -1697,54 +1697,515 @@ def art_drugs(seed):
     return c.im
 
 
-def art_hansalpur(seed):
-    """Radial bars: the light gained around the plant, band by band. Four
-    rings of thin bars radiate from the plant at the centre; they are long
-    and dense close in and fade with distance, and the innermost ring is
-    the one highlight."""
+def codex_hansalpur(seed):
+    """A car plant as a notebook page: a sawtooth-roofed shed in elevation
+    with its chimney and water tower, and in front of it an assembly line
+    carrying a bare body shell, a finished car in red chalk, and a second
+    finished car. Faint compass arcs struck from the plant stand for the
+    four rings of suppliers."""
+    # Not registered: the owner chose art_hansalpur_lights (2026-12-21). Kept as the
+    # alternative they also liked; swap it into ARTICLES to use it.
+    k = Codex(seed)
+    rng = k.rng
+    GF = 846.0                               # ground line of the works
+    C = np.array([758.0, GF])                # the rings are struck from here
+    XL, BAY, NB = 214.0, 136.0, 8            # shed: left edge, bay width, bays
+    XR = XL + BAY * NB
+    EAVE, PEAK = 690.0, 602.0
+
+    def at(a, r):
+        t = math.radians(a)
+        return (C[0] + r * math.cos(t), C[1] + r * math.sin(t))
+
+    # where the notes go (x0, y0, x1, y1), so nothing else lands on them
+    NOTES = ((84, 384, 404, 452), (936, 384, 1250, 452), (110, 112, 550, 274), (1040, 128, 1480, 268))
+
+    # ---- the four rings: construction only ------------------------------
+    rings = ((300.0, (203, 229, 262, 281, 311, 338)),
+             (440.0, (196, 219, 241, 263, 284, 303, 325, 346)),
+             (580.0, (201, 222, 240, 259, 277, 295, 314, 333)),
+             (720.0, (207, 221, 236, 250, 264, 279, 293, 308, 322, 335)))
+    for r, marks in rings:
+        k.path(arc_pts(C[0], C[1], r, 176, 364), "faint", 1.3, 0.4)
+        for a in marks:
+            p = at(a, r)
+            if p[1] > 566 and XL - 130 < p[0] < XR + 210:
+                continue                      # keep the works itself clear
+            if any(x0 - 16 < p[0] < x1 + 16 and y0 - 22 < p[1] < y1 + 12 for x0, y0, x1, y1 in NOTES):
+                continue                      # and the notes
+            if 330 < p[1] < 374:
+                continue                      # and the edge of the card crop
+            s = 6.5
+            sq = rect_poly(p[0] - s, p[1] - s, p[0] + s, p[1] + s)
+            k.erase(sq, ("faint",))
+            k.poly(sq, "mid", 1.3, 0.2, over=1.5)
+            k.hatch(sq, 55, 3.2, "mid", 0.9, 0.1)
+            q = at(a, r + 19)
+            k.line(at(a, r + 8), q, "faint", 1.1, 0.1)
+    k.line((C[0], 70), (C[0], GF), "faint", 1.2, 0.5)
+    for a in (214, 326):
+        k.line(C, at(a, 800), "faint", 1.15, 0.5)
+    k.line((40, GF), (1560, GF), "faint", 1.2, 0.5)
+
+    # ---- the shed -------------------------------------------------------
+    for i in range(NB):
+        xa = XL + i * BAY
+        tooth = [(xa, EAVE), (xa, PEAK), (xa + BAY, EAVE)]
+        k.erase(tooth, ("faint",))
+        k.line(tooth[0], tooth[1], "dark", 2.6, 0.5, over=2)
+        k.line(tooth[1], tooth[2], "dark", 2.6, 0.8, over=2)
+        # the glazed north light: a ladder of panes up the steep face
+        k.line((xa + 13, EAVE), (xa + 13, PEAK + 11), "dark", 1.6, 0.3)
+        y = EAVE - 12.0
+        while y > PEAK + 14:
+            k.line((xa, y), (xa + 13, y), "mid", 1.2, 0.1)
+            y -= 12.5
+        k.hatch([(xa + 13, EAVE), (xa + 13, PEAK + 10), (xa + BAY, EAVE)], 32, 5.2, "mid", 1.05, 0.4)
+        k.hatch([(xa + 13, EAVE), (xa + 13, PEAK + 40), (xa + 62, EAVE)], 118, 5.6, "mid", 1.0, 0.4)
+    wall = rect_poly(XL, EAVE, XR, GF)
+    k.erase(wall, ("faint",))
+    k.poly(wall, "dark", 2.7, 0.9, over=3)
+    k.line((XL, EAVE + 11), (XR, EAVE + 11), "dark", 1.7, 0.6)
+    k.hatch(rect_poly(XL, EAVE + 11, XR, EAVE + 24), 62, 4.4, "mid", 1.0, 0.3)
+    k.line((XL, GF - 13), (XR, GF - 13), "mid", 1.5, 0.6)
+    door_bay = 3
+    for i in range(NB):
+        xa = XL + i * BAY
+        if i:
+            k.line((xa - 4, EAVE + 11), (xa - 4, GF), "dark", 1.7, 0.5)
+            k.line((xa + 4, EAVE + 11), (xa + 4, GF), "dark", 1.7, 0.5)
+            k.hatch(rect_poly(xa - 4, EAVE + 24, xa + 4, GF), 62, 3.4, "mid", 0.95, 0.1)
+        if i == door_bay:
+            door = rect_poly(xa + 20, EAVE + 34, xa + BAY - 20, GF)
+            k.poly(door, "dark", 2.2, 0.5, over=2)
+            y = EAVE + 43.0
+            while y < GF - 4:
+                k.line((xa + 21, y), (xa + BAY - 21, y), "mid", 1.15, 0.3)
+                y += 8.5
+            k.hatch(rect_poly(xa + BAY - 44, EAVE + 34, xa + BAY - 20, GF), 62, 4.0, "mid", 0.95, 0.2)
+            continue
+        win = rect_poly(xa + 24, EAVE + 40, xa + BAY - 24, EAVE + 106)
+        k.poly(win, "dark", 1.9, 0.4, over=1.5)
+        for j in (1, 2, 3):
+            xm = win[0][0] + (win[1][0] - win[0][0]) * j / 4
+            k.line((xm, win[0][1]), (xm, win[2][1]), "mid", 1.2, 0.2)
+        k.line((win[0][0], EAVE + 73), (win[1][0], EAVE + 73), "mid", 1.2, 0.2)
+        k.hatch(win, 56, 5.0, "mid", 1.0, 0.3, skip=0.12)
+        k.hatch(rect_poly(xa + 24, EAVE + 73, xa + BAY - 24, EAVE + 106), 124, 6.0, "mid", 0.95, 0.3, skip=0.2)
+
+    # chimney, with a little smoke
+    chim = [(1338, GF), (1349, 474), (1375, 474), (1386, GF)]
+    k.erase(chim, ("faint",))
+    k.line(chim[0], chim[1], "dark", 2.5, 0.7)
+    k.line(chim[3], chim[2], "dark", 2.5, 0.7)
+    cap = rect_poly(1343, 462, 1381, 476)
+    k.poly(cap, "dark", 2.1, 0.3, over=1.5)
+    for y in (500, 510, 700, 712):
+        t = (GF - y) / (GF - 474.0)
+        k.line((1338 + 11 * t, y), (1386 - 11 * t, y), "mid", 1.4, 0.2)
+    k.hatch([(1365, GF), (1365, 476), (1375, 476), (1386, GF)], 62, 3.8, "mid", 1.0, 0.3)
+    k.hatch([(1376, GF), (1371, 476), (1375, 476), (1386, GF)], 122, 4.2, "mid", 0.95, 0.3)
+    # smoke: a few curls, each larger than the last, drifting off to the right
+    for sx, sy, sr, turns in ((1372, 446, 9, 1.05), (1396, 428, 13, 1.15), (1428, 410, 17, 1.1), (1468, 396, 21, 1.2)):
+        t = np.linspace(0.2, 1.0, 70)
+        ang = math.pi * 0.9 + t * TAU * turns
+        k.path(np.column_stack([sx + sr * t * np.cos(ang), sy + sr * 0.8 * t * np.sin(ang)]), "mid", 1.3, 0.2)
+
+    # annex beside the chimney
+    ann = rect_poly(1398, 772, 1506, GF)
+    k.erase(ann, ("faint",))
+    k.poly(ann, "dark", 2.2, 0.7, over=2)
+    k.line((1392, 772), (1512, 772), "dark", 1.8, 0.4)
+    k.poly(rect_poly(1418, 794, 1446, GF), "dark", 1.6, 0.3, over=1)
+    k.poly(rect_poly(1462, 794, 1490, 818), "dark", 1.5, 0.3, over=1)
+    k.hatch(rect_poly(1418, 794, 1446, GF), 60, 3.6, "mid", 0.95, 0.2)
+    k.hatch(rect_poly(1476, 772, 1506, GF), 62, 4.2, "mid", 0.95, 0.3)
+
+    # water tower on the other side
+    tx0, tx1 = 96.0, 186.0
+    tm = (tx0 + tx1) / 2
+    tank = rect_poly(tx0, 570, tx1, 640)
+    k.erase(tank + [(tm, 536)], ("faint",))
+    k.line((tx0, 570), (tx0, 640), "dark", 2.3, 0.4)
+    k.line((tx1, 570), (tx1, 640), "dark", 2.3, 0.4)
+    k.ellipse(tm, 570, 45, 8, layer="dark", w=1.9, jit=0.2)
+    k.path(arc_pts(tm, 640, 45, 0, 180, ry=9), "dark", 2.2, 0.2)
+    k.line((tx0 - 3, 566), (tm, 536), "dark", 2.0, 0.3)
+    k.line((tx1 + 3, 566), (tm, 536), "dark", 2.0, 0.3)
+    k.hatch([(tm + 8, 574), (tx1, 574), (tx1, 644), (tm + 8, 648)], 62, 3.8, "mid", 1.0, 0.3)
+    k.hatch([(tm + 28, 574), (tx1, 574), (tx1, 644), (tm + 28, 646)], 122, 4.2, "mid", 0.95, 0.3)
+    for y in (592, 618):
+        k.path(arc_pts(tm, y, 45, 0, 180, ry=8), "mid", 1.2, 0.2)
+    legs = ((tx0 + 6, 646), (tx0 - 10, GF)), ((tx1 - 6, 646), (tx1 + 10, GF))
+    for a, b in legs:
+        k.line(a, b, "dark", 2.1, 0.5)
+    k.line((tm, 648), (tm, GF), "dark", 1.6, 0.4)
+    for y0, y1 in ((662, 730), (736, 804)):
+        fa, fb = (y0 - 646) / (GF - 646.0), (y1 - 646) / (GF - 646.0)
+        la, lb = tx0 + 6 - 16 * fa, tx0 + 6 - 16 * fb
+        ra, rb = tx1 - 6 + 16 * fa, tx1 - 6 + 16 * fb
+        k.line((la, y0), (rb, y1), "mid", 1.3, 0.3)
+        k.line((ra, y0), (lb, y1), "mid", 1.3, 0.3)
+        k.line((lb, y1), (rb, y1), "mid", 1.4, 0.3)
+
+    # ground under the works, and a measured line across the yard
+    k.line((54, GF), (1548, GF), "dark", 2.5, 1.2)
+    k.hatch(rect_poly(60, GF + 2, 1540, GF + 15), 118, 8.5, "mid", 1.05, 0.3)
+    k.line((XL, 892), (XR, 892), "mid", 1.3, 0.6)
+    for i in range(NB + 1):
+        xa = XL + i * BAY
+        k.line((xa, 882 if i in (0, NB) else 886), (xa, 902 if i in (0, NB) else 898), "mid", 1.3, 0.1)
+
+    # ---- the assembly line ----------------------------------------------
+    CV = 1112.0                               # top of the conveyor
+    k.line((46, CV), (1554, CV), "dark", 2.6, 1.0)
+    k.line((46, CV + 13), (1554, CV + 13), "mid", 1.5, 0.8)
+    k.line((46, CV + 37), (1554, CV + 37), "dark", 2.2, 1.0)
+    x = 66.0
+    while x < 1546:
+        k.circle(x, CV + 25, 8.2, "dark", 1.5, 0.15)
+        k.dot(x, CV + 25, 1.6, "dark")
+        x += 43.0
+    for x in np.arange(150.0, 1500.0, 262.0):
+        k.line((x - 9, CV + 37), (x - 22, 1206), "dark", 2.0, 0.4)
+        k.line((x + 9, CV + 37), (x + 22, 1206), "dark", 2.0, 0.4)
+        k.line((x - 15, CV + 62), (x + 20, 1196), "mid", 1.3, 0.3)
+        k.line((x + 15, CV + 62), (x - 20, 1196), "mid", 1.3, 0.3)
+    k.line((40, 1206), (1560, 1206), "dark", 2.5, 1.2)
+    k.hatch(rect_poly(46, 1208, 1554, 1224), 118, 8.5, "mid", 1.05, 0.3)
+    for x in (540.0, 1068.0):                 # the stations
+        k.dash((x, 912), (x, CV), "faint", 1.3)
+
+    def car(x0, L, mode):
+        """A small hatchback in side view, nose to the right.
+        mode: 'shell' (bare body on stands), 'ink' or 'chalk' (finished)."""
+        red, shell = mode == "chalk", mode == "shell"
+        main = "chalk" if red else "dark"
+        sub = "chalk" if red else "mid"
+        wm = 4.4 if red else (2.1 if shell else 2.6)
+        ws = 2.6 if red else 1.35
+
+        def P(u, v):
+            return (x0 + u * L, CV - v * L)
+
+        WR, AR, WV = 0.078, 0.099, 0.078
+        top = smooth([P(*q) for q in (
+            (0.022, 0.058), (0.004, 0.105), (0.010, 0.200), (0.040, 0.268), (0.105, 0.332),
+            (0.215, 0.374), (0.330, 0.387), (0.450, 0.387), (0.560, 0.372), (0.628, 0.328),
+            (0.700, 0.268), (0.800, 0.247), (0.900, 0.227), (0.962, 0.197), (0.992, 0.150),
+            (0.998, 0.095), (0.976, 0.056))], 10)
+
+        def arch(cu):
+            return [P(cu + AR * math.cos(t), WV + AR * math.sin(t)) for t in np.linspace(-0.13, math.pi + 0.13, 40)]
+
+        under = [P(0.976, 0.056)] + arch(0.800) + arch(0.195) + [P(0.022, 0.058)]
+        body = np.vstack([top, under])
+        k.erase(body)
+        k.path(top, main, wm, 0.5)
+        k.path(under, main, wm * 0.9, 0.3)
+
+        # glass
+        rear = [P(0.168, 0.268), P(0.243, 0.345), P(0.335, 0.358), P(0.418, 0.359), P(0.418, 0.268)]
+        front = [P(0.444, 0.268), P(0.444, 0.359), P(0.552, 0.347), P(0.668, 0.268)]
+        for g in (rear, front):
+            k.poly(g, main, wm * 0.62, 0.3, over=1)
+            if not shell:
+                k.hatch(g, 52, 6.4 if red else 5.0, sub, ws * 0.82, 0.3)
+        # doors, sill, the crease along the flank
+        k.path(smooth([P(0.030, 0.214), P(0.300, 0.229), P(0.600, 0.227), P(0.940, 0.203)], 10), sub, ws, 0.4)
+        k.line(P(0.431, 0.268), P(0.431, 0.076), sub, ws, 0.3)
+        k.path(smooth([P(0.668, 0.268), P(0.674, 0.180), P(0.662, 0.076)], 8), sub, ws, 0.3)
+        k.path(smooth([P(0.196, 0.268), P(0.214, 0.215), P(0.262, 0.160)], 8), sub, ws, 0.3)
+        k.line(P(0.296, 0.076), P(0.700, 0.076), sub, ws, 0.4)
+        if not shell:
+            k.line(P(0.455, 0.236), P(0.497, 0.236), main, wm * 0.6, 0.1)
+            k.line(P(0.236, 0.236), P(0.278, 0.236), main, wm * 0.6, 0.1)
+            mirror = arc_pts(*P(0.652, 0.284), 0.021 * L, 0, 360, ry=0.012 * L)
+            k.erase(mirror)
+            k.path(mirror, main, wm * 0.6, 0.1, closed=True)
+            head = [P(0.928, 0.209), P(0.974, 0.187), P(0.985, 0.160), P(0.940, 0.178)]
+            k.poly(head, main, wm * 0.6, 0.2, over=0.5)
+            tail = [P(0.013, 0.203), P(0.041, 0.252), P(0.054, 0.216), P(0.022, 0.176)]
+            k.poly(tail, main, wm * 0.6, 0.2, over=0.5)
+            k.hatch(tail, 60, 3.2, sub, ws * 0.8, 0.1)
+            k.line(P(0.948, 0.120), P(0.996, 0.118), sub, ws, 0.2)
+            k.line(P(0.006, 0.122), P(0.046, 0.124), sub, ws, 0.2)
+            # shade along the lower flank
+            low = [P(0.296, 0.076), P(0.700, 0.076), P(0.700, 0.150), P(0.296, 0.150)]
+            k.hatch(low, 56, 5.6 if red else 4.8, sub, ws * 0.85, 0.3)
+            k.hatch([P(0.296, 0.076), P(0.700, 0.076), P(0.700, 0.108), P(0.296, 0.108)],
+                    124, 6.6 if red else 5.2, sub, ws * 0.8, 0.3)
+            k.hatch([P(0.900, 0.062), P(0.976, 0.058), P(0.996, 0.110), P(0.905, 0.150)], 56,
+                    6.2 if red else 4.8, sub, ws * 0.85, 0.3)
+            k.hatch([P(0.022, 0.060), P(0.094, 0.064), P(0.094, 0.150), P(0.008, 0.120)], 56,
+                    6.2 if red else 4.8, sub, ws * 0.85, 0.3)
+        # wheels, or the places where they will go
+        for cu in (0.195, 0.800):
+            wc = P(cu, WV)
+            if shell:
+                k.circle(wc[0], wc[1], WR * L, "faint", 1.3, 0.2)
+                k.prick(wc[0], wc[1])
+                continue
+            k.erase(arc_pts(wc[0], wc[1], WR * L, 0, 360))
+            k.circle(wc[0], wc[1], WR * L, main, wm, 0.3)
+            k.circle(wc[0], wc[1], WR * L * 0.66, main, wm * 0.62, 0.2)
+            k.circle(wc[0], wc[1], WR * L * 0.19, main, wm * 0.6, 0.1)
+            for j in range(5):
+                a = math.radians(j * 72 + 18)
+                k.line((wc[0] + WR * L * 0.19 * math.cos(a), wc[1] + WR * L * 0.19 * math.sin(a)),
+                       (wc[0] + WR * L * 0.66 * math.cos(a), wc[1] + WR * L * 0.66 * math.sin(a)),
+                       main, wm * 0.6, 0.1)
+            tyre = np.vstack([arc_pts(wc[0], wc[1], WR * L, 0, 360), arc_pts(wc[0], wc[1], WR * L * 0.66, 360, 0)])
+            k.hatch(tyre, 56, 3.6 if red else 3.0, sub, ws * 0.85, 0.1)
+        if shell:
+            for cu in (0.335, 0.640):
+                a, b = P(cu - 0.03, 0.058), P(cu + 0.03, 0.058)
+                stand = [a, b, (b[0] + 9, CV), (a[0] - 9, CV)]
+                k.erase(stand)
+                k.poly(stand, "dark", 1.9, 0.3, over=1)
+                k.hatch(stand, 60, 3.6, "mid", 0.95, 0.1)
+            k.line(P(0.195, WV), P(0.800, WV), "faint", 1.2, 0.3)
+
+    car(92.0, 392.0, "shell")
+    car(586.0, 436.0, "chalk")
+    car(1118.0, 392.0, "ink")
+
+    # ---- notes ----------------------------------------------------------
+    k.script(84, 384, 320, 4, lh=20, xh=5.2)
+    k.script(936, 384, 314, 4, lh=20, xh=5.2)
+    k.script(110, 112, 440, 8, lh=22, xh=5.8)
+    k.script(1040, 128, 440, 7, lh=22, xh=5.8)
+    k.script(104, 1322, 380, 8, lh=22, xh=5.8)
+    k.script(1268, 1326, 240, 8, lh=22, xh=5.8)
+
+    # ---- margin studies: a wheel divided in five, and an axle ------------
+    wc = (640.0, 1420.0)
+    k.circle(wc[0], wc[1], 96, "mid", 1.9, 0.4)
+    k.circle(wc[0], wc[1], 76, "mid", 1.5, 0.3)
+    k.circle(wc[0], wc[1], 22, "mid", 1.5, 0.2)
+    k.circle(wc[0], wc[1], 112, "faint", 1.2, 0.3, a0=150, a1=300)
+    star = [(wc[0] + 76 * math.cos(math.radians(j * 72 - 90)), wc[1] + 76 * math.sin(math.radians(j * 72 - 90)))
+            for j in range(5)]
+    k.poly(star, "faint", 1.2, 0.3, over=6)
+    for j in range(5):
+        a = math.radians(j * 72 - 90)
+        for off in (-6, 6):
+            b = a + math.radians(off)
+            k.line((wc[0] + 22 * math.cos(a + off * 0.016), wc[1] + 22 * math.sin(a + off * 0.016)),
+                   (wc[0] + 76 * math.cos(b), wc[1] + 76 * math.sin(b)), "mid", 1.3, 0.2)
+    k.hatch(np.vstack([arc_pts(wc[0], wc[1], 96, 0, 120), arc_pts(wc[0], wc[1], 76, 120, 0)]), 54, 3.8, "mid", 1.0, 0.2)
+    k.prick(wc[0], wc[1])
+    k.line((wc[0] - 128, wc[1]), (wc[0] + 128, wc[1]), "faint", 1.2, 0.4)
+    k.line((wc[0], wc[1] - 128), (wc[0], wc[1] + 128), "faint", 1.2, 0.4)
+
+    ax, ay = 1010.0, 1420.0
+    for sx in (-128.0, 128.0):
+        tyre = rect_poly(ax + sx - 17, ay - 62, ax + sx + 17, ay + 62)
+        k.poly(tyre, "mid", 1.7, 0.4, over=1.5)
+        y = ay - 54
+        while y < ay + 58:
+            k.line((ax + sx - 17, y), (ax + sx + 17, y + 5), "mid", 1.05, 0.1)
+            y += 9.0
+    k.line((ax - 111, ay - 5), (ax + 111, ay - 5), "mid", 1.5, 0.4)
+    k.line((ax - 111, ay + 5), (ax + 111, ay + 5), "mid", 1.5, 0.4)
+    k.erase(arc_pts(ax, ay, 27, 0, 360), ("mid",))
+    k.circle(ax, ay, 27, "mid", 1.6, 0.3)
+    k.circle(ax, ay, 10, "mid", 1.3, 0.2)
+    k.hatch(crescent(ax, ay, 27, 22), 54, 3.4, "mid", 0.95, 0.2)
+    k.line((ax - 145, ay + 86), (ax + 145, ay + 86), "faint", 1.3, 0.4)
+    for sx in (-128.0, 0.0, 128.0):
+        k.line((ax + sx, ay + 78), (ax + sx, ay + 94), "mid", 1.2, 0.1)
+    k.line((ax, ay - 96), (ax, ay + 96), "faint", 1.2, 0.4)
+    return k.render()
+
+
+def art_hansalpur_lights(seed):
+    """'Let there be light': the plant at night, seen from above. Thousands
+    of points of light on sapphire: the sheds of the plant as a bright block
+    at the centre, lamps strung along the roads out of it, suppliers gathered
+    in clusters on four rings around it, and a faint scatter of villages in
+    the dark countryside beyond."""
     rng = np.random.default_rng(seed)
-    c = Flat(MUD)
-    cx, cy = 800.0, 800.0
+    cx, cy = 790.0, 800.0
+    th = math.radians(-5.0)
+    PS = 1.10                                 # scale of the plant
 
-    def profile(n, lobes):
-        """A smooth, irregular profile round the circle, between 0 and 1."""
-        t = np.arange(n) / n * TAU
-        v = np.zeros(n)
-        for k in lobes:
-            v += rng.uniform(0.5, 1.0) / k * np.sin(k * t + rng.uniform(0, TAU))
-        v = (v - v.min()) / (v.max() - v.min())
-        return t, v
+    yel = Image.new("L", (W, W), 0)          # warm lights
+    crm = Image.new("L", (W, W), 0)          # faint, distant lights
+    core = Image.new("L", (W, W), 0)         # the hot centres of the brightest
+    dy, dc, dk = ImageDraw.Draw(yel), ImageDraw.Draw(crm), ImageDraw.Draw(core)
 
-    # (inner radius, longest bar, number of bars, width, colour, alpha, lobes, jitter)
-    rings = [
-        # the first three rings end inside 450px of the centre: whole in the 16:9 card
-        (58, 92, 84, 5.0, YELLOW, 255, (1, 2, 3, 5), 0.22),
-        (178, 118, 132, 3.5, PEACH, 255, (1, 2, 4, 7), 0.30),
-        (322, 122, 190, 2.6, CREAM, 215, (1, 3, 5, 9), 0.38),
-        (486, 112, 256, 1.8, CREAM, 118, (2, 3, 7, 11), 0.46),
-        (646, 84, 322, 1.3, CREAM, 62, (2, 5, 9, 13), 0.55),
+    def light(x, y, r, b, d=None):
+        d = d or dy
+        x, y, r = x * SS, y * SS, r * SS
+        d.ellipse((x - r, y - r, x + r, y + r), fill=int(max(0.0, min(1.0, b)) * 255))
+
+    def turn(u, v, rot, org):
+        return (org[0] + u * math.cos(rot) - v * math.sin(rot), org[1] + u * math.sin(rot) + v * math.cos(rot))
+
+    def shed(org, w, h, rot, b, r, hot=False, fill=44.0, rim=6.4):
+        """A lit building in plan: lamps round its edge, a scatter inside."""
+        nu, nv = max(2, int(round(w / rim))), max(2, int(round(h / rim)))
+        edge = [(-w / 2 + w * i / nu, s * h / 2) for i in range(nu + 1) for s in (-1, 1)]
+        edge += [(s * w / 2, -h / 2 + h * j / nv) for j in range(1, nv) for s in (-1, 1)]
+        for u, v in edge:
+            x, y = turn(u + rng.normal(0, 0.35), v + rng.normal(0, 0.35), rot, org)
+            light(x, y, r * 1.08, b)
+            if hot:
+                light(x, y, r * 0.55, 0.85, dk)
+        for _ in range(int(w * h / fill)):
+            x, y = turn(rng.uniform(-w / 2 + 2, w / 2 - 2), rng.uniform(-h / 2 + 2, h / 2 - 2), rot, org)
+            light(x, y, r * rng.uniform(0.75, 1.1), b * rng.uniform(0.55, 1.0))
+            if hot and rng.random() < 0.4:
+                light(x, y, r * 0.5, rng.uniform(0.5, 1.0), dk)
+
+    def strung(pts, gap, b, r, fade=None, miss=0.0, d=None):
+        """Lamps along a road, wider apart and dimmer away from the plant."""
+        q, t = _resample(np.asarray(pts, float), 1.0)
+        s = rng.uniform(0, gap)
+        while s < t[-1]:
+            x, y = q[min(int(s), len(q) - 1)]
+            dist = math.hypot(x - cx, y - cy)
+            f = 1.0 if fade is None else max(0.25, 1.0 - max(0.0, dist - 320.0) / fade)
+            if rng.random() >= miss * (1.15 - f):
+                light(x + rng.normal(0, 0.6), y + rng.normal(0, 0.6), r * (0.72 + 0.28 * f), b * f, d)
+            s += gap * rng.uniform(0.82, 1.22) * (1.0 + (1.0 - f) * 0.8)
+
+    def plant(u, v):
+        return turn(u * PS, v * PS, th, (cx, cy))
+
+    # ---- the plant: its sheds, in plan ----------------------------------
+    sheds = [(-292, -182, -216, -130), (-202, -182, -142, -130), (-130, -182, -72, -130),
+             (-60, -182, -2, -130), (10, -178, 58, -130), (70, -178, 120, -130),
+             (-292, -104, -226, 150), (-210, -104, -62, -14), (-210, 0, -62, 90),
+             (-46, -104, 60, -64), (-46, -52, 60, -10), (-46, 2, 60, 44), (-46, 56, 60, 100),
+             (76, -104, 292, -68), (76, -54, 292, -16), (76, -2, 292, 36), (76, 50, 292, 92),
+             (-206, 108, -74, 150), (76, 108, 232, 150)]
+    for u0, v0, u1, v1 in sheds:
+        shed(plant((u0 + u1) / 2, (v0 + v1) / 2), (u1 - u0) * PS, (v1 - v0) * PS, th, 1.0, 1.6, hot=True, fill=30.0)
+    # the dispatch yard: row on row of parked cars under sparse lamps
+    for v in np.arange(-176.0, -74.0, 11.0):
+        strung([plant(312, v), plant(470, v)], 8.5, 0.55, 0.95)
+    fence = [plant(*p) for p in ((-314, -202), (300, -202), (486, -202), (486, -58), (300, -58),
+                                 (300, 172), (-314, 172), (-314, -202))]
+    strung(fence, 8.0, 0.9, 1.2)
+    for v in (-117, -9, 100):
+        strung([plant(-300, v), plant(296, v)], 11.0, 0.55, 0.95)
+    for u in (-54, 68):
+        strung([plant(u, -120), plant(u, 160)], 11.0, 0.55, 0.95)
+
+    # ---- roads out of the plant -----------------------------------------
+    roads = [
+        [(-80, 1040), (230, 1020), (500, 1012), (800, 1004), (1080, 984), (1310, 906), (1480, 800), (1700, 716)],
+        [(800, 580), (784, 450), (806, 320), (846, 160), (824, -40)],
+        [(1310, 700), (1400, 584), (1466, 430), (1530, 250), (1610, 60)],
+        [(580, 1014), (476, 1150), (392, 1310), (300, 1476), (230, 1660)],
+        [(1066, 986), (1136, 1160), (1250, 1326), (1326, 1500), (1356, 1680)],
+        [(446, 826), (320, 794), (186, 804), (60, 772), (-60, 784)],
+        [(452, 628), (350, 514), (262, 378), (146, 250), (36, 110)],
+        [(1130, 590), (1190, 456), (1290, 330), (1420, 250), (1530, 250)],
+        [(476, 1150), (330, 1120), (180, 1160), (40, 1150), (-60, 1180)],
     ]
-    # more light towards one side, as along a road out of the plant
-    lean = rng.uniform(0, TAU)
-    for r0, longest, n, wd, col, alpha, lobes, jit in rings:
-        t, v = profile(n, lobes)
-        for a, h in zip(t, v):
-            pull = 0.5 + 0.5 * math.cos(a - lean)
-            ln = longest * (0.16 + 0.84 * (0.72 * h + 0.28 * pull)) * (1 - jit * rng.random())
-            x0, y0 = cx + r0 * math.cos(a), cy + r0 * math.sin(a)
-            x1, y1 = cx + (r0 + ln) * math.cos(a), cy + (r0 + ln) * math.sin(a)
-            c.line([(x0, y0), (x1, y1)], fill=col + (alpha,), width=wd)
-        # the band's inner edge, as a fine dashed circle
-        dashes = int(TAU * r0 / 15)
-        for k in range(dashes):
-            a0 = k / dashes * TAU
-            a1 = a0 + 0.48 * TAU / dashes
-            c.line(arc_pts(cx, cy, r0 - 9, math.degrees(a0), math.degrees(a1), step=2.0),
-                   fill=CREAM + (70,), width=1.1)
-    # the plant
-    c.circle(cx, cy, 30, fill=YELLOW)
-    c.circle(cx, cy, 41, outline=YELLOW + (150,), width=1.6)
-    return c.im
+    curves = [smooth(r, 24) for r in roads]
+    for i, q in enumerate(curves):
+        main_road = i == 0
+        strung(q, 7.2 if main_road else 8.4, 1.0, 1.5 if main_road else 1.3, fade=900.0, miss=0.42)
+        if main_road:                                    # a dual carriageway
+            strung(q + np.array([0.0, 5.5]), 7.2, 0.9, 1.3, fade=900.0, miss=0.5)
+
+    def nearest_road(px, py):
+        best = None
+        for q in curves:
+            dd = np.hypot(q[:, 0] - px, q[:, 1] - py)
+            m = int(np.argmin(dd))
+            if best is None or dd[m] < best[0]:
+                m2 = min(len(q) - 1, m + 3)
+                tang = math.atan2(q[m2][1] - q[max(0, m - 3)][1], q[m2][0] - q[max(0, m - 3)][0])
+                best = (float(dd[m]), q[m], tang)
+        return best
+
+    # ---- suppliers: clusters of lit buildings on four rings ---------------
+    rings = ((410.0, 10, 1.00), (540.0, 12, 0.84), (676.0, 14, 0.66), (816.0, 16, 0.50))
+    for ri, (R, n, b) in enumerate(rings):
+        a0 = rng.uniform(0, TAU)
+        for j in range(n):
+            a = a0 + (j + rng.uniform(-0.25, 0.25)) * TAU / n
+            rr = R + rng.normal(0, 14)
+            px, py = cx + rr * math.cos(a), cy + rr * math.sin(a)
+            dist, pt, tang = nearest_road(px, py)
+            rot = th + rng.normal(0, 0.25)
+            if dist < 56:                                 # stand beside the road
+                side = 1 if rng.random() < 0.5 else -1
+                px = pt[0] - side * 24 * math.sin(tang) + rng.normal(0, 6)
+                py = pt[1] + side * 24 * math.cos(tang) + rng.normal(0, 6)
+                rot = tang
+            elif dist < 250:                              # a lit spur to the road
+                strung([pt, (px, py)], 9.5, 0.62 * b, 1.05)
+            u = ((px - cx) * math.cos(th) + (py - cy) * math.sin(th)) / PS
+            v = (-(px - cx) * math.sin(th) + (py - cy) * math.cos(th)) / PS
+            if -345 < u < 515 and -232 < v < 200:
+                continue                                  # that is the plant itself
+            size = 1.0 - 0.2 * ri
+            for _ in range((3, 2, 2, 1)[ri] if rng.random() < 0.8 else 1):
+                w, h = rng.uniform(22, 50) * size, rng.uniform(13, 26) * size
+                org = (px + rng.normal(0, 22) * size + 6, py + rng.normal(0, 18) * size)
+                shed(org, w, h, rot + (math.pi / 2 if rng.random() < 0.25 else 0.0), b, 1.45 - 0.12 * ri,
+                     hot=ri == 0, fill=34.0)
+            # the workshops, houses and stalls that gather round them
+            sg = rng.uniform(20, 34)
+            for _ in range(int(rng.integers(34, 80) * (1.0 - 0.12 * ri))):
+                light(px + rng.normal(0, sg), py + rng.normal(0, sg * 0.8), rng.uniform(0.85, 1.35),
+                      b * rng.uniform(0.35, 0.9))
+
+    # ---- villages and the dark countryside -------------------------------
+    for _ in range(30):
+        while True:
+            x, y = rng.uniform(-40, 1640, 2)
+            if math.hypot(x - cx, y - cy) > 450:
+                break
+        sg = rng.uniform(8, 20)
+        for _ in range(int(rng.integers(14, 52))):
+            light(x + rng.normal(0, sg), y + rng.normal(0, sg * 0.8), rng.uniform(0.75, 1.15),
+                  rng.uniform(0.25, 0.58), dc)
+    made = 0
+    while made < 3800:
+        x, y = rng.uniform(0, 1600, 2)
+        dist = math.hypot(x - cx, y - cy)
+        if rng.random() < 0.20 + 0.80 * math.exp(-dist / 430.0):
+            light(x, y, rng.uniform(0.6, 1.05), rng.uniform(0.10, 0.32) + 0.20 * math.exp(-dist / 380.0), dc)
+            made += 1
+
+    # ---- ground: sapphire at the centre, sinking to ink at the edges ------
+    yy, xx = np.mgrid[0:W, 0:W].astype(np.float32) / SS
+    dist = np.hypot(xx - cx, yy - cy)
+    tone = 0.26 + 0.74 * np.clip(1.0 - dist / 1120.0, 0, 1) ** 1.2
+    tone += 0.07 * (vnoise(rng, W, 520, octaves=3) - 0.5)
+    tone = np.clip(tone, 0, 1)[..., None]
+    out = (np.array(INK, np.float32) * (1 - tone) + np.array(SAPPHIRE, np.float32) * tone) / 255.0
+
+    Y = np.asarray(yel, np.float32) / 255.0
+    Cf = np.asarray(crm, np.float32) / 255.0
+    K = np.asarray(core, np.float32) / 255.0
+
+    def bloom(layer, radius, div):
+        small = layer.resize((W // div, W // div), Image.BILINEAR).filter(ImageFilter.GaussianBlur(radius / div))
+        return np.asarray(small.resize((W, W), Image.BICUBIC), np.float32) / 255.0
+
+    g_tight = bloom(yel, 4.5, 1)
+    g_mid = bloom(yel, 18.0, 4)
+    g_wide = bloom(yel, 64.0, 8)
+    g_far = bloom(yel, 210.0, 16)
+    halo = np.clip(1.25 * g_tight + 1.15 * g_mid + 0.95 * g_wide + 0.85 * g_far, 0, 1)
+
+    def screen(base, colour, amount):
+        col = np.array(colour, np.float32) / 255.0
+        return 1.0 - (1.0 - base) * (1.0 - col * np.clip(amount, 0, 1)[..., None])
+
+    out = screen(out, YELLOW, halo * 0.95)
+    out = screen(out, YELLOW, Y)
+    out = screen(out, CREAM, 0.95 * Cf + 0.45 * bloom(crm, 4.0, 1))
+    out = screen(out, (255, 250, 222), 0.95 * K + 0.75 * np.clip(g_tight * 1.5 - 0.30, 0, 1))
+    return Image.fromarray(np.clip(out * 255.0, 0, 255).astype(np.uint8))
 
 
 # --------------------------------------------------------------------------
@@ -1754,7 +2215,7 @@ ARTICLES = [
     # (folder under posts/, style, seed, draw function), newest first
     ("2026/12/renewable-energy-capacity-india", "A", 1202, art_renewable),
     ("2026/12/platform-capabilities-demonstration", "B", 1201, codex_platform),
-    ("2026/11/let-there-be-light-hansalpur", "A", 1123, art_hansalpur),
+    ("2026/11/let-there-be-light-hansalpur", "A", 1123, art_hansalpur_lights),
     ("2026/11/who-owns-frontier-technologies", "B", 1121, codex_frontier),
     ("2026/11/concentration-in-market-liquidity-of", "A", 1120, art_liquidity),
     ("2026/11/financing-public-parks-indian-cities", "B", 1118, codex_parks),
