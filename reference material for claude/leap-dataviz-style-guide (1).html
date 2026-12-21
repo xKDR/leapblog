@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leap Journal — Data Visualisation Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Category */
+    --leap:      #FFCE00;
+    --law:       #FF5F57;
+    --law-dark:  #87270E;
+    --econ:      #13A555;
+    --econ-dark: #003F24;
+    --policy:    #00B7E2;
+    --policy-dark:#002668;
+    /* Supplementary tints */
+    --cream:  #FFF9E0;
+    --blush:  #FED2D1;
+    --mint:   #BFF9D8;
+    --ice:    #C4F7FF;
+    /* Neutral */
+    --white:  #FFFEFA;
+    --grey:   #8E8E88;
+    --black:  #161615;
+    /* Chart furniture */
+    --grid:   #E8E6DF;
+    --axis:   #C9C6BC;
+    --ink-60: #5B5B57;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+
+  .masthead {
+    border-bottom: 2px solid var(--black);
+    padding: 64px 0 40px;
+    margin-bottom: 8px;
+  }
+  .masthead-logo { width: 210px; height: auto; display: block; margin-bottom: 40px; }
+  .masthead h1 {
+    font-family: 'Spectral', serif;
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 16ch;
+  }
+  .masthead .lede {
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--ink-60);
+    max-width: 58ch;
+  }
+  .masthead .meta {
+    margin-top: 28px;
+    font-family: 'Spectral SC', serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--grey);
+    text-transform: lowercase;
+  }
+
+  /* ---------- Contents ---------- */
+  nav.toc {
+    padding: 32px 0 8px;
+    border-bottom: 1px solid var(--grid);
+    margin-bottom: 56px;
+  }
+  nav.toc ol { list-style: none; counter-reset: sec; columns: 2; column-gap: 48px; }
+  nav.toc li { counter-increment: sec; margin-bottom: 10px; break-inside: avoid; }
+  nav.toc a {
+    color: var(--black); text-decoration: none;
+    font-size: 15px; display: flex; gap: 12px; align-items: baseline;
+    padding-bottom: 6px; border-bottom: 1px solid transparent;
+  }
+  nav.toc a::before {
+    content: counter(sec, decimal-leading-zero);
+    font-family: 'Public Sans'; font-variant-numeric: tabular-nums;
+    font-weight: 700; font-size: 13px; color: var(--leap);
+    background: var(--black); padding: 1px 5px; border-radius: 2px;
+  }
+  nav.toc a:hover { border-bottom-color: var(--black); }
+
+  /* ---------- Sections ---------- */
+  section { margin-bottom: 72px; scroll-margin-top: 24px; }
+  .sec-num {
+    font-family: 'Public Sans'; font-weight: 700; font-size: 13px;
+    color: var(--black); background: var(--leap);
+    display: inline-block; padding: 2px 8px; border-radius: 2px;
+    margin-bottom: 16px; letter-spacing: 0.02em;
+  }
+  h2 {
+    font-family: 'Spectral', serif; font-weight: 600;
+    font-size: 34px; line-height: 1.1; letter-spacing: -0.01em;
+    margin-bottom: 16px; max-width: 22ch;
+  }
+  h3 {
+    font-family: 'Spectral', serif; font-weight: 600;
+    font-size: 22px; margin: 40px 0 12px; letter-spacing: -0.005em;
+  }
+  h4 {
+    font-family: 'Public Sans'; font-weight: 700; font-size: 14px;
+    letter-spacing: 0.02em; margin: 24px 0 8px;
+  }
+  p { font-size: 16px; margin-bottom: 14px; max-width: 68ch; color: var(--black); }
+  p.sub { color: var(--ink-60); }
+  a.inline { color: var(--policy-dark); text-decoration: underline; text-underline-offset: 2px; }
+
+  ul.clean { list-style: none; margin: 8px 0 18px; max-width: 68ch; }
+  ul.clean li { position: relative; padding-left: 20px; margin-bottom: 8px; font-size: 15px; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 0; top: 9px;
+    width: 7px; height: 7px; background: var(--leap); border: 1px solid var(--black);
+  }
+
+  code {
+    font-family: 'Courier New', monospace; font-size: 13px;
+    background: var(--cream); padding: 1px 5px; border: 1px solid var(--grid);
+    border-radius: 2px; color: var(--black);
+  }
+
+  /* ---------- Swatches ---------- */
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 8px; }
+  .swatch-grid.n3 { grid-template-columns: repeat(3, 1fr); }
+  .swatch {
+    border: 1px solid var(--grid); border-radius: 3px; overflow: hidden;
+  }
+  .swatch .chip { height: 72px; }
+  .swatch .info { padding: 8px 10px; }
+  .swatch .name { font-weight: 700; font-size: 13px; }
+  .swatch .role { font-size: 11px; color: var(--grey); }
+  .swatch .hex { font-family: 'Courier New', monospace; font-size: 11px; margin-top: 3px; color: var(--ink-60); }
+
+  /* ---------- Type specimen ---------- */
+  .specimen { border: 1px solid var(--grid); border-radius: 4px; padding: 24px; margin: 16px 0; }
+  .specimen + .specimen { margin-top: 12px; }
+  .specimen .role { font-size: 11px; color: var(--grey); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+  .sp-display { font-family: 'Spectral', serif; font-weight: 600; font-size: 30px; letter-spacing: -0.01em; }
+  .sp-body { font-family: 'Public Sans'; font-size: 16px; }
+  .sp-label { font-family: 'Public Sans'; font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+  .sp-data { font-family: 'Public Sans'; font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .sp-note { font-family: 'Spectral', serif; font-style: italic; font-size: 16px; color: var(--ink-60); }
+
+  /* ---------- Chart figure ---------- */
+  figure {
+    border: 1px solid var(--grid); border-radius: 4px;
+    padding: 0; margin: 24px 0; overflow: hidden; background: var(--white);
+  }
+  figure.on-dark { background: var(--black); border-color: var(--black); }
+  figcaption {
+    padding: 12px 20px; font-size: 13px; color: var(--ink-60);
+    border-top: 1px solid var(--grid); background: var(--cream);
+  }
+  figure.on-dark figcaption { background: #262624; color: #B9B9B4; border-top-color: #333; }
+  .chart-svg { display: block; width: 100%; height: auto; }
+
+  /* ---------- Anatomy callout ---------- */
+  .callouts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; margin: 16px 0; }
+  .callout { display: flex; gap: 10px; align-items: baseline; font-size: 14px; }
+  .callout .k {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--black); color: var(--leap); font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Do / Don't ---------- */
+  .dd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .dd-card { border: 1px solid var(--grid); border-radius: 4px; padding: 16px 18px; }
+  .dd-card.do { border-top: 3px solid var(--econ); }
+  .dd-card.dont { border-top: 3px solid var(--law); }
+  .dd-card .tag { font-weight: 700; font-size: 13px; letter-spacing: 0.04em; margin-bottom: 10px; }
+  .dd-card.do .tag { color: var(--econ-dark); }
+  .dd-card.dont .tag { color: var(--law-dark); }
+  .dd-card ul { list-style: none; }
+  .dd-card li { font-size: 14px; padding-left: 18px; position: relative; margin-bottom: 7px; }
+  .dd-card.do li::before { content: "+"; position: absolute; left: 0; font-weight: 700; color: var(--econ); }
+  .dd-card.dont li::before { content: "\00d7"; position: absolute; left: 0; font-weight: 700; color: var(--law); }
+
+  /* ---------- Data table ---------- */
+  table.leap { border-collapse: collapse; width: 100%; margin: 18px 0; font-size: 14px; }
+  table.leap caption {
+    text-align: left; font-family: 'Spectral', serif; font-weight: 600;
+    font-size: 17px; margin-bottom: 4px;
+  }
+  table.leap thead th {
+    text-align: right; font-weight: 700; font-size: 13px;
+    border-bottom: 2px solid var(--black); padding: 8px 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.leap thead th:first-child { text-align: left; }
+  table.leap tbody td {
+    text-align: right; padding: 7px 12px; border-bottom: 1px solid var(--grid);
+    font-variant-numeric: tabular-nums;
+  }
+  table.leap tbody td:first-child { text-align: left; font-weight: 500; }
+  table.leap tbody tr:hover { background: var(--cream); }
+  table.leap .group td {
+    font-weight: 700; font-size: 11px; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--grey);
+    padding-top: 14px; border-bottom: none;
+  }
+
+  /* spec list */
+  .spec { display: grid; grid-template-columns: 180px 1fr; gap: 4px 16px; margin: 14px 0; font-size: 14px; max-width: 68ch; }
+  .spec dt { font-weight: 700; color: var(--ink-60); }
+  .spec dd { border-bottom: 1px solid var(--grid); padding-bottom: 6px; }
+
+  footer.page {
+    border-top: 2px solid var(--black); margin-top: 40px; padding: 32px 0 80px;
+    font-size: 13px; color: var(--grey); display: flex; justify-content: space-between; align-items: center;
+  }
+  footer.page .fs-logo { width: 128px; height: auto; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .masthead h1 { font-size: 38px; }
+    h2 { font-size: 27px; }
+    .swatch-grid, .swatch-grid.n3 { grid-template-columns: repeat(2, 1fr); }
+    nav.toc ol { columns: 1; }
+    .dd, .callouts { grid-template-columns: 1fr; }
+    .spec { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<div class="masthead">
+  <div class="wrap">
+    <svg class="masthead-logo" viewBox="0 0 812.99 359.91" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leap Journal">
+      <g fill="#161615">
+        <path d="M389.54,196.25h-57.61v-89.15h18.87v72.14h38.74v17.01Z"/>
+        <path d="M428.28,197.37c-6.62,0-12.44-1.43-17.45-4.28-5.01-2.86-8.88-6.89-11.61-12.11-2.73-5.21-4.1-11.26-4.1-18.13s1.41-12.5,4.22-17.63c2.81-5.13,6.7-9.17,11.67-12.11,4.97-2.94,10.64-4.41,17.01-4.41,5.21,0,9.95.97,14.22,2.92,4.26,1.95,7.84,4.7,10.74,8.26,2.9,3.56,4.97,7.68,6.21,12.35,1.24,4.68,1.45,9.71.62,15.09h-54.51v-10.93h36.26c-.17-4.63-1.51-8.3-4.04-10.99-2.53-2.69-5.82-4.04-9.87-4.04-3.23,0-5.96.83-8.19,2.48-2.24,1.66-3.95,4.08-5.15,7.26-1.2,3.19-1.8,7.1-1.8,11.73s.58,8.4,1.74,11.55c1.16,3.15,2.9,5.55,5.22,7.2,2.32,1.66,5.13,2.48,8.44,2.48,3.81,0,6.95-.91,9.44-2.73,2.48-1.82,4.22-4.35,5.22-7.57h17.13c-1.91,7.45-5.59,13.24-11.05,17.38-5.46,4.14-12.25,6.21-20.36,6.21Z"/>
+        <path d="M510.85,196.25v-8.19c-2.15,3.06-4.88,5.4-8.19,7.01-3.31,1.61-7.24,2.42-11.8,2.42-6.87,0-12.42-1.86-16.64-5.59-4.22-3.72-6.33-8.69-6.33-14.9s2.56-11.38,7.7-14.78c5.13-3.39,12.5-5.09,22.1-5.09,1.9,0,3.72.06,5.46.19s3.6.31,5.59.56v-3.97c0-3.72-.99-6.62-2.98-8.69-1.99-2.07-4.8-3.1-8.44-3.1s-6.66,1.04-8.82,3.1c-2.15,2.07-3.39,4.97-3.72,8.69h-15.52c.33-5.13,1.72-9.58,4.16-13.35,2.44-3.77,5.71-6.68,9.81-8.75,4.1-2.07,8.79-3.1,14.09-3.1,8.69,0,15.46,2.28,20.3,6.83,4.84,4.55,7.26,10.89,7.26,19v41.72h-14.03ZM484.15,176.51c0,2.73.93,4.93,2.79,6.58,1.86,1.66,4.41,2.48,7.64,2.48,4.39,0,7.84-1.14,10.37-3.41,2.52-2.28,3.79-5.32,3.79-9.13v-4.72c-1.99-.33-3.77-.56-5.34-.68-1.57-.12-3.1-.19-4.59-.19-4.8,0-8.44.75-10.93,2.23-2.48,1.49-3.72,3.77-3.72,6.83Z"/>
+        <path d="M605.96,163.1c0,6.54-1.22,12.4-3.66,17.57-2.44,5.17-5.84,9.27-10.18,12.29-4.35,3.02-9.54,4.53-15.58,4.53-3.89,0-7.49-.83-10.8-2.48-3.31-1.65-6.21-4.1-8.69-7.33v32.53h-17.26v-90.27h15.89v9.68c2.57-3.56,5.63-6.27,9.19-8.13,3.56-1.86,7.45-2.79,11.67-2.79,5.96,0,11.13,1.51,15.52,4.53,4.39,3.02,7.8,7.12,10.24,12.29,2.44,5.17,3.66,11.03,3.66,17.57ZM588.2,163.1c0-6.21-1.53-10.95-4.59-14.22-3.06-3.27-6.7-4.9-10.93-4.9-2.73,0-5.3.75-7.7,2.23-2.4,1.49-4.31,3.62-5.71,6.39-1.41,2.77-2.11,6.27-2.11,10.49s.7,7.64,2.11,10.49c1.41,2.86,3.29,4.99,5.65,6.39,2.36,1.41,4.95,2.11,7.76,2.11,4.22,0,7.86-1.59,10.93-4.78,3.06-3.19,4.59-7.93,4.59-14.22Z"/>
+        <path d="M391.77,220.91v57.11c0,6.62-1.3,12.5-3.91,17.63-2.61,5.13-6.42,9.13-11.42,11.98-5.01,2.86-11.24,4.28-18.69,4.28s-13.31-1.43-18.31-4.28c-5.01-2.86-8.82-6.74-11.42-11.67-2.61-4.92-3.95-10.57-4.04-16.95h18.87c.08,3.15.6,5.94,1.55,8.38.95,2.44,2.52,4.33,4.72,5.65,2.19,1.33,5.07,1.99,8.63,1.99s6.68-.68,8.88-2.05c2.19-1.37,3.77-3.29,4.72-5.77.95-2.48,1.43-5.38,1.43-8.69v-57.61h19Z"/>
+        <path d="M437.22,311.3c-4.8,0-9.25-.87-13.35-2.61-4.1-1.74-7.66-4.18-10.68-7.32-3.02-3.15-5.38-6.81-7.08-10.99-1.7-4.18-2.54-8.67-2.54-13.47s.85-9.39,2.54-13.53c1.7-4.14,4.05-7.78,7.08-10.93,3.02-3.14,6.58-5.59,10.68-7.32,4.1-1.74,8.55-2.61,13.35-2.61s9.25.87,13.35,2.61c4.1,1.74,7.66,4.18,10.68,7.32,3.02,3.15,5.38,6.79,7.08,10.93,1.7,4.14,2.55,8.65,2.55,13.53s-.85,9.29-2.55,13.47c-1.7,4.18-4.06,7.84-7.08,10.99-3.02,3.15-6.58,5.59-10.68,7.32-4.1,1.74-8.55,2.61-13.35,2.61ZM437.22,296.03c2.9,0,5.55-.75,7.95-2.23,2.4-1.49,4.32-3.66,5.77-6.52,1.45-2.86,2.17-6.31,2.17-10.37s-.73-7.61-2.17-10.43c-1.45-2.81-3.37-4.95-5.77-6.39-2.4-1.45-5.05-2.17-7.95-2.17s-5.44.73-7.88,2.17c-2.44,1.45-4.39,3.58-5.84,6.39-1.45,2.82-2.17,6.29-2.17,10.43s.72,7.51,2.17,10.37c1.45,2.86,3.39,5.03,5.84,6.52,2.44,1.49,5.07,2.23,7.88,2.23Z"/>
+        <path d="M522.27,282.13v-38.37h17.13v66.3h-15.77v-8.69c-1.74,2.9-4.35,5.28-7.82,7.14-3.48,1.86-7.33,2.79-11.55,2.79s-8.32-.91-11.8-2.73c-3.48-1.82-6.21-4.61-8.19-8.38-1.99-3.77-2.98-8.51-2.98-14.22v-42.22h17.26v38.86c0,4.64,1.05,8.03,3.16,10.18,2.11,2.15,4.91,3.23,8.38,3.23,2.07,0,4.04-.54,5.9-1.61,1.86-1.08,3.37-2.67,4.53-4.78,1.16-2.11,1.74-4.61,1.74-7.51Z"/>
+        <path d="M572.18,277.91v32.16h-17.26v-66.3h15.89v12.79c2.48-4.22,6.08-7.53,10.8-9.93,4.72-2.4,9.73-3.6,15.02-3.6v17.88c-4.8-.33-9.04-.1-12.73.68-3.68.79-6.56,2.48-8.63,5.09-2.07,2.61-3.1,6.35-3.1,11.24Z"/>
+        <path d="M622.84,273.93v36.13h-17.26v-66.3h15.89v9.44c2.48-3.31,5.4-5.92,8.75-7.82,3.35-1.9,7.22-2.86,11.61-2.86,6.71,0,12.13,2.13,16.27,6.39,4.14,4.26,6.21,10.37,6.21,18.31v42.84h-17.13v-37c0-4.97-.97-8.75-2.92-11.36-1.95-2.61-4.86-3.91-8.75-3.91-2.32,0-4.45.6-6.39,1.8-1.94,1.2-3.48,2.98-4.59,5.34-1.12,2.36-1.68,5.36-1.68,9Z"/>
+        <path d="M718.69,310.06v-8.19c-2.15,3.06-4.88,5.4-8.19,7.01-3.31,1.61-7.24,2.42-11.8,2.42-6.87,0-12.42-1.86-16.64-5.59s-6.33-8.69-6.33-14.9,2.56-11.38,7.7-14.78c5.13-3.39,12.5-5.09,22.1-5.09,1.9,0,3.72.06,5.46.19s3.6.31,5.59.56v-3.97c0-3.72-.99-6.62-2.98-8.69-1.99-2.07-4.8-3.1-8.44-3.1s-6.66,1.04-8.82,3.1c-2.15,2.07-3.39,4.97-3.72,8.69h-15.52c.33-5.13,1.72-9.58,4.16-13.35,2.44-3.77,5.71-6.68,9.81-8.75,4.1-2.07,8.79-3.1,14.09-3.1,8.69,0,15.46,2.28,20.3,6.83,4.84,4.55,7.26,10.89,7.26,19v41.72h-14.03ZM692,290.32c0,2.73.93,4.93,2.79,6.58,1.86,1.66,4.41,2.48,7.64,2.48,4.39,0,7.84-1.14,10.37-3.41,2.52-2.28,3.79-5.32,3.79-9.13v-4.72c-1.99-.33-3.77-.56-5.34-.68-1.57-.12-3.1-.19-4.59-.19-4.8,0-8.44.75-10.93,2.23-2.48,1.49-3.72,3.77-3.72,6.83Z"/>
+        <path d="M765.01,310.06h-17.38v-89.15h17.38v89.15Z"/>
+      </g>
+      <g>
+        <rect fill="#161615" x="47.99" y="71.98" width="23.99" height="23.99"/>
+        <rect fill="#161615" x="191.95" y="47.99" width="23.99" height="23.99"/>
+        <rect fill="#161615" x="83.98" y="155.96" width="23.99" height="23.99"/>
+        <rect fill="#161615" x="191.95" y="239.94" width="23.99" height="23.99"/>
+        <rect fill="#161615" x="215.95" y="143.97" width="23.99" height="23.99"/>
+        <polygon fill="#FFCE00" points="143.97 287.93 215.95 263.94 191.95 263.94 191.95 239.94 133.06 259.57 239.94 167.96 215.95 167.96 215.95 143.97 127.03 220.18 215.95 71.98 191.95 71.98 191.95 47.99 103.98 194.62 107.97 179.96 83.98 179.96 83.98 155.96 71.98 199.95 71.98 95.98 47.99 95.98 47.99 287.93 47.99 311.93 71.98 311.93 264 311.93 264 287.93 143.97 287.93"/>
+        <rect fill="#161615" x="264" y="287.93" width="23.99" height="23.99"/>
+      </g>
+    </svg>
+    <h1>Data Visualisation Style Guide</h1>
+    <p class="lede">How every chart, table and figure published by Leap Journal should look. Built so a designer or an AI tool can produce on-brand output from one consistent specification.</p>
+    <p class="meta">Leap Journal · Sane Difference · working draft v1</p>
+  </div>
+</div>
+
+<!-- ============ CONTENTS ============ -->
+<div class="wrap">
+  <nav class="toc">
+    <ol>
+      <li><a href="#foundations">Foundations: colour &amp; type</a></li>
+      <li><a href="#category">Category colour system</a></li>
+      <li><a href="#anatomy">Anatomy of a Leap chart</a></li>
+      <li><a href="#line">Time series (line)</a></li>
+      <li><a href="#diverging">Diverging bars (flows)</a></li>
+      <li><a href="#grouped">Grouped comparison bars</a></li>
+      <li><a href="#stacked">100% stacked bars</a></li>
+      <li><a href="#dark">Dark-background charts</a></li>
+      <li><a href="#tables">Data tables</a></li>
+      <li><a href="#numbers">Numbers &amp; labels</a></li>
+      <li><a href="#branding">Branding every figure</a></li>
+      <li><a href="#accessibility">Accessibility &amp; do/don't</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 FOUNDATIONS -->
+  <section id="foundations">
+    <span class="sec-num">01</span>
+    <h2>Foundations: colour and type</h2>
+    <p>Charts use the full brand palette, not a muted version. Colour does real work here: it separates categories, marks direction, and ties the figure back to Leap Journal at a glance. The discipline is not in dulling the colour but in using few colours per chart and letting neutrals carry everything that is not data.</p>
+
+    <h3>Category palette</h3>
+    <p class="sub">The three research verticals each own a colour and a darker shade. Yellow represents Leap itself and is reserved for brand furniture (marks, highlights, the logo), not as a data series.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#FFCE00"></div><div class="info"><div class="name">Leap</div><div class="role">brand / accent</div><div class="hex">#FFCE00</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FF5F57"></div><div class="info"><div class="name">Law</div><div class="role">peach</div><div class="hex">#FF5F57</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#13A555"></div><div class="info"><div class="name">Economics</div><div class="role">jade</div><div class="hex">#13A555</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#00B7E2"></div><div class="info"><div class="name">Policy</div><div class="role">sky</div><div class="hex">#00B7E2</div></div></div>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#161615"></div><div class="info"><div class="name">Leap dark</div><div class="role">ink</div><div class="hex">#161615</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#87270E"></div><div class="info"><div class="name">Mud</div><div class="role">law dark</div><div class="hex">#87270E</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#003F24"></div><div class="info"><div class="name">Forest</div><div class="role">econ dark</div><div class="hex">#003F24</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#002668"></div><div class="info"><div class="name">Sapphire</div><div class="role">policy dark</div><div class="hex">#002668</div></div></div>
+    </div>
+
+    <h3>Supplementary tints</h3>
+    <p class="sub">Pale fills for bands, area shading, secondary series and table highlights. Never for a primary data series that needs to read strongly.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#FFF9E0"></div><div class="info"><div class="name">Cream</div><div class="hex">#FFF9E0</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FED2D1"></div><div class="info"><div class="name">Blush</div><div class="hex">#FED2D1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#BFF9D8"></div><div class="info"><div class="name">Mint</div><div class="hex">#BFF9D8</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#C4F7FF"></div><div class="info"><div class="name">Ice</div><div class="hex">#C4F7FF</div></div></div>
+    </div>
+
+    <h3>Chart furniture (neutrals)</h3>
+    <p class="sub">Everything that is not data. These are the same on every chart so the eye learns to ignore them.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#FFFEFA;border-bottom:1px solid #E8E6DF"></div><div class="info"><div class="name">Canvas</div><div class="role">background</div><div class="hex">#FFFEFA</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E8E6DF"></div><div class="info"><div class="name">Gridline</div><div class="role">horizontal rules</div><div class="hex">#E8E6DF</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8E8E88"></div><div class="info"><div class="name">Grey</div><div class="role">labels, source</div><div class="hex">#8E8E88</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#161615"></div><div class="info"><div class="name">Ink</div><div class="role">titles, axis</div><div class="hex">#161615</div></div></div>
+    </div>
+
+    <h3>Typography</h3>
+    <p>Two families, clearly distinct. Spectral (serif) for anything editorial: chart titles and the takeaway line. Public Sans for everything functional: axis labels, values, legends, source notes. Loretta is the owned display serif for print and covers; on the web Spectral stands in.</p>
+
+    <div class="specimen">
+      <div class="role">Chart title — Spectral SemiBold</div>
+      <div class="sp-display">Foreign investment in India is stable</div>
+    </div>
+    <div class="specimen">
+      <div class="role">Takeaway / subtitle — Spectral Italic</div>
+      <div class="sp-note">A one-quarter exit of ₹1 trillion is under 2% of the outstanding stock</div>
+    </div>
+    <div class="specimen">
+      <div class="role">Axis &amp; legend labels — Public Sans SemiBold</div>
+      <div class="sp-label">2008&nbsp;&nbsp;2012&nbsp;&nbsp;2016&nbsp;&nbsp;2020&nbsp;&nbsp;2024&nbsp;&nbsp;&nbsp;&nbsp;All listed · Nifty 50</div>
+    </div>
+    <div class="specimen">
+      <div class="role">Data value — Public Sans Bold, tabular</div>
+      <div class="sp-data">₹75.2 tn</div>
+    </div>
+    <div class="specimen">
+      <div class="role">Source line — Public Sans Regular</div>
+      <div style="font-size:12px;color:var(--grey)">Source: ProwessDx, NSE. Leap Journal.</div>
+    </div>
+  </section>
+
+  <!-- 2 CATEGORY -->
+  <section id="category">
+    <span class="sec-num">02</span>
+    <h2>Category colour system</h2>
+    <p>Leap Journal publishes across three verticals. Where a chart is <em>about</em> a vertical, or compares the verticals, colour maps to category. This is the primary colour logic.</p>
+    <ul class="clean">
+      <li><strong>Law</strong> uses peach <code>#FF5F57</code>, dark mud <code>#87270E</code> for emphasis.</li>
+      <li><strong>Economics</strong> uses jade <code>#13A555</code>, dark forest <code>#003F24</code>.</li>
+      <li><strong>Policy</strong> uses sky <code>#00B7E2</code>, dark sapphire <code>#002668</code>.</li>
+    </ul>
+    <p>When a chart is not about category comparison (a single time series, a flow chart of money in and out), colour instead carries the chart's own meaning: direction, in the diverging case, or a single vertical's colour used consistently through the article. Two rules hold in every case: never more than one meaning per colour in a single chart, and never use yellow as a data series (it belongs to the brand, and it fails on a light canvas).</p>
+  </section>
+
+  <!-- 3 ANATOMY -->
+  <section id="anatomy">
+    <span class="sec-num">03</span>
+    <h2>Anatomy of a Leap chart</h2>
+    <p>Every figure shares one frame, so a Leap chart is recognisable before you read it. The five parts, top to bottom:</p>
+
+    <figure>
+      <svg class="chart-svg" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" font-family="'Public Sans',sans-serif">
+        <rect width="800" height="480" fill="#FFFEFA"/>
+        <!-- top accent rule -->
+        <!-- title -->
+        <text x="48" y="70" font-family="Spectral,serif" font-size="26" font-weight="600" fill="#161615">Foreign investment in India is stable</text>
+        <!-- subtitle -->
+        <text x="48" y="98" font-family="Spectral,serif" font-style="italic" font-size="16" fill="#5B5B57">Rupee value of FPI equity holdings has grown from ₹5 tn to over ₹75 tn</text>
+        <!-- plot gridlines -->
+        <g stroke="#E8E6DF" stroke-width="1">
+          <line x1="120" y1="150" x2="752" y2="150"/>
+          <line x1="120" y1="210" x2="752" y2="210"/>
+          <line x1="120" y1="270" x2="752" y2="270"/>
+          <line x1="120" y1="330" x2="752" y2="330"/>
+        </g>
+        <line x1="120" y1="390" x2="752" y2="390" stroke="#161615" stroke-width="1.5"/>
+        <!-- y labels -->
+        <g font-size="12" fill="#8E8E88" text-anchor="end">
+          <text x="110" y="154">80</text><text x="110" y="214">60</text>
+          <text x="110" y="274">40</text><text x="110" y="334">20</text>
+          <text x="110" y="394">0</text>
+        </g>
+        <text x="120" y="128" font-size="11" fill="#8E8E88">₹ trillion</text>
+        <!-- data line -->
+        <polyline fill="none" stroke="#00B7E2" stroke-width="3" stroke-linjoin="round"
+          points="120,378 176,372 232,360 288,340 344,320 400,300 456,270 512,250 568,215 624,200 680,175 736,158"/>
+        <!-- end value -->
+        <circle cx="736" cy="158" r="4.5" fill="#00B7E2"/>
+        <text x="736" y="146" font-size="13" font-weight="700" fill="#002668" text-anchor="end">₹75.2 tn</text>
+        <!-- x labels -->
+        <g font-size="12" fill="#8E8E88" text-anchor="middle">
+          <text x="120" y="410">2008</text><text x="288" y="410">2013</text>
+          <text x="456" y="410">2018</text><text x="624" y="410">2023</text>
+        </g>
+        <!-- footer rule -->
+        <line x1="48" y1="438" x2="752" y2="438" stroke="#E8E6DF" stroke-width="1"/>
+        <text x="48" y="460" font-size="12" fill="#8E8E88">Source: ProwessDx, NSE.</text>
+        <!-- logo mark -->
+        <g transform="translate(723.2,23.2) scale(0.1)" aria-label="Leap Journal"><path fill="#161615" d="M287.99,287.93h-144.03l71.98-23.99h0v-23.99h-23.99s0,0,0,0l-58.9,19.63,106.88-91.61h0v-23.99h-23.99s0,0,0,0l-88.92,76.22,88.92-148.2h0v-23.99h-23.99s0,0,0,0l-87.98,146.63,4-14.66h0v-23.99h-23.99s-12,43.99-12,43.99v-127.97h-23.99v239.94h240v-23.99h0ZM192.95,240.94h21.99v21.99h-21.99v-21.99ZM216.95,144.97h21.99v21.99h-21.99v-21.99ZM192.95,48.99h21.99v21.99h-21.99v-21.99ZM48.99,72.98h21.99v21.99h-21.99v-21.99ZM106.97,156.96v21.99h-21.99v-21.99h21.99ZM286.99,310.93h-21.99v-21.99h21.99v21.99Z"/></g>
+        <!-- callout markers -->
+        <g font-size="11" font-weight="700">
+          <circle cx="30" cy="62" r="9" fill="#161615"/><text x="30" y="66" fill="#FFCE00" text-anchor="middle">1</text>
+          <circle cx="30" cy="94" r="9" fill="#161615"/><text x="30" y="98" fill="#FFCE00" text-anchor="middle">2</text>
+          <circle cx="770" cy="158" r="9" fill="#161615"/><text x="770" y="162" fill="#FFCE00" text-anchor="middle">3</text>
+          <circle cx="30" cy="455" r="9" fill="#161615"/><text x="30" y="459" fill="#FFCE00" text-anchor="middle">4</text>
+          <circle cx="705" cy="38" r="9" fill="#161615"/><text x="705" y="42" fill="#FFCE00" text-anchor="middle">5</text>
+        </g>
+      </svg>
+      <figcaption>The standard frame. Every published figure carries all six parts.</figcaption>
+    </figure>
+
+    <div class="callouts">
+      <div class="callout"><span class="k">1</span><span><strong>Title.</strong> Spectral SemiBold, a statement not a label. Says what the chart shows.</span></div>
+      <div class="callout"><span class="k">2</span><span><strong>Takeaway.</strong> Spectral Italic. The finding, in one line. Optional but preferred.</span></div>
+      <div class="callout"><span class="k">3</span><span><strong>Direct label.</strong> Key value labelled on the mark, not left to the axis.</span></div>
+      <div class="callout"><span class="k">4</span><span><strong>Source line.</strong> Public Sans, grey. Always present.</span></div>
+      <div class="callout"><span class="k">5</span><span><strong>Icon.</strong> The Leap burst mark, bottom-right. The branding on every graph.</span></div>
+    </div>
+
+    <h4>Fixed measurements</h4>
+    <dl class="spec">
+      <dt>Aspect ratio</dt><dd>5:3 default (800&times;480). 1:1 for social.</dd>
+      <dt>Outer margin</dt><dd>48px left/right to title and source.</dd>
+      <dt>Plot inset</dt><dd>Y-axis labels sit outside the plot; baseline is ink, gridlines are the pale rule colour.</dd>
+      <dt>Gridlines</dt><dd>Horizontal only. No vertical grid. No box around the plot.</dd>
+      <dt>Baseline</dt><dd>Zero line is 1.5px ink; all other gridlines 1px <code>#E8E6DF</code>.</dd>
+      <dt>Title size</dt><dd>26px display / 16px takeaway at 800px wide. Scale with width.</dd>
+      <dt>Label size</dt><dd>12px axis, 11px axis unit caption.</dd>
+    </dl>
+  </section>
+
+  <!-- 4 LINE -->
+  <section id="line">
+    <span class="sec-num">04</span>
+    <h2>Time series</h2>
+    <p>The workhorse. Used for anything tracked over time: the FPI stock, exchange-rate volatility, RBI intervention. One vertical's colour, 3px line, no markers except an optional labelled endpoint. Two related series are shown as one full-colour line and one in its darker shade, labelled directly at the line end rather than in a legend.</p>
+
+    <figure>
+      <svg class="chart-svg" viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="470" fill="#FFFEFA"/>
+        <text x="48" y="66" font-family="Spectral,serif" font-size="25" font-weight="600" fill="#161615">The stock of foreign equity keeps rising</text>
+        <text x="48" y="92" font-family="Spectral,serif" font-style="italic" font-size="15" fill="#5B5B57">Investment has broadened well beyond the Nifty 50 since about 2022</text>
+        <g stroke="#E8E6DF" stroke-width="1">
+          <line x1="112" y1="140" x2="700" y2="140"/><line x1="112" y1="195" x2="700" y2="195"/>
+          <line x1="112" y1="250" x2="700" y2="250"/><line x1="112" y1="305" x2="700" y2="305"/>
+        </g>
+        <line x1="112" y1="360" x2="700" y2="360" stroke="#161615" stroke-width="1.5"/>
+        <g font-family="Public Sans" font-size="12" fill="#8E8E88" text-anchor="end">
+          <text x="104" y="144">80</text><text x="104" y="199">60</text><text x="104" y="254">40</text><text x="104" y="309">20</text><text x="104" y="364">0</text>
+        </g>
+        <text x="112" y="120" font-family="Public Sans" font-size="11" fill="#8E8E88">₹ trillion</text>
+        <!-- All listed (sky) -->
+        <polyline fill="none" stroke="#00B7E2" stroke-width="3" stroke-linejoin="round"
+          points="112,350 161,346 210,338 259,325 308,312 357,300 406,278 455,262 504,232 553,215 602,185 651,168 700,150"/>
+        <!-- Nifty (sapphire) -->
+        <polyline fill="none" stroke="#002668" stroke-width="3" stroke-linejoin="round"
+          points="112,352 161,349 210,344 259,335 308,326 357,318 406,305 455,296 504,280 553,272 602,258 651,250 700,242"/>
+        <text x="706" y="153" font-family="Public Sans" font-size="12" font-weight="700" fill="#00B7E2">All listed</text>
+        <text x="706" y="245" font-family="Public Sans" font-size="12" font-weight="700" fill="#002668">Nifty 50</text>
+        <g font-family="Public Sans" font-size="12" fill="#8E8E88" text-anchor="middle">
+          <text x="112" y="380">2008</text><text x="308" y="380">2014</text><text x="504" y="380">2020</text><text x="700" y="380">2026</text>
+        </g>
+        <line x1="48" y1="428" x2="752" y2="428" stroke="#E8E6DF"/>
+        <text x="48" y="450" font-family="Public Sans" font-size="12" fill="#8E8E88">Source: ProwessDx, NSE. Quarterly, market value.</text>
+        <g transform="translate(723.2,23.2) scale(0.1)" aria-label="Leap Journal"><path fill="#161615" d="M287.99,287.93h-144.03l71.98-23.99h0v-23.99h-23.99s0,0,0,0l-58.9,19.63,106.88-91.61h0v-23.99h-23.99s0,0,0,0l-88.92,76.22,88.92-148.2h0v-23.99h-23.99s0,0,0,0l-87.98,146.63,4-14.66h0v-23.99h-23.99s-12,43.99-12,43.99v-127.97h-23.99v239.94h240v-23.99h0ZM192.95,240.94h21.99v21.99h-21.99v-21.99ZM216.95,144.97h21.99v21.99h-21.99v-21.99ZM192.95,48.99h21.99v21.99h-21.99v-21.99ZM48.99,72.98h21.99v21.99h-21.99v-21.99ZM106.97,156.96v21.99h-21.99v-21.99h21.99ZM286.99,310.93h-21.99v-21.99h21.99v21.99Z"/></g>
+      </svg>
+      <figcaption>Two-series line. Direct end-labels, no legend box. Policy colours because the piece sits in the Economics/Policy space; use one vertical's family consistently.</figcaption>
+    </figure>
+
+    <dl class="spec">
+      <dt>Line weight</dt><dd>3px, round joins. Secondary series same weight, darker shade.</dd>
+      <dt>Markers</dt><dd>None along the line. One filled endpoint dot only if labelling the last value.</dd>
+      <dt>Legend</dt><dd>Direct labels at line ends. No separate legend unless lines cross repeatedly.</dd>
+      <dt>Area fill</dt><dd>Optional supplementary tint at 100% under a single line. Never under two.</dd>
+    </dl>
+  </section>
+
+  <!-- 5 DIVERGING -->
+  <section id="diverging">
+    <span class="sec-num">05</span>
+    <h2>Diverging bars</h2>
+    <p>For values that go two ways: money in versus out, upheld versus quashed. This is exactly the FPI net-flow chart in the blog, where inflow quarters are one colour and outflow quarters another. Positive uses policy sky, negative uses law peach, sharing a zero baseline. The pairing is deliberate: it reuses two brand colours rather than inventing a red/green that would clash with the palette.</p>
+
+    <figure>
+      <svg class="chart-svg" viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="470" fill="#FFFEFA"/>
+        <text x="48" y="66" font-family="Spectral,serif" font-size="25" font-weight="600" fill="#161615">Quarterly net FPI equity flows</text>
+        <text x="48" y="92" font-family="Spectral,serif" font-style="italic" font-size="15" fill="#5B5B57">The largest exits, after 2022, reach only ₹1 to 1.5 trillion in a quarter</text>
+        <!-- gridlines -->
+        <g stroke="#E8E6DF" stroke-width="1">
+          <line x1="112" y1="150" x2="712" y2="150"/><line x1="112" y1="200" x2="712" y2="200"/>
+          <line x1="112" y1="300" x2="712" y2="300"/><line x1="112" y1="350" x2="712" y2="350"/>
+        </g>
+        <!-- zero baseline -->
+        <line x1="112" y1="250" x2="712" y2="250" stroke="#161615" stroke-width="1.5"/>
+        <g font-family="Public Sans" font-size="12" fill="#8E8E88" text-anchor="end">
+          <text x="104" y="154">1.5</text><text x="104" y="204">1.0</text><text x="104" y="254">0</text><text x="104" y="304">-1.0</text><text x="104" y="354">-1.5</text>
+        </g>
+        <text x="112" y="120" font-family="Public Sans" font-size="11" fill="#8E8E88">₹ trillion</text>
+        <!-- bars: alternating in/out. positive sky, negative peach -->
+        <g>
+          <rect x="120" y="235" width="20" height="15" fill="#00B7E2"/>
+          <rect x="146" y="220" width="20" height="30" fill="#00B7E2"/>
+          <rect x="172" y="250" width="20" height="22" fill="#FF5F57"/>
+          <rect x="198" y="205" width="20" height="45" fill="#00B7E2"/>
+          <rect x="224" y="250" width="20" height="12" fill="#FF5F57"/>
+          <rect x="250" y="228" width="20" height="22" fill="#00B7E2"/>
+          <rect x="276" y="250" width="20" height="35" fill="#FF5F57"/>
+          <rect x="302" y="215" width="20" height="35" fill="#00B7E2"/>
+          <rect x="328" y="190" width="20" height="60" fill="#00B7E2"/>
+          <rect x="354" y="250" width="20" height="28" fill="#FF5F57"/>
+          <rect x="380" y="240" width="20" height="10" fill="#00B7E2"/>
+          <rect x="406" y="250" width="20" height="48" fill="#FF5F57"/>
+          <rect x="432" y="175" width="20" height="75" fill="#00B7E2"/>
+          <rect x="458" y="250" width="20" height="40" fill="#FF5F57"/>
+          <rect x="484" y="225" width="20" height="25" fill="#00B7E2"/>
+          <rect x="510" y="250" width="20" height="70" fill="#FF5F57"/>
+          <rect x="536" y="200" width="20" height="50" fill="#00B7E2"/>
+          <rect x="562" y="250" width="20" height="52" fill="#FF5F57"/>
+          <rect x="588" y="238" width="20" height="12" fill="#00B7E2"/>
+          <rect x="614" y="250" width="20" height="80" fill="#FF5F57"/>
+          <rect x="640" y="222" width="20" height="28" fill="#00B7E2"/>
+          <rect x="666" y="250" width="20" height="42" fill="#FF5F57"/>
+          <rect x="692" y="245" width="20" height="5" fill="#00B7E2"/>
+        </g>
+        <!-- inline legend -->
+        <rect x="112" y="392" width="12" height="12" fill="#00B7E2"/>
+        <text x="130" y="402" font-family="Public Sans" font-size="12" font-weight="600" fill="#161615">Net inflow</text>
+        <rect x="210" y="392" width="12" height="12" fill="#FF5F57"/>
+        <text x="228" y="402" font-family="Public Sans" font-size="12" font-weight="600" fill="#161615">Net outflow</text>
+        <g font-family="Public Sans" font-size="12" fill="#8E8E88" text-anchor="middle">
+          <text x="150" y="378">2015</text><text x="350" y="378">2019</text><text x="560" y="378">2023</text>
+        </g>
+        <line x1="48" y1="428" x2="752" y2="428" stroke="#E8E6DF"/>
+        <text x="48" y="450" font-family="Public Sans" font-size="12" fill="#8E8E88">Source: NSDL / CDSL depository data. Illustrative shape.</text>
+        <g transform="translate(723.2,23.2) scale(0.1)" aria-label="Leap Journal"><path fill="#161615" d="M287.99,287.93h-144.03l71.98-23.99h0v-23.99h-23.99s0,0,0,0l-58.9,19.63,106.88-91.61h0v-23.99h-23.99s0,0,0,0l-88.92,76.22,88.92-148.2h0v-23.99h-23.99s0,0,0,0l-87.98,146.63,4-14.66h0v-23.99h-23.99s-12,43.99-12,43.99v-127.97h-23.99v239.94h240v-23.99h0ZM192.95,240.94h21.99v21.99h-21.99v-21.99ZM216.95,144.97h21.99v21.99h-21.99v-21.99ZM192.95,48.99h21.99v21.99h-21.99v-21.99ZM48.99,72.98h21.99v21.99h-21.99v-21.99ZM106.97,156.96v21.99h-21.99v-21.99h21.99ZM286.99,310.93h-21.99v-21.99h21.99v21.99Z"/></g>
+      </svg>
+      <figcaption>Diverging bars around a shared zero line. Sky for inflow, peach for outflow. A small inline legend is allowed here because the two colours carry meaning, not category.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 6 GROUPED -->
+  <section id="grouped">
+    <span class="sec-num">06</span>
+    <h2>Grouped comparison bars</h2>
+    <p>For comparing categories across two moments: the reassessment outcomes at ITAT, 2019 against 2025, straight from the blog's tax piece. Two periods, paired bars, the earlier period in the lighter tint and the later in full colour so the direction of change is obvious. Values labelled on the bar; no y-axis needed when every bar is labelled.</p>
+
+    <figure>
+      <svg class="chart-svg" viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="470" fill="#FFFEFA"/>
+        <text x="48" y="66" font-family="Spectral,serif" font-size="25" font-weight="600" fill="#161615">More reassessments are struck down after 2021</text>
+        <text x="48" y="92" font-family="Spectral,serif" font-style="italic" font-size="15" fill="#5B5B57">ITAT outcomes, share of assessment years, 2019 versus 2025</text>
+        <line x1="112" y1="360" x2="740" y2="360" stroke="#161615" stroke-width="1.5"/>
+        <!-- groups: Upheld, Quashed, Remanded, Misc -->
+        <!-- Quashed 72.79 / 80.64 -->
+        <g font-family="Public Sans">
+          <!-- Upheld -->
+          <rect x="130" y="336" width="46" height="24" fill="#FED2D1"/>
+          <rect x="180" y="358" width="46" height="2" fill="#FF5F57"/>
+          <text x="153" y="330" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">20.6</text>
+          <text x="203" y="352" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">1.8</text>
+          <text x="178" y="382" font-size="13" fill="#161615" text-anchor="middle">Upheld</text>
+          <!-- Quashed -->
+          <rect x="290" y="145" width="46" height="215" fill="#FED2D1"/>
+          <rect x="340" y="122" width="46" height="238" fill="#FF5F57"/>
+          <text x="313" y="139" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">72.8</text>
+          <text x="363" y="116" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">80.6</text>
+          <text x="338" y="382" font-size="13" fill="#161615" text-anchor="middle">Quashed</text>
+          <!-- Remanded -->
+          <rect x="450" y="351" width="46" height="9" fill="#FED2D1"/>
+          <rect x="500" y="321" width="46" height="39" fill="#FF5F57"/>
+          <text x="473" y="345" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">2.9</text>
+          <text x="523" y="315" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">13.4</text>
+          <text x="498" y="382" font-size="13" fill="#161615" text-anchor="middle">Remanded</text>
+          <!-- Misc -->
+          <rect x="610" y="349" width="46" height="11" fill="#FED2D1"/>
+          <rect x="660" y="348" width="46" height="12" fill="#FF5F57"/>
+          <text x="633" y="343" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">3.7</text>
+          <text x="683" y="342" font-size="11" font-weight="700" fill="#87270E" text-anchor="middle">4.1</text>
+          <text x="658" y="382" font-size="13" fill="#161615" text-anchor="middle">Misc.</text>
+        </g>
+        <!-- legend -->
+        <rect x="112" y="404" width="12" height="12" fill="#FED2D1"/>
+        <text x="130" y="414" font-family="Public Sans" font-size="12" font-weight="600" fill="#161615">2019 (n=136)</text>
+        <rect x="230" y="404" width="12" height="12" fill="#FF5F57"/>
+        <text x="248" y="414" font-family="Public Sans" font-size="12" font-weight="600" fill="#161615">2025 (n=217)</text>
+        <line x1="48" y1="436" x2="752" y2="436" stroke="#E8E6DF"/>
+        <text x="48" y="458" font-family="Public Sans" font-size="12" fill="#8E8E88">Source: ITAT orders on Manupatra, Bhandari, Narang &amp; Pandey (2026).</text>
+        <g transform="translate(723.2,23.2) scale(0.1)" aria-label="Leap Journal"><path fill="#161615" d="M287.99,287.93h-144.03l71.98-23.99h0v-23.99h-23.99s0,0,0,0l-58.9,19.63,106.88-91.61h0v-23.99h-23.99s0,0,0,0l-88.92,76.22,88.92-148.2h0v-23.99h-23.99s0,0,0,0l-87.98,146.63,4-14.66h0v-23.99h-23.99s-12,43.99-12,43.99v-127.97h-23.99v239.94h240v-23.99h0ZM192.95,240.94h21.99v21.99h-21.99v-21.99ZM216.95,144.97h21.99v21.99h-21.99v-21.99ZM192.95,48.99h21.99v21.99h-21.99v-21.99ZM48.99,72.98h21.99v21.99h-21.99v-21.99ZM106.97,156.96v21.99h-21.99v-21.99h21.99ZM286.99,310.93h-21.99v-21.99h21.99v21.99Z"/></g>
+      </svg>
+      <figcaption>Grouped bars, Law colours because this is a legal-system piece. Earlier period in blush tint, later in full peach. Values sit on the bars so no y-axis is drawn.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 7 STACKED -->
+  <section id="stacked">
+    <span class="sec-num">07</span>
+    <h2>100% stacked bars</h2>
+    <p>For composition that sums to a whole: cooking fuel by region, from the brand manual's own sample. Horizontal bars, each summing to 100%, segments ordered largest-to-smallest and coloured across the category palette. Used sparingly, since more than three segments gets hard to read.</p>
+
+    <figure>
+      <svg class="chart-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="400" fill="#FFFEFA"/>
+        <text x="48" y="66" font-family="Spectral,serif" font-size="25" font-weight="600" fill="#161615">Fuel used for household cooking, 2024</text>
+        <text x="48" y="92" font-family="Spectral,serif" font-style="italic" font-size="15" fill="#5B5B57">Most urban homes use LPG; rural homes split between LPG and firewood</text>
+        <!-- Urban -->
+        <text x="112" y="150" font-family="Public Sans" font-size="14" font-weight="600" fill="#161615">Urban</text>
+        <g>
+          <rect x="180" y="135" width="380" height="30" fill="#00B7E2"/>
+          <rect x="560" y="135" width="90" height="30" fill="#13A555"/>
+          <rect x="650" y="135" width="60" height="30" fill="#8E8E88"/>
+          <text x="370" y="155" font-family="Public Sans" font-size="12" font-weight="700" fill="#FFFEFA" text-anchor="middle">LPG 72%</text>
+          <text x="605" y="155" font-family="Public Sans" font-size="12" font-weight="700" fill="#FFFEFA" text-anchor="middle">17%</text>
+          <text x="680" y="155" font-family="Public Sans" font-size="12" font-weight="700" fill="#FFFEFA" text-anchor="middle">11%</text>
+        </g>
+        <!-- Rural -->
+        <text x="112" y="210" font-family="Public Sans" font-size="14" font-weight="600" fill="#161615">Rural</text>
+        <g>
+          <rect x="180" y="195" width="235" height="30" fill="#00B7E2"/>
+          <rect x="415" y="195" width="225" height="30" fill="#13A555"/>
+          <rect x="640" y="195" width="70" height="30" fill="#8E8E88"/>
+          <text x="297" y="215" font-family="Public Sans" font-size="12" font-weight="700" fill="#FFFEFA" text-anchor="middle">LPG 44%</text>
+          <text x="527" y="215" font-family="Public Sans" font-size="12" font-weight="700" fill="#FFFEFA" text-anchor="middle">Firewood 43%</text>
+          <text x="675" y="215" font-family="Public Sans" font-size="12" font-weight="700" fill="#FFFEFA" text-anchor="middle">13%</text>
+        </g>
+        <!-- scale -->
+        <g font-family="Public Sans" font-size="11" fill="#8E8E88" text-anchor="middle">
+          <text x="180" y="250">0%</text><text x="445" y="250">50%</text><text x="710" y="250">100%</text>
+        </g>
+        <!-- legend -->
+        <rect x="180" y="278" width="12" height="12" fill="#00B7E2"/><text x="198" y="288" font-family="Public Sans" font-size="12" fill="#161615">LPG</text>
+        <rect x="260" y="278" width="12" height="12" fill="#13A555"/><text x="278" y="288" font-family="Public Sans" font-size="12" fill="#161615">Firewood</text>
+        <rect x="370" y="278" width="12" height="12" fill="#8E8E88"/><text x="388" y="288" font-family="Public Sans" font-size="12" fill="#161615">Other</text>
+        <line x1="48" y1="330" x2="752" y2="330" stroke="#E8E6DF"/>
+        <text x="48" y="352" font-family="Public Sans" font-size="12" fill="#8E8E88">Source: Illustrative, per brand manual sample.</text>
+        <g transform="translate(723.2,23.2) scale(0.1)" aria-label="Leap Journal"><path fill="#161615" d="M287.99,287.93h-144.03l71.98-23.99h0v-23.99h-23.99s0,0,0,0l-58.9,19.63,106.88-91.61h0v-23.99h-23.99s0,0,0,0l-88.92,76.22,88.92-148.2h0v-23.99h-23.99s0,0,0,0l-87.98,146.63,4-14.66h0v-23.99h-23.99s-12,43.99-12,43.99v-127.97h-23.99v239.94h240v-23.99h0ZM192.95,240.94h21.99v21.99h-21.99v-21.99ZM216.95,144.97h21.99v21.99h-21.99v-21.99ZM192.95,48.99h21.99v21.99h-21.99v-21.99ZM48.99,72.98h21.99v21.99h-21.99v-21.99ZM106.97,156.96v21.99h-21.99v-21.99h21.99ZM286.99,310.93h-21.99v-21.99h21.99v21.99Z"/></g>
+      </svg>
+      <figcaption>Horizontal 100% bars. Labels inside segments when they fit, on white. Grey always takes the "other" bucket so category colours stay meaningful.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 8 DARK -->
+  <section id="dark">
+    <span class="sec-num">08</span>
+    <h2>Dark-background charts</h2>
+    <p>For social cards and section dividers, the same chart runs on ink <code>#161615</code>. The category colours hold; only the furniture inverts. Gridlines become a faint light rule, text goes to canvas white, and the logo switches to its white lockup.</p>
+
+    <figure class="on-dark">
+      <svg class="chart-svg" viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="440" fill="#161615"/>
+        <text x="48" y="66" font-family="Spectral,serif" font-size="25" font-weight="600" fill="#FFFEFA">USD/INR volatility, by regime</text>
+        <text x="48" y="92" font-family="Spectral,serif" font-style="italic" font-size="15" fill="#B9B9B4">A true float ran near 7.4%; the recent peg fell to 1.4%</text>
+        <line x1="130" y1="340" x2="740" y2="340" stroke="#FFFEFA" stroke-width="1.5"/>
+        <g stroke="#3A3A38" stroke-width="1">
+          <line x1="130" y1="280" x2="740" y2="280"/><line x1="130" y1="220" x2="740" y2="220"/><line x1="130" y1="160" x2="740" y2="160"/>
+        </g>
+        <g font-family="Public Sans" font-size="12" fill="#8E8E88" text-anchor="end">
+          <text x="120" y="344">0</text><text x="120" y="284">3</text><text x="120" y="224">5</text><text x="120" y="164">8</text>
+        </g>
+        <text x="130" y="130" font-family="Public Sans" font-size="11" fill="#8E8E88">annualised %</text>
+        <!-- bars -->
+        <rect x="200" y="192" width="90" height="148" fill="#00B7E2"/>
+        <text x="245" y="182" font-family="Public Sans" font-size="14" font-weight="700" fill="#00B7E2" text-anchor="middle">7.4</text>
+        <text x="245" y="362" font-family="Public Sans" font-size="12" fill="#B9B9B4" text-anchor="middle">Float</text>
+        <text x="245" y="378" font-family="Public Sans" font-size="11" fill="#8E8E88" text-anchor="middle">2009-11</text>
+        <rect x="355" y="312" width="90" height="28" fill="#FF5F57"/>
+        <text x="400" y="302" font-family="Public Sans" font-size="14" font-weight="700" fill="#FF5F57" text-anchor="middle">1.4</text>
+        <text x="400" y="362" font-family="Public Sans" font-size="12" fill="#B9B9B4" text-anchor="middle">USD peg</text>
+        <text x="400" y="378" font-family="Public Sans" font-size="11" fill="#8E8E88" text-anchor="middle">2023-24</text>
+        <rect x="510" y="240" width="90" height="100" fill="#13A555"/>
+        <text x="555" y="230" font-family="Public Sans" font-size="14" font-weight="700" fill="#13A555" text-anchor="middle">5.0</text>
+        <text x="555" y="362" font-family="Public Sans" font-size="12" fill="#B9B9B4" text-anchor="middle">Current</text>
+        <text x="555" y="378" font-family="Public Sans" font-size="11" fill="#8E8E88" text-anchor="middle">2024-26</text>
+        <line x1="48" y1="400" x2="752" y2="400" stroke="#333"/>
+        <text x="48" y="422" font-family="Public Sans" font-size="12" fill="#8E8E88">Source: Hande, Sengupta &amp; Shah (2026).</text>
+        <g transform="translate(723.2,23.2) scale(0.1)" aria-label="Leap Journal"><path fill="#FFFEFA" d="M287.99,287.93h-144.03l71.98-23.99h0v-23.99h-23.99s0,0,0,0l-58.9,19.63,106.88-91.61h0v-23.99h-23.99s0,0,0,0l-88.92,76.22,88.92-148.2h0v-23.99h-23.99s0,0,0,0l-87.98,146.63,4-14.66h0v-23.99h-23.99s-12,43.99-12,43.99v-127.97h-23.99v239.94h240v-23.99h0ZM192.95,240.94h21.99v21.99h-21.99v-21.99ZM216.95,144.97h21.99v21.99h-21.99v-21.99ZM192.95,48.99h21.99v21.99h-21.99v-21.99ZM48.99,72.98h21.99v21.99h-21.99v-21.99ZM106.97,156.96v21.99h-21.99v-21.99h21.99ZM286.99,310.93h-21.99v-21.99h21.99v21.99Z"/></g>
+      </svg>
+      <figcaption>On ink: category colours unchanged, furniture inverted, white logo lockup. Here each bar takes a different vertical's colour because they are independent regimes, not a series.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 9 TABLES -->
+  <section id="tables">
+    <span class="sec-num">09</span>
+    <h2>Data tables</h2>
+    <p>Leap articles carry dense regression and outcome tables. These get the same discipline: Spectral caption, ink header rule, hairline row rules, tabular figures aligned right, labels left. No vertical rules, no zebra fill. Group headers in small grey caps break long tables into sections, as in the exchange-rate piece.</p>
+
+    <table class="leap">
+      <caption>Exchange-rate regime characteristics</caption>
+      <thead>
+        <tr><th>Metric</th><th>Float 2009-11</th><th>Peg 2023-24</th><th>Current 2024-26</th></tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="4">Volatility</td></tr>
+        <tr><td>USD/INR vol (%)</td><td>7.40</td><td>1.43</td><td>4.98</td></tr>
+        <tr class="group"><td colspan="4">Exchange-rate regression</td></tr>
+        <tr><td>USD</td><td>0.66</td><td>0.89</td><td>0.79</td></tr>
+        <tr><td>EUR</td><td>0.20</td><td>0.05</td><td>0.11</td></tr>
+        <tr><td>JPY</td><td>-0.15</td><td>-0.01</td><td>-0.08</td></tr>
+        <tr><td>R-squared</td><td>0.75</td><td>0.98</td><td>0.76</td></tr>
+        <tr class="group"><td colspan="4">Variance ratio</td></tr>
+        <tr><td>VR(5), daily</td><td>0.99</td><td>0.67</td><td>0.96</td></tr>
+        <tr><td>VR(4), weekly</td><td>1.07</td><td>0.64</td><td>0.76</td></tr>
+      </tbody>
+    </table>
+    <p class="sub">Highlight a decisive row or cell with a cream or the vertical's tint fill, never a saturated brand colour behind text.</p>
+  </section>
+
+  <!-- 10 NUMBERS -->
+  <section id="numbers">
+    <span class="sec-num">10</span>
+    <h2>Numbers and labels</h2>
+    <ul class="clean">
+      <li>Indian number system in prose and labels: lakh, crore, and <code>₹1,00,000</code> grouping where the audience expects it. For large financial series prefer <strong>₹ trillion</strong> as the article set does, stated in the axis caption.</li>
+      <li>Always tabular figures (<code>font-variant-numeric: tabular-nums</code>) so columns and stacked labels align.</li>
+      <li>Percentages to one decimal unless the source is whole-number. Keep decimal places consistent down a column.</li>
+      <li>Label the axis unit once, top-left of the plot, not on every tick.</li>
+      <li>Direct-label the value that matters (endpoint, peak, the number the title claims) rather than making the reader read it off the axis.</li>
+      <li>Round in labels, keep precision in tables. A headline chart says ₹75 tn; the table says 75.2.</li>
+    </ul>
+  </section>
+
+  <!-- 11 BRANDING -->
+  <section id="branding">
+    <span class="sec-num">11</span>
+    <h2>Branding every figure</h2>
+    <p>The client's core ask: every graph carries Leap Journal. The icon mark does this, always bottom-right in the source row.</p>
+    <ul class="clean">
+      <li><strong>Icon.</strong> The Leap burst mark, roughly 26px tall on a 480px-high chart, aligned to the right edge of the source row. Ink <code>#161615</code> on light charts, white <code>#FFFEFA</code> on dark.</li>
+      <li>Use the <strong>single-colour solid</strong> version of the icon (Black / White SVG), not the two-colour yellow-and-black version. At chart scale the multi-piece yellow burst crowds into noise; the solid path stays crisp. The yellow lockup is for cover and section-header sizes only, where the mark has room.</li>
+      <li>No wordmark and no full lockup on charts. The icon alone is the signal at this size.</li>
+    </ul>
+    <p>Do not place the full logo lockup inside the plot, watermark it behind data, or tint the whole chart yellow. The brand shows up in the frame, not over the data.</p>
+  </section>
+
+  <!-- 12 ACCESSIBILITY -->
+  <section id="accessibility">
+    <span class="sec-num">12</span>
+    <h2>Accessibility and do / don't</h2>
+    <p>One real risk with full-colour category coding: peach, jade and sky are distinguishable in hue but two of them sit close in lightness. For any chart where colour is the only thing separating series, add a second cue (direct labels, order, or the darker shade) so it survives greyscale and colour-blindness.</p>
+
+    <div class="dd">
+      <div class="dd-card do">
+        <div class="tag">Do</div>
+        <ul>
+          <li>Limit to two or three data colours per chart.</li>
+          <li>Direct-label series; drop the legend box where you can.</li>
+          <li>Use the darker shade for the emphasised series.</li>
+          <li>Keep grey for "other" and non-data furniture.</li>
+          <li>Check every chart in greyscale before publishing.</li>
+        </ul>
+      </div>
+      <div class="dd-card dont">
+        <div class="tag">Don't</div>
+        <ul>
+          <li>Use yellow as a data series on a light canvas.</li>
+          <li>Rely on hue alone to separate peach and jade.</li>
+          <li>Add vertical gridlines or a plot border box.</li>
+          <li>Introduce colours outside the brand palette.</li>
+          <li>Watermark the logo behind the data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="sub">Contrast targets: title and data marks meet WCAG AA against their background. Grey <code>#8E8E88</code> is for non-essential furniture only, never for a value the reader must read.</p>
+  </section>
+
+  <footer class="page">
+    <div>Leap Journal — Data Visualisation Style Guide · working draft for review</div>
+    <svg class="fs-logo" viewBox="0 0 812.99 359.91" xmlns="http://www.w3.org/2000/svg" aria-label="Leap Journal">
+      <g fill="#8E8E88">
+        <path d="M389.54,196.25h-57.61v-89.15h18.87v72.14h38.74v17.01Z"/>
+        <path d="M428.28,197.37c-6.62,0-12.44-1.43-17.45-4.28-5.01-2.86-8.88-6.89-11.61-12.11-2.73-5.21-4.1-11.26-4.1-18.13s1.41-12.5,4.22-17.63c2.81-5.13,6.7-9.17,11.67-12.11,4.97-2.94,10.64-4.41,17.01-4.41,5.21,0,9.95.97,14.22,2.92,4.26,1.95,7.84,4.7,10.74,8.26,2.9,3.56,4.97,7.68,6.21,12.35,1.24,4.68,1.45,9.71.62,15.09h-54.51v-10.93h36.26c-.17-4.63-1.51-8.3-4.04-10.99-2.53-2.69-5.82-4.04-9.87-4.04-3.23,0-5.96.83-8.19,2.48-2.24,1.66-3.95,4.08-5.15,7.26-1.2,3.19-1.8,7.1-1.8,11.73s.58,8.4,1.74,11.55c1.16,3.15,2.9,5.55,5.22,7.2,2.32,1.66,5.13,2.48,8.44,2.48,3.81,0,6.95-.91,9.44-2.73,2.48-1.82,4.22-4.35,5.22-7.57h17.13c-1.91,7.45-5.59,13.24-11.05,17.38-5.46,4.14-12.25,6.21-20.36,6.21Z"/>
+        <path d="M510.85,196.25v-8.19c-2.15,3.06-4.88,5.4-8.19,7.01-3.31,1.61-7.24,2.42-11.8,2.42-6.87,0-12.42-1.86-16.64-5.59-4.22-3.72-6.33-8.69-6.33-14.9s2.56-11.38,7.7-14.78c5.13-3.39,12.5-5.09,22.1-5.09,1.9,0,3.72.06,5.46.19s3.6.31,5.59.56v-3.97c0-3.72-.99-6.62-2.98-8.69-1.99-2.07-4.8-3.1-8.44-3.1s-6.66,1.04-8.82,3.1c-2.15,2.07-3.39,4.97-3.72,8.69h-15.52c.33-5.13,1.72-9.58,4.16-13.35,2.44-3.77,5.71-6.68,9.81-8.75,4.1-2.07,8.79-3.1,14.09-3.1,8.69,0,15.46,2.28,20.3,6.83,4.84,4.55,7.26,10.89,7.26,19v41.72h-14.03ZM484.15,176.51c0,2.73.93,4.93,2.79,6.58,1.86,1.66,4.41,2.48,7.64,2.48,4.39,0,7.84-1.14,10.37-3.41,2.52-2.28,3.79-5.32,3.79-9.13v-4.72c-1.99-.33-3.77-.56-5.34-.68-1.57-.12-3.1-.19-4.59-.19-4.8,0-8.44.75-10.93,2.23-2.48,1.49-3.72,3.77-3.72,6.83Z"/>
+        <path d="M605.96,163.1c0,6.54-1.22,12.4-3.66,17.57-2.44,5.17-5.84,9.27-10.18,12.29-4.35,3.02-9.54,4.53-15.58,4.53-3.89,0-7.49-.83-10.8-2.48-3.31-1.65-6.21-4.1-8.69-7.33v32.53h-17.26v-90.27h15.89v9.68c2.57-3.56,5.63-6.27,9.19-8.13,3.56-1.86,7.45-2.79,11.67-2.79,5.96,0,11.13,1.51,15.52,4.53,4.39,3.02,7.8,7.12,10.24,12.29,2.44,5.17,3.66,11.03,3.66,17.57ZM588.2,163.1c0-6.21-1.53-10.95-4.59-14.22-3.06-3.27-6.7-4.9-10.93-4.9-2.73,0-5.3.75-7.7,2.23-2.4,1.49-4.31,3.62-5.71,6.39-1.41,2.77-2.11,6.27-2.11,10.49s.7,7.64,2.11,10.49c1.41,2.86,3.29,4.99,5.65,6.39,2.36,1.41,4.95,2.11,7.76,2.11,4.22,0,7.86-1.59,10.93-4.78,3.06-3.19,4.59-7.93,4.59-14.22Z"/>
+        <path d="M391.77,220.91v57.11c0,6.62-1.3,12.5-3.91,17.63-2.61,5.13-6.42,9.13-11.42,11.98-5.01,2.86-11.24,4.28-18.69,4.28s-13.31-1.43-18.31-4.28c-5.01-2.86-8.82-6.74-11.42-11.67-2.61-4.92-3.95-10.57-4.04-16.95h18.87c.08,3.15.6,5.94,1.55,8.38.95,2.44,2.52,4.33,4.72,5.65,2.19,1.33,5.07,1.99,8.63,1.99s6.68-.68,8.88-2.05c2.19-1.37,3.77-3.29,4.72-5.77.95-2.48,1.43-5.38,1.43-8.69v-57.61h19Z"/>
+        <path d="M437.22,311.3c-4.8,0-9.25-.87-13.35-2.61-4.1-1.74-7.66-4.18-10.68-7.32-3.02-3.15-5.38-6.81-7.08-10.99-1.7-4.18-2.54-8.67-2.54-13.47s.85-9.39,2.54-13.53c1.7-4.14,4.05-7.78,7.08-10.93,3.02-3.14,6.58-5.59,10.68-7.32,4.1-1.74,8.55-2.61,13.35-2.61s9.25.87,13.35,2.61c4.1,1.74,7.66,4.18,10.68,7.32,3.02,3.15,5.38,6.79,7.08,10.93,1.7,4.14,2.55,8.65,2.55,13.53s-.85,9.29-2.55,13.47c-1.7,4.18-4.06,7.84-7.08,10.99-3.02,3.15-6.58,5.59-10.68,7.32-4.1,1.74-8.55,2.61-13.35,2.61ZM437.22,296.03c2.9,0,5.55-.75,7.95-2.23,2.4-1.49,4.32-3.66,5.77-6.52,1.45-2.86,2.17-6.31,2.17-10.37s-.73-7.61-2.17-10.43c-1.45-2.81-3.37-4.95-5.77-6.39-2.4-1.45-5.05-2.17-7.95-2.17s-5.44.73-7.88,2.17c-2.44,1.45-4.39,3.58-5.84,6.39-1.45,2.82-2.17,6.29-2.17,10.43s.72,7.51,2.17,10.37c1.45,2.86,3.39,5.03,5.84,6.52,2.44,1.49,5.07,2.23,7.88,2.23Z"/>
+        <path d="M522.27,282.13v-38.37h17.13v66.3h-15.77v-8.69c-1.74,2.9-4.35,5.28-7.82,7.14-3.48,1.86-7.33,2.79-11.55,2.79s-8.32-.91-11.8-2.73c-3.48-1.82-6.21-4.61-8.19-8.38-1.99-3.77-2.98-8.51-2.98-14.22v-42.22h17.26v38.86c0,4.64,1.05,8.03,3.16,10.18,2.11,2.15,4.91,3.23,8.38,3.23,2.07,0,4.04-.54,5.9-1.61,1.86-1.08,3.37-2.67,4.53-4.78,1.16-2.11,1.74-4.61,1.74-7.51Z"/>
+        <path d="M572.18,277.91v32.16h-17.26v-66.3h15.89v12.79c2.48-4.22,6.08-7.53,10.8-9.93,4.72-2.4,9.73-3.6,15.02-3.6v17.88c-4.8-.33-9.04-.1-12.73.68-3.68.79-6.56,2.48-8.63,5.09-2.07,2.61-3.1,6.35-3.1,11.24Z"/>
+        <path d="M622.84,273.93v36.13h-17.26v-66.3h15.89v9.44c2.48-3.31,5.4-5.92,8.75-7.82,3.35-1.9,7.22-2.86,11.61-2.86,6.71,0,12.13,2.13,16.27,6.39,4.14,4.26,6.21,10.37,6.21,18.31v42.84h-17.13v-37c0-4.97-.97-8.75-2.92-11.36-1.95-2.61-4.86-3.91-8.75-3.91-2.32,0-4.45.6-6.39,1.8-1.94,1.2-3.48,2.98-4.59,5.34-1.12,2.36-1.68,5.36-1.68,9Z"/>
+        <path d="M718.69,310.06v-8.19c-2.15,3.06-4.88,5.4-8.19,7.01-3.31,1.61-7.24,2.42-11.8,2.42-6.87,0-12.42-1.86-16.64-5.59s-6.33-8.69-6.33-14.9,2.56-11.38,7.7-14.78c5.13-3.39,12.5-5.09,22.1-5.09,1.9,0,3.72.06,5.46.19s3.6.31,5.59.56v-3.97c0-3.72-.99-6.62-2.98-8.69-1.99-2.07-4.8-3.1-8.44-3.1s-6.66,1.04-8.82,3.1c-2.15,2.07-3.39,4.97-3.72,8.69h-15.52c.33-5.13,1.72-9.58,4.16-13.35,2.44-3.77,5.71-6.68,9.81-8.75,4.1-2.07,8.79-3.1,14.09-3.1,8.69,0,15.46,2.28,20.3,6.83,4.84,4.55,7.26,10.89,7.26,19v41.72h-14.03ZM692,290.32c0,2.73.93,4.93,2.79,6.58,1.86,1.66,4.41,2.48,7.64,2.48,4.39,0,7.84-1.14,10.37-3.41,2.52-2.28,3.79-5.32,3.79-9.13v-4.72c-1.99-.33-3.77-.56-5.34-.68-1.57-.12-3.1-.19-4.59-.19-4.8,0-8.44.75-10.93,2.23-2.48,1.49-3.72,3.77-3.72,6.83Z"/>
+        <path d="M765.01,310.06h-17.38v-89.15h17.38v89.15Z"/>
+      </g>
+      <g>
+        <rect fill="#8E8E88" x="47.99" y="71.98" width="23.99" height="23.99"/><rect fill="#8E8E88" x="191.95" y="47.99" width="23.99" height="23.99"/><rect fill="#8E8E88" x="83.98" y="155.96" width="23.99" height="23.99"/><rect fill="#8E8E88" x="191.95" y="239.94" width="23.99" height="23.99"/><rect fill="#8E8E88" x="215.95" y="143.97" width="23.99" height="23.99"/>
+        <polygon fill="#C9C6BC" points="143.97 287.93 215.95 263.94 191.95 263.94 191.95 239.94 133.06 259.57 239.94 167.96 215.95 167.96 215.95 143.97 127.03 220.18 215.95 71.98 191.95 71.98 191.95 47.99 103.98 194.62 107.97 179.96 83.98 179.96 83.98 155.96 71.98 199.95 71.98 95.98 47.99 95.98 47.99 287.93 47.99 311.93 71.98 311.93 264 311.93 264 287.93 143.97 287.93"/>
+        <rect fill="#8E8E88" x="264" y="287.93" width="23.99" height="23.99"/>
+      </g>
+    </svg>
+  </footer>
+</div>
+
+</body>
+</html>

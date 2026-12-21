@@ -1,0 +1,61 @@
+/*----------------------------------------------------------------------------
+  Leap Journal — Self-hosted font faces (Loretta)
+----------------------------------------------------------------------------*/
+/*
+  ⚠️  TODO BEFORE THIS WORKS — CLIENT / DEV ACTION REQUIRED
+  --------------------------------------------------------------------------
+  1. LICENSE: Confirm Loretta has a WEBFONT license. A desktop/print license
+     (used for the brand manual) does NOT permit web embedding. Web use is a
+     separate tier from the foundry and may be billed by pageviews. Do not
+     ship Loretta to the web until this is confirmed in writing.
+
+  2. FILES: Obtain woff2 (and optionally woff) files for the four cuts below
+     from the foundry. Paid fonts CANNOT be pulled from a public CDN — they
+     must be self-hosted in this repo and served from the client's domain.
+
+  3. PATHS: Drop the files in the folder referenced below and update the
+     filenames to match exactly what the foundry ships.
+
+  Until all three are done, the site falls back to Spectral automatically
+  (see the display stack in _leap-tokens.scss / _brand.yml). Nothing breaks;
+  headings simply render in Spectral, which the brand manual already treats
+  as Loretta's stand-in.
+
+  Cuts in use on this project: Medium, Medium Italic, Bold, Bold Italic.
+  Additional weights are added by copying a block and changing weight/style.
+--------------------------------------------------------------------------*/
+
+/* Adjust this base path to wherever the dev team stores static fonts. */
+/* e.g. Quarto: put files in `assets/fonts/` and reference from site root. */
+
+@font-face {
+  font-family: "Loretta";
+  font-style: normal;
+  font-weight: 500;                 /* Medium */
+  font-display: swap;               /* show Spectral immediately, swap when ready */
+  src: url("assets/fonts/Loretta-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Loretta";
+  font-style: italic;
+  font-weight: 500;                 /* Medium Italic */
+  font-display: swap;
+  src: url("assets/fonts/Loretta-MediumItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Loretta";
+  font-style: normal;
+  font-weight: 700;                 /* Bold */
+  font-display: swap;
+  src: url("assets/fonts/Loretta-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Loretta";
+  font-style: italic;
+  font-weight: 700;                 /* Bold Italic */
+  font-display: swap;
+  src: url("assets/fonts/Loretta-BoldItalic.woff2") format("woff2");
+}
