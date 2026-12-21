@@ -85,10 +85,11 @@ document.addEventListener("DOMContentLoaded", function () {
   document.body.appendChild(rail);
   document.body.classList.add("leap-has-toc");
 
-  // Narrower screens: the same box as a disclosure above the body
+  // Narrower screens: the same box as a disclosure above the body, behind
+  // a CONTENTS button (Figma mobile 2096:748)
   var disc = document.createElement("details");
   disc.className = "leap-toc-mobile";
-  disc.innerHTML = '<summary class="leap-toc-title">On this page</summary>';
+  disc.innerHTML = '<summary class="leap-toc-title">Contents</summary>';
   disc.appendChild(buildList());
   header.insertAdjacentElement("afterend", disc);
   disc.addEventListener("click", function (e) {

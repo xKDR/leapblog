@@ -24,6 +24,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var MARK = "/assets/logo/leap-logo.svg";   // yellow Leap logo, 294 x 61
 
   // ---- find the figures ---------------------------------------------------
+  // Plotly charts are .plotly-graph-div before js/lazy-load.js draws them
+  var PLOT = ".plotly-graph-div, .js-plotly-plot";
   var seen = [];
   function claimed(el) {
     return seen.some(function (f) { return f.root.contains(el); });
@@ -35,14 +37,14 @@ document.addEventListener("DOMContentLoaded", function () {
   // 2. Quarto figures (images, the carousel)
   main.querySelectorAll(".quarto-float.quarto-figure, div.quarto-figure").forEach(function (fig) {
     if (claimed(fig) || fig.closest(".leap-article-header")) return;
-    if (!fig.querySelector("img, .js-plotly-plot")) return;
+    if (!fig.querySelector("img, " + PLOT)) return;
     var anchor = fig.querySelector(".hx-stage") ||
-                 (fig.querySelector("img, .js-plotly-plot") || fig).parentElement;
+                 (fig.querySelector("img, " + PLOT) || fig).parentElement;
     seen.push({ root: fig, anchor: anchor, kind: "figure" });
   });
   // 3. any other chart output from code cells
   main.querySelectorAll(".cell-output-display").forEach(function (out) {
-    if (claimed(out) || !out.querySelector("img, .js-plotly-plot")) return;
+    if (claimed(out) || !out.querySelector("img, " + PLOT)) return;
     seen.push({ root: out, anchor: out, kind: "output" });
   });
 
@@ -114,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var slide = root.querySelector(".hx-slide.is-on");
       if (slide) out.title = clean(slide.dataset.name);
     }
-    out.plot = Array.prototype.find.call(root.querySelectorAll(".js-plotly-plot"), visible);
+    out.plot = Array.prototype.find.call(root.querySelectorAll(PLOT), visible);
     out.img = root.querySelector(".hx-slide.is-on img") ||
       Array.prototype.find.call(root.querySelectorAll("img"), function (im) {
         return visible(im) && !im.closest(".leap-fig-download");
@@ -123,15 +125,20 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function picture(parts) {
-    if (parts.plot && window.Plotly && window.Plotly.toImage) {
-      var w = parts.plot.offsetWidth || 800, h = parts.plot.offsetHeight || 450;
-      return window.Plotly.toImage(parts.plot, {
-        format: "png", width: w, height: h, scale: Math.max(2, 1600 / w)
-      }).then(loadImage);
+    if (parts.plot) {
+      var ready = window.leapCharts ? window.leapCharts.ensure(parts.plot) : Promise.resolve();
+      return ready.then(function () {
+        if (!window.Plotly || !window.Plotly.toImage) throw new Error("Plotly not loaded");
+        var w = parts.plot.offsetWidth || 800, h = parts.plot.offsetHeight || 450;
+        return window.Plotly.toImage(parts.plot, {
+          format: "png", width: w, height: h, scale: Math.max(2, 1600 / w)
+        }).then(loadImage);
+      });
     }
     if (parts.img) {
-      // same file at full resolution (the page may show it scaled down)
-      return loadImage(parts.img.currentSrc || parts.img.src);
+      // the original file at full resolution (the page may show a smaller
+      // WebP: data-full is set by scripts/optimize-site.py)
+      return loadImage(parts.img.dataset.full || parts.img.currentSrc || parts.img.src);
     }
     return Promise.reject(new Error("nothing to draw"));
   }

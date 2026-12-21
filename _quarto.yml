@@ -9,6 +9,7 @@ project:
                    # resource discovery would otherwise skip it
   post-render:
     - scripts/localize-plotly.py   # self-host plotly.js — no CDN dependency
+    - scripts/optimize-site.py     # load only what each page needs, when it needs it
 
 website:
   title: "The Leap Journal"

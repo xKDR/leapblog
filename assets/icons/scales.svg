@@ -1,14 +1,20 @@
-<svg viewBox="0 0 170 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- Redrawn from the Figma Articles banner illustration (brand Sky + Black).
-       Swap for the exact Figma export when the connector is re-authorised. -->
-  <rect x="81" y="6" width="8" height="108" fill="#00B7E2"/>
-  <rect x="77" y="0" width="16" height="10" fill="#161615"/>
-  <rect x="55" y="114" width="60" height="8" fill="#00B7E2"/>
-  <rect x="49" y="112" width="12" height="12" fill="#161615"/>
-  <rect x="109" y="112" width="12" height="12" fill="#161615"/>
-  <rect x="12" y="34" width="146" height="8" fill="#00B7E2"/>
-  <path d="M32 44 L12 82 H52 Z" stroke="#00B7E2" stroke-width="8" stroke-linejoin="round"/>
-  <circle cx="32" cy="68" r="11" stroke="#00B7E2" stroke-width="8"/>
-  <path d="M138 44 L118 82 H158 Z" stroke="#00B7E2" stroke-width="8" stroke-linejoin="round"/>
-  <circle cx="138" cy="68" r="11" stroke="#00B7E2" stroke-width="8"/>
+<svg width="39.2757" height="32" viewBox="0 0 39.2757 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Layer_1" clip-path="url(#clip0_0_8)">
+<path id="Vector" d="M12.5455 30.7634H26.7301" stroke-width="2.13333" stroke-miterlimit="10" stroke="#00B7E2"/>
+<path id="Vector_2" d="M19.639 0V30.7634" stroke-width="2.13333" stroke-miterlimit="10" stroke="#00B7E2"/>
+<path id="Vector_3" d="M16.3846 7.10071H32.1917L38.0774 17.7506L32.1797 7.10071" stroke-width="2.13333" stroke-miterlimit="10" stroke="#00B7E2"/>
+<path id="Vector_4" d="M1.17424 17.7506L7.07434 7.10071H22.867" stroke-width="2.13333" stroke-miterlimit="10" stroke="#00B7E2"/>
+<path id="Vector_5" d="M12.9744 17.7506L7.07431 7.10071" stroke-width="2.13333" stroke-miterlimit="10" stroke="#00B7E2"/>
+<path id="Vector_6" d="M32.1797 7.10071L26.2796 17.7506" stroke-width="2.13333" stroke-miterlimit="10" stroke="#00B7E2"/>
+<path id="Vector_7" d="M20.8325 0H18.4432V2.38928H20.8325V0Z" fill="black"/>
+<path id="Vector_8" d="M26.7301 29.5676H24.3409V31.9569H26.7301V29.5676Z" fill="black"/>
+<path id="Vector_9" d="M14.9347 29.5688H12.5454V31.9581H14.9347V29.5688Z" fill="black"/>
+<path id="Vector_10" d="M26.2796 17.7506H38.0798C37.7875 20.7726 35.216 23.1067 32.1797 23.1067C29.1434 23.1067 26.5744 20.7749 26.2796 17.7506Z" stroke-width="2.13333" stroke-linejoin="round" stroke="#00B7E2"/>
+<path id="Vector_11" d="M1.19825 17.7506H12.9984C12.7061 20.7726 10.1347 23.1067 7.09835 23.1067C4.06203 23.1067 1.49302 20.7749 1.19825 17.7506Z" stroke-width="2.13333" stroke-linejoin="round" stroke="#00B7E2"/>
+</g>
+<defs>
+<clipPath id="clip0_0_8">
+<rect width="39.2757" height="32" fill="white"/>
+</clipPath>
+</defs>
 </svg>

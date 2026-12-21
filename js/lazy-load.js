@@ -1,0 +1,113 @@
+// Load the heavy libraries only when a page needs them, and only when the
+// reader gets near the thing that needs them.
+//
+// MATH: MathJax (2.3 MB) is loaded when the first formula (.math) comes
+// within ~1.5 screens; on load it typesets the whole page by itself.
+//
+// CHARTS:
+// scripts/optimize-site.py strips the 4.8 MB Plotly bundle (and MathJax)
+// that Quarto writes into every chart, and turns each chart's drawing code
+// into an inert <script type="text/plain" data-leap-plot>. This file:
+//   - watches the charts; when the first one comes within ~1.5 screens,
+//     it loads Plotly ONCE, then draws each chart as it approaches
+//   - waits for the webfonts before drawing, so Plotly measures labels in
+//     Public Sans and nothing overlaps (this replaces js/chart-fonts.js)
+//   - exposes window.leapCharts.ensure(div) → Promise, so the figure viewer
+//     and the PNG download can draw a chart on demand
+// A page without charts does nothing.
+(function () {
+  var PLOTLY = "/js/vendor/plotly.min.js";
+  var MATHJAX = "/js/vendor/mathjax-tex-svg-full.js";
+  var jobs = new Map(), lib = null, mathjax = null;
+
+  function load(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("could not load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function needMath() {
+    if (window.MathJax && window.MathJax.version) return Promise.resolve();
+    window.PlotlyConfig = { MathJaxConfig: "local" };
+    return mathjax || (mathjax = load(MATHJAX));
+  }
+  function plotly() {
+    return lib || (lib = load(PLOTLY).catch(function (e) { lib = null; throw e; }));
+  }
+  var fonts = !document.fonts ? Promise.resolve() : Promise.race([
+    document.fonts.load('400 12px "Public Sans"').then(function () { return document.fonts.ready; }),
+    new Promise(function (r) { setTimeout(r, 2500); })       // never wait forever
+  ]).catch(function () {});
+
+  // the chart div belonging to each inert script (it sits right before it)
+  function pairs() {
+    var out = [];
+    document.querySelectorAll('script[type="text/plain"][data-leap-plot]').forEach(function (s) {
+      var m = /getElementById\("([^"]+)"\)/.exec(s.textContent);
+      var div = m && document.getElementById(m[1]);
+      if (div) out.push({ div: div, script: s });
+    });
+    return out;
+  }
+  // ---- math ---------------------------------------------------------------
+  var formulas = document.querySelectorAll("main .math");
+  if (formulas.length) {
+    var mio = "IntersectionObserver" in window && new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      mio.disconnect();
+      needMath();
+    }, { rootMargin: "150% 0px" });
+    if (mio) formulas.forEach(function (f) { mio.observe(f); }); else needMath();
+  }
+
+  // ---- charts -------------------------------------------------------------
+  var all = pairs();
+  if (!all.length) { window.leapCharts = { ensure: function () { return Promise.resolve(); } }; return; }
+
+  function drawn(div) { return !!div._fullLayout; }
+  function ensure(div) {
+    var p = all.find(function (x) { return x.div === div || x.div.contains(div) || div.contains(x.div); });
+    if (!p) return Promise.resolve();
+    if (drawn(p.div)) return Promise.resolve();
+    if (jobs.has(p.div)) return jobs.get(p.div);
+    p.div.classList.add("leap-plot-loading");
+    var job = Promise.all([
+      plotly(), fonts, p.script.dataset.leapPlot === "mathjax" ? needMath() : null
+    ]).then(function () {
+      if (!drawn(p.div)) (new Function(p.script.textContent))();
+      // Plotly.newPlot is async inside that code: wait until it has drawn
+      return new Promise(function (resolve) {
+        var t0 = Date.now();
+        (function wait() {
+          if (drawn(p.div) || Date.now() - t0 > 8000) resolve();
+          else setTimeout(wait, 30);
+        })();
+      });
+    }).then(function () {
+      p.div.classList.remove("leap-plot-loading");
+      p.div.dispatchEvent(new CustomEvent("leap:chart-ready", { bubbles: true }));
+    }, function (e) {
+      jobs.delete(p.div);
+      p.div.classList.remove("leap-plot-loading");
+      console.error("Chart failed to load:", e);
+    });
+    jobs.set(p.div, job);
+    return job;
+  }
+  window.leapCharts = { ensure: ensure };
+
+  if (!("IntersectionObserver" in window)) { all.forEach(function (p) { ensure(p.div); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      ensure(e.target);
+    });
+  }, { rootMargin: "150% 0px" });
+  all.forEach(function (p) { io.observe(p.div); });
+
+})();

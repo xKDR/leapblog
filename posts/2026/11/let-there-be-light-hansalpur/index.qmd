@@ -127,9 +127,17 @@ Before looking outside the factory fence, it helps to see how Hansalpur's finish
   var root = document.getElementById('hx-global'); if (!root) return;
   var slides = root.querySelectorAll('.hx-slide'), dots = root.querySelectorAll('.hx-dot');
   var name = root.querySelector('.hx-name'), i = 0;
+  var started = false;
   function show(n) {
     i = (n + slides.length) % slides.length;
     slides.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    // images are lazy (scripts/optimize-site.py); a hidden slide's never
+    // starts on its own, so load this one now and fetch the next ahead
+    // (not on the first call, at page load: the first slide's own lazy
+    // loading handles that when the reader scrolls to it)
+    if (started) [i, (i + 1) % slides.length].forEach(function (k) {
+      var im = slides[k].querySelector('img'); if (im) im.loading = 'eager';
+    });
     dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     name.textContent = (i + 1) + ' of ' + slides.length + ' \u00b7 ' + slides[i].dataset.name;
   }
@@ -140,6 +148,7 @@ Before looking outside the factory fence, it helps to see how Hansalpur's finish
     if (e.key === 'ArrowLeft') { show(i - 1); } else if (e.key === 'ArrowRight') { show(i + 1); }
   });
   show(0);
+  started = true;
 })();
 </script>
 ```

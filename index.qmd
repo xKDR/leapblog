@@ -56,8 +56,8 @@ Loading articles…
 
 ```{=html}
 <div class="leap-button-row">
-  <a class="btn-leap btn-leap-yellow" href="/articles/index.html">Read all articles&ensp;&rarr;</a>
-  <a class="btn-leap btn-leap-grey" href="/authors/index.html">See all authors&ensp;&rarr;</a>
+  <a class="btn-leap btn-leap-yellow" href="/articles/index.html">Read all articles<span class="leap-arrow" aria-hidden="true"></span></a>
+  <a class="btn-leap btn-leap-grey" href="/authors/index.html">See all authors<span class="leap-arrow" aria-hidden="true"></span></a>
 </div>
 ```
 

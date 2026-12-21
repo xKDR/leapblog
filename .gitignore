@@ -19,3 +19,6 @@ assets/fonts/loretta/*.ttf
 # root-level drop folder for the licensed zip + EULA:
 /fonts/
 *EULA*
+
+# WebP versions made by scripts/optimize-site.py (rebuilt on demand)
+_cache/

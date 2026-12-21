@@ -534,7 +534,9 @@ $toc-rule: rgba($leap-grey, 0.5);
 
 .leap-toc-mobile {
   max-width: 54rem;
-  margin: 1.5rem auto 2rem auto;
+  // no auto side margins: main.content is a CSS grid, where `margin: auto`
+  // shrinks the box to its summary and floats it off the text column
+  margin: 1.5rem 0 2rem 0;
   @include leap-toc-box;
   summary { cursor: pointer; list-style: none; border-bottom: none;
     &::-webkit-details-marker { display: none; }
@@ -639,7 +641,7 @@ main.content a.uri, main.content .csl-entry a { overflow-wrap: anywhere; }
 // A small square button in the figure's top-right corner; the PNG it makes
 // carries the Leap burst and the source line.
 .leap-fig-anchor { position: relative; }
-.leap-fig-download {
+.leap-fig-download, .leap-fig-expand {
   position: absolute; top: 10px; right: 10px; z-index: 3;
   width: 32px; height: 32px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -655,6 +657,157 @@ main.content a.uri, main.content .csl-entry a { overflow-wrap: anywhere; }
 // chart cards: the button sits in the title band
 .leap-figure > .leap-fig-download { top: 12px; right: 12px; }
 @media print { .leap-fig-download { display: none !important; } }
+
+// A chart waiting for js/lazy-load.js: its box is already the right size
+// (Quarto sets the height), so nothing jumps; a quiet label says why it's empty
+.plotly-graph-div:not(.js-plotly-plot) { position: relative; }
+.plotly-graph-div.leap-plot-loading::after {
+  content: "Loading chart…"; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: $font-ui; font-size: 13px; color: $leap-grey;
+}
+
+// =====================================================================
+// 6f. Figure viewer (js/figure-viewer.js)
+// =====================================================================
+// Click a figure to open it full screen: images zoom and pan, live charts
+// move in with their hover and controls intact.
+.leap-viewable { cursor: zoom-in; }
+.leap-viewable:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+.leap-viewable-live { cursor: pointer; }
+.leap-viewable-live .nsewdrag, .leap-viewable-live .drag { cursor: pointer; }
+.leap-fig-expand { right: 48px; }
+.leap-figure > .leap-fig-expand { top: 12px; right: 50px; }
+.leap-viewer-placeholder { background: rgba($leap-grey, 0.08); }
+@media print { .leap-fig-expand { display: none !important; } }
+
+html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
+.leap-viewer {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba($leap-black, 0.72);
+  display: flex; align-items: stretch; justify-content: center;
+  padding: 24px;
+  opacity: 0; transition: opacity 0.18s ease;
+  &.is-on { opacity: 1; }
+  &[hidden] { display: none; }
+  [hidden] { display: none !important; }
+}
+.leap-viewer-panel {
+  flex: 1; max-width: 1600px; min-width: 0;
+  display: flex; flex-direction: column;
+  background: $leap-white; color: $leap-black;
+  border: 0.5px solid $leap-black;
+}
+.leap-viewer-bar {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  padding: 14px 16px 14px 24px;
+  border-bottom: 0.5px solid rgba($leap-grey, 0.6);
+}
+.leap-viewer-heading {
+  min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 4px;
+}
+.leap-viewer-count {
+  font-family: $font-ui; font-size: 12px; letter-spacing: 0.04em;
+  color: $leap-grey; text-transform: uppercase;
+}
+.leap-viewer-title {
+  font-family: $font-heading; font-weight: 600; font-size: 20px; line-height: 1.25;
+  &:empty { display: none; }
+}
+.leap-viewer-sub {
+  font-family: $font-body; font-style: italic; font-size: 15px; line-height: 1.35;
+  &:empty { display: none; }
+}
+.leap-viewer-tools {
+  flex: none; display: flex; align-items: center; gap: 4px;
+  button {
+    appearance: none; border-radius: 0; cursor: pointer;
+    height: 36px; min-width: 36px; padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: $leap-black;
+    border: 0.5px solid transparent;
+    font-family: $font-ui; font-size: 15px; line-height: 1;
+    &:hover, &:focus-visible { background: $leap-yellow; border-color: $leap-black; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: 1px; }
+  }
+  .leap-viewer-zoom {
+    min-width: 64px; font-size: 13px; font-variant-numeric: tabular-nums;
+    border-color: rgba($leap-grey, 0.6);
+  }
+}
+.leap-viewer-sep { width: 0.5px; height: 24px; background: rgba($leap-grey, 0.6); margin: 0 6px; }
+
+.leap-viewer-stage {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; align-items: stretch;
+}
+.leap-viewer-canvas {
+  position: relative; flex: 1; min-width: 0;
+  overflow: hidden; touch-action: none;
+  display: flex; align-items: center; justify-content: center;
+  &.is-image {
+    padding: 16px;
+    img {
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      transform-origin: center center; will-change: transform;
+      user-select: none; -webkit-user-drag: none;
+      transition: transform 0.08s ease-out;
+      cursor: zoom-in;
+    }
+    &.is-zoomed img { cursor: grab; }
+    &.is-panning img { cursor: grabbing; transition: none; }
+  }
+  &.is-live {
+    touch-action: auto; overflow: auto;
+    align-items: stretch; padding: 16px 24px;
+    > * { flex: 1; min-width: 0; }
+    > .js-plotly-plot, .js-plotly-plot { width: 100% !important; height: 100% !important; min-height: 320px; }
+    .leap-viewable-live { cursor: auto; }
+    .nsewdrag, .drag { cursor: crosshair; }
+  }
+}
+.leap-viewer-nav {
+  flex: none; align-self: center; z-index: 2;
+  appearance: none; border-radius: 0; cursor: pointer;
+  width: 40px; height: 56px; margin: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba($leap-white, 0.92); color: $leap-black;
+  border: 0.5px solid rgba($leap-grey, 0.6); font-size: 18px;
+  &:hover, &:focus-visible { background: $leap-yellow; border-color: $leap-black; }
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: 1px; }
+}
+.leap-viewer-hint {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  margin: 0; padding: 6px 12px; pointer-events: none; white-space: nowrap;
+  background: $leap-black; color: $leap-white;
+  font-family: $font-ui; font-size: 13px;
+  opacity: 0; transition: opacity 0.3s ease;
+  &.is-on { opacity: 0.88; }
+}
+.leap-viewer-notes {
+  padding: 14px 24px 16px; max-height: 22vh; overflow: auto;
+  border-top: 0.5px solid rgba($leap-grey, 0.6);
+  font-family: $font-ui; font-size: 14px; line-height: 1.5;
+}
+
+@media (max-width: 767.98px) {
+  .leap-viewer { padding: 0; }
+  .leap-viewer-panel { border: 0; }
+  .leap-viewer-bar { padding: 8px 8px 8px 16px; gap: 8px; }
+  .leap-viewer-title { font-size: 16px; }
+  .leap-viewer-sub { display: none; }
+  .leap-viewer-tools { gap: 0; .leap-viewer-zoom { min-width: 52px; } }
+  .leap-viewer-tools [data-act="out"], .leap-viewer-tools [data-act="in"], .leap-viewer-sep { display: none; }
+  .leap-viewer-canvas.is-image { padding: 0; }
+  .leap-viewer-canvas.is-live { padding: 8px 4px; }
+  .leap-viewer-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); margin: 0;
+    width: 32px; height: 48px;
+    &.leap-viewer-prev { left: 4px; } &.leap-viewer-next { right: 4px; }
+  }
+  .leap-viewer-notes { padding: 10px 16px 12px; font-size: 12px; max-height: 18vh; }
+  .leap-viewer-hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; }
+}
 
 // =====================================================================
 // 7. Listing pages (Articles, Announcements, Authors)
@@ -1310,3 +1463,459 @@ main.content div.sourceCode {
   #quarto-header > nav.navbar img.navbar-logo { height: 48px; }
   .navbar .navbar-nav .nav-link { font-size: 16px; }
 }
+
+// =====================================================================
+// 11. Mobile — Figma "Leap Website", page "Mobile" (169:108), 320px frames
+// =====================================================================
+// Every value is the Figma mobile pixel value (get_design_context on the
+// node named beside it). Applies below 992px, where the navbar collapses:
+// one switch between the phone layout and the web view, at 992px. Above
+// 576px the phone layout widens in steps (see section 12) instead of
+// stretching. The one deliberate departure from Figma: the article chart
+// (180:1636) is drawn 812px wide and clipped there; here it fits the phone.
+// Mobile type styles seen in Figma:
+//   H1   Loretta Medium 28/36        H2  Loretta Medium 24/1.2
+//   Card Loretta Medium 18/21        Body Spectral Light 16/24, -0.02em
+//   Small Spectral Light 12/18 -2%   Meta Public Sans Light 11/normal
+//   Button "Mobile/Button Text": Public Sans Regular 12/14
+$m-rule: 0.5px solid rgba($leap-grey, 0.5);  // #8E8E8880 hairline
+$m-pad: 24px;                                // page side margin (272 of 320)
+$m-measure: 600px;   // longest line of text below 992px (about 75 characters)
+$m-media: 476px;     // largest hero / article image (the desktop Figma size)
+
+// Arrow in the home buttons (Figma "ArrowRight", 179:2792): one icon,
+// painted in the button's text colour (black on yellow, white on grey)
+.leap-arrow {
+  display: inline-block; flex: none; width: 1em; height: 1em;
+  background: currentColor;
+  -webkit-mask: url("/assets/icons/arrow-right.svg") no-repeat center / contain;
+  mask: url("/assets/icons/arrow-right.svg") no-repeat center / contain;
+}
+
+// ---- Navbar, collapsed (<992px): Figma 2099:3132 ---------------------
+// 64px bar: 24px sides, 20px top/bottom, logo 117x24 left; search and
+// menu icons (18px, 10px apart) right.
+@media (max-width: 991.98px) {
+  #quarto-header > nav.navbar {
+    // 64px including the rule (Figma strokes sit inside the frame)
+    height: auto; min-height: 64px; box-sizing: border-box;
+    padding: 20px $m-pad 19.5px $m-pad; border-bottom: $m-rule;
+    .navbar-container { flex-wrap: wrap; align-items: center; gap: 0 10px; }
+    .navbar-brand-container { order: 0; margin: 0 auto 0 0 !important; }
+    .navbar-brand { margin: 0; padding: 0; }
+    img.navbar-logo { height: 24px; width: auto; max-height: none; padding: 0; }
+    #quarto-search { order: 1; margin: 0; padding: 0; width: 18px; height: 18px; }
+    .aa-DetachedSearchButton {
+      width: 18px; height: 18px; min-width: 0; padding: 0;
+      background: url("/assets/icons/magnifying-glass.svg") no-repeat center / 18px 18px !important;
+      .aa-DetachedSearchButtonIcon { visibility: hidden; width: 18px; height: 18px; }
+    }
+    .navbar-toggler {
+      order: 2; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
+      width: 18px; height: 18px; display: inline-flex;
+      .navbar-toggler-icon { width: 18px; height: 18px;
+        background: url("/assets/icons/list.svg") no-repeat center / 18px 18px; }
+    }
+    .navbar-toggler:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+    .quarto-navbar-tools { display: none; }
+  }
+
+  // Open menu: Figma 2053:85 / 2053:509 — full screen under the bar,
+  // links from 51px below it, 24px in; Public Sans 12/14, 20px apart
+  #quarto-header .navbar-collapse { order: 3; flex-basis: 100%; }
+  #quarto-header .navbar-collapse.show,
+  #quarto-header .navbar-collapse.collapsing {
+    height: calc(100vh - 64px); height: calc(100dvh - 64px);
+    background: $leap-white; margin: 0 (-$m-pad); padding: 0 $m-pad;
+    overflow-y: auto;
+  }
+  #quarto-header .navbar-collapse.collapsing { transition: none; }
+  // while open, the bar's rule moves to the top of the menu panel, so the
+  // panel starts exactly at 64px and fills the rest of the screen
+  #quarto-header > nav.navbar:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    padding-bottom: 0; border-bottom: none;
+    .navbar-collapse { margin-top: 19.5px; border-top: $m-rule; }
+  }
+  #quarto-header .navbar-nav {
+    margin: 0 !important; padding: 51px 0 24px 0; max-height: none;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+    .nav-item, .nav-item + .nav-item { margin: 0; padding: 0; display: flex;
+      flex-direction: column; align-items: flex-start; }
+    .nav-link, .nav-link .menu-text {
+      font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
+      color: $leap-black; padding: 0; margin: 0;
+    }
+    // Authoring: 12px caret 4px after the label; its items 12px apart,
+    // inset 10px (2053:547)
+    .dropdown-toggle { display: inline-flex; align-items: center; gap: 4px; }
+    .dropdown-toggle::after {
+      border: 0; margin: 0; width: 12px; height: 12px; vertical-align: 0;
+      background: url("/assets/icons/caret-down.svg") no-repeat center / 12px 12px;
+    }
+    .dropdown-menu {
+      position: static !important; transform: none !important; inset: auto !important;
+      float: none; min-width: 0; margin: 12px 0 0 0; padding: 0;
+      border: 0; border-radius: 0; background: transparent; box-shadow: none;
+      &.show { display: flex; flex-direction: column; gap: 12px; }
+      .dropdown-item { padding: 0 0 0 10px; background: transparent;
+        font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
+        color: $leap-black; white-space: nowrap; }
+      .dropdown-item:hover, .dropdown-item:focus { background: transparent; color: $leap-peach; }
+    }
+    // Subscribe: yellow, 10px padding (2053:550)
+    .nav-item a.nav-link[href$="subscribe.html"] {
+      display: inline-flex; margin: 0; padding: 10px; background: $leap-yellow;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  // ---- Home hero: Figma 179:2452 (media) + 179:2459 (panel) ----------
+  .leap-hero {
+    min-height: 0;
+    .leap-hero-media {
+      padding: 21px max(34px, calc((100% - #{$m-media}) / 2)); justify-content: flex-start;
+      .leap-hero-slide img { max-width: none; width: 100%; aspect-ratio: 1114 / 1020; }
+      .leap-hero-caption { font-family: $font-heading; font-weight: 300;
+        font-size: 11px; line-height: normal; margin: 27px 0 0 0; }
+      .leap-hero-dashes { max-width: none; gap: 4px; margin-top: 12px;
+        .leap-hero-dash { flex: 0 0 48px; min-width: 0; height: 2px; } }
+    }
+    .leap-hero-panel {
+      justify-content: flex-start; gap: 12px;
+      padding: 28px max(25px, calc((100% - #{$m-media}) / 2));
+      h1 { font-size: 28px; line-height: 36px; margin: 0; }
+      p  { font-size: 16px; line-height: 24px; letter-spacing: -0.02em; margin: 0; }
+    }
+  }
+
+  // ---- Latest Articles: Figma 179:2746 -------------------------------
+  // section 24px top / 24px sides; heading row 12px padding, title left,
+  // 39x32 icon right; 24px between blocks; buttons 36px above the band
+  // (#quarto-content prefix: Quarto zeroes `#quarto-content > *` padding)
+  .leap-section, #quarto-content > .leap-section { padding: $m-pad $m-pad 0 $m-pad; }
+  .leap-section-tight, #quarto-content > .leap-section-tight { padding-top: 0; }
+  .leap-section-head {
+    justify-content: space-between; padding: 12px; gap: 12px; border-bottom: $m-rule;
+    h2 { font-size: 24px; line-height: normal; order: 0; }
+    img, svg { order: 1; height: 32px; width: auto; flex: none; }
+  }
+  .leap-card-grid { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+  .leap-button-row, #quarto-content > .leap-button-row {
+    flex-direction: column; align-items: flex-start; gap: 16px;
+    padding: 24px $m-pad 36px $m-pad; }
+  .leap-button-row .btn-leap { font-size: 12px; line-height: 14px; padding: 10px; gap: 4px;
+    .leap-arrow { width: 18px; height: 18px; } }
+
+  // ---- Article card, shared by home, listings and author pages --------
+  // Figma 179:2761: 0.5px rule, 16px padding; image 225px tall; 12px
+  // between image, text and date; title Loretta 18/21, 8px over the
+  // authors (Spectral Light 12/18); date Public Sans Light 11, grey caps
+  .leap-card, .leap-row-card {
+    border: $m-rule; padding: 15.5px;      // 16px inside Figma's inner stroke
+    .leap-card-image, .leap-row-image { height: auto; aspect-ratio: 240 / 225; margin: 0 0 12px 0; }   // 240x225 at 320
+    .leap-card-title { font-size: 18px; line-height: 21px; margin: 0 0 8px 0; }
+    .leap-card-authors { font-family: $font-body; font-weight: 300; font-size: 12px;
+      line-height: 18px; letter-spacing: -0.02em; margin: 0; }
+    .leap-card-date { font-family: $font-ui; font-weight: 300; font-size: 11px;
+      line-height: normal; letter-spacing: 0; text-transform: uppercase;
+      color: $leap-grey; margin: 12px 0 0 0; padding: 0; }
+  }
+  .leap-row-card {
+    .leap-row-link { flex-direction: column; gap: 0; padding: 0; }
+    .leap-row-image { flex: none; width: 100%; align-self: stretch; }
+    // (.leap-row-body prefix: out-ranks the desktop row-card sizes)
+    .leap-row-body {
+      .leap-card-title { font-size: 18px; line-height: 21px; margin: 0 0 8px 0; }
+      .leap-card-authors { font-size: 12px; line-height: 18px; letter-spacing: -0.02em; }
+      .leap-card-date { font-size: 11px; line-height: normal; margin-top: 12px; padding-top: 0; }
+    }
+  }
+
+  // ---- Announcement band: Figma 179:4227 ------------------------------
+  .leap-announcement-band {
+    margin: 0; border-top: 0.5px solid $leap-grey; border-bottom: 0.5px solid $leap-grey;
+    .leap-announcement-inner { grid-template-columns: 1fr; gap: 24px; padding: 36px $m-pad; }
+    .leap-kicker { font-weight: 500; font-size: 16px; line-height: 24px; margin: 0 0 12px 0; }
+    h2 { margin: 0 0 24px 0; line-height: 1.2; }
+    h2 a { font-size: 24px; line-height: 1.2; }
+    .leap-announcement-body { font-weight: 300; font-size: 14px; line-height: normal;
+      letter-spacing: -0.02em; }
+    // DATE / VENUE / MODE side by side: label over value, 8px apart
+    .leap-announcement-meta {
+      display: grid; grid-template-rows: auto auto; grid-auto-flow: column;
+      justify-content: space-between; row-gap: 8px; column-gap: 12px;
+      .leap-kicker, p { font-size: 14px; line-height: 21px; letter-spacing: -0.02em; margin: 0; }
+      .leap-kicker { font-weight: 600; color: $leap-black; text-transform: uppercase; }
+      p:not(.leap-kicker) { font-weight: 400; }
+    }
+  }
+
+  // ---- Footer: Figma 179:4383 -----------------------------------------
+  // 48px top/bottom, 24px sides; logo 270x56, 24px over the strapline;
+  // 48px to the links: two columns (second one 133px), 18px apart
+  .leap-footer {
+    margin-top: 48px;
+    .leap-footer-inner { display: flex; flex-direction: column; align-items: stretch;
+      gap: 48px; padding: 48px $m-pad; }
+    .leap-footer-brand {
+      img { width: 270px; max-width: 100%; height: auto; margin: 0 0 24px 0; display: block; }
+      p { font-family: $font-body; font-weight: 300; font-size: 16px; line-height: 24px;
+        letter-spacing: -0.02em; margin: 0; max-width: none; }
+    }
+    .leap-footer-links {
+      display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column;
+      grid-template-columns: auto 133px; justify-content: space-between;
+      align-items: center; gap: 18px 6px; max-width: 272px; padding: 0;
+      a { font-family: $font-ui; font-weight: 500; font-size: 14px; line-height: 21px; }
+    }
+    // not in the mobile frame; kept small under the links
+    .leap-footer-credit { margin: -24px 0 0 0; font-size: 11px; }
+  }
+
+  // ---- Article header: Figma 180:1100 ---------------------------------
+  .leap-article-header {
+    grid-template-columns: 1fr; padding: 0; column-gap: 0; border-bottom: $m-rule;
+    .leap-article-header-media {
+      border-right: none; border-bottom: $m-rule;
+      padding: 21px max(34px, calc((100% - #{$m-media}) / 2));
+      img.leap-article-image { max-width: none; width: 100%; aspect-ratio: 1114 / 1020; }
+    }
+    .leap-article-header-text {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      // text lines up with the article body's column below
+      padding: 28px max(25px, calc((100% - #{$m-measure}) / 2));
+      > * { margin: 0; }
+      .leap-kicker { font-family: $font-ui; font-weight: 300; font-size: 11px;
+        line-height: normal; letter-spacing: 0; color: $leap-black; margin: 0; }
+      h1.title { font-size: 28px; line-height: 36px; margin: 0; }
+      .leap-subtitle { font-size: 14px; line-height: 21px; margin: 2px 0 0 0; }
+      // title + authors close on a 0.5px rule, 12px under the authors
+      .leap-authors { align-self: stretch; font-weight: 300; font-size: 16px; line-height: 24px;
+        letter-spacing: -0.02em; margin: 2px 0 0 0; padding-bottom: 12px; border-bottom: $m-rule; }
+      .leap-rule { display: none; }
+      // THE GIST (180:1300): no box; label Public Sans Light 14/21, 12px
+      // over Spectral Light 14/21
+      .leap-gist { border: none; padding: 0; margin: 0;
+        .leap-kicker { font-size: 14px; line-height: 21px; margin: 0 0 12px 0; }
+        .leap-gist-body { font-family: $font-body; font-weight: 300; font-size: 14px;
+          line-height: 21px; letter-spacing: 0; }
+      }
+      // Download PDF (180:1309): 0.5px rule, 10px padding, 12/14
+      .btn-leap-outline { padding: 9.5px; border: $m-rule; font-size: 12px; line-height: 14px; margin: 0; }   // 10px inside the stroke
+      // chips (180:1507): 6px apart, 5px padding, Public Sans Light 11/13
+      .leap-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .leap-chip { margin: 0; padding: 5px; font-weight: 300; font-size: 11px; line-height: 13px;
+        background: rgba($leap-grey, 0.2); }
+    }
+  }
+  // citation box (not in the mobile frame): the gist's type scale
+  .leap-article-header .leap-cite-box { align-self: stretch; margin: 0; padding: 10px 12px;
+    border: $m-rule;
+    .leap-cite-text { font-size: 11px; } }
+
+  // ---- Article body: Figma 180:1717 -----------------------------------
+  // 24px margins; Spectral Light 16/24, 20px between paragraphs;
+  // H2 Loretta Medium 24/1.2, 12px above its text, 24px between sections
+  main.content {
+    font-size: 16px; line-height: 24px; letter-spacing: -0.02em;
+    p { margin: 0 0 20px 0; }
+    ul, ol { margin: 24px 0; padding-left: 24px; line-height: 24px; }
+    h2 { font-size: 24px; line-height: 1.2; margin: 24px 0 12px 0; }
+    h3 { font-size: 18px; line-height: 21px; margin: 24px 0 12px 0; }   // card H3 18/21
+    > p:has(+ section) { margin-bottom: 20px; }        // Quarto: 2rem
+    section > h2:first-child, section > h3:first-child { margin-top: 24px; }
+    .leap-figure, div.sourceCode, .quarto-figure, .leap-bibtex { margin-top: 24px; margin-bottom: 24px; }
+    blockquote, blockquote.blockquote { margin-top: 24px; margin-bottom: 24px; padding: 16px 0 12px 16px; }
+    figcaption, .footnotes, .csl-entry, table { font-size: 14px; line-height: 21px; }
+    .footnotes li, .csl-entry { font-size: 14px; line-height: 21px; }
+  }
+  // (Quarto: `#quarto-content section:first-of-type h2:first-of-type` 1rem)
+  // main.content is a CSS grid, so a section's margins do not collapse
+  // with the paragraph before it: 20px (p) + 4px = Figma's 24px gap
+  #quarto-content main.content section > h2:first-of-type,
+  #quarto-content main.content section > h3:first-of-type { margin-top: 4px; }
+  header#title-block-header.leap-article-header { margin-top: 0; margin-bottom: 0; }
+  // Quarto's page grid already gives main.content its gutters on phones;
+  // hold them at Figma's 24px
+  body.leap-has-toc main.content, main.content { padding-left: 0; padding-right: 0; }
+
+  // CONTENTS (2096:748): a grey-tinted button, list icon + caps label
+  .leap-toc-mobile, main.content .leap-toc-mobile {
+    margin: 24px 0; font-size: 12px; line-height: 14px;
+    border: none; background: transparent;
+    summary.leap-toc-title, .leap-toc-title {
+      display: inline-flex; align-items: center; gap: 4px; padding: 9.5px;  // 10 inside the stroke
+      background: rgba($leap-grey, 0.1); border: $m-rule;
+      font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
+      text-transform: uppercase; color: $leap-black;
+      &::before { content: ""; width: 18px; height: 18px; flex: none;
+        background: url("/assets/icons/list.svg") no-repeat center / 18px 18px; }
+      &::after { content: none; }
+    }
+    &[open] summary { border-bottom: $m-rule; }
+    // the opened list: same rules and type as the button
+    .leap-toc-list { margin-top: 12px; border: $m-rule; }
+    .leap-toc-link { padding: 10px; }
+    .leap-toc-sub { padding: 6px 10px 10px 34px;
+      &::before { left: 22px; top: 6px; bottom: 10px; } &::after { left: 21px; } }
+    .leap-toc-sub li + li { margin-top: 10px; }
+    ul, li, a { font-size: 12px; line-height: 14px; }
+  }
+
+  // ---- Chart card: Figma 180:1632 --------------------------------------
+  // Full bleed across the 320px frame (the page margins do not apply);
+  // title band and notes 24px padding; 14px between title and takeaway.
+  // Type families follow the dataviz guide (guide beats Figma on charts);
+  // sizes are the Figma mobile ones: title 20/1.2, takeaway 12/18,
+  // notes 11/17.
+  main.content .leap-figure {
+    margin-left: (-$m-pad); margin-right: (-$m-pad); max-width: none;
+    width: calc(100% + #{2 * $m-pad});
+    border: 0.5px solid $leap-grey;
+    .leap-figure-head { padding: 24px; gap: 14px;
+      .leap-figure-title, h4 { font-size: 20px; line-height: 1.2;
+        padding-right: 28px; }                           // clear the download button
+      p { font-size: 12px; line-height: 18px; letter-spacing: 0; }
+    }
+    // the chart itself: fits the phone, never wider than the card
+    .leap-figure-body { padding: 12px 0 0 0; overflow: hidden;
+      .cell, .cell-output, .cell-output-display, .cell-output-display > div,
+      .plotly-graph-div, .js-plotly-plot, .plot-container, .svg-container {
+        max-width: 100% !important; }
+      img { width: 100%; height: auto; }
+      // plotly's hover toolbar covers the legend at this width
+      .modebar-container { display: none !important; }
+    }
+    .leap-figure-notes { padding: 24px; font-size: 11px; line-height: 17px;
+      flex-direction: column; align-items: stretch; gap: 12px;
+      &::after { margin-left: auto; width: 87px; height: 18px; }   // logo, 294:61
+    }
+  }
+  .leap-figure > .leap-fig-download { top: 12px; right: 12px; }
+  .leap-figure > .leap-fig-expand { top: 12px; right: 50px; }
+
+  // other wide things in prose wrap or scroll instead of spilling
+  main.content mjx-container[display="true"] { display: block; max-width: 100%;
+    overflow-x: auto; overflow-y: hidden; }
+  main.content a { overflow-wrap: anywhere; }
+  main.content .hx-carousel { max-width: 100%; }
+
+  // ---- Highlight-to-share toolbar: Figma 2099:3599 (8px padding) ------
+  .leap-highlight-bar button { font-size: 12px; line-height: 14px; padding: 8px; }
+
+  // ---- Banners (Articles 179:4471 and every listing/form page) --------
+  // beige, 48px top / 24px bottom, 25px sides; title Loretta Medium 28/36
+  // left, 32px-tall illustration right, both top-aligned. Titles wrap at
+  // 192px (Figma 2054:2917 "Instructions for Authors").
+  .leap-page-banner .leap-page-banner-inner,
+  .leap-page-banner.leap-author-banner .leap-page-banner-inner {
+    padding: 48px 25px 24px 25px; min-height: 0; align-items: flex-start; gap: 12px;
+    .leap-banner-title { font-size: 28px; line-height: 36px; max-width: 192px; }
+    img { height: 32px; width: auto; }
+  }
+  // (#title-block-header: Quarto sets 1rem under the title block)
+  header.leap-page-banner, header#title-block-header.leap-page-banner { margin-bottom: 24px; }
+  // flush under the 64px bar (Quarto pulls title blocks up 1px)
+  header#title-block-header.leap-page-banner, header#title-block-header.leap-page-title,
+  header#title-block-header.leap-article-header { margin-top: 0; }
+  // Plain titled pages (About, 180:2259): title 28/36 at 28px from the
+  // bar, 10px over the text; main.content already supplies the 24px sides
+  .leap-page-title, header#title-block-header.leap-page-title { padding: 28px 0 0 0; margin-bottom: 0;
+    h1 { font-size: 28px; line-height: 36px; margin: 0 0 10px 0; } }
+  #quarto-content > main.content > .leap-page-title:first-child,
+  #quarto-content > main.content > header.leap-page-title { padding-top: 28px; }
+
+  // Author page (180:2024): portrait 171px square first, then name,
+  // bio (14/21) and links, 10px apart
+  .leap-page-banner.leap-author-banner .leap-page-banner-inner {
+    flex-direction: column-reverse; justify-content: flex-end; gap: 10px;
+    img.leap-author-photo { width: 171px; height: 171px; min-height: 0; align-self: flex-start; }
+    .leap-author-intro { gap: 10px; }
+    .leap-banner-title { max-width: none; }
+    .leap-author-role { font-size: 11px; line-height: normal; }
+    .leap-author-bio { font-size: 14px; line-height: 21px; letter-spacing: 0; max-width: none; }
+  }
+
+  // ---- Listing controls: Figma 179:5054 ------------------------------
+  // 40px row: "Sort by:" 68px, two 102px selects; 12px padding; 12/14
+  // (the page grid already holds these 24px in from the screen edge)
+  .leap-sort-row, .leap-row-list, .leap-search-row, .leap-author-grid {
+    margin-left: 0; margin-right: 0; max-width: none; }
+  .leap-sort-row { margin-top: 24px; flex-wrap: nowrap;   // 40px with its rules
+    .leap-sort-label { padding: 12.5px 12px; font-size: 12px; line-height: 14px; flex: none; }
+    select { flex: 1 1 0; width: auto; min-width: 0; padding: 12.5px 32px 12.5px 12px;
+      font-size: 12px; line-height: 14px; background-size: 10px 7px;
+      background-position: right 15px center; }
+  }
+  .leap-row-list { margin-top: 24px; gap: 24px; }
+  #listing-all-announcements .leap-row-list { margin-top: 24px; }
+
+  // Authors grid (180:307): one column, 24px apart; cards as above with
+  // the name 18/21 and the designation 11px mono caps
+  .leap-search-row { margin-top: 24px; padding: 12px; gap: 12px;
+    input { font-size: 12px; line-height: 14px; height: 14px; }
+    .bi { font-size: 18px; height: 18px; } }
+  .leap-author-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 24px;
+    .leap-author-card { padding: 15.5px; border: $m-rule;
+      img { width: 100%; height: auto; aspect-ratio: 240 / 225; object-fit: cover; margin: 0 0 12px 0; }
+      h3 { font-size: 18px; line-height: 21px; margin: 0 0 12px 0; }
+      p { font-size: 11px; line-height: 13px; } }        // 13px text box (180:327)
+  }
+
+  // ---- Forms: Figma 180:3747 (Submit) / 2054:3363 (Subscribe) ----------
+  // label 11px, 8px over a 44px field (12px padding, 11px caps
+  // placeholder); first/last name side by side 8px apart; 20px between
+  // groups; buttons 10px padding, 12/14
+  .leap-subscribe-box { margin: 24px 0; }
+  .leap-form {
+    gap: 20px;
+    .leap-field { gap: 8px; }
+    .leap-field-label { font-size: 11px; line-height: normal; }
+    .leap-field-row { flex-direction: row; gap: 8px; }
+    input { padding: 12px; height: 44px; font-size: 11px; line-height: normal; }
+    .btn-leap { padding: 10px; font-size: 12px; line-height: 14px; }
+  }
+}
+
+// =====================================================================
+// 12. Every width in between — fixes found by sweeping 280px to 1920px
+// =====================================================================
+// Footer: on pages where it lands inside Quarto's page grid, `left: 50%`
+// was measured from an off-centre grid column, so the 100vw band sat up
+// to 107px left of the screen and left a strip unpainted on the right.
+// Span the grid's full-bleed lines instead.
+#quarto-content.page-columns > .leap-footer {
+  grid-column: screen-start / screen-end;
+  width: auto; left: auto; margin-left: 0;
+}
+
+// Below 992px: one page grid for every page. 24px gutters (Figma); the
+// text column (body-content) stops at $m-measure and centres; listings
+// (page-start/page-end) use the full width between the gutters.
+@media (max-width: 991.98px) {
+  body #quarto-content.page-columns, body #quarto-content main.content.page-columns {
+    grid-template-columns: [screen-start] $m-pad [screen-start-inset page-start page-start-inset body-start-outset body-start] minmax(0, 1fr) [body-content-start] minmax(0, $m-measure) [body-content-end] minmax(0, 1fr) [body-end body-end-outset page-end-inset page-end screen-end-inset] $m-pad [screen-end];
+  }
+  .column-margin, .column-body-outset { grid-column: body-content-start / body-content-end; }
+  // the announcement band's text keeps the same measure
+  .leap-announcement-band .leap-announcement-inner > * { max-width: $m-measure; }
+}
+
+// 576-991px: two cards a row (the desktop's arrangement), article rows
+// go image-left; 768-991px: three author cards a row (as on desktop)
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .leap-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leap-author-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leap-row-card {
+    .leap-row-link { flex-direction: row; align-items: flex-start; gap: 16px; }
+    .leap-row-image { flex: 0 0 min(40%, 300px); width: auto; align-self: flex-start; margin: 0; }   // 300: desktop
+    .leap-row-body { flex: 1 1 0; min-width: 0; }
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .leap-author-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+// Long bare links in prose wrap at any width, not only on phones
+main.content a { overflow-wrap: anywhere; }
