@@ -426,3 +426,103 @@ Are all regulators equal? The Supreme Court doesn't think so
 - Idea: For the same work, setting a tariff, the Supreme Court lets the airports regulator appeal when a tribunal overturns it, and has held that an electricity commission should not: one function is called regulatory, the other quasi-judicial.
 - Shows: Two flights of stairs to the same landing, and at the foot of each a regulator, drawn as equal squares. One flight is solid. The other is only loose pixels.
 - Yellow: the flight that is not there, the appeal an electricity commission does not have.
+
+## 2026-01-14 · cholesterol-in-indian-gst
+
+Cholesterol in the Indian GST
+
+- Folder: `posts/2026/01/cholesterol-in-indian-gst/`
+- Paper: blush. Drawn: pixel. In code: `credit()`.
+- Idea: Input tax credit is what makes a GST a value added tax, and many features of the Indian law block it: credits denied on business inputs, refunds that leave out capital goods. The tax that cannot be credited becomes a cost and cascades down the supply chain.
+- Shows: A pipe, and the credit that should run the length of it, in loose pixels. At each deposit less gets through, until almost nothing comes out of the end. Three deposits, and how much passes each, are illustrative. The pipe winds in the square and runs straight in the wide one.
+- Yellow: the deposits, where the law stops the credit.
+
+## 2025-12-28 · high-voltage-treatment-for-comatose
+
+High-Voltage Treatment for a Comatose Elephant
+
+- Folder: `posts/2025/12/high-voltage-treatment-for-comatose/`
+- Paper: beige. Drawn: pixel. In code: `review()`.
+- Idea: A review of Anand Prasad's Unshackling the Elephant. The diagnosis of the legal system is precise and most of the remedies are sound: better process, better incentives. The reviewer warns against the radical ones: an inquisitorial system, decisions left to AI, settled principles traded for indigenous instinct.
+- Shows: The book, with a flag at every proposal the reviewer stops at, each a band ending in a pixel. Nine are dark. Three come apart into loose pixels. Twelve flags, and where they sit, are illustrative.
+- Yellow: the three flags that come apart, the proposals he warns against.
+
+## 2025-12-06 · an-analysis-of-electricity-outages-in
+
+An Analysis of Electricity Outages in Delhi: 2024-25
+
+- Folder: `posts/2025/12/an-analysis-of-electricity-outages-in/`
+- Paper: sage. Drawn: pixel. In code: `outage()`.
+- Idea: Delhi's three private distribution companies report a great many outages, each in its own way, and two of the three do not say whether an outage on a feeder reached any consumer. So the reliability of supply cannot be judged from what they publish.
+- Shows: A street of three houses on one line. Where the line fails it breaks into loose pixels. The first house is solid; the two beyond the break are dotted outlines, because nobody recorded whether they lost power. Three houses are illustrative.
+- Yellow: the line where it has failed, the outages that are reported.
+
+## 2025-11-21 · establishing-baseline-for-kollam
+
+Establishing the baseline for the Kollam district court reform
+
+- Folder: `posts/2025/11/establishing-baseline-for-kollam/`
+- Paper: blush. Drawn: pixel. In code: `baseline()`.
+- Idea: Before the 24x7 ONCourts reform, the median cheque dishonour case in Kollam took 609 days and 12 hearings, and only 19% of hearings were substantive. The first substantive hearing came after 240 days.
+- Shows: A cheque, and the twelve hearing dates of the median case. Two are solid, with something written on them, the first of them the fifth. The other ten are single loose pixels: dates on which nothing moved. Two in twelve is 17%, the nearest whole count to 19%.
+- Yellow: the two hearings in twelve that moved the case.
+
+## 2025-11-18 · from-statute-to-zero-cost-section-31a
+
+From Statute to Zero-Cost: Section 31A and the Bombay High Court's Zero-Cost Culture
+
+- Folder: `posts/2025/11/from-statute-to-zero-cost-section-31a/`
+- Paper: beige. Drawn: pixel. In code: `costs()`.
+- Idea: Since 2015 the Arbitration Act has made loser-pays the default. Of the Bombay High Court's 102 arbitration decisions in 2023 and 2024, costs were ordered in 4 (3.9%), which is one in twenty-five.
+- Shows: A bill of costs as long as a till receipt, with one line for each of twenty-five decisions, each a band ending in a pixel where the costs order would be. One line is marked and has an amount. In the wide one the same bill is in two columns.
+- Yellow: the one line in twenty-five where costs were ordered.
+
+## 2025-11-12 · anchor-pension-policy-to-its-core
+
+Anchor pension policy to its core design principles
+
+- Folder: `posts/2025/11/anchor-pension-policy-to-its-core/`
+- Paper: sage. Drawn: pixel. In code: `pension()`.
+- Idea: Four things make a saving scheme a pension: it is compulsory, it is locked in until old age, it is cheap to run, and it pays out as an income. Take any one away and what is left is an ordinary investment account. The EPF and the NPS should be judged, and reformed, by those four.
+- Shows: A combination padlock with four wheels, one for each of the four. Three are solid and one is only loose pixels. Which wheel is illustrative. In the wide one the lock lies on its side.
+- Yellow: the wheel that has come loose.
+
+## 2025-11-02 · electricity-cost-recovery-and-political
+
+Electricity cost recovery and the political imagination: A comparison between private and public distribution in India's biggest cities
+
+- Folder: `posts/2025/11/electricity-cost-recovery-and-political/`
+- Paper: blush. Drawn: pixel. In code: `meters()`.
+- Idea: Households of the same affluence pay far more for electricity where distribution is private. In the richest quarter, the median household pays Rs 1,500 a month in Bombay, Delhi and Calcutta and Rs 75 in Bangalore and Madras; in the other three quarters the median under public distribution is zero.
+- Shows: Two identical electricity meters, and under each what the household pays in a month, one square for every Rs 75: twenty squares, and one. The nineteen that are not paid are small dots.
+- Yellow: the one square, what a rich household pays under public distribution.
+
+## 2025-10-30 · how-indians-rank-their-rights-what-26
+
+How Indians rank their rights: what 26 interviews tell us about Article 19 and property
+
+- Folder: `posts/2025/10/how-indians-rank-their-rights-what-26/`
+- Paper: beige. Drawn: pixel. In code: `rights()`.
+- Idea: The right to property was taken out of the list of fundamental rights in 1978. In 26 interviews people still treat it as the foundation, the thing that makes the other freedoms meaningful.
+- Shows: A house on its plot. The house is an outline of twenty-six pixels, one for each interview: the right that is no longer in the list. The plot under it is solid.
+- Yellow: the plot, the ground the other freedoms stand on.
+
+## 2025-10-07 · a-frugal-diy-air-quality-monitor
+
+A frugal DIY air quality monitor
+
+- Folder: `posts/2025/10/a-frugal-diy-air-quality-monitor/`
+- Paper: sage. Drawn: pixel. In code: `aqui()`.
+- Idea: A particle sensor of about Rs 1,200, plugged into a phone that supplies the screen, the battery and the processing, makes an air quality monitor for about Rs 2,000 where a commercial one costs Rs 10,000. People then see the readings for the place where they stand.
+- Shows: The sensor, its cable and a phone. The loose pixels round the sensor are the dust in the air, coarse and fine; on the phone they are a reading. The number of particles is illustrative.
+- Yellow: the reading on the phone.
+
+## 2025-10-05 · beyond-pendency-counting-cases-correctly
+
+Beyond Pendency: Counting Cases Correctly
+
+- Folder: `posts/2025/10/beyond-pendency-counting-cases-correctly/`
+- Paper: beige. Drawn: pixel. In code: `families()`.
+- Idea: Official figures count every interim application as a case. On the Original Side of the Bombay High Court 40% of filings are such sub-cases (95,435 of 2,36,953), so the caseload is overcounted by 66%.
+- Shows: Six folders, one for each case, and four slips sticking out of them: the sub-cases, which belong to a main case and are heard with it. Counted the official way there are ten. Most folders have none and one has three, as a suit does.
+- Yellow: the four slips, counted as cases when they are not.

@@ -1562,6 +1562,354 @@ def stairs(a):
     a.box(x0, floor - size, size, size); a.box(x0 + W - size, floor - size, size, size)
 
 
+def scatter(rng, cells, n, gap=1):
+    """n of the cells, picked so that no two come within gap of each other."""
+    cells, out = list(cells), []
+    for i in rng.permutation(len(cells)):
+        x, y = cells[i]
+        if len(out) < n and all(abs(x - p) > gap or abs(y - q) > gap for p, q in out):
+            out.append((x, y))
+    return out
+
+
+def credit(a):
+    """A pipe, and the input tax credit that should run the length of it, in
+    loose pixels. The yellow deposits are where the GST law stops the
+    credit: blocked credits, apportionment, refunds that leave out capital
+    goods. After each one less gets through, and the tax left behind becomes
+    a cost. Three deposits, and how much passes each, are illustrative."""
+    rng = np.random.default_rng(2017)
+    if a.wide:
+        t, way, stops, humps = 18, [(3, 9), (39, 9)], (9, 24, 39), (1, 2, 4, 5, 6, 5, 4, 2, 1)
+    else:
+        t, way, stops, humps = 14, [(3, 4), (47, 4), (47, 26), (3, 26), (3, 48), (36, 48)], (15, 82, 143), (1, 2, 3, 4, 4, 4, 3, 2, 1)
+    B, bore = t - 4, [(x + 2, y + 2) for x, y in way]
+    (x0, y0), (x1, y1) = way[0], way[-1]
+    a.path(way, "m", t)
+    a.box(x0, y0 - 1, 3, t + 2); a.box(x1 + t - 3, y1 - 1, 3, t + 2)        # a flange at each end
+    a.path(bore, "g", B)
+    a.box(x0, y0 + 2, 3, B, "g"); a.box(x1 + t - 3, y1 + 2, 3, B, "g")
+    far, step = {}, 0                                     # how far along the pipe each cell of the bore is
+    for (p, q), (c, d) in zip(bore, bore[1:]):
+        n = abs(c - p) + abs(d - q)
+        for i in range(n + 1):
+            x, y = p + (c - p) * i // n, q + (d - q) * i // n
+            for u in range(B):
+                for v in range(B):
+                    if i == n or (u == 0 if q == d else v == 0):
+                        more = 0 if i < n else u if c > p else B - 1 - u if c < p else v if d > q else B - 1 - v
+                        far.setdefault((x + u, y + v), step + i + more)
+        step += n
+    clot = set()
+    for s in stops:
+        for i, tall in enumerate(humps):
+            across = sorted(c for c, d in far.items() if d == s + i)
+            clot |= set(across[:tall] + across[-tall:])
+    for x, y in clot:
+        a.box(x, y, 1, 1, "y")
+    room = lambda x, y: {(x + u, y + v) for u in range(-1, 3) for v in range(-1, 3)}       # a pixel and the space round it
+    half = len(humps) // 2
+    for i, rate in enumerate((1 / 7, 1 / 16, 1 / 40, 1 / 110)):
+        lo, hi = ([-half] + list(stops))[i] + half + 1, (list(stops) + [step + B])[i] + half
+        cells = [c for c, d in far.items() if lo <= d <= hi and room(*c) <= far.keys() and not room(*c) & clot]
+        for x, y in scatter(rng, sorted(cells), max(1, round(rate * len(cells))), 2):
+            a.box(x, y, 2, 2)
+    a.box(x1 + t + 1, y1 + t // 2 - 1, 2, 2)
+    if not a.wide:
+        a.box(x1 + t + 5, y1 + t // 2)
+
+
+def review(a):
+    """The book under review, with a flag at every proposal the reviewer
+    stops at, each a band ending in a pixel. The dark ones he agrees with:
+    templates, virtual hearings, realistic interest, costs. The three yellow
+    ones come apart into loose pixels: the proposals he warns against, an
+    inquisitorial system, decisions left to AI, and settled principles
+    traded for indigenous instinct. Twelve flags, and where they sit, are
+    illustrative."""
+    tabs, doubt = (5, 7, 4, 6, 5, 8, 4, 6, 7, 5, 4, 6), (3, 7, 10)
+    if a.wide:
+        x, y, w, h, spine, title, thick, more = 5, 4, 41, 26, 6, (15, 9, 16, 3), 1, 3
+    else:
+        x, y, w, h, spine, title, thick, more = 8, 6, 38, 50, 7, (19, 13, 16, 4), 2, 0
+    a.box(x, y, w, h); a.box(x + spine, y + 2, w - spine - 2, h - 4, "q")
+    a.box(*title)
+    for i, n in enumerate((12, 8)):
+        a.box(title[0], title[1] + title[3] + 2 + i * (3 if a.wide else 4), n, thick, "s")
+    a.box(x + 1, y + h, w - 2, 1, "q"); a.box(x + 1, y + h + 1, w - 2, 1, "s"); a.box(x, y + h + 2, w, 2 - a.wide)
+    for i, n in enumerate(tabs):
+        at = y + 3 - a.wide + i * 2 * thick
+        if i in doubt:                                    # a flag that comes apart
+            a.box(x + w, at, 3 + more // 3, thick, "y")
+            for far in (5, 9, 14) if thick > 1 else (6, 9, 13):
+                a.box(x + w + far - 1, at, thick, thick, "y")
+            continue
+        a.box(x + w, at, n + more, thick); a.box(x + w + n + more + 1, at, thick, thick)
+
+
+def outage(a):
+    """A street of three houses on one line. Where the line fails it breaks
+    into loose yellow pixels: Delhi's distribution companies report a great
+    many outages, about 87 a day for one of them. The two houses beyond the
+    break are only dotted outlines, because two of the three companies do
+    not say whether an outage reached any consumer. Three houses are
+    illustrative."""
+    w, loose = 14, (27, 31, 36, 42, 49, 57)
+    if a.wide:
+        floor, top, homes, wall = 32, 4, (10, 28, 46), 9
+    else:
+        floor, top, homes, wall = 57, 11, (9, 28, 47), 21
+    eave = floor - wall
+    a.box(3, floor, 58, 2)
+    a.box(5, top, 2, floor - top); a.box(3, top + 2, 6, 2)
+    a.box(3, top + 1); a.box(8, top + 1)
+    a.box(9, top + 2, homes[0] + w + 1 - 9, 2)            # the line, as far as it holds
+    a.box(homes[0] + w // 2, top + 4, 1, eave - w // 2 - top - 4)             # the drop to the first house
+    for x in loose:
+        a.box(x, top + 2, 2, 2, "y")
+    for n, x in enumerate(homes):
+        for r in range(w // 2):
+            if n == 0:
+                a.box(x + w // 2 - r - 1, eave - w // 2 + r, 2 * r + 2, 1)
+            elif r % 2 == 0:
+                a.box(x + w // 2 - r - 1, eave - w // 2 + r); a.box(x + w // 2 + r, eave - w // 2 + r)
+        if n:
+            for y in range(eave + 1, floor - 1, 2):
+                a.box(x, y); a.box(x + w - 1, y)
+            continue
+        a.box(x, eave, w, wall)
+        a.box(x + 3, floor - 6, 3, 6, "g")
+        for i, y in enumerate(range(eave + 3, floor - 5, 7)):
+            a.box(x + 8, y, 3, 3 + (not a.wide), "g")
+            if y < floor - 14:
+                a.box(x + 3, y, 3, 4, "g")
+
+
+def baseline(a):
+    """A cheque, and the twelve hearing dates a cheque dishonour case took
+    in Kollam before the reform (the median: 609 days, 12 hearings). Only
+    two of the twelve are solid: 19% of hearings were substantive, and the
+    first of them came after 240 days, about the fifth date. The other ten
+    are single loose pixels: dates on which nothing moved. Two in twelve is
+    17%."""
+    if a.wide:
+        x, y, w, h, lx, ly, lw, lh, per, px, py = 3, 9, 29, 17, 35, 5, 4, 7, 4, 7, 10
+        a.box(x, y, w, h); a.box(x + 1, y + 1, w - 2, h - 2, "g")
+        a.path([(x + 1, y + 3), (x + 3, y + 1)]); a.path([(x + 1, y + 7), (x + 7, y + 1)])
+        a.box(x + 10, y + 2, 6, 2)
+        for i in range(3):
+            a.box(x + w - 4 - i * 3, y + 2, 2, 2)
+        a.box(x + 10, y + 6, w - 13, 1, "s"); a.box(x + 3, y + 9, w - 16, 1, "s")
+        a.box(x + w - 11, y + 8, 9, 4); a.box(x + w - 10, y + 9, 7, 2, "g")
+        sx, sy = x + w - 11, y + h - 3
+        a.path([(sx, sy), (sx + 1, sy - 1), (sx + 2, sy), (sx + 3, sy - 1), (sx + 4, sy)]); a.box(sx + 5, sy, 4, 1)
+        code = 7
+    else:
+        x, y, w, h, lx, ly, lw, lh, per, px, py = 6, 6, 52, 23, 6, 34, 7, 10, 6, 9, 14
+        a.box(x, y, w, h); a.box(x + 1, y + 1, w - 2, h - 2, "g")
+        a.path([(x + 1, y + 6), (x + 6, y + 1)]); a.path([(x + 1, y + 10), (x + 10, y + 1)])
+        a.box(x + 14, y + 3, 10, 2)
+        for i in range(4):
+            a.box(x + w - 5 - i * 3, y + 3, 2, 2)
+        a.box(x + 14, y + 8, w - 18, 1, "s"); a.box(x + 4, y + 12, w - 23, 1, "s")
+        a.box(x + w - 16, y + 10, 13, 5); a.box(x + w - 15, y + 11, 11, 3, "g"); a.box(x + w - 13, y + 12, 7, 1)
+        sx, sy = x + w - 17, y + h - 4
+        a.path([(sx, sy), (sx + 2, sy - 2), (sx + 4, sy), (sx + 6, sy - 2), (sx + 8, sy)]); a.box(sx + 9, sy, 5, 1)
+        code = 11
+    for i in range(code):                                 # the code line
+        if i % 4 != 3:
+            a.box(x + 3 + i * 2, y + h - 4, 1, 2)
+    for n in range(12):
+        u, v = lx + n % per * px, ly + n // per * py
+        if n in (4, 9):
+            a.box(u, v, lw, 2); a.box(u, v + 2, lw, lh - 2, "y")          # a date with something written on it
+            a.box(u + 1, v + 4, lw - 2, 1); a.box(u + 1, v + 6 - (lw < 6), lw - 4 + (lw < 6), lw > 4)
+        else:
+            a.box(u + lw // 2 - 1, v + lh // 2 - 1, 2 + lw % 2, 2 + lw % 2)
+
+
+def costs(a):
+    """A bill of costs, as long as a till receipt: one line for each of
+    twenty-five decisions, each a band ending in a pixel where the costs
+    order would be. One line is marked in yellow and has an amount. The
+    Bombay High Court ordered costs in 4 of its 102 arbitration decisions of
+    2023 and 2024 (3.9%), which is one in twenty-five. The wide picture has
+    the same bill in two columns."""
+    lens = (14, 19, 11, 16, 21, 13, 18, 10, 15, 20, 12, 17, 22, 14, 9, 19, 16, 11, 20, 13, 18, 10, 15, 21, 12)
+    paid = 16
+    if a.wide:
+        x, y, w, h, head, first, cols, cut = 3, 2, 58, 32, (6, 4, 14, 2), 8, ((6, 13, 29), (35, 12, 58)), lambda n: 6 + n * 2 // 3
+    else:
+        x, y, w, h, head, first, cols, cut = 15, 3, 34, 58, (18, 6, 14, 3), 11, ((18, 25, 45),), lambda n: n
+    a.box(x, y, w, h, "q")
+    for u in range(w):                                    # the torn end
+        if u % 4 < 3:
+            a.box(x + u, y + h, 1, 1, "q")
+        if u % 4 == 1:
+            a.box(x + u, y + h + 1, 1, 1, "q")
+    a.box(*head)
+    i = 0
+    for left, count, end in cols:
+        for row in range(count):
+            at = first + row * 2
+            if i == paid:
+                a.box(left - 2 if a.wide else x, at - 1, x + w - left + 2 if a.wide else w, 3, "y")
+                a.box(end - 4, at, 5, 1)
+            else:
+                a.box(end, at)
+            a.box(left, at, cut(lens[i]), 1)
+            i += 1
+
+
+def pension(a):
+    """A combination padlock with four wheels, one for each thing that
+    makes a saving scheme a pension: it is compulsory, it is locked in until
+    old age, it is cheap to run, and it pays out as an income. One wheel is
+    only loose yellow pixels: take any one away and what is left is an
+    ordinary investment account. Which wheel is illustrative. In the wide
+    picture the lock lies on its side."""
+    if a.wide:
+        put = lambda t, v, lt, lv, k="m": a.box(t, v, lt, lv, k)
+        t0, v0, bow, legs, thick, body, deep, wheel, gap = 3, 3, 18, 23, 4, 35, 30, (4, 21), 2
+    else:
+        put = lambda t, v, lt, lv, k="m": a.box(v, t, lv, lt, k)
+        t0, v0, bow, legs, thick, body, deep, wheel, gap = 5, 8, 28, 25, 5, 29, 48, (8, 14), 3
+    mid = v0 + deep // 2
+    put(t0, mid - bow // 2 + 2, thick, bow - 4); put(t0 + 1, mid - bow // 2 + 1, thick - 1, bow - 2)
+    for v in (mid - bow // 2, mid + bow // 2 - thick):
+        put(t0 + 2, v, legs - 2, thick)
+    put(t0 + thick, mid - bow // 2 + thick, 1, 1); put(t0 + thick, mid + bow // 2 - thick - 1, 1, 1)
+    top = t0 + legs
+    put(top, v0, body, deep); put(top + 2, v0 + 2, body - 4, deep - 4, "g")
+    for t, v in ((top, v0), (top + body - 1, v0), (top, v0 + deep - 1), (top + body - 1, v0 + deep - 1)):
+        put(t, v, 1, 1, "g")
+    wt, wv = wheel
+    first, at = v0 + (deep - 4 * wt - 3 * gap) // 2, top + (body - wv) // 2
+    for i in range(4):
+        v = first + i * (wt + gap)
+        if i == 2:
+            for du, dv in ((0, 0), (5, 1), (2, 4), (6, 6), (0, 8), (4, 10), (7, 12), (2, 13), (5, 16), (0, 18)):
+                if dv + 2 <= wv and du * wt // 8 + 2 <= wt:
+                    put(at + dv, v + du * wt // 8, 2, 2, "y")
+            continue
+        put(at, v, wv, wt); put(at + wv // 2 - 2, v + (1 if a.wide else 2), 4, wt - (2 if a.wide else 4), "g")
+
+
+def meters(a):
+    """Two electricity meters on the same kind of home, a household in the
+    richest quarter of urban India. Under each is what it pays for
+    electricity in a month, one square for every Rs 75. Twenty squares in
+    Bombay, Delhi and Calcutta, where distribution is private (Rs 1,500).
+    One square, in yellow, in Bangalore and Madras, where it is public
+    (Rs 75); the small dots are the nineteen that are not paid."""
+    if a.wide:
+        xs, y, w, body, glass, digits, plug, per, size, gap = (3, 33), 2, 28, 16, (3, 2, 22, 6), 6, (4, 20, 5), 7, 2, 1
+    else:
+        xs, y, w, body, glass, digits, plug, per, size, gap = (6, 36), 5, 22, 22, (3, 3, 16, 8), 5, (3, 16, 5), 4, 3, 2
+    for side, x in enumerate(xs):
+        a.box(x, y, w, body)
+        for cx, cy in ((x, y), (x + w - 1, y), (x, y + body - 1), (x + w - 1, y + body - 1)):
+            a.box(cx, cy, 1, 1, "g")
+        gx, gy, gw, gh = glass
+        a.box(x + gx, y + gy, gw, gh, "g")
+        for i in range(digits):
+            a.box(x + gx + (gw - digits * 3 + 1) // 2 + i * 3, y + gy + (gh - 4) // 2, 2, 4)
+        ly = y + gy + gh + 3 - a.wide
+        a.box(x + gx, ly, gw, 1, "g"); a.box(x + gx + gw // 3, ly, 2, 1)         # the slot of the turning disc
+        a.box(x + gx, ly + 3, 2, 2, "g")
+        inset, pw, ph = plug
+        a.box(x + inset, y + body, pw, ph)
+        top = y + body + ph + (5 if not a.wide else 4)
+        x0 = x + (w - per * (size + gap) + gap) // 2
+        for n in range(20):
+            u, v = x0 + n % per * (size + gap), top + n // per * (size + gap)
+            if side == 0:
+                a.box(u, v, size, size)
+            elif n == 0:
+                a.box(u, v, size, size, "y")
+            else:
+                a.box(u + (size - 1) // 2, v + (size - 1) // 2, 1, 1, "s")
+
+
+def rights(a):
+    """A house on its plot, drawn with twenty-six pixels, one for each of
+    the interviews. The house is only an outline because the right to
+    property was taken out of the list of fundamental rights in 1978. The
+    plot is solid yellow because the people interviewed still treat
+    property as the ground the other freedoms stand on."""
+    if a.wide:
+        d, roof, walls, door, plot = 2, [(31 - 3 * i, 2 + 2 * i) for i in range(9)], [(7, 21 + 3 * j) for j in range(4)], (31, 30), (3, 33, 58, 3)
+    else:
+        a.shift = (1, 0)
+        d, roof, walls, door, plot = 3, [(7 + 4 * i, 29 - 4 * i) for i in range(6)] + [(31, 5)], [(7, 33 + 4 * j) for j in range(6)], (31, 53), (4, 58, 57, 4)
+    spots = set()
+    for x, y in roof + walls + [door]:
+        spots |= {(x, y), (62 - x, y)}
+    assert len(spots) == 26
+    for x, y in spots:
+        a.box(x, y, d, d)
+    a.box(*plot, "y")
+
+
+def aqui(a):
+    """A particle sensor plugged into a phone. The loose pixels are the
+    dust in the air, coarse and fine, which nobody can see; on the screen
+    they become a reading, in yellow. A sensor of about Rs 1,200 borrows
+    the phone's screen, battery and processor, so the monitor costs about
+    Rs 2,000 where a commercial one costs Rs 10,000. The number of
+    particles is illustrative."""
+    if a.wide:
+        box, fan, pipe, phone, way = (17, 7, 22, 22), (20, 10, 12), (14, 11, 3, 4), (46, 3, 15, 30), [(27, 29), (27, 33), (52, 33)]
+        big = ((5, 8), (9, 16), (4, 24), (10, 28), (8, 3), (11, 12))
+        small = ((11, 6), (3, 13), (12, 21), (6, 20), (7, 31), (3, 30), (13, 25), (6, 13), (3, 4), (13, 16), (8, 24), (2, 19))
+        seen = ((50, 21, 2), (54, 23, 1), (56, 21, 1), (52, 26, 1), (55, 26, 2), (50, 25, 1))
+    else:
+        box, fan, pipe, phone, way = (5, 22, 26, 26), (8, 25, 14), (23, 18, 4, 4), (39, 7, 20, 52), [(17, 48), (17, 60), (48, 60), (48, 59)]
+        big = ((6, 5), (15, 9), (27, 4), (33, 12), (20, 13), (25, 9), (9, 15))
+        small = ((10, 12), (4, 15), (12, 3), (22, 6), (30, 8), (35, 5), (28, 14), (18, 4), (4, 10), (34, 17), (15, 16), (23, 15), (31, 3))
+        seen = ((43, 36, 2), (48, 39, 1), (53, 36, 2), (45, 43, 1), (51, 44, 2), (55, 41, 1), (43, 48, 2), (49, 49, 1), (54, 48, 1))
+    a.box(*box)
+    fx, fy, fd = fan
+    disc(a, fx, fy, fd, "g"); disc(a, fx + fd // 2 - 2, fy + fd // 2 - 2, 4)
+    a.box(box[0] + box[2] - 9, box[1] + box[3] - 5, 6, 1, "g"); a.box(box[0] + box[2] - 9, box[1] + box[3] - 3, 4, 1, "g")
+    a.box(*pipe)
+    for x, y in big:
+        a.box(x, y, 2, 2)
+    for x, y in small:
+        a.box(x, y)
+    px, py, pw, ph = phone
+    a.path(way, "m", 2)
+    a.box(*phone)
+    for cx, cy in ((px, py), (px + pw - 1, py), (px, py + ph - 1), (px + pw - 1, py + ph - 1)):
+        a.box(cx, cy, 1, 1, "g")
+    top = 3 if a.wide else 4
+    a.box(px + 2, py + top, pw - 4, ph - 2 * top, "g")
+    a.box(px + pw // 2 - 2, py + 1 + (not a.wide), 4, 1, "g")
+    a.box(px + 4, py + top + 2, pw - 10, 1, "s"); a.box(px + 4, py + top + 4, pw - 12, 1, "s")
+    a.box(px + 4, py + top + 7 + 3 * (not a.wide), pw - 8, 6 + 5 * (not a.wide), "y")
+    for x, y, s in seen:
+        a.box(x, y, s, s, "y")
+
+
+def families(a):
+    """Six folders, one for each case filed, and four yellow slips sticking
+    out of them: the interim applications and other sub-cases that belong to
+    a main case and are heard with it. Official figures count all ten. On
+    the Original Side of the Bombay High Court 40% of filings are sub-cases
+    (95,435 of 2,36,953), so the caseload is overcounted by 66%. Most cases
+    have none and a suit has several, as here."""
+    if a.wide:
+        cols, rows, w, h, tab, slip, subs = (3, 23, 43), (8, 24), 17, 10, 6, (3, 3), (3, 0, 0, 0, 1, 0)
+    else:
+        cols, rows, w, h, tab, slip, subs = (5, 35), (8, 28, 48), 24, 13, 8, (4, 4), (3, 0, 0, 1, 0, 0)
+    for n, k in enumerate(subs):
+        x, y = cols[n % len(cols)], rows[n // len(cols)]
+        a.box(x, y - 2, tab, 2); a.box(x, y, w, h); a.box(x + 2, y + 2, w - 4, h - 4, "g")
+        a.box(x + 4, y + h // 2 - 1, w // 2 - 2, 3 - a.wide)
+        for j in range(k):
+            a.box(x + w - slip[0] - j * (slip[0] + 1), y - slip[1], *slip, "y")
+
+
 ARTICLES = [
     ("2026/12/why-and-when-governments-should-lease-land", "sage", Pixel, lease),
     ("2026/12/platform-capabilities-demonstration", "beige", Pixel, platform),
@@ -1604,6 +1952,16 @@ ARTICLES = [
     ("2026/02/the-mact-litigation-overload-how-indias", "blush", Pixel, crossroads),
     ("2026/02/beyond-syndication-unlocking-power-of", "sage", Clean, bridge),
     ("2026/02/are-all-regulators-equal-supreme-court", "beige", Pixel, stairs),
+    ("2026/01/cholesterol-in-indian-gst", "blush", Pixel, credit),
+    ("2025/12/high-voltage-treatment-for-comatose", "beige", Pixel, review),
+    ("2025/12/an-analysis-of-electricity-outages-in", "sage", Pixel, outage),
+    ("2025/11/establishing-baseline-for-kollam", "blush", Pixel, baseline),
+    ("2025/11/from-statute-to-zero-cost-section-31a", "beige", Pixel, costs),
+    ("2025/11/anchor-pension-policy-to-its-core", "sage", Pixel, pension),
+    ("2025/11/electricity-cost-recovery-and-political", "blush", Pixel, meters),
+    ("2025/10/how-indians-rank-their-rights-what-26", "beige", Pixel, rights),
+    ("2025/10/a-frugal-diy-air-quality-monitor", "sage", Pixel, aqui),
+    ("2025/10/beyond-pendency-counting-cases-correctly", "beige", Pixel, families),
     ("announcements/2026/07/cross-border-flows-conference", "blush", Pixel, conference),
 ]
 
