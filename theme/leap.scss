@@ -2463,3 +2463,48 @@ main.content .leap-cite::before { content: ""; display: block; width: 26px; heig
 .navbar .quarto-navbar-tools { margin-left: 24px; }
 .navbar .quarto-color-scheme-toggle { display: inline-flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; padding: 0 !important; color: $leap-black; }
+
+// ---- 12i. Phone home: the title article, no welcome ------------------
+// Below 992px the page opened with the picture, its title as an 11px
+// caption, and a black "Welcome to the Leap Journal" panel. The welcome is
+// gone (kept, as on the web view, only as the page's hidden h1). The
+// picture runs edge to edge and the ink block under it carries that
+// article's title and authors, the same pairing as the web view's two halves.
+@media (max-width: 991.98px) {
+  .leap-hero {
+    display: block; min-height: 0; position: relative;
+    .leap-hero-panel { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px;
+      padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    // slides are stacked in one cell, so the hero keeps the tallest's height
+    .leap-hero-media { display: grid; align-items: stretch; position: relative; padding: 0; margin: 0;
+      background: $ink; }
+    .leap-hero-media .leap-hero-slide, .leap-hero-media .leap-hero-slide.is-on {
+      grid-area: 1 / 1; display: grid; grid-template-rows: auto 1fr; width: 100%; text-align: left; }
+    .leap-hero-media .leap-hero-slide { visibility: hidden; }
+    .leap-hero-media .leap-hero-slide.is-on { visibility: visible; }
+    .leap-hero-media .leap-hero-slide img { display: block; width: 100%; max-width: none; height: auto;
+      aspect-ratio: 1 / 1; object-fit: cover; }
+    .leap-hero-media .leap-hero-text { background: $ink; min-width: 0;
+      display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 60px 24px; }
+    .leap-hero-media .leap-hero-caption { font-family: $font-heading; font-weight: 500; font-size: 28px;
+      line-height: 34px; margin: 0; max-width: none; color: $paper; overflow-wrap: break-word; }
+    .leap-hero-media .leap-hero-authors { display: block; font-family: $font-body; font-weight: 300;
+      font-size: 16px; line-height: 22px; letter-spacing: -0.02em; margin: 0; max-width: none;
+      color: rgba($paper, 0.82); }
+    .leap-hero-media .leap-hero-dashes { position: absolute; z-index: 1; left: 24px; bottom: 26px;
+      margin: 0; width: 200px; max-width: calc(100% - 48px); gap: 4px; justify-content: flex-start;
+      .leap-hero-dash { flex: 1 1 0; min-width: 0; height: 2px; position: relative; background: rgba($paper, 0.35);
+        &::after { content: ""; position: absolute; inset: -11px 0; } } }   // easier to tap
+  }
+}
+// wider than a phone, narrower than the web view: picture and title side by side
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .leap-hero {
+    .leap-hero-media .leap-hero-slide, .leap-hero-media .leap-hero-slide.is-on {
+      grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+    .leap-hero-media .leap-hero-text { justify-content: flex-end; padding: 32px 32px 68px 32px; }
+    .leap-hero-media .leap-hero-dashes { left: calc(50% + 32px); bottom: 32px; max-width: calc(50% - 64px); }
+  }
+}
+// the slide you are on is marked in yellow, at every width
+.leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
