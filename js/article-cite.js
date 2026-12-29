@@ -28,8 +28,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }).pop();
     if (!h) return null;
     var section = h.parentElement;
+    // The author note is written after the references in some articles. It
+    // belongs to the text: it goes above the list (and so above the citation
+    // boxes, which are placed just before the list), never after or inside it.
     var note = section.querySelector(".leap-author-note");
-    if (note) section.insertAdjacentElement("afterend", note);
+    if (note) section.insertAdjacentElement("beforebegin", note);
     var fold = document.createElement("details");
     fold.className = "leap-refs";
     var summary = document.createElement("summary");
@@ -102,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.type = "button";
     btn.className = "leap-copy-btn";
     btn.setAttribute("aria-label", "Copy " + what);
-    btn.innerHTML = '<span role="status"></span><img src="/assets/icons/copy.svg" width="32" height="32" alt="">';
+    btn.innerHTML = '<span role="status"></span><img src="/assets/icons/copy.svg" width="24" height="24" alt="">';
     var text = btn.querySelector("span");
     btn.addEventListener("click", function () {
       copyText(getText()).then(function () {

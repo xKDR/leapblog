@@ -2627,3 +2627,62 @@ main.content .leap-menu .leap-menu-item.is-hot[aria-selected="true"] { border-le
   .leap-select-list, main.content ul.leap-select-list { min-width: 200px; max-width: calc(100vw - 48px); }
   .leap-menu-item, main.content .leap-menu .leap-menu-item { font-size: 15px; padding: 10px 16px 10px 12px; }
 }
+
+// ---- 15k. The end of an article, and the small things in it ----------
+// Every article ends the same way: the text, the author note, the burst and
+// the two citation boxes, the references (folded), the footnotes.
+
+// The author note: who wrote it and whom they thank. Always italic.
+main.content .leap-author-note { font-style: italic; margin-top: 48px;
+  p:last-child { margin-bottom: 0; } }
+
+// Copy buttons on the citation boxes: a size nearer the text, yellow under the pointer
+.leap-copy-btn { padding: 4px; margin: -4px;
+  img { width: 24px; height: 24px; }
+  &:hover img, &:focus-visible img { background: transparent; }
+  &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
+
+// Code: lighter and a size below the prose it sits in, at every width.
+// (It was 16px beside 16px text on phones, where mono reads larger than serif.)
+main.content {
+  :not(pre) > code { font-family: $font-mono; font-weight: 300; font-size: 0.82em; }
+  div.sourceCode code, div.sourceCode pre code, pre code { font-weight: 300; font-size: 15px; line-height: 21px; }
+  div.sourceCode::before { font-size: 13px; line-height: 19px; }
+}
+@media (max-width: 991.98px) {
+  main.content {
+    div.sourceCode code, div.sourceCode pre code, pre code { font-size: 12px; line-height: 18px; }
+    div.sourceCode::before { font-size: 11px; line-height: 16px; }
+    // the pull quote: a step above the 16px text, not a headline
+    blockquote p, blockquote.blockquote p { font-size: 19px; line-height: 25px; }
+  }
+  .leap-copy-btn img { width: 20px; height: 20px; }
+}
+
+// ---- 15l. Pictures sent in by authors: the Leap frame ----------------
+// (js/figure-download.js) The image is not redrawn. It sits on the panel the
+// journal's own charts sit on, over the same strip: logo left, buttons right.
+main.content .leap-plate {
+  background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5); padding: 24px 24px 0 24px;
+  > img, > a > img, > p > img { display: block; width: 100%; height: auto; margin: 0; background: $paper;
+    border: 0.5px solid rgba($leap-grey, 0.5); }
+  .leap-figure-foot { display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; background: transparent; border: 0; }
+  .leap-figure-logo { display: block; width: 120px; height: auto; margin: 0; border: 0; background: transparent; }
+  .leap-figure-actions { display: flex; align-items: center; gap: 8px; }
+  // the viewer's enlarge button keeps its corner, inside the frame
+  .leap-fig-expand { top: 34px; right: 34px; }
+}
+@media (max-width: 991.98px) {
+  main.content .leap-plate { padding: 12px 12px 0 12px;
+    .leap-figure-foot { padding: 10px 0; }
+    .leap-figure-logo { width: 97px; }
+    .leap-fig-expand { top: 20px; right: 20px; } }
+}
+@media print { main.content .leap-plate .leap-figure-actions { display: none !important; } }
+// in the frame, the viewer's enlarge button joins the other two in the strip
+main.content .leap-plate .leap-fig-expand { top: auto; bottom: 16px; right: 102px; width: 32px; height: 32px;
+  border: 0; background: transparent; opacity: 1; font-size: 18px;
+  &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
+@media (max-width: 991.98px) {
+  main.content .leap-plate .leap-fig-expand { top: auto; bottom: 10px; right: 90px; } }

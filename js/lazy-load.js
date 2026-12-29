@@ -20,20 +20,27 @@
   var MATHJAX = "/js/vendor/mathjax-tex-svg-full.js";
   var jobs = new Map(), lib = null, mathjax = null;
 
-  function load(src) {
+  function once(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement("script");
       s.src = src;
       s.async = true;
       s.onload = resolve;
-      s.onerror = function () { reject(new Error("could not load " + src)); };
+      s.onerror = function () { s.remove(); reject(new Error("could not load " + src)); };
       document.head.appendChild(s);
+    });
+  }
+  // one more try after a pause: a dropped connection should not leave the
+  // page without its charts or its mathematics
+  function load(src) {
+    return once(src).catch(function () {
+      return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return once(src); });
     });
   }
   function needMath() {
     if (window.MathJax && window.MathJax.version) return Promise.resolve();
     window.PlotlyConfig = { MathJaxConfig: "local" };
-    return mathjax || (mathjax = load(MATHJAX));
+    return mathjax || (mathjax = load(MATHJAX).catch(function (e) { mathjax = null; throw e; }));
   }
   function plotly() {
     return lib || (lib = load(PLOTLY).catch(function (e) { lib = null; throw e; }));

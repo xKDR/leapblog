@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var closers = [];              // one per card: closes its download menu
   seen.forEach(function (f, n) {
     if (f.kind === "card") { strip(f, n); return; }
+    if (isPicture(f)) { plate(f, n); return; }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "leap-fig-download";
@@ -65,6 +66,34 @@ document.addEventListener("DOMContentLoaded", function () {
     f.anchor.appendChild(btn);
     btn.addEventListener("click", function () { downloadImage(f, n, btn); });
   });
+
+  // ---- pictures an author sent in: the Leap frame --------------------------
+  // A chart or photograph that arrives as an image file is not redrawn. It is
+  // set, untouched, on the same panel as the journal's own charts, with the
+  // same strip under it: the Leap logo on the left, download and share on the
+  // right. The caption stays below, as "Figure N: ...".
+  function isPicture(f) {
+    if (f.kind !== "figure" || f.anchor.classList.contains("hx-stage")) return false;
+    return f.anchor.querySelectorAll("img").length === 1 && !f.anchor.querySelector(PLOT);
+  }
+  function plate(f, n) {
+    var box = f.anchor;
+    box.classList.add("leap-plate", "leap-fig-anchor");
+    var foot = document.createElement("div");
+    foot.className = "leap-figure-foot";
+    foot.innerHTML =
+      '<img class="leap-figure-logo" src="' + MARK + '" alt="The Leap Journal">' +
+      '<div class="leap-figure-actions">' +
+        '<button type="button" class="leap-fig-btn leap-fig-dl" title="Download as PNG" ' +
+          'aria-label="Download this figure as a PNG">' + icon("download-simple", 32, 32) + '</button>' +
+        '<button type="button" class="leap-fig-btn leap-fig-share" title="Share" ' +
+          'aria-label="Share this figure">' + icon("share-network", 30, 32) + '</button>' +
+      '</div>';
+    box.appendChild(foot);
+    var dl = foot.querySelector(".leap-fig-dl");
+    dl.addEventListener("click", function () { downloadImage(f, n, dl); });
+    foot.querySelector(".leap-fig-share").addEventListener("click", function () { share(f, this); });
+  }
 
   // ---- chart cards: footer strip, menu, share -----------------------------
   function icon(name, w, h) {

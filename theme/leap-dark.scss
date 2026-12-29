@@ -71,3 +71,10 @@ img.leap-initials { filter: invert(1) hue-rotate(180deg) brightness(1.7); }
 
 // ---- Highlight toolbar: a light chip on the dark page; its hover is a step darker, not near-black
 .leap-highlight-bar button:hover { background: #D8D6CC; }
+
+// ---- The Leap logo under charts and pictures: the white wordmark
+.leap-figure-logo { content: url("/assets/logo/leap-logo-white.svg"); }
+// strip buttons are ink drawings
+.leap-fig-btn img { filter: invert(1) hue-rotate(180deg); }
+// the copy icon is light on the dark page, and ink again on the yellow hover
+.leap-copy-btn:hover img, .leap-copy-btn:focus-visible img { filter: none; }

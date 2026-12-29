@@ -28,6 +28,15 @@ arrives with the ingestion pipeline.
 
 > A pull quote gets the yellow treatment automatically.
 
+<!-- END OF THE ARTICLE, always in this order:
+     1. the author note below (who the authors are, and any thanks): it is set in italics
+     2. "## References", if there are any: the site folds the list under its heading
+     Footnotes go anywhere in the text; the site collects them at the very end. -->
+
+::: {.leap-author-note}
+AUTHOR NAME is a ROLE at INSTITUTION.
+:::
+
 <!-- CHARTS — the house style. One import styles plotly AND matplotlib
      (fonts, palette, gridlines, all from the design tokens):
 
