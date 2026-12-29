@@ -1,6 +1,8 @@
 <!-- Custom Quarto title-block partial.
      Articles (posts/ sets `leap-article: true` in _metadata.yml) get the
      Figma split header: image left, date/title/authors/abstract/PDF/chips right.
+     The abstract is the authors' own (`abstract`) or, where they wrote none,
+     the journal's (`editors-abstract`, see prompts/abstracts/README.md).
      Pages that set `leap-banner: true` get the page head: the title
      (optional `banner-kicker` above it, `banner-dek` beside it) over an ink
      rule, and, with `banner-authoring: true`, a bar
@@ -33,6 +35,11 @@ $if(abstract)$
     <div class="leap-gist">
       <p class="leap-kicker">Abstract</p>
       <div class="leap-gist-body">$abstract$</div>
+    </div>
+$elseif(editors-abstract)$
+    <div class="leap-gist">
+      <p class="leap-kicker">Abstract</p>
+      <div class="leap-gist-body">$editors-abstract$</div>
     </div>
 $endif$
 $if(pdf-url)$

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstracts for review: The Leap Journal</title>
+<style>
+:root { --ink:#161615; --paper:#FFFEFA; --grey:#6f6f69; --rule:#E8E6DF; --panel:#F2F1EC; --yellow:#FFCE00; }
+@media (prefers-color-scheme: dark) { :root { --ink:#F3F1E9; --paper:#161615; --grey:#a3a39c; --rule:#35342F; --panel:#201F1D; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font: 18px/1.55 Spectral, Georgia, "Times New Roman", serif; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font-size: 40px; line-height:1.15; font-weight:600; margin: 0 0 12px; }
+.lede { color: var(--grey); margin: 0 0 24px; }
+.facts { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin: 0 0 24px; padding:0; list-style:none;
+  font: 14px/1.35 "Public Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.facts li { background: var(--panel); padding: 12px; }
+.facts b { display:block; font-size: 26px; line-height:1.1; font-weight:600; margin-bottom:4px; }
+.how { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 16px 0; margin: 0 0 12px;
+  font: 15px/1.5 "Public Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.how p { margin: 0 0 8px; } .how p:last-child { margin:0; }
+code { font: 13px ui-monospace, Menlo, monospace; background: var(--panel); padding: 1px 4px; }
+article { border-bottom: 1px solid var(--rule); padding: 28px 0 24px; }
+.meta, .path, .note, .tag, .count { font-family: "Public Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.meta { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--grey); margin: 0 0 8px; }
+.count.over { color: #b3261e; font-weight:600; }
+.tag { text-transform:none; letter-spacing:0; font-size:12px; padding: 2px 7px; margin-left:6px; background: var(--panel); color: var(--ink); }
+.tag.own { background: var(--yellow); color: #161615; }
+h2 { font-size: 24px; line-height:1.2; font-weight:600; margin: 0 0 4px; }
+.by { margin: 0 0 12px; font-size:16px; }
+.abs { margin: 0 0 12px; }
+.note { font-size: 13px; line-height:1.45; color: var(--grey); margin: 0 0 8px; padding-left: 10px; border-left: 3px solid var(--yellow); }
+.path { font-size: 12px; color: var(--grey); margin:0; }
+@media (max-width: 560px) { .facts { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 30px; } }
+</style></head><body><main>
+<h1>Abstracts for review</h1>
+<p class="lede">Every article in The Leap Journal with the abstract that now stands at its head, newest first.</p>
+<ul class="facts">
+<li><b>51</b>articles</li>
+<li><b>46</b>abstracts written by the journal</li>
+<li><b>5</b>left as the authors wrote them</li>
+<li><b>80–96</b>words in the journal’s abstracts (average 91)</li>
+</ul>
+<div class="how">
+<p><b>How they were written.</b> One standard prompt, <code>prompts/abstracts/article-to-abstract.md</code>: the question, what was done, what was found, what follows; under 100 words; third person; only what the article says; the journal’s own rules of language.</p>
+<p><b>How they were checked.</b> Each number in an abstract is also in its article, and each claim was tied to a sentence copied from the article. <code>scripts/check-abstracts.py</code> repeats the checks on length, voice, words to avoid and numbers.</p>
+<p><b>What “Worth knowing” means.</b> A choice made while writing that an editor or the author may want to overrule: something left out for length, or a place where the article itself is unclear.</p>
+<p><b>Not yet done.</b> No author has seen these.</p>
+</div>
+<article>
+<p class="meta">24 December 2026 · policy argument · <span class="count">95 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Why and when governments should lease land</h2>
+<p class="by">Anirudh Burman</p>
+<p class="abs">Governments can lease land instead of buying or compulsorily acquiring it, and lease out public land instead of selling it. The author argues that the choice turns on how far the parties can anticipate future requirements, the costs of obtaining possession and of continuing to own land, and financing. At the Pavagada solar park, a state corporation leased 12,709 acres for 28 years without financing a purchase, but paid ₹3.22 crore a year in rent on 1,531.76 acres it could not use. Finance departments should require agencies to examine the alternatives and justify their choice.</p>
+<p class="note"><b>Worth knowing:</b> An essay with no single finding: the abstract gives the four considerations and one case (Pavagada) out of several. The rupee sign is kept as the article writes it.</p><p class="path">posts/2026/12/why-and-when-governments-should-lease-land</p>
+</article>
+<article>
+<p class="meta">1 December 2026 · <span class="count">51 words</span> <span class="tag own">Authors’ own</span></p>
+<h2>What this platform can do: a working demonstration</h2>
+<p class="by">The Leap Journal Editors</p>
+<p class="abs">A tour of the publishing machinery, as a living article: executable code whose charts are computed at build time, interactive figures with hover and zoom, tables generated from data, typeset mathematics, footnotes, citations-grade pull quotes. Everything on this page is reproducible — the code that made each figure is right beside it.</p>
+<p class="path">posts/2026/12/platform-capabilities-demonstration</p>
+</article>
+<article>
+<p class="meta">1 December 2026 · <span class="count">49 words</span> <span class="tag own">Authors’ own</span></p>
+<h2>How much renewable energy capacity does India have?</h2>
+<p class="by">Rounak Hande, Utkarsh Narain, Ajay Shah</p>
+<p class="abs">Official statistics, satellite detection and project-level databases give materially different answers to a basic question — how much solar and wind capacity India actually has. We compare the three sources, reconcile what can be reconciled, and argue that a public plant-level dataset would put the energy transition on firmer ground.</p>
+<p class="path">posts/2026/12/renewable-energy-capacity-india</p>
+</article>
+<article>
+<p class="meta">23 November 2026 · <span class="count">49 words</span> <span class="tag own">Authors’ own</span></p>
+<h2>The local economic effects of the Maruti Suzuki plant at Hansalpur</h2>
+<p class="by">Aditi Mascarenhas, Ayush Patnaik</p>
+<p class="abs">What does $3.1 billion of deployed capital actually look like? Using high-resolution satellite imagery, nighttime lights and project-level CMIE CapEx data, we watch Maruti Suzuki&#x27;s Hansalpur complex grow out of rain-fed farmland into a plant producing a car every 31.5 seconds, and measure how far its economic spillover reaches.</p>
+<p class="path">posts/2026/11/let-there-be-light-hansalpur</p>
+</article>
+<article>
+<p class="meta">21 November 2026 · research summary · <span class="count">96 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Who owns frontier technologies?</h2>
+<p class="by">Mohd Shadab Danish, Megha Patnaik</p>
+<p class="abs">Governments subsidise chips and artificial intelligence for technological sovereignty, yet who holds the rights to technology used at home has had little attention. Ownership was measured as the resident share of computer-technology patents granted at a country&#x27;s own office, for 53 economies over 1996 to 2022. Residents hold 81 per cent in Japan and 12 per cent in India. In middle-income economies, ownership is higher with more R&amp;D and better institutions, and lower when an economy supplies more inputs to other countries&#x27; exports. The authors argue for funding design and research as well as production.</p>
+<p class="note"><b>Worth knowing:</b> India&#x27;s 12 per cent is the 1996-2022 average; the article also reports a rise from 7% in 2017 to 28% in 2022, which the abstract leaves out for length. The article writes &#x27;%&#x27;; the abstract writes &#x27;per cent&#x27; as the brief asks.</p><p class="path">posts/2026/11/who-owns-frontier-technologies</p>
+</article>
+<article>
+<p class="meta">20 November 2026 · research summary · <span class="count">96 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Concentration in the market liquidity of Indian equities</h2>
+<p class="by">Hasita Pattipaty, Atibhi Sharma, Susan Thomas</p>
+<p class="abs">Trading in Indian equities has grown, but it depends on the size of the firm. Turnover ratios, a year&#x27;s traded value divided by market capitalisation, were computed for listed firms in five years from 2005 to 2025. The aggregate ratio rose from 1.99 to 4.45, but spot turnover fell from 1.13 to 0.67 and the rise came from single stock derivatives. A typical large firm turned over about 9 times as much as a small firm in 2005, 163 times in 2020 and 6 times in 2025. The authors suggest extending derivatives eligibility to more firms.</p>
+<p class="note"><b>Worth knowing:</b> The 9, 163 and 6 are the relative-size ratios of Table 2; the constant-real-size ratios (5, 235, 5) are left out for length. The evidence quote for 163 is the table row with its column padding collapsed to single spaces. &#x27;Single stock derivatives&#x27; stands for the article&#x27;s &#x27;SSFnO&#x27; (single stock futures and options).</p><p class="path">posts/2026/11/concentration-in-market-liquidity-of</p>
+</article>
+<article>
+<p class="meta">18 November 2026 · <span class="count">62 words</span> <span class="tag own">Authors’ own</span></p>
+<h2>Financing Better Public Parks in Indian Cities</h2>
+<p class="by">Anirudh Burman</p>
+<p class="abs">Indian cities struggle to fund the unglamorous, recurring costs of public parks — gardeners, water, cleaning, repairs — while keeping entry free. Drawing on how New York&#x27;s Central Park and London&#x27;s Royal Parks mobilise private money under public safeguards, this essay asks what it would take for adoptions, donations and commercial licences to actually pay for maintenance in Delhi, Mumbai, Kolkata, Bengaluru and Chennai.</p>
+<p class="path">posts/2026/11/financing-public-parks-indian-cities</p>
+</article>
+<article>
+<p class="meta">11 November 2026 · book review · <span class="count">95 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Saul Kriger Wilson: &quot;The Origins of Land Finance: Local Resistance and Top-Down Imposition&quot;: A review</h2>
+<p class="by">Anirudh Burman</p>
+<p class="abs">Saul Kriger Wilson asks why local governments in China failed to collect the public revenue available from land transfers. He argues that fiscal need after the 1994 tax-sharing reform did not suffice, and that central inspections and assessment of local leaders from 2003 made collection effective. Shenzhen collected only 25 per cent of contracted land revenue in 1995, and later audits reported collection rates of 90 per cent or more. The reviewer sets the account beside work on fiscal incentives, land as credit infrastructure and political control, and draws from it questions for Indian research.</p>
+<p class="note"><b>Worth knowing:</b> This reviews a journal article, not a book; &#x27;book review&#x27; is the nearest kind. Wilson is named because he is the subject of the review, not its author. The reviewer&#x27;s own verdict is mild (the debates are &#x27;complementary&#x27;), so the abstract reports what the review does and not a judgement of merit.</p><p class="path">posts/2026/11/saul-kriger-wilson-origins-of-land</p>
+</article>
+<article>
+<p class="meta">3 November 2026 · research summary · <span class="count">94 words</span> <span class="tag">Written by the journal</span></p>
+<h2>How courts choose arbitrators</h2>
+<p class="by">Animesh Bordoloi, Prashant Narang</p>
+<p class="abs">Indian arbitration law says little on how a court, appointing an arbitrator under section 11 of the Arbitration and Conciliation Act 1996, chooses the person. The study codes 372 such orders of the Bombay and Madras High Courts from 2016 to 2024, naming 387 appointments. In 84.7 per cent of orders the court named the arbitrator without recording both parties&#x27; agreement, and only 4.8 per cent recorded any reason. Retired judges received 63.3 per cent of appointments. These patterns do not establish favouritism, and the authors propose that High Courts publish aggregate appointment figures.</p>
+<p class="note"><b>Worth knowing:</b> The article writes percentages with the % sign; the abstract writes &#x27;per cent&#x27; to follow the brief. The article also favours parties choosing an institution when they contract, and reports the 36 interviews and the repeat appointments (186 of 387); the abstract leaves these out for length.</p><p class="path">posts/2026/11/how-courts-choose-arbitrators</p>
+</article>
+<article>
+<p class="meta">22 October 2026 · data release · <span class="count">84 words</span> <span class="tag">Written by the journal</span></p>
+<h2>A District-Level Dataset of Building Volume and Nighttime Lights</h2>
+<p class="by">Ayush Patnaik, Kapilan Mahalingam</p>
+<p class="abs">India has no official district-level measure of monthly economic activity or of physical capital. A dataset built from satellite imagery gives, for each of 640 districts, nighttime lights monthly from 2014 and building volume annually from 2016 to 2023. Across districts in 2023 the correlation between log building volume and log radiance is 0.83. Most districts show both rising, and where the two disagree a district may be building ahead of use or using existing capital more intensively. The data and code are public.</p>
+<p class="note"><b>Worth knowing:</b> A data release with no single finding; the 0.83 correlation is the one result stated as a number. Left out for length: the building volume is released as Google publishes it, with no cleaning.</p><p class="path">posts/2026/10/a-district-level-dataset-of-building</p>
+</article>
+<article>
+<p class="meta">21 October 2026 · research summary · <span class="count">89 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Better public procurement for IT in India</h2>
+<p class="by">Ashok Pal Singh, Karthik Suresh, Susan Thomas</p>
+<p class="abs">The Government of India has more than tripled its real spending on large-scale IT projects over the last fifteen years, yet failures persist. The authors followed three projects, Aadhaar, Passport Seva and MCA-21, through the life of each contract. The government finds it difficult to take over a system once the vendor has completed the contract, and it cannot handle change requests efficiently. The authors propose that the government build the proof of concept and the pilot itself, then contract private vendors to scale up a clearly defined output.</p>
+<p class="note"><b>Worth knowing:</b> MCA-21 is left unexpanded because the article never spells it out. The article writes of &quot;mission mode projects&quot;; the abstract says &quot;large-scale IT projects&quot;. It gives no numbers beyond &quot;more than tripled&quot;.</p><p class="path">posts/2026/10/better-public-procurement-for-it-in</p>
+</article>
+<article>
+<p class="meta">20 October 2026 · research summary · <span class="count">93 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Spending as Planned: Efficiency of Drug Procurement in Tamil Nadu</h2>
+<p class="by">Pavithra Manivannan, Aakriti Narang, Susan Thomas</p>
+<p class="abs">Tamil Nadu is regarded as the gold standard for drug procurement in India. To test whether this shows in budgeting, its spending gap, the difference between budgeted and actual expenditure on drugs, was compared with Karnataka&#x27;s from 2018-19 to 2024-25. Tamil Nadu&#x27;s average gap is 17.3 per cent against Karnataka&#x27;s 56.1 per cent, and the standard deviation is 21.2 per cent against 184.7 per cent. Without the COVID year 2020-21, Karnataka&#x27;s standard deviation is still about four times Tamil Nadu&#x27;s. The authors suggest that a procurement corporation does not by itself create capability.</p>
+<p class="note"><b>Worth knowing:</b> Without 2020-21 Karnataka&#x27;s average gap turns to -7.8 per cent, smaller in size than Tamil Nadu&#x27;s 13.4 per cent, so only the difference in variability survives; the abstract states that and not the averages. The source file wraps lines, so some quotes are part-sentences cut at a line end.</p><p class="path">posts/2026/10/spending-as-planned-efficiency-of-drug</p>
+</article>
+<article>
+<p class="meta">20 October 2026 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Supply, stress and shortfalls: How India met its high electricity demand in September 2026</h2>
+<p class="by">Upasa Borah, Renuka Sane</p>
+<p class="abs">India&#x27;s electricity shortages in September 2026 were the highest since August 2023. Daily and 15-minute grid and power exchange data were used to describe demand, supply and shortages that month. About 545 GWh of the 1,62,736 GWh required went unmet, concentrated in non-solar hours. Thermal and hydro plants ran near or above 90 per cent of available capacity, and power exchange prices hit the Rs 10/kWh ceiling in more than 60 of 96 blocks on most days. Reliability will depend on when and where electricity is available, not only on installed capacity.</p>
+<p class="note"><b>Worth knowing:</b> The article is descriptive and reports four connected findings, not one; the abstract carries three of them and leaves out renewable curtailment. The article warns that the shortage figures rest on estimates whose method is not transparent; the abstract does not carry that caveat.</p><p class="path">posts/2026/10/supply-stress-and-shortfalls-how-india</p>
+</article>
+<article>
+<p class="meta">16 October 2026 · policy argument · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Solar and batteries have beaten coal pricing in coal&#x27;s game: Frequently asked questions</h2>
+<p class="by">Nikit Abhyankar, Amol Phadke, Ajay Shah</p>
+<p class="abs">In a SECI tender for thermal-mimicking power, solar and batteries achieved a lower price than new coal, and the comparison was disputed. The tender requires at least 90 per cent of contracted capacity in six peak hours, in 15-minute blocks, with shortfalls penalised at 1.5 times the tariff. It discovered a price of ₹5.25 to 5.26/kWh, fixed for 25 years, 10 per cent cheaper than new coal. Coal plants suffer 5 to 7 per cent forced outages. The authors argue that the remedy for evening shortages is higher prices, not more batteries.</p>
+<p class="note"><b>Worth knowing:</b> An FAQ of seven answers with no single finding; the abstract picks the tender terms, the price and the closing argument. The article never spells out SECI, so the abstract cannot spell it out from the article alone. It keeps the article&#x27;s rupee sign; the brief&#x27;s examples use Rs.</p><p class="path">posts/2026/10/solar-and-batteries-have-beaten-coal</p>
+</article>
+<article>
+<p class="meta">15 October 2026 · <span class="count over">343 words</span> <span class="tag own">Authors’ own</span></p>
+<h2>Cross-Border Frictions in India and Impact on Growth - A practitioner&#x27;s View</h2>
+<p class="by">G. Padmanabhan</p>
+<p class="abs">Since 1991, India has sought to integrate more closely with the world economy. The scale of this engagement is now substantial. In 2025–26, exports of goods and services were over USD 863 billion, including USD 421 billion of services exports. Remittances are estimated at USD 135 billion. Yet these flows have not translated into commensurate investment. India is not among the ten largest recipients of FDI, and net fixed FDI has declined in nominal terms since 2020. This is striking at a time when global firms are reorganising supply chains and looking for alternatives to China. This paper argues that the lag in India’s growth, and the gap in its deep engagement with the world, is a problem of friction in the flow of data, capital and trade. Some of the problem lies in implementation: rules that are reasonable on paper are not administered efficiently. Some lies in the rules themselves: the regulatory design creates costs and uncertainty more so when implemented retrospectively. These costs matter because a firm does not experience each regulatory obstacle in isolation. A delay in an approval, an uncertain tax treatment, a restriction on data flows or difficulty in moving capital across the border all enter into the future decision to invest. The relevant cost is therefore not just the cost of complying with a particular rule. It is the investment that does not take place because the cumulative uncertainty makes India less attractive. This paper suggests a different approach to achieving efficiency. Cross-border friction should not be treated as a collection of unrelated problems to be fixed one rule at a time by incremental tweaking of rules or policies in isolation. The problems are connected because they affect the same decision: whether a firm will choose to engage with India. The first requirement is therefore to recognise cross-border friction as an overall architecture and a policy problem in its own right. The second is to examine the rules and institutions that create it and chalk out how they are to be addressed on an enduring basis.</p>
+<p class="path">posts/2026/10/cross-border-frictions-in-india-and</p>
+</article>
+<article>
+<p class="meta">8 October 2026 · research summary · <span class="count">91 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Is Kerala really credit-deficient?</h2>
+<p class="by">Abhilash S.</p>
+<p class="abs">Kerala is called deposit-surplus and credit-deficient because its credit-deposit ratio is lower than the national figure. Seven State Level Bankers&#x27; Committee returns, from March 2021 to June 2026, were used to test the claim. Kerala&#x27;s ratio rose from 65.5 to 72.9 per cent, yet its gap to the all-India ratio widened from 6.2 to 8.0 percentage points. Against resident deposits alone, credit has exceeded 100 per cent since March 2024. The author argues that credit-deposit floors computed on undifferentiated deposits, as the RBI proposed in February 2026, will mismeasure high-remittance regions.</p>
+<p class="note"><b>Worth knowing:</b> The 8.0-point gap is measured at March 2025 (the last national figure) while 72.9 per cent is March 2026; the abstract pairs them exactly as the article&#x27;s own summary does.</p><p class="path">posts/2026/10/deposit-surplus-credit-deficient-non</p>
+</article>
+<article>
+<p class="meta">8 October 2026 · book review · <span class="count">93 words</span> <span class="tag">Written by the journal</span></p>
+<h2>&quot;Fairy Tales of Western Development&quot; by Yuen Yuen Ang: A review</h2>
+<p class="by">Anirudh Burman</p>
+<p class="abs">Yuen Yuen Ang&#x27;s essay &quot;Fairy Tales of Western Development&quot; disputes the account that fiscal capacity grew from representative institutions and consensual taxation. Drawing on Britain, the United States and China, Ang argues that governments also built capacity through taxless finance such as land and credit. The reviewer finds the argument useful for Indian cities, where the reform debate over-emphasises property tax. Land-based finance, such as development charges and premiums for additional floor space, should be judged as part of the fiscal system in its own right, by how it is designed and governed.</p>
+<p class="note"><b>Worth knowing:</b> The work reviewed is an essay (a forthcoming book chapter), not a book, so the abstract calls it an essay; the article has no numbers to carry.</p><p class="path">posts/2026/10/fairy-tales-of-western-development-by</p>
+</article>
+<article>
+<p class="meta">23 September 2026 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Renewable Energy with Storage Can Match Coal’s Reliability and Operating Profile at a Lower, Fixed Price: Evidence from India&#x27;s Market Test</h2>
+<p class="by">Amol Phadke, Nikit Abhyankar, Umed Paliwal</p>
+<p class="abs">Planners assume that only coal and gas can supply reliable round-the-clock power economically. India tested this with a 1,000 MW auction that required renewables with storage to match a thermal plant&#x27;s operating profile in every 15-minute block. It cleared at ₹5.25 to 5.26/kWh, fixed in nominal terms for 25 years, while seven coal contracts signed in 2025 opened at ₹5.4 to 6.3/kWh. The authors argue that governments and utilities should not commit to large fleets of new coal and gas plants unless renewables and storage can compete against the same performance requirements.</p>
+<p class="note"><b>Worth knowing:</b> Part market evidence, part policy argument, so &quot;policy argument&quot; would also fit as the kind. The abstract leaves out the article&#x27;s further points on fuel-cost escalation, modularity, environmental damage, import dependence and monopoly procurement. Rupee sign and ranges kept as the article writes them.</p><p class="path">posts/2026/09/renewable-energy-with-storage-can-match</p>
+</article>
+<article>
+<p class="meta">4 September 2026 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Envisioning the INR as a floating exchange rate</h2>
+<p class="by">Rounak Hande, Rajeswari Sengupta, Ajay Shah</p>
+<p class="abs">The RBI intervenes in the currency market, which leaves open what a floating rupee would look like. From June 2009 to October 2011 the RBI&#x27;s monthly trading stayed under 1 per cent of reserve money. This period was compared with the USD peg of September 2023 to December 2024 and the present regime. USD/INR volatility was 7.4 per cent under the float, 1.43 per cent under the peg and 4.98 per cent at present. The authors argue that a future float could be less volatile, given inflation targeting and a larger market.</p>
+<p class="note"><b>Worth knowing:</b> The article writes &#x27;percent&#x27;; the abstract uses &#x27;per cent&#x27; as the brief requires. The regression results (USD coefficient 0.66 under the float against 0.89 under the peg, with EUR and JPY also statistically significant) are left out for length.</p><p class="path">posts/2026/09/envisioning-inr-as-floating-exchange</p>
+</article>
+<article>
+<p class="meta">4 September 2026 · research summary · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Regulating the regulators: Assessing regulation-making frameworks in India&#x27;s financial sector</h2>
+<p class="by">Natasha Aggarwal, Renuka Sane</p>
+<p class="abs">Indian financial regulators make regulations through processes left largely to each regulator&#x27;s discretion. The authors evaluated the regulation-making frameworks of six regulators against consultation, evidence-based regulation-making and periodic review, and assessed one randomly selected 2025 consultation paper from each. The frameworks vary in legal form, scope and analytical ambition. No regulator included a cost-benefit analysis or assessed alternatives to direct regulation, and every regulator failed at least one of its own procedural requirements. The authors propose five reforms, among them mandatory regulatory impact assessment and periodic review at defined intervals.</p>
+<p class="note"><b>Worth knowing:</b> &#x27;Framework&#x27; is used because it is the article&#x27;s own term. The document assessed for the RBI was a circular, not a consultation paper; the abstract does not say so.</p><p class="path">posts/2026/09/regulating-regulators-assessing</p>
+</article>
+<article>
+<p class="meta">2 September 2026 · legal analysis · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>The curious case of definition and adjudication of front running in India</h2>
+<p class="by">Natasha Aggarwal, Amol Kulkarni, Bhavin Patel</p>
+<p class="abs">Neither the SEBI Act nor SEBI&#x27;s 2003 regulations on fraudulent and unfair trade practices define front running, though SEBI defines it in guidelines, circulars and orders. The legal elements of a violation under the regulations were set against these definitions and 33 adjudicatory orders on front running between 2019 and 2024. The definitions are inconsistent with those elements and enforcement does not engage with them, which weakens legal certainty and gives the regulator unchecked discretion. The authors suggest that Parliament, not SEBI, may need to define front running in the parent law.</p>
+<p class="note"><b>Worth knowing:</b> The article summarises a working paper and gives no figures beyond the 33 orders. It also suggests the term could be defined in the regulations and treats the Securities Markets Code Bill, 2025 as an opportunity; the abstract keeps only the Parliament route. &#x27;Unchecked&#x27; stands for the article&#x27;s &#x27;untrammelled&#x27;.</p><p class="path">posts/2026/09/the-curious-case-of-definition-and</p>
+</article>
+<article>
+<p class="meta">26 August 2026 · research summary · <span class="count">94 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Reassessment after the Finance Act, 2021: from &quot;reason to believe&quot; to jurisdictional gates</h2>
+<p class="by">Laveesh Bhandari, Prashant Narang, Aryan Pandey</p>
+<p class="abs">The Finance Act, 2021 changed the test for reopening an income-tax assessment from &quot;reason to believe&quot; to &quot;information suggesting escapement of income&quot;. Income-tax Appellate Tribunal decisions on reassessment from 2019 and 2025 were compared. The share quashed rose from 72.79 to 80.64 per cent, and the share upheld fell from 20.58 to 1.84 per cent. Section 147 accounted for 70.87 per cent of the grounds for quashing in 2019 and 1.07 per cent in 2025, as grounds moved to procedural checks such as time limits. The cost of failed reassessments falls on the exchequer.</p>
+<p class="note"><b>Worth knowing:</b> The outcome shares are percentages of assessment years (136 in 2019, 217 in 2025), not of orders, and the article summarises a longer working paper; the abstract says &#x27;share quashed&#x27; without naming the unit, for length.</p><p class="path">posts/2026/08/reassessment-after-finance-act-2021</p>
+</article>
+<article>
+<p class="meta">20 August 2026 · research summary · <span class="count">93 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Foreign equity investment in India: A stall, not a reversal</h2>
+<p class="by">Sanjuktha Athreya</p>
+<p class="abs">Net outflows by foreign portfolio investors from Indian equities caused alarm in 2026. The stock of foreign holdings was built quarterly for 2008 to 2026 from shareholding disclosures and closing prices, and flows were set against it. Holdings rose from roughly Rs.5 trillion in 2008 to more than Rs.75 trillion, and a quarterly outflow of Rs.1 trillion is less than 2 per cent of the stock. There is no capital flow reversal, but the foreign share of market capitalisation has fallen from roughly 21 per cent to 16 per cent since about 2020-21.</p>
+<p class="note"><b>Worth knowing:</b> The 21 to 16 per cent fall is for all listed firms; the Nifty 50 fall (roughly 26 to 22 per cent) and the 3 per cent largest single-quarter exit are left out for length.</p><p class="path">posts/2026/08/foreign-equity-investment-in-india</p>
+</article>
+<article>
+<p class="meta">16 August 2026 · research summary · <span class="count">93 words</span> <span class="tag">Written by the journal</span></p>
+<h2>What happens when the CCI decides not to investigate?</h2>
+<p class="by">Natasha Aggarwal, Amol Kulkarni, Shruti Aji Murali, Bhavin Patel, Vishnu Suresh</p>
+<p class="abs">Orders of the Competition Commission of India under Section 26(2) of the Competition Act, 2002 close proceedings without directing an investigation. Two working papers assessed a random sample of 111 such orders issued between 2014 and 2024. The orders are generally complete, with an average completeness score of 59.51 per cent, but apply the statutory factors inconsistently. About 42 per cent arise from complaints outside competition law or unsupported by evidence, yet go through the same procedures as substantive complaints. The authors recommend a dedicated framework for threshold decisions and better screening.</p>
+<p class="note"><b>Worth knowing:</b> The article is a short announcement of two working papers and an event, so the abstract summarises the papers as the post reports them. &#x27;Completeness score&#x27; stands for the article&#x27;s &#x27;CCI-GOW score&#x27;. The repository checker counts &#x27;26(2)&#x27; as two words; the count given is the checker&#x27;s (92 by spaces).</p><p class="path">posts/2026/08/what-happens-when-cci-decides-not-to</p>
+</article>
+<article>
+<p class="meta">13 August 2026 · policy argument · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Using Land for Economic Development: India&#x27;s Land Problem Is Also a Public-Finance Problem</h2>
+<p class="by">Anirudh Burman</p>
+<p class="abs">Indian governments have relied on compulsory acquisition to assemble land for urban development, and policy makers have treated it only as a property rights problem. The author argues that it is also a public-finance problem: the state commits large sums to land years before the developed land yields revenue, and litigation and delay raise costs. Compulsory acquisition should remain available but cease to be the default. Seven proposed changes include land pooling, long-term leasing, value capture through local area plans, and sharing development revenue with the bodies that provide services.</p>
+<p class="note"><b>Worth knowing:</b> A plain argument with no data, so there is no number to carry it. The abstract names four of the seven proposals and omits concessions for public assets and planning powers for rural local bodies.</p><p class="path">posts/2026/08/using-land-for-economic-development</p>
+</article>
+<article>
+<p class="meta">11 August 2026 · policy argument · <span class="count">91 words</span> <span class="tag">Written by the journal</span></p>
+<h2>What do we observe about GST at the firm level?</h2>
+<p class="by">Ajay Shah, Atibhi Sharma</p>
+<p class="abs">Company accounts in India show almost nothing about the GST a firm collects, claims as credit or pays. Under Indian Accounting Standards and Schedule III of the Companies Act (2013), sales and expenses are reported net of GST, and blocked input tax credit is absorbed into costs. The CMIE Prowess database inherits this netting, and its GST expenses field is empty for almost all non-financial firms. The authors propose a mandatory note to accounts disclosing gross output GST, input tax credit, net GST paid in cash, blocked credit and pending refunds.</p>
+<p class="note"><b>Worth knowing:</b> The article has no numerical finding: its result is that the data do not exist. CMIE is not spelled out because the article never spells it out. The three annual reports it inspects (Tata Steel, Britannia Industries, Shriram Finance) are left out for length.</p><p class="path">posts/2026/08/what-do-we-observe-about-gst-at-firm</p>
+</article>
+<article>
+<p class="meta">24 July 2026 · policy argument · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Supervising what you cannot inspect</h2>
+<p class="by">Maninder Singh Juneja, Renuka Sane</p>
+<p class="abs">Bank supervisors have relied on inspecting the thing regulated, but AI models are rented, change continuously, behave probabilistically, and cannot be fully inspected even by the deploying bank. The authors argue that demanding more explainability, documentation and validation will raise compliance costs and lead banks to defer AI deployments. Regulation should instead require deployments to be supervisable, with outcomes that are observable, attributable to causes and reversible by humans, through telemetry, boundaries and rollback, and probes. Process regulation is then reserved for harms that are systemic, correlated or irreversible at machine speed.</p>
+<p class="note"><b>Worth knowing:</b> A plain argument with no data, so the &#x27;what was done&#x27; sentence is left out as the brief allows. The article also says banks may choose models that are easy to document; the abstract keeps only the deferral.</p><p class="path">posts/2026/07/supervising-what-you-cannot-inspect</p>
+</article>
+<article>
+<p class="meta">9 June 2026 · legal analysis · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>When remedies become regulation: The Karnataka High Court&#x27;s intervention in food licensing and street vending</h2>
+<p class="by">Prashant Narang, Aryan Pandey, Indira Unninayar</p>
+<p class="abs">On 19 September 2025 the Karnataka High Court upheld the Food Safety and Standards Act, 2006, then directed the State to write health and safety rules for street vendors and food trucks. The authors argue that the Court moved from adjudication into regulatory design, and that such directions tend to produce selective, rent-seeking enforcement. The Court found no failure of existing regulation, overlooked the Street Vendors Act of 2014 and did not hear the vendors. As of 2021 there were 2,531 Food Safety Officers for roughly one crore street vendors.</p>
+<p class="note"><b>Worth knowing:</b> The Court&#x27;s other direction, to the Union to classify restaurants as small, medium and large, is left out for length. The article&#x27;s critique is aimed at the street vendor direction.</p><p class="path">posts/2026/06/when-remedies-become-regulation</p>
+</article>
+<article>
+<p class="meta">7 June 2026 · policy argument · <span class="count">80 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Trust in the Era of the AI-Informed Customer</h2>
+<p class="by">Maninder Singh Juneja</p>
+<p class="abs">Customers trusted brands, licences and regulators because they could not verify what a seller told them. The author argues that AI now makes verification feasible and so changes what trust rests on. A brand&#x27;s promise can be checked in seconds, and AI brings the weakest professionals closer to the best. Institutions that read a customer&#x27;s questions to an AI learn her intent, which raises consumer protection problems beyond data privacy. Boards should ask which revenue streams depend on customer ignorance.</p>
+<p class="note"><b>Worth knowing:</b> An essay with no single finding and no data of its own; it is as much about business strategy as policy, so &quot;other&quot; would also fit as the kind. The article says verification is feasible &quot;in many situations&quot;.</p><p class="path">posts/2026/06/trust-in-era-of-ai-informed-customer</p>
+</article>
+<article>
+<p class="meta">4 June 2026 · other · <span class="count">87 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Chinks in market efficiency: A Melody story</h2>
+<p class="by">Ajay Shah, Atibhi Sharma</p>
+<p class="abs">Markets are generally efficient, yet prices are sometimes clearly wrong. After Italian prime minister Giorgia Meloni posted a video of a packet of Melody gifted by Narendra Modi, shares of Parle Industries, an unrelated micro-cap company, hit the upper circuit for five consecutive trading sessions. Parle Products, the maker of Melody, is unlisted. Similar confusions moved Signal Advance, Zoom Technologies and Bombay Oxygen Investments. The authors argue that such errors persist where rational traders cannot short the stock, and that trading works less well for small firms.</p>
+<p class="note"><b>Worth knowing:</b> A commentary built on one Indian case and several foreign ones, with no single measured finding. The body gives no date for the episode (only the reference list dates it to May 2026), so the abstract gives none.</p><p class="path">posts/2026/06/information-distortion-and-price</p>
+</article>
+<article>
+<p class="meta">28 May 2026 · policy argument · <span class="count">87 words</span> <span class="tag">Written by the journal</span></p>
+<h2>A Market Failure Framework for Evaluating Public Sector Undertakings</h2>
+<p class="by">Arjun Krishnan</p>
+<p class="abs">India&#x27;s 291 central public sector undertakings (PSUs) are often judged by profit and loss. The author argues that profit is the wrong measure and proposes a two-part framework. A PSU is justified only where it corrects a large, persistent market failure that regulation, tax, subsidy or contracting cannot. It should then be judged on efficiency and on whether it corrects that failure. On this test neither a state-owned hotel chain nor public ownership of the profitable steel producer SAIL is justified, and some loss-making PSUs would pass.</p>
+<p class="note"><b>Worth knowing:</b> The article&#x27;s third worked case, Power Grid, is left out: its verdict there &#x27;turns on an empirical question&#x27;. &#x27;Framework&#x27; is kept because it is the article&#x27;s own term (it is in the title).</p><p class="path">posts/2026/05/a-market-failure-framework-for</p>
+</article>
+<article>
+<p class="meta">19 May 2026 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Words and deeds in the Indian exchange rate</h2>
+<p class="by">Rajeswari Sengupta, Ajay Shah</p>
+<p class="abs">The RBI regularly intervenes in the foreign exchange market, so India&#x27;s exchange rate regime must be read from the data. A regression with structural breaks on weekly data from January 2000 to May 2026 shows six distinct regimes, with no change in official statements. Annualised rupee-dollar volatility was 8.7 per cent in the most flexible regime and 1.5 per cent in the de facto peg of September 2023 to December 2024. The authors argue that from late 2022 to late 2024 the exchange rate displaced the inflation target as India&#x27;s nominal anchor.</p>
+<p class="note"><b>Worth knowing:</b> The article writes &#x27;8.7%&#x27; and &#x27;1.5%&#x27;; the abstract writes &#x27;per cent&#x27;. Dates are shortened to month and year. The article dates the peg to September 2023 by the regression but the anchor shift to &#x27;late 2022 to late 2024&#x27;; both are kept as written.</p><p class="path">posts/2026/05/words-and-deeds-in-indian-exchange-rate</p>
+</article>
+<article>
+<p class="meta">11 May 2026 · research summary · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Market Reaction to Insider Trading: Evidence from Regulatory Orders in India</h2>
+<p class="by">Arjun Gupta, Sonam Patel, Renuka Sane</p>
+<p class="abs">Insider trading enforcement produces negative abnormal stock returns in the US and UK. An event study tested whether India is the same, using 176 firm-event pairs for final SEBI orders and 42 for Securities Appellate Tribunal orders from 2009 to 2023. Cumulative abnormal returns over a 21-day window are statistically indistinguishable from zero for both, and stay so for major violations, connected persons and large monetary outflows. The null result suggests that the market does not see these orders as new information, and the authors question what the enforcement achieves.</p>
+<p class="note"><b>Worth knowing:</b> The article says the tribunal result &#x27;should be interpreted with caution, given the small sample size&#x27;; the abstract gives the 42 but not the caveat. &#x27;Statistically&#x27; qualifies the result, so the banned word &#x27;significant&#x27; is avoided.</p><p class="path">posts/2026/05/market-reaction-to-insider-trading</p>
+</article>
+<article>
+<p class="meta">2 April 2026 · research summary · <span class="count">85 words</span> <span class="tag">Written by the journal</span></p>
+<h2>What happens when arbitration deadlines are missed</h2>
+<p class="by">Prashant Narang, Renuka Sane</p>
+<p class="abs">Section 29A of the Arbitration and Conciliation Act 1996 sets a time limit for making an award, which parties must go to court to extend. In 202 reported orders of the Delhi High Court between 2015 and 2024, the Court granted extensions in 198 cases, or 98 per cent. It reduced fees in none, awarded adverse costs in 6 and replaced arbitrators in 4. The median time to decide was 3 days. The pattern suggests that deadlines work best when consequences are easy to apply.</p>
+<p class="path">posts/2026/04/what-happens-when-arbitration-deadlines</p>
+</article>
+<article>
+<p class="meta">1 April 2026 · legal analysis · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Comments on the Securities Market Code Bill, 2025</h2>
+<p class="by">Natasha Aggarwal, Pratik Datta, K. P. Krishnan, Bhavin Patel, M. S. Sahoo, Renuka Sane, Ajay Shah, Bhargavi Zaveri-Shah</p>
+<p class="abs">The Securities Market Code Bill, 2025 improves on the SEBI Act, 1992 in governance and in making regulations, but leaves power concentrated in SEBI. SEBI can define new market abuse offences that carry criminal sanctions and can set the manner of its own adjudication proceedings, for which the Bill gives no timeline. The authors argue that the same persons hold legislative, executive and adjudicatory power. They propose a separate career track for adjudication officers, the removal of all criminal liability, and the deletion of SEBI&#x27;s open-ended power to issue directions.</p>
+<p class="note"><b>Worth knowing:</b> The article is a set of clause-by-clause comments with no single finding; the abstract leads with separation of powers and leaves out the comments on investigation timelines, unlawful gains, sanction factors, nominee directors, commodities, the Ombudsperson and exemptions for public sector companies.</p><p class="path">posts/2026/04/comments-on-securities-market-code-bill</p>
+</article>
+<article>
+<p class="meta">1 April 2026 · research summary · <span class="count">91 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Evaluating India&#x27;s Energy Ambitions: Evidence from Electricity Generation Project-Level Data</h2>
+<p class="by">Upasa Borah, Akshay Jaitly, Renuka Sane</p>
+<p class="abs">India has committed to 500 GW of installed non-fossil capacity by 2030. The authors traced 8,540 electricity generation projects announced between January 1957 and December 2024, and used a survival model to estimate completion by 2030. Only 15 per cent of announced conventional capacity and 9 per cent of announced renewable capacity has been completed. If current completion trends continue, the existing pipeline leaves India about 77 GW short of the target. The findings suggest that the challenge lies not only in announcing new capacity but in completing projects on time.</p>
+<p class="note"><b>Worth knowing:</b> The article also reports a shortfall against the 777 GW total-capacity target (around 56 GW conventional and 45 GW renewable); the abstract keeps only the 500 GW non-fossil figure. &#x27;%&#x27; is written as &#x27;per cent&#x27;.</p><p class="path">posts/2026/04/evaluating-indias-energy-ambitions</p>
+</article>
+<article>
+<p class="meta">27 March 2026 · policy argument · <span class="count">93 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Gains from messy regulatory footprints</h2>
+<p class="by">Amrita Agarwal, Ajay Shah</p>
+<p class="abs">Indian thinking on regulatory architecture prizes a clean block diagram, with one agency for each power, a clear regulatory perimeter and no regulatory arbitrage. Using examples that include hedge funds, company law in the United States, Hong Kong and GIFT City, the authors argue that overlapping agencies and choice for private persons disperse power and yield more experiments. They accept that forum shopping can become a race to the bottom. Greater ambiguity around the regulatory perimeter is proposed as a third pathway for reform, beside deregulation and checks and balances on state agencies.</p>
+<p class="note"><b>Worth knowing:</b> A plain argument with no single finding and no numbers; the abstract names four of its eight examples and leaves out resolution versus micro-prudential regulation, bank charters in the United States, Argentina and charter cities.</p><p class="path">posts/2026/03/gains-from-messy-regulatory-footprints</p>
+</article>
+<article>
+<p class="meta">18 February 2026 · policy argument · <span class="count">94 words</span> <span class="tag">Written by the journal</span></p>
+<h2>LRS TCS and Overseas Travel: A Policy Design Critique</h2>
+<p class="by">Anirudh Burman</p>
+<p class="abs">Since 2020 the Union Government has collected tax at source on remittances under the Liberalised Remittance Scheme and on overseas tour packages. The author argues that the levy has no stated objective, is not neutral across comparable transactions, has no stable design, and taxes domestic spending on foreign travel. The rate for purposes other than education and medical expenses rose from 5 per cent in 2020 to 20 per cent in 2023, and rates, thresholds and exemptions changed repeatedly. The 2026 proposal to cut some rates to 2 per cent leaves the design intact.</p>
+<p class="note"><b>Worth knowing:</b> The article writes &#x27;percent&#x27; and &#x27;%&#x27;; the abstract writes &#x27;per cent&#x27; as the brief requires. &#x27;Seems to collect&#x27; in the article is stated here under &#x27;the author argues&#x27;.</p><p class="path">posts/2026/02/lrs-tcs-and-overseas-travel-policy</p>
+</article>
+<article>
+<p class="meta">8 February 2026 · policy argument · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>The MACT Litigation Overload: How India&#x27;s Regulatory Trifecta Forces Cases into Court</h2>
+<p class="by">Siddarth Raman, Maya Ramesh</p>
+<p class="abs">More than a million third-party motor accident claims, worth over INR 80,000 crore, await resolution in Indian courts, a tenth of all civil pendency. The authors argue that regulatory design is the cause. Third-party insurance is mandatory, the regulator fixes premiums without regard to the driver&#x27;s risk, and liability for injury or death is uncapped, a combination no other major economy imposes. Insurers delay and dispute claims, while claimants pursue larger awards through tribunals and appeals. The proposed remedy keeps compulsory purchase, lets insurers price for risk and caps liability.</p>
+<p class="note"><b>Worth knowing:</b> The title&#x27;s abbreviation MACT (Motor Accidents Claims Tribunals) is not used; the abstract says &#x27;tribunals&#x27;. The article&#x27;s sample of three Delhi High Court appeals that each took over a decade is left out for length.</p><p class="path">posts/2026/02/the-mact-litigation-overload-how-indias</p>
+</article>
+<article>
+<p class="meta">2 February 2026 · legal analysis · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Are all regulators equal? The Supreme Court doesn&#x27;t think so</h2>
+<p class="by">Chitrakshi Jain, Bhavin Patel</p>
+<p class="abs">Indian regulators hold executive, legislative and quasi-judicial functions, and courts are asked to say which is which. Three Supreme Court decisions on tariff determination are examined: PTC (2010), GRIDCO (2023) and AERA (2024). PTC and GRIDCO treat tariff determination by Electricity Regulatory Commissions as quasi-judicial, and GRIDCO finds it improper for them to appeal against appellate tribunal orders. AERA treats tariff determination for aeronautical services as regulatory and allows that regulator to appeal. No objective criteria emerge, and the authors propose that a statute classify the functions of all regulators.</p>
+<p class="note"><b>Worth knowing:</b> The article never expands APTEL, AERA, CERC, PTC or GRIDCO, so the abstract says &#x27;appellate tribunal&#x27; for APTEL and uses the short case names PTC, GRIDCO and AERA as the article does. The years sit in lines with long links, so their evidence quotes are the short runs of text around them.</p><p class="path">posts/2026/02/are-all-regulators-equal-supreme-court</p>
+</article>
+<article>
+<p class="meta">2 February 2026 · policy argument · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Beyond Syndication: Unlocking the Power of Single-Asset Securitisation</h2>
+<p class="by">Amrita Agarwal, Harsh Vardhan</p>
+<p class="abs">RBI directions of September 2021 let a lender place a single standard project loan in a bankruptcy-remote trust and issue securities against it. The authors argue that this would let banks move long-dated infrastructure loans off their books and sell them to insurers and pension funds. No such market has yet emerged. Stamp duty on the transfer can be 3 to 4 per cent in many states. SEBI listing rules bar any single obligor above 25 per cent of the asset pool, and insurers are generally restricted to listed investments.</p>
+<p class="note"><b>Worth knowing:</b> The article is an advocacy piece with no data of its own. It writes &#x27;3% and 4%&#x27; and &#x27;25%&#x27;; the abstract writes &#x27;per cent&#x27; as the brief asks. It also blames dormant private capital expenditure for the missing market, which the abstract leaves out.</p><p class="path">posts/2026/02/beyond-syndication-unlocking-power-of</p>
+</article>
+<article>
+<p class="meta">14 January 2026 · research summary · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Cholesterol in the Indian GST</h2>
+<p class="by">Arbind Modi, Ajay Shah</p>
+<p class="abs">Input tax credit, which sets tax paid on inputs against output tax, is the heart of the GST. A reading of the law finds that many of its features interfere with this credit. Section 17(5) of the CGST Act denies credit for business inputs such as motor vehicles and works contracts, and the refund rules exclude capital goods and services. Denied credit becomes a cost, so the tax cascades and discourages investment. The authors propose full input tax credit across all inputs, a single rate band and automated refunds.</p>
+<p class="note"><b>Worth knowing:</b> A short notice of a working paper with no numbers. The article does not expand &#x27;CGST Act&#x27;, so the abstract leaves it as written.</p><p class="path">posts/2026/01/cholesterol-in-indian-gst</p>
+</article>
+<article>
+<p class="meta">28 December 2025 · book review · <span class="count">90 words</span> <span class="tag">Written by the journal</span></p>
+<h2>High-Voltage Treatment for a Comatose Elephant</h2>
+<p class="by">Siddarth Raman</p>
+<p class="abs">Anand Prasad&#x27;s Unshackling the Elephant applies economic logic and management principles to an Indian judicial system that it says is stuck in the past. The reviewer finds the diagnosis precise and supports the proposals to modernise court processes and to fix incentives, such as aligning judicial interest rates with economic reality. The reviewer warns that an inquisitorial system is a gamble where discretionary power is prone to abuse, and that decolonising the law risks legitimising majoritarian sentiment. The book praises codification yet advocates inquisitorial discretion, which the reviewer finds contradictory.</p>
+<p class="note"><b>Worth knowing:</b> A book review, so the four-part order is adapted: what the book argues, then what the reviewer makes of it. The reviewer&#x27;s caution on AI in judging is left out for length.</p><p class="path">posts/2025/12/high-voltage-treatment-for-comatose</p>
+</article>
+<article>
+<p class="meta">6 December 2025 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>An Analysis of Electricity Outages in Delhi: 2024-25</h2>
+<p class="by">Upasa Borah, Renuka Sane</p>
+<p class="abs">Delhi&#x27;s three private electricity distribution companies each publish outage data in a different form. Records for 2024-25 cover a full year for BSES Rajdhani and BSES Yamuna and four months for Tata Power. Only Tata Power counts the consumers affected, so the companies cannot be compared and the reliability of the other two cannot be assessed. Planned events account for 54 per cent of BSES Rajdhani&#x27;s outages and 82 per cent of its outage hours, while BSES Yamuna lists none. The authors recommend a common standard for reporting daily, consumer-facing, feeder-level outages.</p>
+<p class="note"><b>Worth knowing:</b> The article has no single headline number; its main finding is that the data cannot be compared. Percentages kept as &quot;%&quot; because the article writes them so, though the brief&#x27;s own example uses &quot;per cent&quot;.</p><p class="path">posts/2025/12/an-analysis-of-electricity-outages-in</p>
+</article>
+<article>
+<p class="meta">21 November 2025 · data release · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Establishing the baseline for the Kollam district court reform</h2>
+<p class="by">Siddarth Raman</p>
+<p class="abs">The High Court of Kerala launched a court for cheque dishonour cases in Kollam under its 24x7 ONCourts initiative, and assessing it needs a baseline. Five measures of court performance were estimated from a random sample of 100 disposed cases filed in 2015-2024, using public records. In Kollam the median case takes 609 days over 12 hearings, and only 19 per cent of hearings are substantive. Getting the litigants to court takes the most time, and most cases do not reach trial. The same measures for Thrissur allow a later difference-in-differences analysis.</p>
+<p class="note"><b>Worth knowing:</b> The article writes &#x27;19%&#x27; and the abstract writes &#x27;19 per cent&#x27; to follow the brief. The text says &#x27;a random sample of 100 disposed cases&#x27; while the stage tables show 100 cases in each of Kollam and Thrissur; the abstract keeps the article&#x27;s own wording. The article calls the court the &#x27;first pilot&#x27;; the abstract drops that because the brief bans &#x27;first&#x27;.</p><p class="path">posts/2025/11/establishing-baseline-for-kollam</p>
+</article>
+<article>
+<p class="meta">18 November 2025 · research summary · <span class="count">91 words</span> <span class="tag">Written by the journal</span></p>
+<h2>From Statute to Zero-Cost: Section 31A and the Bombay High Court&#x27;s Zero-Cost Culture</h2>
+<p class="by">Prashant Narang, Vishnu Suresh</p>
+<p class="abs">In 2015, Parliament rewrote Section 31A of the Arbitration and Conciliation Act to make loser-pays the default for costs. Whether courts apply it was tested on 102 Bombay High Court decisions of 2023-24 under Sections 11 and 34, with 22 stakeholder interviews. The court imposed costs in four decisions, or 3.9 per cent. In 56 of the 60 decisions where it recorded conduct that triggers costs, no cost order followed. The authors propose a rebuttable default of reasonable, receipted costs for the successful party, with brief reasons when costs are withheld.</p>
+<p class="note"><b>Worth knowing:</b> The article summarises a longer working paper. &#x27;For costs&#x27; after &#x27;the default&#x27; is added for a reader who does not know Section 31A; the article states the subject of the section only later. Of the three proposals, the abstract gives the main one and omits conduct-linked uplifts and a wasted-costs power.</p><p class="path">posts/2025/11/from-statute-to-zero-cost-section-31a</p>
+</article>
+<article>
+<p class="meta">12 November 2025 · policy argument · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Anchor pension policy to its core design principles</h2>
+<p class="by">Renuka Sane</p>
+<p class="abs">Pension policy compels people to save, and the compulsion is legitimate only if it helps prevent poverty in old age. The author argues that a funded pension therefore needs mandatory participation, illiquid savings, low cost and a retirement income. The Employees Provident Fund would benefit from reform on all four: its mandatory saving rate, around 24 per cent, is high, and it allows withdrawals of up to 75 per cent of the corpus. The National Pension System fares better, but competing for voluntary savings risks diluting what makes it a pension product.</p>
+<p class="note"><b>Worth knowing:</b> The article says &quot;contribution rate&quot;; the abstract says &quot;mandatory saving rate&quot; because the brief bans the word &quot;contribution&quot;. &quot;Fares better&quot; is my reading of the comparison table and of &quot;steps in the right direction&quot;. Percentages kept as &quot;%&quot; as the article writes them.</p><p class="path">posts/2025/11/anchor-pension-policy-to-its-core</p>
+</article>
+<article>
+<p class="meta">2 November 2025 · research summary · <span class="count">89 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Electricity cost recovery and the political imagination: A comparison between private and public distribution in India&#x27;s biggest cities</h2>
+<p class="by">Ajay Shah, Susan Thomas</p>
+<p class="abs">Inadequate payment for electricity is the core problem of the Indian electricity system. CMIE household survey data were used to compare household spending on electricity in Bombay, Delhi and Calcutta, which have private distribution, with Bangalore and Madras, which have public distribution. In the richest consumption quartile, the median household pays Rs.1500 a month under private distribution and Rs.75 under public distribution. In the other three quartiles the public median is zero. The authors suggest that private distribution adds value even under a large on-budget subsidy, as in Delhi.</p>
+<p class="note"><b>Worth knowing:</b> The article never spells out CPHS, so the abstract says &#x27;CMIE household survey data&#x27;; the quartile figures are for 2024 and the authors note that a matched comparison is still to be done.</p><p class="path">posts/2025/11/electricity-cost-recovery-and-political</p>
+</article>
+<article>
+<p class="meta">30 October 2025 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>How Indians rank their rights: what 26 interviews tell us about Article 19 and property</h2>
+<p class="by">Prashant Narang</p>
+<p class="abs">In 1978 the Forty-Fourth Amendment removed the right to property from the fundamental rights. A qualitative study asked how citizens rank property against the Article 19(1) freedoms, using 26 interviews with people whose livelihoods are sensitive to restrictions on rights. Respondents treat property as foundational and give priority to freedoms that enable livelihood: movement, residence and occupation. They value free speech for themselves, but many are readier to restrict it for others. The authors recommend predictable, market-linked compensation for acquisition, fewer frictions on livelihood rights and narrowly tailored limits on speech.</p>
+<p class="note"><b>Worth knowing:</b> The post summarises a co-authored journal note, so the abstract says &#x27;the authors&#x27; although the post has one byline. The article warns that the sample is urban-skewed and the insights directional; the abstract says only &#x27;qualitative&#x27;.</p><p class="path">posts/2025/10/how-indians-rank-their-rights-what-26</p>
+</article>
+<article>
+<p class="meta">7 October 2025 · other · <span class="count">91 words</span> <span class="tag">Written by the journal</span></p>
+<h2>A frugal DIY air quality monitor</h2>
+<p class="by">Ayush Patnaik</p>
+<p class="abs">Government air quality stations in India are sparse and report delayed data, and portable commercial monitors cost around Rs. 10,000. The Aqui project built an open-source monitor around the SDS011 particulate sensor, which costs around Rs. 1,200, and left processing and power to the user&#x27;s Android phone. A complete unit costs about Rs. 2,000 in components. In demonstrations it measured clear differences in PM2.5 readings between a busy road and a park 50 metres away. The sensor degrades within weeks under continuous operation, so the design suits spot measurements by citizens.</p>
+<p class="note"><b>Worth knowing:</b> This is a description of a device, not a study: it has no single finding, and the road-and-park demonstration is reported without figures.</p><p class="path">posts/2025/10/a-frugal-diy-air-quality-monitor</p>
+</article>
+<article>
+<p class="meta">5 October 2025 · research summary · <span class="count">92 words</span> <span class="tag">Written by the journal</span></p>
+<h2>Beyond Pendency: Counting Cases Correctly</h2>
+<p class="by">Pavithra Manivannan, Siddarth Raman, Bhargavi Zaveri-Shah</p>
+<p class="abs">The National Judicial Data Grid counts sub-cases, such as interim applications, as distinct cases, which overstates courts&#x27; caseload. The 2,36,953 cases filed on the Original Side of the Bombay High Court from January 2017 to December 2024 were grouped into families of a main case and its sub-cases. About 40 per cent of filings are sub-cases, so the caseload is overcounted by 66 per cent. Inheritance cases and writ petitions make up half the caseload, and suits generate the most sub-cases. The authors conclude that other courts are likely overreporting as well.</p>
+<p class="note"><b>Worth knowing:</b> The article calls the study a &#x27;7-year period&#x27; though the dates run January 2017 to December 2024, and Table 1&#x27;s main cases plus sub-cases sum to 2,37,043, not the stated 2,36,953; the abstract uses the figures as the text states them.</p><p class="path">posts/2025/10/beyond-pendency-counting-cases-correctly</p>
+</article>
+</main></body></html>

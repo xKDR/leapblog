@@ -1,0 +1,36 @@
+# Abstracts
+
+Every article opens with an abstract of under 100 words.
+
+| File | What it is |
+|---|---|
+| `article-to-abstract.md` | The prompt. This is the stable version: change the wording here and nowhere else. |
+
+## Two kinds of abstract
+
+| Front matter field | Who wrote it | Shown as |
+|---|---|---|
+| `abstract:` | The authors. For an article brought over from the old blog it is part of the published text and is checked word for word (`scripts/blogger-verify.py`). | "Abstract", at the top of the article |
+| `editors-abstract:` | The journal, from the article, with the prompt in this folder. | "Abstract", at the top of the article, when the authors wrote none |
+
+An article with its authors' own abstract never shows the journal's. The two
+fields are kept apart so that the old text stays exactly as published, and
+so that anyone can tell which abstracts the authors have not yet seen.
+
+## Writing one
+
+1. Finish the article first.
+2. Give `article-to-abstract.md` and the article's `index.qmd` to Claude (or
+   paste both into any Claude chat) and ask for the abstract.
+3. Put the paragraph in the front matter:
+
+   ```yaml
+   editors-abstract: >
+     The paragraph, under 100 words.
+   ```
+
+4. Run `.venv/bin/python scripts/check-abstracts.py`. It counts the words,
+   looks for the words the journal asks authors to avoid, and checks that
+   every number in the abstract is also in the article.
+5. Send it to the authors with the proof. If they rewrite it, their version
+   goes in `abstract:` and the `editors-abstract:` line is deleted.

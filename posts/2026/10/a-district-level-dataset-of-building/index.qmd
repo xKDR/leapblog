@@ -9,6 +9,15 @@ author:
       family: Mahalingam
 date: 2026-10-22
 description: "How fast is Pune growing, compared with Nagpur? Is Coimbatore catching up with Chennai? In India, these simple questions are surprisingly hard to answer."
+editors-abstract: >
+  India has no official district-level measure of monthly economic activity
+  or of physical capital. A dataset built from satellite imagery gives, for
+  each of 640 districts, nighttime lights monthly from 2014 and building
+  volume annually from 2016 to 2023. Across districts in 2023 the
+  correlation between log building volume and log radiance is 0.83. Most
+  districts show both rising, and where the two disagree a district may be
+  building ahead of use or using existing capital more intensively. The data
+  and code are public.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Data Release, Infrastructure, Geography, Information Technology, Statistical System]

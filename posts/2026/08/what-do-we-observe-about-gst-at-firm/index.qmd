@@ -9,6 +9,15 @@ author:
       family: Sharma
 date: 2026-08-11
 description: "The introduction of the Goods and Services Tax (GST) in 2017, was an important milestone in the evolution of Indian tax policy."
+editors-abstract: >
+  Company accounts in India show almost nothing about the GST a firm
+  collects, claims as credit or pays. Under Indian Accounting Standards and
+  Schedule III of the Companies Act (2013), sales and expenses are reported
+  net of GST, and blocked input tax credit is absorbed into costs. The CMIE
+  Prowess database inherits this netting, and its GST expenses field is
+  empty for almost all non-financial firms. The authors propose a mandatory
+  note to accounts disclosing gross output GST, input tax credit, net GST
+  paid in cash, blocked credit and pending refunds.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance (Tax)]

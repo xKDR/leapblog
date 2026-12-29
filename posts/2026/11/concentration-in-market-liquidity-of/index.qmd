@@ -12,6 +12,15 @@ author:
       family: Thomas
 date: 2026-11-20
 description: "Indian equity markets are some of the most active in the world today."
+editors-abstract: >
+  Trading in Indian equities has grown, but it depends on the size of the
+  firm. Turnover ratios, a year's traded value divided by market
+  capitalisation, were computed for listed firms in five years from 2005 to
+  2025. The aggregate ratio rose from 1.99 to 4.45, but spot turnover fell
+  from 1.13 to 0.67 and the rise came from single stock derivatives. A
+  typical large firm turned over about 9 times as much as a small firm in
+  2005, 163 times in 2020 and 6 times in 2025. The authors suggest extending
+  derivatives eligibility to more firms.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Derivatives, Equity, Financial Market Liquidity]

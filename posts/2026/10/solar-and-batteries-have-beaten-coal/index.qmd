@@ -12,6 +12,15 @@ author:
       family: Shah
 date: 2026-10-16
 description: "We recently published three articles, triggered by the remarkable SECI tender for thermal-mimicking power, where solar power and batteries achieved a lower price than new coal:"
+editors-abstract: >
+  In a SECI tender for thermal-mimicking power, solar and batteries achieved
+  a lower price than new coal, and the comparison was disputed. The tender
+  requires at least 90 per cent of contracted capacity in six peak hours, in
+  15-minute blocks, with shortfalls penalised at 1.5 times the tariff. It
+  discovered a price of ₹5.25 to 5.26/kWh, fixed for 25 years, 10 per cent
+  cheaper than new coal. Coal plants suffer 5 to 7 per cent forced outages.
+  The authors argue that the remedy for evening shortages is higher prices,
+  not more batteries.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: []

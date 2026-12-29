@@ -9,6 +9,15 @@ author:
       family: Shah
 date: 2026-05-19
 description: "The most important price in any economy is the exchange rate."
+editors-abstract: >
+  The RBI regularly intervenes in the foreign exchange market, so India's
+  exchange rate regime must be read from the data. A regression with
+  structural breaks on weekly data from January 2000 to May 2026 shows six
+  distinct regimes, with no change in official statements. Annualised
+  rupee-dollar volatility was 8.7 per cent in the most flexible regime and
+  1.5 per cent in the de facto peg of September 2023 to December 2024. The
+  authors argue that from late 2022 to late 2024 the exchange rate displaced
+  the inflation target as India's nominal anchor.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Monetary Policy, Currency Regime]

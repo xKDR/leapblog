@@ -12,6 +12,16 @@ author:
       family: Patel
 date: 2026-09-02
 description: "One of the core legislative mandates of the Securities and Exchange Board of India (SEBI) is to prohibit fraudulent and unfair trade practices (FUTP) relating to securities markets."
+editors-abstract: >
+  Neither the SEBI Act nor SEBI's 2003 regulations on fraudulent and unfair
+  trade practices define front running, though SEBI defines it in
+  guidelines, circulars and orders. The legal elements of a violation under
+  the regulations were set against these definitions and 33 adjudicatory
+  orders on front running between 2019 and 2024. The definitions are
+  inconsistent with those elements and enforcement does not engage with
+  them, which weakens legal certainty and gives the regulator unchecked
+  discretion. The authors suggest that Parliament, not SEBI, may need to
+  define front running in the parent law.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Securities Regulation, Regulatory Governance, Financial Sector Regulation, Enforcement, Legal Framework]

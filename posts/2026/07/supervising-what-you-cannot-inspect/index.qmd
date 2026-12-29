@@ -9,6 +9,17 @@ author:
       family: Sane
 date: 2026-07-24
 description: "In traditional financial regulation, supervisors are able to inspect the thing being regulated."
+editors-abstract: >
+  Bank supervisors have relied on inspecting the thing regulated, but AI
+  models are rented, change continuously, behave probabilistically, and
+  cannot be fully inspected even by the deploying bank. The authors argue
+  that demanding more explainability, documentation and validation will
+  raise compliance costs and lead banks to defer AI deployments. Regulation
+  should instead require deployments to be supervisable, with outcomes that
+  are observable, attributable to causes and reversible by humans, through
+  telemetry, boundaries and rollback, and probes. Process regulation is then
+  reserved for harms that are systemic, correlated or irreversible at
+  machine speed.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Banking, Consumer Protection, Financial Sector Policy, Information Technology, Market Failure, Prudential Regulation, Risk Management, Systemic Risk, Artificial Intelligence]
