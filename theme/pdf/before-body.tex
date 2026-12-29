@@ -1,0 +1,27 @@
+$-- The Leap Journal: the first page of an article's PDF.
+$-- The order is a rule of Google Scholar, not a preference: the title first
+$-- and largest, the authors directly beneath it, then the date, the journal,
+$-- the abstract. The commands are defined at the end of preamble.tex.
+\thispagestyle{leapfirst}
+\leaptitle{$title$}
+$if(subtitle)$
+\leapsubtitle{$subtitle$}
+$endif$
+$if(leap-pdf.authors)$
+\leapauthors{$leap-pdf.authors$}
+$endif$
+\leapdateline{$leap-pdf.dateline$}
+$if(abstract)$
+\begin{leapabstract}
+$abstract$
+\end{leapabstract}
+$endif$
+$if(leap-pdf.cite-as)$
+\begin{leapciteas}
+$leap-pdf.cite-as$
+\end{leapciteas}
+$endif$
+$if(leap-pdf.topics)$
+\leaptopics{$leap-pdf.topics$}
+$endif$
+\leapfrontend

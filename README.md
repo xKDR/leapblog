@@ -38,6 +38,7 @@ by-hand route: the same prompt, pasted into Claude, and the same two files.
 - `MIGRATION.md`: moving the old blog here, ten articles at a time; `migration/tracker.csv` is the sheet.
 - `CITATIONS.md`: how articles are cited (Chicago, author-date) and how names are split.
 - `NAMING.md`: what every file is called.
+- `PDF.md`: how each article's PDF is made, built and checked, and what an author supplies for it.
 - `TODO.md`: what is known to be unfinished.
 
 ## Layout

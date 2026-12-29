@@ -25,3 +25,14 @@ _cache/
 
 # Python leftovers
 __pycache__/
+
+# What a PDF build leaves beside an article (PDF.md). The PDF itself is
+# built into _site/ and is never committed.
+/posts/**/index.pdf
+/posts/**/index.tex
+/posts/**/index.aux
+/posts/**/index.toc
+/posts/**/index.out
+/posts/**/index.xmpdata
+/posts/**/*.xmpi
+/posts/**/index_files/

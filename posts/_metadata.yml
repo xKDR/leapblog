@@ -4,7 +4,7 @@
 leap-article: true
 title-block-banner: false
 # The Download PDF button in the article header links here; the pdf format
-# below generates it. (The working-paper LaTeX template upgrades this later.)
+# below generates it.
 pdf-url: index.pdf
 # Every article is citable. Quarto builds the citation from the article's own
 # title / author / date and the site URL, and writes both forms into the page:
@@ -19,15 +19,24 @@ citation:
 google-scholar: true
 format:
   html: default
+  # The article's PDF: The Leap Journal's own LaTeX design (theme/pdf/).
+  # PDF.md explains how it is made, built and checked.
   pdf:
-    pdf-engine: xelatex
+    pdf-engine: lualatex
     documentclass: article
-    geometry: margin=2.6cm
-    fontsize: 11pt
-    colorlinks: true
-    linkcolor: leapsapphire
-    urlcolor: leapsapphire
-    include-in-header:
-      text: |
-        \usepackage{xcolor}
-        \definecolor{leapsapphire}{HTML}{002668}
+    papersize: a4
+    colorlinks: true         # live links in ink and dark blue, no boxes
+    linkcolor: leapink
+    urlcolor: leaplink
+    citecolor: leaplink
+    filecolor: leaplink
+    microtypeoptions: ["stretch=12", "shrink=12"]   # how far a line's letters may be squeezed or stretched: 1.2%
+    fig-pos: "!htbp"         # a picture that does not fit where it is written moves on, and the text runs on
+    echo: false              # the code behind a chart is folded on the web; it is left out on paper
+    csl: ../theme/pdf/chicago-author-date.csl   # formatted references: Chicago author-date
+    include-in-header: ../theme/pdf/preamble.tex
+    template-partials:
+      - ../theme/pdf/title.tex
+      - ../theme/pdf/before-body.tex
+    filters:
+      - ../theme/pdf/leap-pdf.lua
