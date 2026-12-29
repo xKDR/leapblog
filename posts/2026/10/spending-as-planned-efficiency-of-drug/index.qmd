@@ -1,9 +1,15 @@
 ---
 title: "Spending as Planned: Efficiency of Drug Procurement in Tamil Nadu"
 author:
-  - name: Pavithra Manivannan
-  - name: Aakriti Narang
-  - name: Susan Thomas
+  - name:
+      given: Pavithra
+      family: Manivannan
+  - name:
+      given: Aakriti
+      family: Narang
+  - name:
+      given: Susan
+      family: Thomas
 date: 2026-10-20
 description: "A robust public financial management (PFM) system ensures that resources allocated in the budget are deployed as planned."
 image: thumbnail.png              # 16:9 — listings, cards, link previews

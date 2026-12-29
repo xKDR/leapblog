@@ -1,8 +1,12 @@
 ---
 title: "Who owns frontier technologies?"
 author:
-  - name: Mohd Shadab Danish
-  - name: Megha Patnaik
+  - name:
+      given: Mohd Shadab
+      family: Danish
+  - name:
+      given: Megha
+      family: Patnaik
 date: 2026-11-21
 description: "Governments around the world are subsidising frontier technologies such as chips, computer hardware and software, and the systems used to train and run artificial intelligence (AI)."
 image: thumbnail.png              # 16:9 — listings, cards, link previews

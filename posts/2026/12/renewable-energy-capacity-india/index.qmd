@@ -1,9 +1,15 @@
 ---
 title: "How much renewable energy capacity does India have?"
 author:
-  - name: Rounak Hande
-  - name: Utkarsh Narain
-  - name: Ajay Shah
+  - name:
+      given: Rounak
+      family: Hande
+  - name:
+      given: Utkarsh
+      family: Narain
+  - name:
+      given: Ajay
+      family: Shah
 date: 2026-12-01
 abstract: >
   Official statistics, satellite detection and project-level databases give

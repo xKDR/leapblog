@@ -11,7 +11,7 @@ pdf-url: index.pdf
 # the formatted citation (moved above the references by js/article-cite.js) and
 # the BibTeX entry (the copyable box at the end of the article).
 citation:
-  type: article-journal
+  type: article-magazine   # Chicago: "The Leap Journal, October 21, 2026." (no volume or issue)
   container-title: "The Leap Journal"
 format:
   html: default

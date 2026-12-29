@@ -1,9 +1,15 @@
 ---
 title: "Better public procurement for IT in India"
 author:
-  - name: Ashok Pal Singh
-  - name: Karthik Suresh
-  - name: Susan Thomas
+  - name:
+      given: Ashok Pal
+      family: Singh
+  - name:
+      given: Karthik
+      family: Suresh
+  - name:
+      given: Susan
+      family: Thomas
 date: 2026-10-21
 description: "Information technologies (IT) are now ubiquitous in government."
 image: thumbnail.png              # 16:9 — listings, cards, link previews

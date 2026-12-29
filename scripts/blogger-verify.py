@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Check migrated articles against the Blogger posts they came from.
+
+    .venv/bin/python scripts/blogger-verify.py --batch 1
+    .venv/bin/python scripts/blogger-verify.py posts/2026/10/some-article
+
+For each article it compares, with the old post:
+
+  words     every word, in order. The Blogger HTML is read directly (no
+            pandoc), the article is rendered from its .qmd, so the two sides
+            do not share a blind spot. Only typography is forgiven: curly or
+            straight quotes, the kind of dash, spacing.
+  links     every address linked from the post is linked from the article
+  pictures  as many pictures, each one a file in the article's folder
+  tables    as many tables
+
+It sets `text_checked` (and `images_done`) in migration/tracker.csv to yes or
+no. Exit status 1 if any article differs. A difference is not always a
+mistake (a caption that became a real caption, say): read it, then either fix
+the article or record why in the tracker's notes and set the cell by hand.
+"""
+import difflib
+import html
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bloggerlib as B
+import yaml
+
+WORD = re.compile(r"[^\W_]+(?:[.,'/:\-][^\W_]+)*|[$%&@#+=<>]")
+
+
+def words(text):
+    return WORD.findall(B.normal(text))
+
+
+def render(md):
+    r = subprocess.run(["quarto", "pandoc", "-f", "markdown", "-t", "html", "--wrap=none", "--mathjax"],
+                       input=md, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(r.stderr)
+    return r.stdout
+
+
+def hrefs(h):
+    out = []
+    for u in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', h, re.I):
+        u = html.unescape(u).strip()
+        if u.startswith("#") or "#fn" in u:
+            continue
+        out.append(re.sub(r"#gsc\.tab=0.*$", "", u))      # Blogger's search widget adds this
+    return out
+
+
+def check(post, folder):
+    qmd = (folder / "index.qmd").read_text(encoding="utf-8")
+    _, front, body = qmd.split("---\n", 2)
+    meta = yaml.safe_load(front)
+    names, src = B.byline(post["html"])
+    problems = []
+
+    # ---- words
+    # the site prints "Figure N: " and "Table N: " itself, from {#fig-N} / {#tbl-N}
+    body = re.sub(r"!\[(.*?)\]\(([^)\s]+)\)\{#fig-(\d+)[^}]*\}", r"![Figure \3: \1](\2)", body, flags=re.S)
+    body = re.sub(r"(?m)^: (.*?) \{#tbl-(\d+)\}[ \t]*$", r": Table \2: \1", body)
+    target_html = render((meta.get("abstract") or "") + "\n\n" + body)
+    target_html = re.sub(r'<a href="#fnref\d+"[^>]*>.*?</a>', "", target_html, flags=re.S)   # footnote back-arrows
+    # maths comes back as \(x\) in a span: the post wrote $x$
+    target_html = re.sub(r'<span class="math inline">\\\((.*?)\\\)</span>', r"$\1$", target_html, flags=re.S)
+    src = re.sub(r"<!--.*?-->", "", src, flags=re.S)        # text the author had commented out was never published
+    a = words(" ".join(B.words_of_html(src)))
+    b = words(" ".join(B.words_of_html(target_html)))
+    if meta.get("abstract") and a[:1] == ["Abstract"]:
+        a = a[1:]                                           # the heading became the abstract block
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            continue
+        problems.append("words  %-7s blog: «%s»  site: «%s»   (after: …%s)" % (
+            op, " ".join(a[i1:i2])[:140], " ".join(b[j1:j2])[:140], " ".join(a[max(0, i1 - 6):i1])))
+
+    # ---- links
+    src_no_img = re.sub(r'<a\b[^>]*>\s*<img\b[^>]*>\s*</a>', "", src, flags=re.I | re.S)
+    want, have = hrefs(src_no_img), hrefs(target_html)
+    for u in sorted(set(want)):
+        if want.count(u) > have.count(u):
+            problems.append(f"links  missing or fewer: {u}")
+    for u in sorted(set(have)):
+        if have.count(u) > want.count(u):
+            problems.append(f"links  not in the post: {u}")
+
+    # ---- pictures
+    n_src = len(re.findall(r"<img\b", src, re.I))
+    files = re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', target_html, re.I)
+    if n_src != len(files):
+        problems.append(f"pictures  {n_src} in the post, {len(files)} in the article")
+    for f in files:
+        if not (folder / f).exists():
+            problems.append(f"pictures  {f} is not in the folder")
+    # ---- tables (Blogger's captioned picture is a table in its HTML: not counted)
+    t_src = len(re.findall(r"<table\b", src, re.I)) - len(re.findall(r"tr-caption-container", src))
+    t_have = len(re.findall(r"<table\b", target_html, re.I))
+    if t_src != t_have:
+        problems.append(f"tables  {t_src} in the post, {t_have} in the article")
+    return problems, len(a), n_src
+
+
+def main():
+    rows = B.read_tracker()
+    posts = {p["id"]: p for p in B.load_posts()}
+    if "--batch" in sys.argv:
+        b = sys.argv[sys.argv.index("--batch") + 1]
+        todo = [r for r in rows.values() if r["batch"] == b and r["new_path"]]
+    else:
+        want = {a.rstrip("/") for a in sys.argv[1:]}
+        todo = [r for r in rows.values() if r["new_path"] in want]
+    bad = 0
+    for r in todo:
+        problems, n, n_img = check(posts[r["blogger_id"]], B.ROOT / r["new_path"])
+        wordy = [p for p in problems if not p.startswith("pictures")]
+        r["text_checked"] = "no" if wordy else "yes"
+        if n_img:
+            r["images_done"] = "no" if any(p.startswith("pictures") for p in problems) else "yes"
+        print(("DIFFERS " if problems else "same    ") + r["new_path"] + f"  ({n} words, {n_img} pictures)")
+        for p in problems[:40]:
+            print("    " + p)
+        if len(problems) > 40:
+            print(f"    … and {len(problems) - 40} more")
+        bad += bool(problems)
+    B.write_tracker(sorted(rows.values(), key=lambda r: int(r["n"])))
+    print(f"{len(todo) - bad} of {len(todo)} the same")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
