@@ -8,7 +8,7 @@ title-block-banner: false
 pdf-url: index.pdf
 # Every article is citable. Quarto builds the citation from the article's own
 # title / author / date and the site URL, and writes both forms into the page:
-# the formatted citation (moved under the authors by js/article-cite.js) and
+# the formatted citation (moved above the references by js/article-cite.js) and
 # the BibTeX entry (the copyable box at the end of the article).
 citation:
   type: article-journal

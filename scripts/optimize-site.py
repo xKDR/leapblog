@@ -129,9 +129,9 @@ IMG = re.compile(r"<img\b[^>]*>")
 WIDTHS = (480, 800, 1200, 1600, 2400)
 QUALITY = 82
 SIZES = [   # (class or marker in the tag, sizes) — first match wins
-    ("leap-article-image", "(max-width: 767px) 100vw, 480px"),
+    ("leap-article-image", "(max-width: 991px) 476px, 802px"),
     ("hx-slide", "(max-width: 767px) 100vw, 560px"),       # carousel: height-capped
-    ("leap-hero", "(max-width: 767px) 100vw, 476px"),
+    ("leap-hero", "(max-width: 991px) 476px, max(50vw, 680px)"),
     ("leap-card", "(max-width: 767px) 100vw, 400px"),
     ("leap-row", "(max-width: 767px) 100vw, 320px"),
 ]
@@ -234,12 +234,14 @@ def images(html, page):
             return tag
         tag = set_attr(tag, "width", str(w))
         tag = set_attr(tag, "height", str(h))
-        tag = set_attr(tag, "decoding", "async")
         first_hero = "leap-hero" in html[max(0, m.start() - 200):m.start()] and "is-on" in html[max(0, m.start() - 200):m.start()]
         eager = "leap-article-image" in tag or first_hero
         if eager:
+            # the lead image is painted with the page, never after it
+            tag = set_attr(tag, "decoding", "sync")
             tag = set_attr(tag, "fetchpriority", "high")
         else:
+            tag = set_attr(tag, "decoding", "async")
             tag = set_attr(tag, "loading", "lazy")
 
         sizes = pick_sizes(html, m.start(), tag)

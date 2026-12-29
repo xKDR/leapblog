@@ -535,10 +535,12 @@ Press, 2026 (chap. 6).
 story*](https://blog.theleapjournal.org/2026/06/information-distortion-and-price.html),
 Ajay Shah and Atibhi Sharma, The Leap Blog, 4 June 2026.
 
+::: {.leap-author-note}
 Hasita is a research assistant at IIM Ahmedabad. Atibhi is a research
 associate, and Susan is a senior research lead and senior research fellow at
 XKDR Forum. We thank Rounak Hande for enthusiastic help and participation in
 discussions about securities markets liquidity, and Ajay Shah for comments on
 an earlier draft of the article. All errors remain our own.
+:::
 
 [^1]: Some SSFnO securities cannot be matched because the ticker in the NSE Bhavcopy differs from the one in *CMIE Prowess*, which maintains the latest symbol for each firm. Firms that were later renamed or merged appear under their older ticker in the Bhavcopy. For example, of the 247 stocks with SSFnO trading in 2010, 213 can be matched to the spot dataset by ticker. The trading in the unmatched securities is left out of our analysis, which makes our estimate of derivative liquidity conservative. For most years studied, the traded value of the unmatched stocks is small (less than 10% other than in 2005, where it is 24%).

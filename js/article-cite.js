@@ -1,18 +1,78 @@
-// Citing an article — two copyable boxes on every article page.
+// The end of an article: how to cite it, then its references.
 //
-//   1. The formatted citation, in a box under the author names (above the
-//      abstract).
-//   2. The BibTeX entry, in a code box at the end of the article.
+//   1. Two copyable boxes after the last paragraph of text, before the
+//      references: the formatted citation and the BibTeX entry.
+//   2. The reference list, folded away until the reader clicks its heading.
 //
-// Quarto writes both (`citation:` in posts/_metadata.yml) from the article's
-// own title, authors, date and URL, into a "Citation" block in the appendix.
-// This script moves the formatted citation up into the header and dresses
-// the BibTeX entry as the site's code card. Without JavaScript both simply
-// stay at the end of the article, still readable and selectable.
+// Quarto writes both citations (`citation:` in posts/_metadata.yml) from the
+// article's own title, authors, date and URL, into a "Citation" block in the
+// appendix. Without JavaScript they stay at the end of the article and the
+// references stay open.
+//
+// Author notes that follow the references in the source are marked
+// `::: {.leap-author-note}` so they stay visible when the list is folded.
 document.addEventListener("DOMContentLoaded", function () {
-  var header = document.querySelector(".leap-article-header-text");
+  var content = document.querySelector("main.content");
+  if (!content || !document.querySelector(".leap-article-header")) return;
+  var refs = foldReferences();
   var block = document.getElementById("quarto-citation");
-  if (!header || !block) return;
+  if (!block) return;
+
+  // ---- the reference list -------------------------------------------------
+  // Its section keeps its id (the contents box links to it); the heading
+  // becomes the button that opens it.
+  function foldReferences() {
+    var h = Array.prototype.filter.call(content.querySelectorAll("section > h2"), function (h) {
+      return !h.closest("#quarto-appendix") &&
+             /^(references|bibliography)$/i.test(h.textContent.trim());
+    }).pop();
+    if (!h) return null;
+    var section = h.parentElement;
+    var note = section.querySelector(".leap-author-note");
+    if (note) section.insertAdjacentElement("afterend", note);
+    var fold = document.createElement("details");
+    fold.className = "leap-refs";
+    var summary = document.createElement("summary");
+    var list = document.createElement("div");
+    list.className = "leap-refs-list";
+    summary.appendChild(h);
+    while (section.firstChild) list.appendChild(section.firstChild);
+    fold.appendChild(summary); fold.appendChild(list);
+    section.appendChild(fold);
+
+    // a link to the list, or to an entry in it, opens it
+    function openFor(hash) {
+      var id = "";
+      try { id = decodeURIComponent((hash || "").slice(1)); } catch (e) { return; }
+      var target = id && document.getElementById(id);
+      if (!target || !section.contains(target)) return;
+      fold.open = true;
+      target.scrollIntoView();
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) openFor(a.getAttribute("href"));
+    });
+    window.addEventListener("hashchange", function () { openFor(location.hash); });
+    openFor(location.hash);
+    // printed pages carry the whole list
+    var wasOpen = false;
+    window.addEventListener("beforeprint", function () { wasOpen = fold.open; fold.open = true; });
+    window.addEventListener("afterprint", function () { fold.open = wasOpen; });
+    return section;
+  }
+
+  // the boxes go before the references, or at the end of the text
+  var cite = document.createElement("div");
+  cite.className = "leap-cite";
+  function place() {
+    var end = refs || document.getElementById("quarto-appendix");
+    if (end) end.insertAdjacentElement("beforebegin", cite);
+    else content.appendChild(cite);
+    // nothing else in the appendix (no footnotes): drop the empty block
+    var appendix = document.getElementById("quarto-appendix");
+    if (appendix && !appendix.children.length) appendix.remove();
+  }
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -42,16 +102,16 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.type = "button";
     btn.className = "leap-copy-btn";
     btn.setAttribute("aria-label", "Copy " + what);
-    btn.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span>';
-    var icon = btn.querySelector("i"), text = btn.querySelector("span");
+    btn.innerHTML = '<span role="status"></span><img src="/assets/icons/copy.svg" width="32" height="32" alt="">';
+    var text = btn.querySelector("span");
     btn.addEventListener("click", function () {
       copyText(getText()).then(function () {
-        icon.className = "bi bi-check2"; text.textContent = "Copied";
+        text.textContent = "Copied";
       }, function () {
         text.textContent = "Select and copy";
       }).then(function () {
         setTimeout(function () {
-          icon.className = "bi bi-clipboard"; text.textContent = "Copy";
+          text.textContent = "";
         }, 1800);
       });
     });
@@ -59,7 +119,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return row;
   }
 
-  // ---- 1. the citation, under the authors ---------------------------------
+  // ---- the citation --------------------------------------------------------
   var citeAs = block.querySelector(".quarto-appendix-citeas");
   if (citeAs) {
     var box = document.createElement("div");
@@ -71,20 +131,16 @@ document.addEventListener("DOMContentLoaded", function () {
       return p.textContent.replace(/\s+/g, " ").trim();
     }));
     box.appendChild(p);
-    var after = header.querySelector(".leap-authors") ||
-                header.querySelector(".leap-subtitle") ||
-                header.querySelector("h1.title");
-    if (after) after.insertAdjacentElement("afterend", box);
-    else header.insertBefore(box, header.firstChild);
-    // it now lives in the header: drop the appendix copy and its label
+    cite.appendChild(box);
+    // it has moved: drop the appendix copy and its label
     var label = citeAs.previousElementSibling;
     if (label && label.classList.contains("quarto-appendix-secondary-label")) label.remove();
     citeAs.remove();
   }
 
-  // ---- 2. the BibTeX entry, at the end ------------------------------------
+  // ---- the BibTeX entry ----------------------------------------------------
   var pre = block.querySelector("pre.quarto-appendix-bibtex");
-  if (!pre) return;
+  if (!pre) { if (cite.firstChild) place(); return; }
   var code = pre.querySelector("code") || pre;
   // Tidy the entry: the abstract makes it unwieldy, and classic BibTeX
   // styles read `year`, not biblatex's `date`
@@ -106,5 +162,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (quartoBtn) quartoBtn.remove();              // one Copy button, ours
   pre.classList.remove("code-with-copy");
   card.appendChild(pre);
-  block.replaceWith(card);
+  cite.appendChild(card);
+  block.remove();
+  place();
 });

@@ -590,53 +590,61 @@ body.leap-can-highlight main.content {
 // =====================================================================
 // 6d. Citing an article (js/article-cite.js)
 // =====================================================================
-// Shared head row: label left, Copy button right — the code card's layout
-.leap-cite-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  .leap-kicker { margin: 0; font-family: $font-mono; font-size: 0.75rem;
-    letter-spacing: 0.04em; }
+// Two boxes between the text and the references: the citation and its BibTeX
+// entry. Both are the code card (Figma 2187:311): panel fill, 0.5px grey
+// stroke, 24px padding, 14px under the head row, Geist Mono Light 16/19.
+main.content .leap-cite {
+  display: flex; flex-direction: column; gap: 24px;
+  max-width: 54rem; margin: 48px auto;
+  .leap-cite-box, .leap-bibtex {
+    background: $leap-panel; border: 0.5px solid $leap-grey; margin: 0; padding: 24px;
+    display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  }
+  // 2187:312: grey caps label left, 32px copy icon right
+  .leap-cite-head { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    .leap-kicker { margin: 0; color: $leap-grey; letter-spacing: 0; } }
+  .leap-cite-text, .leap-kicker, .leap-copy-btn, pre, pre code, pre code span {
+    font-family: $font-mono; font-weight: 300; font-style: normal;
+    font-size: 16px; line-height: 19px; letter-spacing: 0;
+  }
+  .leap-cite-text { margin: 0; max-width: none; color: $leap-black; overflow-wrap: anywhere;
+    a { color: inherit; } em, i { font-style: normal; } }
+  // out-rank Quarto's own pre.sourceCode chrome (border, fill, padding)
+  pre.quarto-appendix-bibtex, pre.sourceCode {
+    background: transparent !important; border: none !important; border-radius: 0;
+    margin: 0 !important; padding: 0 !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code, pre code span { color: $leap-black; }
+  pre code { background: transparent; padding: 0; white-space: pre-wrap; }
 }
 .leap-copy-btn {
   appearance: none; background: transparent; border: none; border-radius: 0;
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.25rem 0.4rem; margin: -0.25rem -0.4rem;
-  font-family: $font-mono; font-weight: 400; font-size: 0.75rem;
-  letter-spacing: 0.04em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 8px; padding: 0; margin: 0;
   color: $leap-black; cursor: pointer;
-  .bi { font-size: 0.9375rem; }
-  &:hover { background: rgba($leap-grey, 0.2); }
+  img { display: block; width: 32px; height: 32px; }
+  &:hover img { background: rgba($leap-grey, 0.2); }
   &:focus-visible { outline: 2px solid $leap-black; outline-offset: 1px; }
 }
-// 1. The formatted citation, under the authors and above the abstract.
-//    Same bordered box as the abstract beneath it.
-.leap-article-header .leap-cite-box {
-  border: 1px solid $leap-hairline;
-  padding: 0.875rem 1rem;
-  margin: 0 0 1.5rem 0;
-  .leap-cite-head { margin-bottom: 0.4rem; }
-  .leap-cite-text {
-    font-family: $font-mono; font-weight: 300;
-    font-size: 0.75rem; line-height: 1.6;
-    margin: 0; max-width: none; overflow-wrap: anywhere;
-    a { color: inherit; }
+// The reference list, folded under its heading. Two steps down the Figma type
+// scale from the body: Body 1 (24) > Body 2 (18) > Caption 1 (16/22), and one
+// weight lighter: Spectral ExtraLight.
+main.content .leap-refs {
+  max-width: 54rem; margin: 48px auto;
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    list-style: none; cursor: pointer; padding-bottom: 12px;
+    border-bottom: 0.5px solid rgba($leap-grey, 0.5);
+    &::-webkit-details-marker { display: none; }
+    &::after { content: ""; flex: none; width: 24px; height: 24px;
+      background: url("/assets/icons/caret-down.svg") no-repeat center / 24px 24px; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: 4px; }
+    h2 { margin: 0; color: $leap-black; }
   }
-}
-// 2. The BibTeX entry at the end of the article — the site's code card
-main.content .leap-bibtex {
-  background: $leap-panel;
-  border: 0.5px solid $leap-grey;
-  margin: 3rem auto 2.5rem auto; max-width: 60rem;
-  padding: 24px;
-  .leap-cite-head { margin-bottom: 14px; }
-  // out-rank Quarto's own pre.sourceCode chrome (border, fill, padding)
-  pre.quarto-appendix-bibtex, pre.sourceCode {
-    background: transparent !important; border: none !important;
-    border-radius: 0; margin: 0 !important; padding: 0 !important;
-    white-space: pre-wrap; overflow-wrap: anywhere; }
-  pre code { font-family: $font-mono; font-size: 0.75rem; line-height: 1.6;
-         font-weight: 300;
-         color: $leap-black; background: transparent; padding: 0;
-         white-space: pre-wrap; }
+  &[open] summary::after { transform: rotate(180deg); }
+  .leap-refs-list {
+    padding-top: 24px;
+    p, li { font-weight: 200; font-size: 16px; line-height: 22px; }
+    p { margin: 0 0 12px 0; max-width: none; }
+  }
 }
 // Bare URLs (reference lists) must wrap, or one long link widens the whole
 // page on a phone
@@ -1490,7 +1498,7 @@ main.content {
     p { font-family: $font-heading; font-weight: 500; font-size: 24px;
       line-height: 28px; margin: 0; color: $leap-black; }
   }
-  .leap-figure, div.sourceCode, .quarto-figure, .leap-bibtex { margin-top: 48px; margin-bottom: 48px; }
+  .leap-figure, div.sourceCode, .quarto-figure { margin-top: 48px; margin-bottom: 48px; }
   // figure captions and footnotes stay small
   figcaption, .footnotes, .csl-entry, table { font-size: 16px; line-height: 1.4; }
   .footnotes li, .csl-entry { font-size: 16px; line-height: 1.5; }
@@ -1882,10 +1890,21 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
         background: rgba($leap-grey, 0.2); }
     }
   }
-  // citation box (not in the mobile frame): the gist's type scale
-  .leap-article-header .leap-cite-box { align-self: stretch; margin: 0; padding: 10px 12px;
-    border: $m-rule;
-    .leap-cite-text { font-size: 11px; } }
+  // on phones the title block and the rest share the one 10px-gap column
+  .leap-article-titles, .leap-article-extras { display: contents; }
+  // citation boxes and references (not in the mobile frame): the same cards
+  // and list on the mobile type scale, Caption 1 being Spectral 12/18
+  main.content .leap-cite { margin: 24px 0; gap: 16px;
+    .leap-cite-box, .leap-bibtex { padding: 16px; gap: 12px; }
+    .leap-cite-text, .leap-kicker, .leap-copy-btn, pre, pre code, pre code span {
+      font-size: 12px; line-height: 18px; }
+    .leap-copy-btn { margin: -4px -6px -4px 0; }
+  }
+  main.content .leap-refs { margin: 24px 0;
+    .leap-refs-list { padding-top: 16px;
+      // 12px ExtraLight is too faint to read on a phone: Light here
+      p, li { font-weight: 300; font-size: 12px; line-height: 18px; } }
+  }
 
   // ---- Article body: Figma 180:1717 -----------------------------------
   // 24px margins; Spectral Light 16/24, 20px between paragraphs;
@@ -1898,7 +1917,7 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
     h3 { font-size: 18px; line-height: 21px; margin: 24px 0 12px 0; }   // card H3 18/21
     > p:has(+ section) { margin-bottom: 20px; }        // Quarto: 2rem
     section > h2:first-child, section > h3:first-child { margin-top: 24px; }
-    .leap-figure, div.sourceCode, .quarto-figure, .leap-bibtex { margin-top: 24px; margin-bottom: 24px; }
+    .leap-figure, div.sourceCode, .quarto-figure { margin-top: 24px; margin-bottom: 24px; }
     blockquote, blockquote.blockquote { margin-top: 24px; margin-bottom: 24px; padding: 16px 0 12px 16px; }
     figcaption, .footnotes, .csl-entry, table { font-size: 14px; line-height: 21px; }
     .footnotes li, .csl-entry { font-size: 14px; line-height: 21px; }
@@ -2109,3 +2128,115 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
 
 // Long bare links in prose wrap at any width, not only on phones
 main.content a { overflow-wrap: anywhere; }
+
+// =====================================================================
+// 13. Desktop update — Figma as saved on 2026-12-29
+// =====================================================================
+// Full-bleed thumbnails (home hero, article header), the 48px rhythm between
+// sections, and the ruled article column. The mobile frames did not change,
+// so everything here is for the web view only (992px and wider).
+.leap-hero-authors { display: none; }
+@media (min-width: 992px) {
+  // ---- Home hero: 152:437 ---------------------------------------------
+  // The square thumbnail fills the left half (169:342, 720 x 680); the black
+  // half carries that article's title and authors (152:439).
+  .leap-hero {
+    display: block; min-height: 0; position: relative;
+    // the welcome text is the page's h1: kept for search and screen readers
+    .leap-hero-panel { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px;
+      padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    // slides are stacked in one cell, so the hero keeps the tallest's height
+    .leap-hero-media { display: grid; align-items: stretch; position: relative; padding: 0; margin: 0; background: $leap-beige; }
+    .leap-hero-media .leap-hero-slide, .leap-hero-media .leap-hero-slide.is-on {
+      grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; min-height: 680px; width: 100%; text-align: left; }
+    .leap-hero-media .leap-hero-slide { visibility: hidden; }
+    .leap-hero-media .leap-hero-slide.is-on { visibility: visible; }
+    .leap-hero-media .leap-hero-slide img { position: absolute; left: 0; top: 0;
+      width: 50%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; }
+    .leap-hero-text {
+      grid-column: 2; min-width: 0; background: $leap-black;
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 16px;
+      padding: 40px $gutter 80px 60px;
+    }
+    // 152:440: Loretta Medium 64/1.2;  152:441: Spectral Light 24/1.2, -0.02em
+    .leap-hero-media .leap-hero-caption, .leap-hero-authors { margin: 0; max-width: none; color: $leap-white; }
+    .leap-hero-media .leap-hero-caption { font-family: $font-heading; font-weight: 500;
+      font-size: clamp(40px, 4.444vw, 64px); line-height: 1.2; overflow-wrap: break-word; }   // 64 at 1440
+    .leap-hero-authors { display: block; font-family: $font-body; font-weight: 300;
+      font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+    // 2206:2114: dashes over the picture, 122px in, 73px from its foot
+    .leap-hero-media .leap-hero-dashes {
+      position: absolute; z-index: 1; left: $gutter; bottom: 73px; margin: 0;
+      width: calc(50% - 2 * #{$gutter}); max-width: 476px; gap: 9px;
+      .leap-hero-dash { flex: 1 1 0; height: 2px; position: relative; background: rgba($leap-white, 0.5);
+        &::after { content: ""; position: absolute; inset: -11px 0; } }   // easier to click
+      .leap-hero-dash.is-active { background: rgba($leap-grey, 0.5); }
+    }
+  }
+
+  // ---- Home sections: 152:442 -------------------------------------------
+  // 24px under the hero, 48px between sections and before the footer
+  .leap-section-head img, .leap-section-head svg { display: none; }     // 152:444: heading alone
+  .leap-card .leap-card-image { aspect-ratio: 416 / 225; }              // 152:448
+  // (#quarto-content prefix: Quarto pads each of its children 14px / 16px)
+  #quarto-content > .leap-section { padding-top: 24px; padding-bottom: 0; }
+  #quarto-content > .leap-section-tight, #quarto-content > #listing-announcement-band { padding-top: 0; padding-bottom: 0; }
+  #quarto-content > .leap-button-row { padding-top: 24px; padding-bottom: 48px; }
+  .btn-leap .leap-arrow { width: 24px; height: 24px; }                  // 152:479
+  .leap-announcement-band { margin: 0;
+    h2 { margin: 0 0 24px 0; line-height: 1.2; }                        // 152:488
+    .leap-announcement-inner { grid-template-columns: minmax(0, 1fr) fit-content(240px); }
+    .leap-announcement-body { max-width: none; line-height: normal; p:last-child { margin-bottom: 0; } }
+    .leap-announcement-meta { min-width: 120px;
+      .leap-kicker, p { letter-spacing: -0.02em; } }
+  }
+  .leap-footer { margin-top: 48px; }
+  .leap-footer .leap-footer-brand img { width: 445px; }                 // 2054:727
+
+  // ---- Article header: 2206:2136 ----------------------------------------
+  // 650 | 668 | 122 of 1440; the thumbnail fills its column edge to edge
+  .leap-article-header {
+    grid-template-columns: minmax(0, 650fr) minmax(0, 790fr); column-gap: 0; padding: 0;
+    .leap-article-header-media { position: relative; padding: 0; border-right: $rule; overflow: hidden;
+      img.leap-article-image { position: absolute; inset: 0; width: 100%; height: 100%;
+        max-width: none; aspect-ratio: auto; object-fit: cover; } }
+    .leap-article-header-text {
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 24px;
+      padding: 64px $gutter 48px 0;
+      // 2206:2140: date, title, authors, 12px apart, closed by a rule that
+      // runs from the picture to the margin
+      .leap-article-titles { display: flex; flex-direction: column; gap: 12px;
+        padding: 24px 0 24px 48px; border-bottom: $rule;
+        > * { margin: 0; }
+        h1.title { font-size: clamp(40px, 4.444vw, 64px); line-height: 1.2; } }   // 64 at 1440
+      // 2206:2158: abstract, PDF button, chips, 24px apart
+      .leap-article-extras { display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
+        padding-left: 48px;
+        > * { margin: 0; } }
+      .leap-gist { border: none; padding: 0; }
+      .leap-chips { display: flex; flex-wrap: wrap; gap: 12px; .leap-chip { margin: 0; } }
+    }
+  }
+
+  // ---- Article body: 2206:2157, 2096:326 ---------------------------------
+  // 48px under the header a rule crosses the page; the text starts 48px below
+  main.content { position: relative; }
+  main.content > header#title-block-header.leap-article-header {
+    position: relative; z-index: 1; background: $leap-white; margin-top: 0; margin-bottom: 96px;
+    box-shadow: 0 48px 0 $leap-white;
+    &::after { content: ""; position: absolute; left: 0; right: 0; bottom: -48.5px; border-top: $rule; }
+  }
+  main.content h2 { line-height: 1.2; }                                 // 2095:137: 36/1.2
+  // the text column closes 48px under its last line, on the footer
+  main.content:has(> .leap-article-header) { padding-bottom: 48px !important; margin-bottom: 0 !important;
+    > :last-child, > .leap-author-note > :last-child { margin-bottom: 0; } }
+  body:has(.leap-article-header) .leap-footer { margin-top: 0; }
+}
+@media (min-width: 1280px) {
+  // 2095:133: a rule down the left of the text column, beside the contents box
+  body.leap-has-toc main.content::after {
+    content: ""; position: absolute; top: 0; bottom: 0; pointer-events: none;
+    left: calc(var(--toc-gutter) + #{$toc-width}); border-left: $rule;
+  }
+}

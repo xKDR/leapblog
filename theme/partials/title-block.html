@@ -14,6 +14,7 @@ $elseif(image)$
 $endif$
   </div>
   <div class="leap-article-header-text">
+    <div class="leap-article-titles">
 $if(date)$
     <p class="leap-kicker">$date$</p>
 $endif$
@@ -24,8 +25,9 @@ $endif$
 $if(by-author)$
     <p class="leap-authors">$for(by-author)$$it.name.literal$$sep$, $endfor$.</p>
 $endif$
+    </div>
+    <div class="leap-article-extras">
 $if(abstract)$
-    <hr class="leap-rule" />
     <div class="leap-gist">
       <p class="leap-kicker">Abstract</p>
       <div class="leap-gist-body">$abstract$</div>
@@ -41,6 +43,7 @@ $for(categories)$
 $endfor$
     </div>
 $endif$
+    </div>
   </div>
 </header>
 $else$

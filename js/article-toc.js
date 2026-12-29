@@ -107,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (getComputedStyle(rail).display === "none") return;
     var navH = navbar ? navbar.getBoundingClientRect().bottom : 0;
     var pinned = navH + GAP;
-    var top = Math.max(pinned, header.getBoundingClientRect().bottom);
+    var top = Math.max(pinned, header.getBoundingClientRect().bottom + 48);   // Figma 2206:2157: 48px under the header
     rail.style.maxHeight = Math.max(160, window.innerHeight - pinned - GAP) + "px";
     var end = content.getBoundingClientRect().bottom - GAP;
     top = Math.min(top, end - rail.offsetHeight);
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---- highlight where the reader is --------------------------------------
-  var LINE = 150;   // a heading counts as "reached" once it passes this line
+  var LINE = 200;   // a heading counts as "reached" once it passes this line
   var lastKey = null;
   function spy() {
     place();
