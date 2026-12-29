@@ -129,10 +129,16 @@ def pictures(html_, folder):
 # ---- text ---------------------------------------------------------------------
 def pandoc(html_, to="markdown-raw_html-native_divs-native_spans-bracketed_spans-fenced_divs"
                       "-header_attributes-link_attributes-smart"):
+    # Posts written for MathJax spell a money dollar as \$ so that it is not
+    # taken for maths. HTML has no such escape, and pandoc would read
+    # "\$86 per tonne of CO$" as a formula. Carry each \$ through as a word
+    # and put it back as Markdown's own escaped dollar.
+    html_ = html_.replace("\\$", "LEAPMONEYDOLLAR")
     # one paragraph a line: wrapped lines can begin with "2011." and be read
     # back as a numbered list (caught by blogger-verify.py)
-    return B.run_pandoc(html_, ["-f", "html+tex_math_dollars+tex_math_single_backslash",
-                                "-t", to, "--wrap=none"])
+    md = B.run_pandoc(html_, ["-f", "html+tex_math_dollars+tex_math_single_backslash",
+                              "-t", to, "--wrap=none"])
+    return md.replace("LEAPMONEYDOLLAR", "\\$")
 
 
 def lift_headings(html_):
@@ -160,7 +166,7 @@ def first_sentence(md):
             continue
         plain = B.strip_tags(pandoc_plain(b))
         m = re.match(r"(.{40,}?[.?!])(?:\s|$)", plain)
-        return (m.group(1) if m else plain)[:300]
+        return (m.group(1) if m else plain)[:300].replace("$", "\\$")   # Quarto reads this as Markdown
     return ""
 
 
@@ -279,6 +285,14 @@ def convert(post, row, reg, name=None):
     if not names:
         raise SystemExit(f"{post['url']}: no author found; set `authors` in the tracker first")
     authors = [author_yaml(n, reg) for n in names]            # fails before anything is written
+    # an address typed with a space at either end (href="https://… "): browsers
+    # ignore the space, pandoc would keep it as %20 and break the link
+    body = re.sub(r'(?i)(\bhref\s*=\s*")\s*([^"]*?)\s*(")', r"\1\2\3", body)
+    # a bare & in an address (…?id=1&reg=3): a browser leaves "&reg" alone
+    # inside an attribute, pandoc reads it as the ® sign. Spell the & out.
+    body = re.sub(r'(?i)(\b(?:href|src)\s*=\s*")([^"]*)(")',
+                  lambda m: m.group(1) + re.sub(r"&(?!(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)", "&amp;", m.group(2)) + m.group(3),
+                  body)
     folder.mkdir(parents=True, exist_ok=True)
     body, n_img = pictures(body, folder)
     body = lift_headings(B.references_heading(body))

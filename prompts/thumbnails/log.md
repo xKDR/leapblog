@@ -14,8 +14,8 @@ Why and when governments should lease land
 - Folder: `posts/2026/12/why-and-when-governments-should-lease-land/`
 - Paper: sage. Drawn: pixel. In code: `lease()`.
 - Idea: Most public uses of land need the right to enter and use it for a time, not ownership. A lease gives exactly that and leaves the ownership where it was.
-- Shows: A low compound wall and, between its two pillars, the gate. The wall is the ownership, which stays where it is; the gate is the right to come in and use the land.
-- Yellow: the gate.
+- Shows: A title deed and a key. The deed is the ownership, which stays with whoever holds it; the key, a band ending in a pixel, is the right to come in and use the land for a time.
+- Yellow: the key.
 
 ## 2026-12-01 · platform-capabilities-demonstration
 
@@ -144,8 +144,8 @@ Supply, stress and shortfalls: How India met its high electricity demand in Sept
 - Folder: `posts/2026/10/supply-stress-and-shortfalls-how-india/`
 - Paper: blush. Drawn: clean. In code: `shortfall()`.
 - Idea: In September 2026 the shortages came on most days and in the evening, once solar output had gone; the worst was 7.72 GW at about 7 pm on 9 September.
-- Shows: Two pylons at sunset. The line between them is solid, then only dots: the power that was not there. Where the dots begin is illustrative.
-- Yellow: the setting sun, the cause.
+- Shows: Two pylons at sunset. The line between them is solid, then only dots: the power that was not there. Three rings of dots around the sun are its light going. Where the dots begin is illustrative.
+- Yellow: the setting sun and its fading light, the cause.
 
 ## 2026-10-16 · solar-and-batteries-have-beaten-coal
 
@@ -153,9 +153,9 @@ Solar and batteries have beaten coal pricing in coal's game: Frequently asked qu
 
 - Folder: `posts/2026/10/solar-and-batteries-have-beaten-coal/`
 - Paper: sage. Drawn: pixel. In code: `coal()`.
-- Idea: Firm solar with batteries was bid at Rs 5.25 a unit, fixed for 25 years, against Rs 5.38 to 6.30 for new coal: about a tenth cheaper.
-- Shows: A coal power station with two cooling towers, and a chimney ten bands tall. The top band is the tenth by which solar with batteries undercut new coal.
-- Yellow: the top band of the chimney.
+- Idea: Firm solar with batteries was bid below new coal (Rs 5.25 a unit against Rs 5.38 to 6.30), and the coal it is measured against is not always on: on 12 October 2026, 12.33% of 225 GW of coal capacity was out of service, 22 GW of it unplanned.
+- Shows: A coal power station with eight chimneys. Seven smoke, in loose pixels. The eighth is only loose pixels itself: the eighth of coal capacity that was out that day.
+- Yellow: the chimney that is out.
 
 ## 2026-10-15 · cross-border-frictions-in-india-and
 
@@ -164,7 +164,7 @@ Cross-Border Frictions in India and Impact on Growth - A practitioner's View
 - Folder: `posts/2026/10/cross-border-frictions-in-india-and/`
 - Paper: beige. Drawn: pixel. In code: `frictions()`.
 - Idea: The article scores five kinds of cross-border flow. India's friction is rated high in three of them: capital, data and finance.
-- Shows: A container ship carrying five boxes, one for each kind of flow: trade, capital, technology, data and finance.
+- Shows: A container ship carrying five boxes, one for each kind of flow: trade, capital, technology, data and finance. Portholes, smoke and the sea are single pixels and dashes.
 - Yellow: three of the five boxes, the flows where friction is rated high.
 
 ## 2026-10-08 · deposit-surplus-credit-deficient-non
@@ -174,7 +174,7 @@ Is Kerala really credit-deficient?
 - Folder: `posts/2026/10/deposit-surplus-credit-deficient-non/`
 - Paper: sage. Drawn: clean. In code: `kerala()`.
 - Idea: Kerala's banks lend 72.9% of all their deposits, but 104.3% of what residents deposit. The low ratio comes from non-resident deposits, about three rupees in every ten.
-- Shows: Two stacks of coins. On the left, every ten rupees deposited: seven by residents, three by non-residents in the paler shade. On the right, what the banks lend in the state: seven, as much as residents deposit. Rounded to whole coins.
+- Shows: Two stacks of coins. On the left, every ten rupees deposited: seven by residents, solid, and three by non-residents, drawn only as rims of dots. On the right, what the banks lend in the state: seven, as much as residents deposit. Rounded to whole coins.
 - Yellow: the stack of credit.
 
 ## 2026-10-08 · fairy-tales-of-western-development-by
@@ -184,8 +184,8 @@ Is Kerala really credit-deficient?
 - Folder: `posts/2026/10/fairy-tales-of-western-development-by/`
 - Paper: blush. Drawn: pixel. In code: `fairytales()`.
 - Idea: States have long paid for infrastructure from land as well as from tax. For Indian cities, premiums for extra floor space and development charges are revenue in their own right, not a stopgap for weak property tax.
-- Shows: A tower among lower buildings, its top three floors sold above the ordinary limit. Nine floors and three are illustrative.
-- Yellow: the top three floors.
+- Shows: A tower among lower buildings. A dotted line across the picture is the ordinary limit on floor space; the three floors above it, each drawn on its own, were bought from the city. Nine floors and three are illustrative.
+- Yellow: the three floors above the line.
 
 ## 2026-09-23 · renewable-energy-with-storage-can-match
 
@@ -194,8 +194,8 @@ Renewable Energy with Storage Can Match Coal’s Reliability and Operating Profi
 - Folder: `posts/2026/09/renewable-energy-with-storage-can-match/`
 - Paper: black. Drawn: pixel. In code: `storage()`.
 - Idea: India's thermal-mimic auction asked solar with storage to supply power through the evening and night as a coal plant would, and it was bid at less than new coal. The picture is solar power at night.
-- Shows: Night. A solar panel, and beside it a battery still full of the day's sun. The four bars are illustrative.
-- Yellow: the charge in the battery.
+- Shows: Night. A solar panel, a dotted wire, and a battery holding the day's sun as fifteen cells, the top ones already leaving as loose pixels into the dark. The fifteen cells are illustrative.
+- Yellow: the charge in the battery, and the pixels leaving it.
 
 ## 2026-09-04 · regulating-regulators-assessing
 
@@ -204,8 +204,8 @@ Regulating the regulators: Assessing regulation-making frameworks in India's fin
 - Folder: `posts/2026/09/regulating-regulators-assessing/`
 - Paper: sage. Drawn: pixel. In code: `regulators()`.
 - Idea: All six financial regulators now have a procedure for making regulations, but none of the six papers examined weighed alternatives or set costs against benefits.
-- Shows: A checklist for making a regulation. Two steps are ticked: a written procedure exists, and four of the six papers said what problem they meant to solve. Two are not.
-- Yellow: the two boxes left empty, the steps none of the six took.
+- Shows: A tally sheet on a clipboard: four steps down, the six regulators across. All six have a written procedure; four of the six papers said what problem they meant to solve; none weighed alternatives; none counted costs against benefits.
+- Yellow: the fourteen squares for what was not done: two, six and six.
 
 ## 2026-09-04 · envisioning-inr-as-floating-exchange
 
@@ -214,7 +214,7 @@ Envisioning the INR as a floating exchange rate
 - Folder: `posts/2026/09/envisioning-inr-as-floating-exchange/`
 - Paper: blush. Drawn: clean. In code: `rupee()`.
 - Idea: When the RBI stayed out of the market, from June 2009 to October 2011, the rupee's volatility against the dollar was 7.4%; under the recent peg it was 1.43%.
-- Shows: Two banknotes. The dark one lies almost flat, as the rupee did under the peg. The other ripples about five times as much, as it did under the float. The two ripples are in that proportion.
+- Shows: Two banknotes. The dark one is solid and lies almost flat, as the rupee did under the peg. The other is all loose dots and ripples about five times as much, as it did under the float. The two ripples are in that proportion.
 - Yellow: the floating note.
 
 ## 2026-09-02 · the-curious-case-of-definition-and
@@ -224,5 +224,105 @@ The curious case of definition and adjudication of front running in India
 - Folder: `posts/2026/09/the-curious-case-of-definition-and/`
 - Paper: beige. Drawn: pixel. In code: `frontrunning()`.
 - Idea: Front running is a trade placed ahead of a large order, but neither the SEBI Act nor the regulations define it, and 33 orders apply it inconsistently.
-- Shows: A trading screen with its queue of orders. The long dark bar is a large order; another has got in ahead of it, and its end breaks up into loose pixels, because the law never says where front running begins and ends.
+- Shows: A trading screen with its queue of orders, each a band ending in a pixel. The long dark one is a large order; another has got in ahead of it, and breaks up into loose pixels, because the law never says where front running begins and ends.
 - Yellow: the order ahead of the large one.
+
+## 2026-08-26 · reassessment-after-finance-act-2021
+
+Reassessment after the Finance Act, 2021: from "reason to believe" to jurisdictional gates
+
+- Folder: `posts/2026/08/reassessment-after-finance-act-2021/`
+- Paper: blush. Drawn: pixel. In code: `reassessment()`.
+- Idea: Five years after the redesign, the tax tribunal quashed 80.64% of the reassessments before it in 2025 (72.79% in 2019) and upheld 1.84%, now mostly on time limits and sanction and not on the officer's reasoning.
+- Shows: A shelf of ten case files, one for every ten reassessments decided in 2025. Eight are crumbling into loose pixels: quashed. Two are whole: sent back or left standing. The crumbling is illustrative.
+- Yellow: the eight files that were quashed.
+
+## 2026-08-20 · foreign-equity-investment-in-india
+
+Foreign equity investment in India: A stall, not a reversal
+
+- Folder: `posts/2026/08/foreign-equity-investment-in-india/`
+- Paper: sage. Drawn: pixel. In code: `fpi()`.
+- Idea: The Rs 1 trillion that foreign investors took out in a quarter is under 2% of the roughly Rs 75 trillion of Indian shares they hold: a stall, not a flight.
+- Shows: A water tank and a dripping tap. The water is the stock foreign investors hold; the drops are the quarter's exit. The drops add up to one seventy-fifth of the water, and the notch at the top of the water is where they came from.
+- Yellow: the drops.
+
+## 2026-08-16 · what-happens-when-cci-decides-not-to
+
+What happens when the CCI decides not to investigate?
+
+- Folder: `posts/2026/08/what-happens-when-cci-decides-not-to/`
+- Paper: beige. Drawn: pixel. In code: `cci()`.
+- Idea: About 42% of the orders closing a complaint without investigation were on matters outside competition law or without evidence, and went through the same procedure as the rest.
+- Shows: A tray of twelve files, each a band ending in its tab: the complaints closed at the threshold. Five of the twelve (42%) are the ones that were never competition matters. Which five is illustrative.
+- Yellow: five of the twelve files.
+
+## 2026-08-13 · using-land-for-economic-development
+
+Using Land for Economic Development: India's Land Problem Is Also a Public-Finance Problem
+
+- Folder: `posts/2026/08/using-land-for-economic-development/`
+- Paper: blush. Drawn: pixel. In code: `viaduct()`.
+- Idea: Compulsory acquisition makes the state pay heavily for land before it can build the infrastructure that gives the land its value, so projects stall; land policy is also a question of public finance.
+- Shows: A flyover that stops half way: three spans built, and the rest only loose pixels above two bare piers. Underneath, every plot of the land, bought first. Five piers and three spans are illustrative.
+- Yellow: the plots of land, paid for up front.
+
+## 2026-08-11 · what-do-we-observe-about-gst-at-firm
+
+What do we observe about GST at the firm level?
+
+- Folder: `posts/2026/08/what-do-we-observe-about-gst-at-firm/`
+- Paper: sage. Drawn: pixel. In code: `gst()`.
+- Idea: GST passes through a firm and is netted out of its profit and loss account, so company accounts and the databases built on them show almost nothing of it.
+- Shows: A company's account book, every line a band ending in a pixel. On the left page, before 2017, the tax on its goods has a line of its own, the dark one. On the right page, under GST, that line is only loose pixels.
+- Yellow: the line that can no longer be seen.
+
+## 2026-07-24 · supervising-what-you-cannot-inspect
+
+Supervising what you cannot inspect
+
+- Folder: `posts/2026/07/supervising-what-you-cannot-inspect/`
+- Paper: beige. Drawn: pixel. In code: `blackbox()`.
+- Idea: A supervisor cannot open an AI system and read how it decides. The article asks instead that every deployment be observable, attributable and reversible, starting with a record of each decision.
+- Shows: A sealed black box and the punched tape running out of it, ending in loose pixels. The holes are illustrative.
+- Yellow: the tape: the record of what the system did.
+
+## 2026-06-09 · when-remedies-become-regulation
+
+When remedies become regulation: The Karnataka High Court's intervention in food licensing and street vending
+
+- Folder: `posts/2026/06/when-remedies-become-regulation/`
+- Paper: blush. Drawn: pixel. In code: `vendors()`.
+- Idea: The Karnataka High Court ordered new health and safety rules for street vendors without finding that the existing ones had failed: a third layer on top of the certificate of vending and the food-safety registration.
+- Shows: A street-food cart with three licence plates on its side: the two a vendor already needs, and the third the Court ordered. Steam and the awning's tassels are single pixels.
+- Yellow: the third plate.
+
+## 2026-06-07 · trust-in-era-of-ai-informed-customer
+
+Trust in the Era of the AI-Informed Customer
+
+- Folder: `posts/2026/06/trust-in-era-of-ai-informed-customer/`
+- Paper: sage. Drawn: clean. In code: `fineprint()`.
+- Idea: Customers trusted a brand because they could not check its promises. With an AI assistant they can, so trust has to rest on what survives being checked.
+- Shows: A contract under a magnifying glass. On the page the terms are rows of dots too small to read; in the glass they are lines, and one clause stands out.
+- Yellow: the clause the customer can now read.
+
+## 2026-06-04 · information-distortion-and-price
+
+Chinks in market efficiency: A Melody story
+
+- Folder: `posts/2026/06/information-distortion-and-price/`
+- Paper: beige. Drawn: clean. In code: `melody()`.
+- Idea: When a video of a Melody toffee went round, the share of Parle Industries hit its upper limit five days running. Parle Products, which makes the toffee, is a different company and is not listed.
+- Shows: Two toffees in the same wrapper. The one drawn only in dots is Parle Products, which has no shares to buy. The solid one is Parle Industries, the unrelated company that traders bought.
+- Yellow: the wrong toffee, where the money went.
+
+## 2026-05-28 · a-market-failure-framework-for
+
+A Market Failure Framework for Evaluating Public Sector Undertakings
+
+- Folder: `posts/2026/05/a-market-failure-framework-for/`
+- Paper: sage. Drawn: pixel. In code: `psu()`.
+- Idea: A public enterprise should be judged by whether it corrects the market failure it exists for, and at what cost, not by its profit: a state bus by whether it reaches the remote village.
+- Shows: A state bus and its route, which thins to loose pixels as it climbs away from town and ends at one stop.
+- Yellow: the remote stop at the end of the route.

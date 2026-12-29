@@ -41,11 +41,18 @@ def render(md):
     return B.run_pandoc(md, ["-f", "markdown", "-t", "html", "--wrap=none", "--mathjax"])
 
 
+def attr_text(u):
+    """An attribute's value as a browser reads it. Unlike html.unescape, a
+    name with no semicolon is left alone: in href="…&sectionId=1" the &sect
+    is part of the address, not a section sign."""
+    return re.sub(r"&(#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);", lambda m: html.unescape(m.group(0)), u)
+
+
 def hrefs(h):
     out = []
     # href="…", href='…' or href=… : old posts use all three
     for u in (a or b or c for a, b, c in re.findall(r"""<a\b[^>]*\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""", h, re.I)):
-        u = html.unescape(u).strip()
+        u = attr_text(u).strip()
         if u.startswith("#") or "#fn" in u:
             continue
         out.append(re.sub(r"#gsc\.tab=0.*$", "", u))      # Blogger's search widget adds this
@@ -66,8 +73,13 @@ def check(post, folder):
     body = re.sub(r"(?m)^: (.*?) \{#tbl-(\d+)\}[ \t]*$", r": Table \2: \1", body)
     target_html = render((meta.get("abstract") or "") + "\n\n" + body)
     target_html = re.sub(r'<a href="#fnref\d+"[^>]*>.*?</a>', "", target_html, flags=re.S)   # footnote back-arrows
-    # maths comes back as \(x\) in a span: the post wrote $x$
-    target_html = re.sub(r'<span class="math inline">\\\((.*?)\\\)</span>', r"$\1$", target_html, flags=re.S)
+    # maths: the marks around it ($x$, \(x\), $$x$$) are not words. Take them
+    # off both sides and compare what is inside. A dollar sign that is money
+    # (\$86, or $5 with a digit after the closing sign) is left in place,
+    # by the same rule pandoc uses to tell the two apart.
+    target_html = re.sub(r'<span class="math inline">\\\((.*?)\\\)</span>', r"\1", target_html, flags=re.S)
+    src = src.replace("$$", " ")
+    src = re.sub(r"(?<![\\$])\$(?=[^\s$])((?:[^$\\\n]|\\.){0,300}?)(?<=[^\s\\])\$(?!\d)", r"\1", src)
     src = re.sub(r"<!--.*?-->", "", src, flags=re.S)        # text the author had commented out was never published
     a = words(" ".join(B.words_of_html(src)))
     b = words(" ".join(B.words_of_html(target_html)))
@@ -79,6 +91,23 @@ def check(post, folder):
             continue
         problems.append("words  %-7s blog: «%s»  site: «%s»   (after: …%s)" % (
             op, " ".join(a[i1:i2])[:140], " ".join(b[j1:j2])[:140], " ".join(a[max(0, i1 - 6):i1])))
+
+    # ---- stray backslashes: an escape that survived as a visible character
+    def slashes(h, source):
+        h = re.sub(r"(?is)<(pre|code)\b.*?</\1>", " ", h)
+        if source:
+            h = h.replace("\\$", "$")
+            h = re.sub(r"(?s)\\\(.*?\\\)|\\\[.*?\\\]", " ", h)
+            h = re.sub(r"(?<!\$)\$(?=[^\s$])(?:[^$\n]){0,300}?(?<=\S)\$(?!\d)", " ", h)
+        else:
+            h = re.sub(r'(?s)<span class="math[^"]*">.*?</span>', " ", h)
+        return " ".join(B.words_of_html(h)).count("\\")
+    raw_target = render((meta.get("abstract") or "") + "\n\n" + body)
+    extra = slashes(raw_target, False) - slashes(B.byline(post["html"])[1], True)
+    if extra > 0:
+        problems.append(f"words  {extra} backslash(es) show in the article that the post did not show")
+    if "\\" in str(meta.get("description", "")).replace("\\$", ""):
+        problems.append("words  a backslash shows in the description")
 
     # ---- links
     src_no_img = re.sub(r'<a\b[^>]*>\s*<img\b[^>]*>\s*</a>', "", src, flags=re.I | re.S)

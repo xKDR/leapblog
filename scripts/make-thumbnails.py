@@ -527,27 +527,33 @@ def conference(a):
 
 
 def lease(a):
-    """A low compound wall and, between its two pillars, the gate. The wall
-    is the ownership, which stays where it is; the yellow gate is the right
-    to come in and use the land, which is all a lease hands over."""
-    a.shift = (1, 0)
+    """A title deed and a key. The deed is the ownership, which stays with
+    whoever holds it. The yellow key is the right to come in and use the
+    land for a time, which is all most public uses need and all a lease
+    hands over."""
     if a.wide:
-        base, floor, o0, pw, pt, cap, wt, w0, bar, top, step, rails, rail = (5, 32, 55, 2), 32, 24, 4, 9, 2, 22, 7, 2, 14, 1, (17, 28), 1
+        deed, key, bar, pitch, widths = (5, 4, 19, 28), (26, 10, 13, 3, 17), 1, 3, (11, 9, 11, 7)
     elif a.square:
-        base, floor, o0, pw, pt, cap, wt, w0, bar, top, step, rails, rail = (4, 56, 57, 3), 56, 21, 5, 13, 3, 38, 6, 3, 24, 2, (29, 50), 2
+        deed, key, bar, pitch, widths = (16, 4, 32, 34), (9, 42, 16, 4, 26), 2, 4, (22, 18, 22, 14)
     else:
-        base, floor, o0, pw, pt, cap, wt, w0, bar, top, step, rails, rail = (3, 57, 43, 3), 57, 16, 4, 11, 3, 40, 4, 2, 22, 2, (28, 51), 2
-    ow = 6 * bar + 5
-    a.box(*base)
-    for x in (w0, o0 + ow + pw):
-        a.box(x, wt, o0 - pw - w0, floor - wt)
-    for x in (o0 - pw, o0 + ow):
-        a.box(x, pt, pw, floor - pt); a.box(x - 1, pt - cap, pw + 2, cap)
-    for i in range(6):                                    # six bars, rising to the middle
-        y = top - min(i, 5 - i) * step
-        a.box(o0 + i * (bar + 1), y, bar, floor - y, "y")
-    for y in rails:
-        a.box(o0, y, ow, rail, "y")
+        deed, key, bar, pitch, widths = (8, 4, 32, 36), (4, 45, 14, 4, 22), 2, 4, (22, 18, 22, 14)
+    x, y, w, h = deed
+    a.box(x, y, w, h); a.box(x + 1, y + 1, w - 2, h - 2, "g")
+    a.box(x + w - 4, y, 4, 4, "g"); a.box(x + w - 5, y, 1, 5); a.box(x + w - 5, y + 4, 5, 1)
+    a.box(x + 4, y + 4, widths[0] // 2 + 1, 2)
+    for i, n in enumerate(widths):
+        a.box(x + 4, y + 4 + (i + 1) * pitch + (not a.wide), n, bar, "s")
+    a.box(x + 4, y + h - 9, 5, 5); a.box(x + 4, y + h - 3, 2, 1); a.box(x + 7, y + h - 3, 2, 1)     # the seal
+    for i in range(2 if a.wide else 4):                   # where the owner signs
+        a.box(x + w - 6 - i * 3, y + h - 5, 2, 1)
+    x, y, d, t, run = key
+    ring = 3 if d < 16 else 4
+    disc(a, x, y, d, "y"); disc(a, x + ring, y + ring, d - 2 * ring, "g")
+    top = y + (d - t) // 2
+    a.box(x + d - 1, top, run, t, "y")
+    for i in range(3):                                    # three teeth, and the pixel the band ends in
+        a.box(x + d - 1 + run - t - i * (t + 1), top + t, t, t + 1 - (i == 1), "y")
+    a.box(x + d + run, top, t, t, "y")
 
 
 def shortfall(a):
@@ -562,6 +568,11 @@ def shortfall(a):
     else:
         base, towers, sun, ground = 1420, ((320, 1100), (975, 620)), (690, 215), (70, 1130)
     a.dot(sun[0], base, sun[1], "y")
+    for ring, (far, r) in enumerate(((1.2, .052), (1.38, .036), (1.54, .022))):     # the light going
+        n = round(math.pi * far / (r * 3.6))
+        for i in range(n + 1):
+            t = math.pi * (i + (ring % 2) * .5) / (n + ring % 2)
+            a.dot(sun[0] - sun[1] * far * math.cos(t), base - sun[1] * far * math.sin(t), sun[1] * r, "y")
     a.poly([(0, base), (a.w, base), (a.w, a.h), (0, a.h)], "g")
     a.poly([(ground[0], base), (ground[1], base), (ground[1], base + 18 + 6 * (not a.wide)), (ground[0], base + 18 + 6 * (not a.wide))])
     arms, tips = ((.58, .225), (.75, .185), (.92, .145)), []
@@ -594,27 +605,29 @@ def shortfall(a):
 
 
 def coal(a):
-    """A coal power station whose chimney is ten bands tall, the top one
-    yellow: the tenth by which firm solar with batteries undercut new coal
-    (Rs 5.25 a unit against Rs 5.38 to 6.30)."""
+    """A coal power station with eight chimneys. Seven smoke; the eighth is
+    only loose yellow pixels. On 12 October 2026 an eighth of India's coal
+    capacity was out of service (12.33% of 225 GW), most of it unplanned:
+    coal is not the always-on supply that solar with batteries is measured
+    against."""
     if a.wide:
-        base, ch, boiler, hall, towers, size = (6, 32, 52, 2), (8, 5, 2, 3), (15, 11, 8, 21), (23, 20, 7, 12), (31, 44), (12, 13, 19)
+        hall, xs, cw, top, puff, base = (4, 24, 56, 8), [6 + i * 7 for i in range(8)], 3, 10, 1, (2, 32, 60, 2)
     elif a.square:
-        base, ch, boiler, hall, towers, size = (4, 56, 56, 3), (4, 7, 4, 7), (14, 24, 10, 32), (24, 40, 8, 16), (33, 47), (13, 28, 28)
+        hall, xs, cw, top, puff, base = (4, 43, 56, 13), [6 + i * 7 for i in range(8)], 3, 19, 2, (2, 56, 60, 2)
     else:
-        base, ch, boiler, hall, towers, size = (3, 56, 42, 3), (3, 6, 4, 7), (11, 22, 8, 34), (19, 40, 4, 16), (24, 35), (10, 32, 24)
-    a.box(*base)
-    for i in range(10):
-        a.box(ch[0], ch[3] + i * (ch[2] + 1), ch[1], ch[2], "y" if i == 0 else "m")
-    a.box(*boiler); a.box(*hall)
-    wide, top, deep = size                                # cooling towers, flaring to the ground in shorter and shorter steps
-    for x in towers:
-        for r in range(deep):
-            inset = sum(r < deep * f for f in ((.5, .8) if a.wide or a.tall else (.4, .65, .85)))
-            a.box(x + inset, top + r, wide - 2 * inset, 1)
-        u = 2 if a.wide else 3                            # three puffs of steam
-        for i, dx in enumerate((0, u, -1)):
-            a.box(x + wide // 2 - u // 2 + dx, top - (i + 1) * (u + 1), u, u, "s")
+        hall, xs, cw, top, puff, base = (4, 45, 40, 13), [6 + i * 5 for i in range(8)], 2, 20, 1, (2, 58, 44, 2)
+    hx, hy, hw, hh = hall
+    a.box(*hall); a.box(*base)
+    for i, x in enumerate(xs):
+        a.box(x, hy + 3, cw, 2 if a.wide else 4, "g")     # a window under each
+        if i == 5:                                        # the unit that is out
+            for n, y in enumerate(range(top, hy - 1, 2)):
+                for c in range(n % 2, cw, 2):
+                    a.box(x + c, y, 1, 1, "y")
+            continue
+        a.box(x, top, cw, hy - top)
+        for n in range(3):
+            a.box(x + (cw - puff) // 2 + (n % 2) * (puff if puff > 1 else 1), top - (n + 1) * (puff + 2), puff, puff, "s")
 
 
 def frictions(a):
@@ -622,30 +635,37 @@ def frictions(a):
     article scores: trade, capital, technology, data and finance. The three
     yellow ones are those where India's friction is rated high."""
     if a.wide:
-        hull, fore, bridge, glass, funnel, sea = (6, 57, 23, 8, 5), (53, 21, 5, 2), (8, 10, 7, 13), (9, 12, 5, 1), (10, 6, 3, 4), (4, 31, 56, 2)
+        hull, fore, bridge, glass, funnel, sea = (6, 57, 23, 8, 5), (53, 21, 5, 2), (8, 10, 7, 13), (9, 12, 5, 1), (10, 6, 3, 4), (4, 32, 56, 1)
         size, spots = (10, 5), ((18, 18, "y"), (29, 18, "m"), (40, 18, "y"), (18, 12, "m"), (29, 12, "y"))
     elif a.square:
-        hull, fore, bridge, glass, funnel, sea = (4, 59, 44, 12, 8), (54, 41, 6, 3), (6, 17, 9, 27), (7, 20, 7, 2), (8, 10, 4, 7), (3, 56, 58, 2)
+        hull, fore, bridge, glass, funnel, sea = (4, 59, 44, 12, 8), (54, 41, 6, 3), (6, 17, 9, 27), (7, 20, 7, 2), (8, 10, 4, 7), (3, 57, 58, 2)
         size, spots = (11, 9), ((18, 35, "y"), (30, 35, "m"), (42, 35, "y"), (18, 25, "m"), (30, 25, "y"))
     else:
-        hull, fore, bridge, glass, funnel, sea = (3, 44, 45, 12, 8), (40, 42, 5, 3), (5, 19, 7, 26), (6, 22, 5, 2), (6, 13, 4, 6), (3, 57, 42, 2)
+        hull, fore, bridge, glass, funnel, sea = (3, 44, 45, 12, 8), (40, 42, 5, 3), (5, 19, 7, 26), (6, 22, 5, 2), (6, 13, 4, 6), (3, 58, 42, 2)
         size, spots = (12, 7), ((14, 38, "y"), (27, 38, "m"), (14, 30, "m"), (27, 30, "y"), (14, 22, "y"))
     x0, x1, top, rows, flat = hull
     for j in range(rows):                                 # the bow slopes, the stern is cut under
         left = x0 + max(0, j - flat)
         a.box(left, top + j, x1 - j - left + 1, 1)
+    for x in range(x0 + 3, x1 - 5, 3):                    # portholes
+        a.box(x, top + 2, 1, 1, "g")
     a.box(*fore); a.box(*bridge); a.box(*glass, "g"); a.box(*funnel)
+    u = funnel[2] // 2
+    for n in range(2):                                    # smoke
+        a.box(funnel[0] + funnel[2] + n * (u + 1), funnel[1] - (n + 1) * (u + 1) + 1, u, u, "s")
     for x, y, k in spots:
         a.box(x, y, *size, k)
-    a.box(*sea, "s")
+    sx, sy, sw, sh = sea                                  # the sea, in dashes
+    for x in range(sx, sx + sw - 2, 5):
+        a.box(x, sy, 3, sh, "s"); a.box(x + 4, sy, 1, 1, "s")
 
 
 def kerala(a):
     """Two stacks of coins. On the left, every ten rupees deposited in
-    Kerala's banks: about seven by residents, three by non-residents, in the
-    paler shade. On the right, in yellow, what the banks lend in the state:
-    about seven (a credit-deposit ratio of 72.9%), which is as much as
-    residents deposit (104.3% of it)."""
+    Kerala's banks: seven by residents, solid, and three by non-residents,
+    drawn only in dots. On the right, in yellow, what the banks lend in the
+    state: about seven (a credit-deposit ratio of 72.9%), which is as much
+    as residents deposit (104.3% of it)."""
     if a.wide:
         base, xs, rx, ry, h, gap = 800, (520, 1080), 195, 38, 50, 10
     elif a.square:
@@ -661,55 +681,77 @@ def kerala(a):
     for x, kinds in zip(xs, ("mmmmmmmsss", "yyyyyyy")):
         for i, k in enumerate(kinds):
             top = base - h - i * (h + gap)
+            if k == "s":                                  # a non-resident's coin: its rim, in dots
+                n, r = round(rx / (gap * 1.15)), gap * .62
+                for j in range(2 * n):
+                    t = TAU * j / (2 * n)
+                    a.dot(x + rx * math.cos(t), top + ry * math.sin(t), r)
+                for s in (-1, 1):
+                    a.dot(x + s * rx, top + h * .55, r)
+                continue
             if i:
                 a.poly([(x - rx, top + ry), (x + rx, top + ry), (x + rx, top + h + gap), (x - rx, top + h + gap)], "g")
                 a.poly([(x + rx * math.cos(t), top + h + gap + ry * math.sin(t)) for t in turn], "g")
             coin(x, top, k)
-        a.line([(x + rx * math.cos(t), top + ry * math.sin(t)) for t in np.linspace(0, math.pi, 60)], gap * .7, "g")
+            face = top
+        a.line([(x + rx * math.cos(t), face + ry * math.sin(t)) for t in np.linspace(0, math.pi, 60)], gap * .7, "g")
 
 
 def fairytales(a):
-    """A tower among lower buildings, its top three floors yellow: floor
-    space sold above the ordinary limit, the kind of land-based finance the
-    review asks Indian cities to count as revenue in its own right. Nine
-    floors and three are illustrative."""
+    """A tower among lower buildings. The dotted line is the ordinary limit
+    on floor space; the three yellow floors above it were bought from the
+    city, the kind of land-based finance the review asks Indian cities to
+    count as revenue in its own right. Nine floors and three are
+    illustrative."""
     if a.wide:
-        base, x, wide, top, pitch, wins, glass, low = (8, 32, 48, 2), 25, 14, 3, 3, (2, 6, 10), (2, 2), ((12, 17, 10, (2, 6)), (42, 22, 10, (2, 6)))
+        base, x, wide, top, tall, wins, glass, low = (8, 32, 48, 2), 25, 14, 4, 1, (2, 6, 10), 2, ((12, 20, 10, (2, 6)), (42, 24, 10, (2, 6)))
     elif a.square:
-        base, x, wide, top, pitch, wins, glass, low = (5, 57, 54, 3), 22, 20, 10, 5, (2, 8, 14), (4, 3), ((8, 33, 12, (2, 7)), (44, 41, 12, (2, 7)))
+        base, x, wide, top, tall, wins, glass, low = (5, 57, 54, 3), 22, 20, 8, 3, (2, 8, 14), 4, ((8, 33, 12, (2, 7)), (44, 41, 12, (2, 7)))
     else:
-        base, x, wide, top, pitch, wins, glass, low = (3, 57, 42, 3), 14, 20, 10, 5, (2, 8, 14), (4, 3), ((3, 34, 9, (3,)), (36, 43, 9, (3,)))
+        base, x, wide, top, tall, wins, glass, low = (3, 57, 42, 3), 14, 20, 8, 3, (2, 8, 14), 4, ((3, 34, 9, (3,)), (36, 43, 9, (3,)))
     floor = base[1]
     a.box(*base)
     for bx, by, bw, offs in low:
         a.box(bx, by, bw, floor - by, "s")
-        for wy in range(by + 2, floor - glass[1] - 1, glass[1] + 2):
+        for wy in range(by + 2, floor - 4, tall + 2 + a.wide):
             for dx in offs:
-                a.box(bx + dx, wy, min(3, glass[0]), glass[1], "g")
-    a.box(x, top, wide, floor - top)
-    a.box(x, top, wide, 1 + 3 * pitch, "y")
-    for i in range(9):
+                a.box(bx + dx, wy, min(3, glass), tall + a.wide, "g")
+    for i in range(3):                                    # three floors above the limit, each on its own
+        y = top + i * (tall + 3)
+        a.box(x, y, wide, tall + 2, "y")
         for dx in wins:
-            a.box(x + dx, top + 1 + i * pitch + (i > 2), *glass, "m" if i < 3 else "g")
+            a.box(x + dx, y + 1, glass, tall, "m")
+    limit = top + 3 * (tall + 3)
+    a.box(x, limit, wide, floor - limit)
+    for i in range(6):
+        for dx in wins:
+            a.box(x + dx, limit + 1 + i * (tall + 1), glass, tall, "g")
+    for px in range(base[0], base[0] + base[2], 2):       # the ordinary limit
+        if not x - 2 < px < x + wide + 1:
+            a.box(px, limit - 1, 1, 1)
 
 
 def storage(a):
-    """Night. A solar panel, and beside it a battery still full of the day's
-    sun: the thermal-mimic auction asked solar with storage to supply power
-    through the evening and night as a coal plant would, and it was bid at
-    less than new coal. The four bars are illustrative."""
+    """Night. A solar panel, and beside it a battery still holding the day's
+    sun, its top cells already going out into the dark: the thermal-mimic
+    auction asked solar with storage to supply power through the evening and
+    night as a coal plant would, and it was bid at less than new coal. The
+    fifteen cells are illustrative."""
     if a.wide:
-        panel, body, cap, bar, ground, moon = (7, 10, 6, 4, 8), (38, 12, 18, 20), (43, 10, 8, 2), 3, (4, 32, 56, 1), (35, 5, 3)
-        stars = ((5, 4), (22, 3), (47, 4), (59, 7), (60, 20))
+        panel, bat, c, ground, moon = (7, 12, 5, 3, 8), (40, 9), 3, (4, 32, 56, 1), (30, 6, 3)
+        stars = ((5, 4), (14, 8), (22, 3), (36, 12), (47, 3), (59, 6), (60, 20), (18, 5), (9, 9))
+        sparks = ((12, -2, 1), (14, -4, 1), (11, -5, 1), (14, -7, 1))
     elif a.square:
-        panel, body, cap, bar, ground, moon = (5, 30, 6, 6, 7), (38, 22, 20, 35), (44, 19, 8, 3), 7, (3, 57, 58, 2), (30, 11, 5)
-        stars = ((7, 9), (15, 19), (47, 7), (57, 13), (22, 4))
+        panel, bat, c, ground, moon = (4, 35, 5, 5, 7), (33, 23), 5, (3, 57, 58, 2), (20, 12, 5)
+        stars = ((7, 9), (11, 24), (33, 6), (58, 11), (59, 30), (6, 29), (30, 19), (41, 4), (14, 4), (27, 28))
+        sparks = ((17, -3, 2), (19, -7, 2), (16, -10, 1), (20, -12, 1))
     else:
-        panel, body, cap, bar, ground, moon = (4, 32, 4, 5, 8), (29, 18, 16, 39), (33, 15, 8, 3), 8, (3, 57, 42, 2), (13, 12, 5)
-        stars = ((5, 4), (36, 6), (43, 11), (22, 21), (30, 3))
+        panel, bat, c, ground, moon = (3, 38, 4, 4, 8), (24, 25), 5, (3, 59, 42, 2), (11, 12, 5)
+        stars = ((5, 4), (20, 6), (43, 8), (4, 24), (18, 20), (30, 3), (9, 31), (26, 14), (33, 9))
+        sparks = ((17, -3, 2), (19, -7, 2), (16, -10, 1), (20, -12, 1))
     a.box(*ground, "s")
-    for sx, sy in stars:
-        a.box(sx, sy, 1, 1, "s")
+    for n, (sx, sy) in enumerate(stars):
+        a.box(sx, sy, 1 + (n % 4 == 0 and not a.wide), 1 + (n % 4 == 0 and not a.wide), "s")
     cx, cy, R = moon
     for dy in range(-R, R + 1):
         for dx in range(-R, R + 1):
@@ -720,83 +762,449 @@ def storage(a):
         for j in range(4):
             a.box(px + j * (cell + 1), py + k * (deep + 1), cell, deep)
     for x in (px + cell - 1, px + 3 * cell + 2):
-        a.box(x, py + 3 * deep + 2, 2, legs)
-    bx, by, bw, bh = body
-    a.box(*body); a.box(bx + 1, by + 1, bw - 2, bh - 2, "g"); a.box(*cap)
-    for i in range(4):
-        a.box(bx + 2, by + 2 + i * (bar + 1), bw - 4, bar, "y")
+        a.box(x, py + 3 * deep + 2, 2, ground[1] - py - 3 * deep - 2)
+    bx, by = bat
+    bw, bh = 3 * c + 6, 5 * (c + 1) + 3
+    a.box(bx, by, bw, bh); a.box(bx + 1, by + 1, bw - 2, bh - 2, "g")
+    a.box(bx + bw // 2 - c, by - 2 - (not a.wide), 2 * c, 2 + (not a.wide))
+    for j in range(5):                                    # fifteen cells of charge, two of them leaving
+        for i in range(3):
+            if j or i == 0:
+                a.box(bx + 2 + i * (c + 1), by + 2 + j * (c + 1), c, c, "y")
+    for dx, dy, u in sparks:
+        a.box(bx + dx, by + dy, u, u, "y")
+    for x in range(px + 3 * cell + 5, bx - 1, 2):         # the wire between them
+        a.box(x, ground[1] - 2, 1, 1, "s")
 
 
 def regulators(a):
-    """A checklist for making a regulation. Two steps are ticked: every one
-    of the six financial regulators now has a written procedure, and four of
-    the six papers said what problem they meant to solve. The two yellow
-    boxes are the steps none of the six took: weighing alternatives, and
-    counting costs against benefits."""
+    """A tally sheet for making a regulation: four steps down, the six
+    financial regulators across. All six have a written procedure; four of
+    the six papers said what problem they meant to solve. The yellow squares
+    are what was not done: none of the six weighed alternatives, and none
+    counted costs against benefits."""
     if a.wide:
-        board, paper, clip, x, box, pitch, y0, bars, tick = (19, 4, 26, 30), (21, 7, 22, 25), (27, 2, 10, 5), 23, 5, 6, 8, (10, 7, 11, 8), ((1, 2), (2, 3), (3, 2), (3, 1))
+        board, clip, x, y0, sq, gap, pitch, tag, tags = (13, 4, 38, 30), (27, 2, 10, 4), 18, 9, 3, 2, 6, 1, (14, 10, 16, 12)
     elif a.square:
-        board, paper, clip, x, box, pitch, y0, bars, tick = (10, 8, 44, 52), (13, 13, 38, 44), (24, 4, 16, 8), 17, 7, 10, 17, (19, 14, 20, 16), ((1, 3), (2, 4), (3, 5), (4, 3), (5, 1), (4, 4), (5, 2))
+        board, clip, x, y0, sq, gap, pitch, tag, tags = (8, 8, 48, 52), (24, 4, 16, 7), 12, 15, 5, 2, 11, 2, (20, 14, 24, 17)
     else:
-        board, paper, clip, x, box, pitch, y0, bars, tick = (5, 7, 38, 54), (8, 12, 32, 46), (17, 3, 14, 8), 11, 7, 11, 16, (16, 12, 17, 13), ((1, 3), (2, 4), (3, 5), (4, 3), (5, 1), (4, 4), (5, 2))
-    a.box(*board); a.box(*paper, "g"); a.box(*clip)
-    a.box(clip[0] + clip[2] // 2 - 1, clip[1] + 1, 2, 1 if a.wide else 2, "g")
-    for i, w in enumerate(bars):
-        y = y0 + i * pitch
-        a.box(x, y, box, box, "m" if i < 2 else "y")
-        if i < 2:
-            for p, q in tick:
-                a.box(x + p, y + q, 1, 1, "g")
-        a.box(x + box + 2, y + (box - 3) // 2, w, 3)
+        board, clip, x, y0, sq, gap, pitch, tag, tags = (3, 7, 42, 54), (17, 3, 14, 7), 7, 16, 4, 2, 11, 2, (17, 12, 20, 15)
+    bx, by, bw, bh = board
+    e = 1 if a.wide else 2
+    a.box(*board); a.box(bx + e, by + e, bw - 2 * e, bh - 2 * e, "g")
+    a.box(*clip); a.box(clip[0] + clip[2] // 2 - 1, clip[1] + 1, 2, e, "g")
+    for row, done in enumerate((6, 4, 0, 0)):
+        y = y0 + row * pitch
+        a.box(x, y, tags[row], tag, "s")
+        for i in range(6):
+            a.box(x + i * (sq + gap), y + tag + 1, sq, sq, "m" if i < done else "y")
 
 
 def rupee(a):
     """Two banknotes. The dark one lies almost flat, as the rupee did when it
-    was pegged to the dollar (volatility of 1.43%). The yellow one ripples
-    about five times as much, as it did when the RBI stayed out of the market
-    from June 2009 to October 2011 (7.4%). The two ripples are in that
-    proportion."""
+    was pegged to the dollar (volatility of 1.43%). The yellow one is all
+    loose dots and ripples about five times as much, as the rupee did when
+    the RBI stayed out of the market from June 2009 to October 2011 (7.4%).
+    The two ripples are in that proportion."""
     if a.wide:
-        W, H, ys, amp = 900, 270, (245, 620), 62
+        W, H, ys, amp, nx, ny = 900, 270, (245, 620), 62, 30, 9
     elif a.square:
-        W, H, ys, amp = 1260, 430, (430, 1110), 100
+        W, H, ys, amp, nx, ny = 1260, 430, (430, 1110), 100, 28, 9
     else:
-        W, H, ys, amp = 1010, 460, (430, 1130), 104
+        W, H, ys, amp, nx, ny = 1010, 460, (430, 1130), 104, 22, 10
     x0 = a.cx - W / 2
-    for cy, swing, body, ink in ((ys[0], amp * 1.43 / 7.4, "m", "g"), (ys[1], amp, "y", "m")):
+    for cy, swing, loose in ((ys[0], amp * 1.43 / 7.4, False), (ys[1], amp, True)):
         wave = lambda x: swing * math.sin(TAU * 1.5 * (x - x0) / W)
+        if loose:
+            for i in range(nx):
+                for j in range(ny):
+                    x, v = x0 + (i + .5) * W / nx, (j + .5) * H / ny - H / 2
+                    if math.hypot(x - a.cx, v) > H * .3:
+                        a.dot(x, cy + v + wave(x), W / nx * .33, "y")
+            a.dot(a.cx, cy + wave(a.cx), H * .2, "y")
+            continue
         xs = np.linspace(x0, x0 + W, 140)
-        a.poly([(x, cy - H / 2 + wave(x)) for x in xs] + [(x, cy + H / 2 + wave(x)) for x in xs[::-1]], body)
+        a.poly([(x, cy - H / 2 + wave(x)) for x in xs] + [(x, cy + H / 2 + wave(x)) for x in xs[::-1]])
         m = H * .15
         xi = np.linspace(x0 + m, x0 + W - m, 60)
         frame = [(x, cy - H / 2 + m + wave(x)) for x in xi] + [(x, cy + H / 2 - m + wave(x)) for x in xi[::-1]]
-        a.line(frame + frame[:1], H * .045, ink)
-        a.dot(a.cx, cy + wave(a.cx), H * .2, ink)
+        a.line(frame + frame[:1], H * .045, "g")
+        a.dot(a.cx, cy + wave(a.cx), H * .2, "g")
         for s in (-1, 1):
             x = a.cx + s * W * .3
-            a.dot(x, cy + wave(x), H * .07, ink)
+            a.dot(x, cy + wave(x), H * .07, "g")
 
 
 def frontrunning(a):
-    """A trading screen with its queue of orders. The long dark bar is a
-    large order; the yellow one has got in ahead of it, and its end breaks
-    up into loose pixels, because the law never says where front running
-    begins and ends."""
+    """A trading screen with its queue of orders, each a band ending in a
+    pixel. The long dark one is a large order; the yellow one has got in
+    ahead of it, and breaks up into loose pixels, because the law never says
+    where front running begins and ends."""
     if a.wide:
-        screen, edge, x, pitch, deep, rows, stand, foot = (11, 3, 42, 25), 1, 15, 5, 3, (9, 33, 22, 15), (30, 28, 4, 3), (23, 31, 18, 2)
+        screen, edge, x, pitch, deep, rows, stand, foot = (11, 3, 42, 25), 1, 15, 5, 3, (8, 27, 18, 12), (30, 28, 4, 3), (23, 31, 18, 2)
     elif a.square:
-        screen, edge, x, pitch, deep, rows, stand, foot = (5, 9, 54, 41), 2, 11, 9, 6, (10, 40, 28, 18), (29, 50, 6, 4), (20, 54, 24, 3)
+        screen, edge, x, pitch, deep, rows, stand, foot = (5, 9, 54, 41), 2, 11, 9, 5, (9, 34, 23, 15), (29, 50, 6, 4), (20, 54, 24, 3)
     else:
-        screen, edge, x, pitch, deep, rows, stand, foot = (4, 7, 40, 43), 2, 9, 9, 6, (8, 30, 21, 14), (21, 50, 6, 5), (13, 55, 22, 3)
+        screen, edge, x, pitch, deep, rows, stand, foot = (4, 7, 40, 43), 2, 9, 9, 5, (7, 24, 17, 11), (21, 50, 6, 5), (13, 55, 22, 3)
     sx, sy, sw, sh = screen
     a.box(*screen); a.box(sx + edge, sy + edge, sw - 2 * edge, sh - 2 * edge, "g")
     a.box(*stand); a.box(*foot)
     y0 = sy + (sh - 3 * pitch - deep + 1) // 2
     for i, w in enumerate(rows):
-        a.box(x, y0 + i * pitch, w, deep, "ymss"[i])
-    u = deep // 3
-    for i, j in ((1, 0), (1, 2), (3, 1), (5, 0), (5, 2), (8, 1)):     # the yellow order's far end, coming apart
-        a.box(x + rows[0] + i * u, y0 + j * u, u, u, "y")
+        k = "ymss"[i]
+        a.box(x, y0 + i * pitch, w, deep, k)
+        if i:
+            a.box(x + w + 1, y0 + i * pitch, deep, deep, k)
+    u = 1 if a.wide else 2                                # the yellow order's far end, coming apart
+    for i, j in ((1, 0), (1, 2), (3, 1), (5, 0), (5, 2), (8, 1), (11, 0), (14, 2), (18, 1)):
+        if x + rows[0] + (i + 1) * u < sx + sw - edge - 1:
+            a.box(x + rows[0] + i * u, y0 + j * u, u, u, "y")
+
+
+def disc(a, x, y, d, k="m"):
+    """A pixel circle d across, its top left corner at x, y."""
+    for j in range(d):
+        for i in range(d):
+            if (i + .5 - d / 2) ** 2 + (j + .5 - d / 2) ** 2 <= (d / 2) ** 2:
+                a.box(x + i, y + j, 1, 1, k)
+
+
+def reassessment(a):
+    """A shelf of ten case files, one for every ten reassessments the tax
+    tribunal decided in 2025. Eight are yellow and crumbling into loose
+    pixels: they were quashed (80.64% of 217). The two dark ones are the
+    rest, sent back or left standing. The crumbling is illustrative."""
+    a.shift = (1, 0)
+    if a.wide:
+        x0, w, gap, tall, tops, per, over, label = 8, 4, 1, 26, (3,), 10, 2, (1, 2, 1)
+    elif a.square:
+        x0, w, gap, tall, tops, per, over, label = 6, 9, 2, 23, (5, 34), 5, 1, (2, 5, 2)
+    else:
+        x0, w, gap, tall, tops, per, over, label = 5, 7, 1, 24, (4, 34), 5, 1, (2, 3, 2)
+    rng = np.random.default_rng(2021)
+    hole, solid = 2 if a.wide else 3, round(tall * (.62 if a.wide else .7))
+    for i in range(10):
+        x, top = x0 + (i % per) * (w + gap), tops[i // per]
+        k, ink = ("m", "g") if i >= 8 else ("y", "m")     # the last two were not quashed
+        a.box(x, top + tall - solid, w, solid, k)
+        for b in range(2):                                # two lines of label, and the finger hole
+            a.box(x + label[0], top + tall - solid + 2 + b * (label[2] + 1), label[1], label[2], ink)
+        a.box(x + (w - hole) // 2, top + tall - hole - 2, hole, hole, ink)
+        if i >= 8:
+            a.box(x, top, w, tall - solid)
+            continue
+        rows = range(top + tall - solid - 2, top - 1, -2)
+        for n, y in enumerate(rows):                      # loose pixels, thinning upwards
+            for c in range(n % 2, w, 2):
+                if rng.random() < .9 - .75 * n / (len(rows) - 1):
+                    a.box(x + c, y, 1, 1, "y")
+    run = per * (w + gap) - gap
+    for top in tops:
+        a.box(x0 - over, top + tall, run + 2 * over, 2)
+
+
+def fpi(a):
+    """A water tank and a dripping tap. The water is the Rs 75 trillion of
+    Indian shares that foreign investors own; the yellow drops are the Rs 1
+    trillion that left in the quarter that set off the alarm. The drops add
+    up to one seventy-fifth of the water, and the notch at the top of the
+    water is where they came from."""
+    if a.wide:
+        x0, top, long, deep, legs, lid, drops, up = 5, 3, 45, 20, 3, 1, 3, 15
+    elif a.square:
+        x0, top, long, deep, legs, lid, drops, up = 7, 8, 40, 30, 9, 2, 4, 20
+    else:
+        x0, top, long, deep, legs, lid, drops, up = 4, 6, 30, 40, 8, 2, 4, 22
+    wide, high = long + 4, deep + 6
+    a.box(x0, top, wide, high); a.box(x0 + 1, top + 1, wide - 2, high - 2, "g")
+    a.box(x0 + wide // 2 - 5, top - lid, 10, lid)
+    for x in (x0 + 2, x0 + wide - 6):
+        a.box(x, top + high, 4, legs)
+    a.box(x0 + 2, top + 4, long, deep, "s")
+    a.box(x0 + 2 + long - 2 * drops, top + 4, 2 * drops, 2, "g")     # the water that has gone
+    y = top + high - up
+    a.box(x0 + wide, y, 5, 2); a.box(x0 + wide + 3, y + 2, 2, 2)
+    a.box(x0 + wide + 2, y - 2, 1, 2); a.box(x0 + wide + 1, y - 3, 3, 1)
+    for n in range(drops):
+        a.box(x0 + wide + 3, y + 6 + n * 4, 2, 2, "y")
+
+
+def cci(a):
+    """A tray of twelve files, each a band ending in its tab: the complaints
+    the competition regulator closed without investigating. The five yellow
+    ones are the 42% that were never competition matters, or came with no
+    evidence, and took the same route as the rest. Which five is
+    illustrative."""
+    worry = (1, 4, 6, 9, 10)
+    nudge, runs = (1, 0, 2, 0, 1, 3, 0, 2, 1, 0, 2, 1), (0, 3, 1, 4, 2, 0, 3, 1, 4, 0, 2, 3)
+    if a.wide:
+        piles, top, long, thick, tray = ((6, 0), (33, 6)), 5, 15, 3, (4, 29, 57)
+    elif a.square:
+        piles, top, long, thick, tray = ((8, 0),), 6, 38, 3, (5, 54, 54)
+    else:
+        piles, top, long, thick, tray = ((5, 0),), 6, 27, 3, (3, 54, 42)
+    each = 12 // len(piles)
+    for x0, first in piles:
+        for j in range(each):
+            i = first + j
+            k, x, y = "y" if i in worry else "m", x0 + nudge[i], top + j * (thick + 1)
+            a.box(x, y, long + runs[i], thick, k)
+            a.box(x + long + runs[i] + 1, y, thick, thick, k)
+    x, y, w = tray
+    a.box(x, y, w, 1); a.box(x, y - 3, 1, 3); a.box(x + w - 1, y - 3, 1, 3)
+    for fx in (x + 4, x + w - 6):
+        a.box(fx, y + 1, 2, 2)
+
+
+def viaduct(a):
+    """A flyover that stops half way: three spans built, and the rest only
+    loose pixels above two bare piers. Underneath, in yellow, every plot of
+    the land, bought and paid for first. Compulsory acquisition makes the
+    state spend heavily on land before it can build what gives the land its
+    value. Five piers and three spans are illustrative."""
+    a.shift = (1, 0)
+    if a.wide:
+        piers, pw, cap, deck, floor, plot = (9, 20, 31, 42, 53), 2, (6, 2), (4, 4, 34, 4), 29, (5, 5, 3, 9)
+    elif a.square:
+        piers, pw, cap, deck, floor, plot = (8, 19, 30, 41, 52), 3, (7, 2), (4, 10, 34, 6), 52, (5, 6, 5, 8)
+    else:
+        piers, pw, cap, deck, floor, plot = (5, 14, 23, 32, 41), 2, (6, 2), (3, 9, 27, 6), 55, (3, 5, 5, 7)
+    dx, dy, dw, dh = deck
+    a.box(dx, dy, dw, dh)
+    for x in piers:
+        a.box(x - (cap[0] - pw) // 2, dy + dh, cap[0], cap[1])
+        a.box(x, dy + dh + cap[1], pw, floor - dy - dh - cap[1])
+    px, x = dh - 1, dx + dw + 2                           # the spans not built
+    while x + px <= piers[-1] + pw + (cap[0] - pw) // 2 + 1:
+        a.box(x, dy, px, px)
+        x += px + 2
+    px0, pw_, ph, n = plot
+    for i in range(n):
+        a.box(px0 + i * (pw_ + 1), floor, pw_, ph, "y")
+
+
+def gst(a):
+    """A company's account book. On the left page, before 2017, the tax on
+    its goods had a line of its own, here the dark one. On the right page,
+    under GST, that line is only loose pixels: the tax passes through the
+    firm and is netted out of its profit and loss account, so nobody outside
+    can see it."""
+    if a.wide:
+        x0, y0, pw, ph, head, first, pitch, bar, lens = 5, 4, 26, 24, (2, 3, 10, 2), 8, 4, 2, (12, 9, 13, 8)
+    elif a.square:
+        x0, y0, pw, ph, head, first, pitch, bar, lens = 5, 6, 26, 47, (2, 4, 12, 3), 13, 9, 3, (13, 9, 14, 8)
+    else:
+        x0, y0, pw, ph, head, first, pitch, bar, lens = 3, 5, 20, 50, (2, 4, 9, 3), 14, 9, 3, (9, 6, 10, 5)
+    a.box(x0, y0, 2 * pw + 4, ph + 3)
+    a.box(x0 + pw + 1, y0, 2, 1, "g")
+    a.box(x0 + pw + 1, y0 + ph + 3, 2, 2, "s"); a.box(x0 + pw + 1, y0 + ph + 6, 2, 0 if a.wide else 2, "s")
+    for side, x in enumerate((x0 + 1, x0 + pw + 3)):
+        a.box(x, y0 + 1, pw, ph, "g")
+        a.box(x + head[0], y0 + head[1], head[2], head[3])
+        for i, w in enumerate(lens):
+            y = y0 + first + i * pitch
+            if i == 1 and side:                           # the line that is no longer there
+                for px in range(x + 2, x + pw - 2 - bar, 2 * bar):
+                    a.box(px, y, bar, bar, "y")
+                continue
+            k = "m" if i == 1 else "s"
+            a.box(x + 2, y, w, bar, k); a.box(x + pw - 2 - bar, y, bar, bar, k)
+
+
+def blackbox(a):
+    """A sealed black box and the punched tape that runs out of it. A
+    supervisor cannot open an AI system and read how it decides, so the
+    article asks that every deployment keep a record of what it did: which
+    version, which inputs, when a person overruled it. The holes are
+    illustrative."""
+    deep = 5
+    if a.wide:
+        box, way = (5, 6, 20, 20), [(25, 11), (38, 11), (38, 25), (48, 25)]
+    elif a.square:
+        box, way = (6, 6, 28, 28), [(34, 12), (48, 12), (48, 50), (15, 50)]
+    else:
+        box, way = (4, 5, 26, 26), [(30, 11), (36, 11), (36, 52), (13, 52)]
+    bx, by, bw, bh = box
+    a.box(*box)
+    for x in (bx + 2, bx + bw - 5):
+        a.box(x, by + bh, 3, 2)
+    for x, y in ((bx + 2, by + 2), (bx + bw - 3, by + 2), (bx + 2, by + bh - 3), (bx + bw - 3, by + bh - 3)):
+        a.box(x, y, 1, 1, "g")
+    rng, holes = np.random.default_rng(7), []
+    for (x0, y0), (x1, y1) in zip(way, way[1:]):
+        a.box(min(x0, x1), min(y0, y1), abs(x1 - x0) + deep, abs(y1 - y0) + deep, "y")
+        for t in range(2, max(abs(x1 - x0), abs(y1 - y0)), 2):
+            for side in (1, 3):
+                if rng.random() < .5:
+                    holes.append((x0 + side, y0 + t) if x1 == x0 else
+                                 (x0 + t if x1 > x0 else x0 + deep - 1 - t, y0 + side))
+    for x, y in holes:
+        a.box(x, y, 1, 1, "m")
+    (x0, y0), (x1, y1) = way[-2:]                         # the tape ends in loose pixels
+    for i, j, size in ((1, 0, 2), (1, 3, 2), (4, 1, 2), (7, 3, 1), (8, 0, 1)):
+        a.box(x1 + deep + i if x1 > x0 else x1 - i - size, y1 + j, size, size, "y")
+
+
+def vendors(a):
+    """A street-food cart with three licence plates on its side. Two a
+    vendor already needs: a certificate of vending and a food-safety
+    registration. The yellow one is the third layer the Karnataka High Court
+    ordered, health and safety rules for vendors alone, without finding that
+    the first two had failed."""
+    if a.wide:
+        x0, n, roof, body, plate, wheel, pot, base, grip = 10, 13, (2, 2, 2, 17), (17, 10), (9, 5, 1), 8, (8, 13, 8, 4), (5, 33, 54), 5
+    elif a.square:
+        a.shift = (1, 0)
+        x0, n, roof, body, plate, wheel, pot, base, grip = 7, 15, (6, 3, 3, 33), (33, 15), (11, 9, 2), 12, (9, 27, 11, 6), (4, 57, 57), 6
+    else:
+        a.shift = (1, 0)
+        x0, n, roof, body, plate, wheel, pot, base, grip = 3, 13, (5, 3, 3, 35), (35, 15), (9, 9, 2), 12, (7, 29, 10, 6), (2, 59, 44), 1
+    W = n * 3
+    ry, rh, vh, floor = roof
+    a.box(x0, ry, W, rh)
+    for i in range(n):                                    # the awning's stripes, each ending in a pixel
+        a.box(x0 + i * 3, ry + rh, 3, vh, "s" if i % 2 else "m")
+        if i % 2 == 0:
+            a.box(x0 + i * 3 + 1, ry + rh + vh + 1, 1, 1)
+    for x in (x0 + 1, x0 + W - 3):
+        a.box(x, ry + rh + vh, 2, floor - ry - rh - vh)
+    by, bh = body
+    a.box(x0, by, W, bh); a.box(x0 + W, by + 1, grip, 2); a.box(x0 + W + grip + 1, by + 1, 2, 2)
+    px, py, pw, ph = pot
+    a.box(x0 + px, py, pw, ph); a.box(x0 + px + 1, py - 1, pw - 2, 1); a.box(x0 + px + pw // 2 - 1, py - 2, 2, 1)
+    for i in range(3 if a.wide else 5):                   # steam
+        a.box(x0 + px + pw // 2 + (0, 1, -1, 1, 0)[i], py - 4 - 2 * i, 1, 1, "s")
+    w, h, t = plate
+    left = x0 + (W - 3 * w - 6) // 2
+    for i in range(3):
+        a.box(left + i * (w + 3), by + t, w, h, "y" if i == 2 else "g")
+        a.box(left + i * (w + 3) + 2, by + t + h // 2, w - 4, 1, "m")
+    for x in (x0 + 4, x0 + W - 4 - wheel):
+        y = by + bh - wheel // 6
+        disc(a, x - 1, y - 1, wheel + 2, "g"); disc(a, x, y, wheel); disc(a, x + 1, y + 1, wheel - 2, "g")
+        if a.wide:
+            a.box(x + 3, y + 3, 2, 2)
+        else:
+            a.box(x + wheel // 2 - 1, y + 1, 2, wheel - 2); a.box(x + 1, y + wheel // 2 - 1, wheel - 2, 2)
+    a.box(*base[:2], base[2], 1, "s")
+
+
+def psu(a):
+    """A state bus and its route, which thins to loose pixels as it climbs
+    away from town and ends at one yellow stop. The article asks that a
+    public enterprise be judged by whether it reaches what the market would
+    not serve, here the remote stop, and at what cost: not by its profit."""
+    if a.wide:
+        bus, ww, wheel, way, stop = (4, 15, 28, 12), 3, 6, [(34, 31), (44, 31), (44, 21), (55, 21), (55, 12)], 4
+    elif a.square:
+        bus, ww, wheel, way, stop = (5, 38, 36, 15), 4, 8, [(43, 58), (57, 58), (57, 30), (12, 30), (12, 13), (46, 13)], 5
+    else:
+        bus, ww, wheel, way, stop = (4, 43, 32, 14), 3, 8, [(38, 62), (43, 62), (43, 34), (7, 34), (7, 15), (34, 15)], 5
+    bx, by, bw, bh = bus
+    road, wh = way[0][1], bh // 3 + 1
+    a.box(bx, by, bw, bh); a.box(bx + bw - 1, by, 1, 1, "g")
+    for i in range(5):                                    # five windows, a door and the windscreen
+        a.box(bx + 2 + i * (ww + 1), by + 2, ww, wh, "g")
+    door = bx + 3 + 5 * (ww + 1)
+    a.box(door, by + 2, ww - 1, bh - 4, "g"); a.box(bx + bw - ww, by + 2, ww - 1, wh + 1, "g")
+    a.box(bx + 2, by + wh + 4, door - bx - 4, 1, "s")
+    for x in (bx + 3, bx + bw - 4 - wheel):
+        disc(a, x, road - wheel, wheel); a.box(x + wheel // 2 - 1, road - wheel // 2 - 1, 2, 2, "g")
+    a.box(bx - 1, road, way[0][0] - bx + 1, 1)
+    far = sum(abs(c - p) + abs(d - q) for (p, q), (c, d) in zip(way, way[1:]))
+    done, last = 0, -9
+    for (p, q), (c, d) in zip(way, way[1:]):              # the road, thinning with distance
+        n = abs(c - p) + abs(d - q)
+        for i in range(n):
+            if done + i - last >= (2 if done + i < far * .35 else 3 if done + i < far * .7 else 4):
+                a.box(p + (c - p) * i // n, q + (d - q) * i // n, 1, 1)
+                last = done + i
+        done += n
+    (p, q), (x, y) = way[-2:]
+    a.box(x + 2 if x > p else x - stop // 2, y - stop // 2 if x > p else y - stop - 1, stop, stop, "y")
+
+
+def fineprint(a):
+    """A contract under a magnifying glass. On the page the terms are rows
+    of dots too small to read; in the glass they are lines, and one clause
+    is yellow. A customer with an AI assistant can now check what a bank or
+    insurer promises, where she used to trust the name at the top."""
+    if a.wide:
+        page, lens, R, grip = (150, 95, 1000, 710), (1050, 440), 300, (1445, 810)
+    elif a.square:
+        page, lens, R, grip = (170, 110, 900, 1380), (985, 930), 400, (1470, 1430)
+    else:
+        page, lens, R, grip = (95, 110, 790, 1380), (745, 1010), 345, (1110, 1490)
+    x, y, w, h = page
+    z, cut = R / 400, 130 * R / 400
+    a.poly([(x, y), (x + w - cut, y), (x + w, y + cut), (x + w, y + h), (x, y + h)], "q")
+    a.poly([(x + w - cut, y), (x + w, y + cut), (x + w - cut, y + cut)], "s")
+    m = 80 * z
+    a.poly([(x + m, y + m), (x + m + w * .42, y + m), (x + m + w * .42, y + m + 62 * z), (x + m, y + m + 62 * z)])
+    ends = (1, .93, .97, .55, 0, 1, .9, .96, 1, .4, 0, .95, 1, .88, .62)
+    row = 0
+    while y + m + 150 * z + row * 46 * z < y + h - m:
+        f = ends[row % len(ends)]
+        yy = y + m + 150 * z + row * 46 * z
+        for i in range(int((w - 2 * m) * f / (30 * z)) + 1 if f else 0):
+            a.dot(x + m + 9 * z + i * 30 * z, yy, 8.5 * z, "s")
+        row += 1
+    cx, cy = lens
+    u = math.hypot(grip[0] - cx, grip[1] - cy)
+    ux, uy = (grip[0] - cx) / u, (grip[1] - cy) / u
+    a.line([(cx + ux * R, cy + uy * R), grip], 74 * z)
+    a.dot(cx, cy, R); a.dot(cx, cy, R - 46 * z, "g")
+    glass = Image.new("RGB", a.im.size, a.col("g"))
+    d = ImageDraw.Draw(glass)
+    for i, f in enumerate((1, .5, 1, 1, .3)):
+        yy = cy + (i - 2) * 118 * z
+        d.rectangle([0, (yy - 29 * z) * SS, (cx - R + 2 * R * f) * SS, (yy + 29 * z) * SS],
+                    fill=a.col("y" if i == 2 else "m"))
+    mask = Image.new("L", a.im.size, 0)
+    r = R - 74 * z
+    ImageDraw.Draw(mask).ellipse([(cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS], fill=255)
+    a.im.paste(glass, mask=mask)
+
+
+def melody(a):
+    """Two toffees in the same wrapper. The dotted one is Parle Products,
+    which makes Melody and has no shares to buy. The solid yellow one is
+    Parle Industries, an unrelated small company whose share hit the upper
+    limit five days running when a video of the sweet went round."""
+    if a.wide:
+        L, real, wrong = 690, (405, 480, -8), (1195, 420, 8)
+    elif a.square:
+        L, real, wrong = 1080, (790, 1175, -14), (810, 445, 14)
+    else:
+        L, real, wrong = 1000, (600, 1235, -22), (600, 395, 20)
+
+    def toffee(cx, cy, turn, solid):
+        c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        at = lambda u, v: (cx + (u * c - v * s) * L, cy + (u * s + v * c) * L)
+        half, b, r, f, n = .24, .135, .07, .16, .04
+        body = [(half - r + r * math.cos(t), sy * (b - r) + r * math.sin(t))
+                for sy, t0 in ((-1, -math.pi / 2), (1, 0)) for t in np.linspace(t0, t0 + math.pi / 2, 12)]
+        body += [(-u, v) for u, v in body[::-1]]
+        body = body[-12:] + body[:-12]
+        fan = [(half - .005, -n), (.5, -f), (.462, -f / 2), (.5, 0), (.462, f / 2), (.5, f), (half - .005, n)]
+        if solid:
+            a.poly([at(*p) for p in body], "y")
+            for sx in (-1, 1):
+                a.poly([at(sx * u, v) for u, v in fan], "y")
+                for v in (-f / 2, f / 2):
+                    a.line([at(sx * (half + .03), v * .3), at(sx * .455, v)], L * .009, "g")
+                a.line([at(sx * (half - .075), -b), at(sx * (half - .075), b)], L * .012, "g")
+            return
+        ring = body[:24] + fan[1:-1] + body[24:] + [(-u, v) for u, v in fan[1:-1]][::-1] + body[:1]
+        pts = np.array([at(*p) for p in ring])
+        far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+        for d in np.linspace(0, far[-1], round(far[-1] / (L * .034)), endpoint=False):
+            a.dot(np.interp(d, far, pts[:, 0]), np.interp(d, far, pts[:, 1]), L * .0105)
+        for sx in (-1, 1):
+            for t in np.linspace(-1, 1, 7):
+                a.dot(*at(sx * (half - .075), t * (b - .03)), L * .0075)
+    toffee(*wrong, True)
+    toffee(*real, False)
 
 
 ARTICLES = [
@@ -821,6 +1229,16 @@ ARTICLES = [
     ("2026/09/regulating-regulators-assessing", "sage", Pixel, regulators),
     ("2026/09/envisioning-inr-as-floating-exchange", "blush", Clean, rupee),
     ("2026/09/the-curious-case-of-definition-and", "beige", Pixel, frontrunning),
+    ("2026/08/reassessment-after-finance-act-2021", "blush", Pixel, reassessment),
+    ("2026/08/foreign-equity-investment-in-india", "sage", Pixel, fpi),
+    ("2026/08/what-happens-when-cci-decides-not-to", "beige", Pixel, cci),
+    ("2026/08/using-land-for-economic-development", "blush", Pixel, viaduct),
+    ("2026/08/what-do-we-observe-about-gst-at-firm", "sage", Pixel, gst),
+    ("2026/07/supervising-what-you-cannot-inspect", "beige", Pixel, blackbox),
+    ("2026/06/when-remedies-become-regulation", "blush", Pixel, vendors),
+    ("2026/06/trust-in-era-of-ai-informed-customer", "sage", Clean, fineprint),
+    ("2026/06/information-distortion-and-price", "beige", Clean, melody),
+    ("2026/05/a-market-failure-framework-for", "sage", Pixel, psu),
     ("announcements/2026/07/cross-border-flows-conference", "blush", Pixel, conference),
 ]
 

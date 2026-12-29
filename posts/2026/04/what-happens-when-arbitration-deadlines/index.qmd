@@ -1,0 +1,80 @@
+---
+title: "What happens when arbitration deadlines are missed"
+author:
+  - name:
+      given: Prashant
+      family: Narang
+  - name:
+      given: Renuka
+      family: Sane
+date: 2026-04-02
+description: "Section 29A of the Arbitration and Conciliation Act 1996 was introduced to deal with delays in arbitration."
+image: thumbnail.png              # 16:9 — listings, cards, link previews
+image-square: thumbnail-square.png  # 1:1 — the open article's header
+categories: [Court Reforms, Drafting of Law, Enforcement, Legal System, Regulatory Governance]
+aliases:
+  - /2026/04/what-happens-when-arbitration-deadlines.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Section 29A of the Arbitration and Conciliation Act 1996 was introduced to deal with delays in arbitration. It sets a time limit for making an award. If that time runs out, parties have to go to court to extend it. The court can also impose consequences for delay, such as reducing fees, awarding costs, or replacing the arbitrator.
+
+Our new [working paper](https://trustbridge.in/publications/clock-versus-consequence-how-delhi-high-court-operationalises-section-29as-time-discipline/) studies how this works in practice. It looks at 202 reported orders of the Delhi High Court between 2015 and 2024.
+
+It finds that the Court almost always grants extensions and almost never imposes sanctions.
+
+## What the data shows
+
+Out of 202 cases, the court granted extensions in 198 (98%). Only 4 cases were dismissed, and those were on technical grounds. Sanctions were rarely imposed.
+
+- Fee reduction: 0 out of 202 cases
+- Adverse costs: 6 out of 202 cases (about 3%)
+- Replacement of arbitrators: 4 out of 202 cases (about 2%)
+
+Repeat extensions are not unusual. There are 30 cases where parties came back for a second or later extension. The court granted 29 of them (96.7%). There are no sanctions in these repeat cases.
+
+These petitions also move quickly.
+
+- Median time to decide: 3 days
+- Median number of hearings: 1
+- About 63% of cases are decided in a single hearing
+
+So the delay is not in the court process. Courts dispose of these matters quickly. But they usually extend time without imposing any consequence.
+
+## Why extensions are common
+
+Part of the answer lies in how Section 29A is structured.
+
+For the Court, giving an extension is easy if both parties agree. The court can dispose of the case quickly.
+
+Imposing a penalty is harder as the Court has to find out who caused the delay. It may have to look at the record in detail. It also has to hear the arbitrator before cutting fees. All this is likely to take more time and effort.
+
+It is not surprising that consensual extensions are more common.
+
+## What this means for the law
+
+Over time, this pattern shapes how the law works.
+
+Section 29A was meant to push arbitrations to finish on time. It often works as a way to formally extend time after the deadline has passed.
+
+If parties expect that extensions will be granted without much difficulty, the deadline may lose its force.
+
+This does not mean the provision has no value. But it suggests that deadlines work best when consequences are easy to apply.
+
+## Looking ahead
+
+If deadlines are not backed by predictable consequences, do they change behaviour?
+
+The paper does not answer this fully. It focuses on what courts do once parties come for an extension. But the pattern is clear. Extensions are routine and sanctions are exceptional.
+
+That may matter for how arbitration timelines are taken in practice.
+
+You can read the working paper [here](https://trustbridge.in/publications/clock-versus-consequence-how-delhi-high-court-operationalises-section-29as-time-discipline/).
+
+::: {.leap-author-note}
+
+The authors are researchers at TrustBridge Rule of Law Foundation.
+
+:::
