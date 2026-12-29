@@ -526,7 +526,281 @@ def conference(a):
     a.box(*base)
 
 
+def lease(a):
+    """A low compound wall and, between its two pillars, the gate. The wall
+    is the ownership, which stays where it is; the yellow gate is the right
+    to come in and use the land, which is all a lease hands over."""
+    a.shift = (1, 0)
+    if a.wide:
+        base, floor, o0, pw, pt, cap, wt, w0, bar, top, step, rails, rail = (5, 32, 55, 2), 32, 24, 4, 9, 2, 22, 7, 2, 14, 1, (17, 28), 1
+    elif a.square:
+        base, floor, o0, pw, pt, cap, wt, w0, bar, top, step, rails, rail = (4, 56, 57, 3), 56, 21, 5, 13, 3, 38, 6, 3, 24, 2, (29, 50), 2
+    else:
+        base, floor, o0, pw, pt, cap, wt, w0, bar, top, step, rails, rail = (3, 57, 43, 3), 57, 16, 4, 11, 3, 40, 4, 2, 22, 2, (28, 51), 2
+    ow = 6 * bar + 5
+    a.box(*base)
+    for x in (w0, o0 + ow + pw):
+        a.box(x, wt, o0 - pw - w0, floor - wt)
+    for x in (o0 - pw, o0 + ow):
+        a.box(x, pt, pw, floor - pt); a.box(x - 1, pt - cap, pw + 2, cap)
+    for i in range(6):                                    # six bars, rising to the middle
+        y = top - min(i, 5 - i) * step
+        a.box(o0 + i * (bar + 1), y, bar, floor - y, "y")
+    for y in rails:
+        a.box(o0, y, ow, rail, "y")
+
+
+def shortfall(a):
+    """Two pylons at sunset. The line between them is solid, then only dots:
+    in September 2026 the shortages came in the evening, once solar output
+    had gone, and reached 7.72 GW at about 7 pm. Where the dots begin is
+    illustrative."""
+    if a.wide:
+        base, towers, sun, ground = 812, ((455, 690), (1190, 430)), (850, 215), (150, 1450)
+    elif a.square:
+        base, towers, sun, ground = 1390, ((440, 1150), (1290, 680)), (905, 260), (110, 1490)
+    else:
+        base, towers, sun, ground = 1420, ((320, 1100), (975, 620)), (690, 215), (70, 1130)
+    a.dot(sun[0], base, sun[1], "y")
+    a.poly([(0, base), (a.w, base), (a.w, a.h), (0, a.h)], "g")
+    a.poly([(ground[0], base), (ground[1], base), (ground[1], base + 18 + 6 * (not a.wide)), (ground[0], base + 18 + 6 * (not a.wide))])
+    arms, tips = ((.58, .225), (.75, .185), (.92, .145)), []
+    for x, H in towers:
+        w, foot, neck = max(10, H * .02), H * .17, H * .045
+        half = lambda f: foot + (neck - foot) * min(1, f / .5)
+        for s in (-1, 1):
+            a.line([(x + s * foot, base), (x + s * neck, base - H * .5), (x + s * neck, base - H * .95)], w)
+        for f0, f1 in ((0, .2), (.2, .36), (.36, .5)):
+            for s in (-1, 1):
+                a.line([(x - s * half(f0), base - f0 * H), (x + s * half(f1), base - f1 * H)], w * .7)
+        a.poly([(x - neck - w / 2, base - H * .95), (x, base - H * 1.02), (x + neck + w / 2, base - H * .95)])
+        for f, L in arms:
+            y = base - f * H
+            a.poly([(x - L * H, y), (x - neck, y - H * .05), (x + neck, y - H * .05), (x + L * H, y),
+                    (x + neck, y + H * .014), (x - neck, y + H * .014)])
+            for s in (-1, 1):
+                a.line([(x + s * L * H, y), (x + s * L * H, y + H * .04)], w * .6)
+                a.dot(x + s * L * H, y + H * .045, w * .7)
+                tips.append((x + s * L * H, y + H * .045))
+    thick = 9 if a.wide else 11
+    for i in range(3):                                    # near tower's right tips to the far tower's left tips
+        (x0, y0), (x1, y1) = tips[2 * i + 1], tips[6 + 2 * i]
+        sag = (x1 - x0) * .13
+        at = lambda t: (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + 4 * sag * t * (1 - t))
+        a.line([at(t) for t in np.linspace(0, .5, 40)], thick)
+        n = max(3, round((x1 - x0) / (9 * thick)))
+        for j in range(n):
+            a.dot(*at(.5 + .5 * (j + 1) / (n + 1)), thick * .62)
+
+
+def coal(a):
+    """A coal power station whose chimney is ten bands tall, the top one
+    yellow: the tenth by which firm solar with batteries undercut new coal
+    (Rs 5.25 a unit against Rs 5.38 to 6.30)."""
+    if a.wide:
+        base, ch, boiler, hall, towers, size = (6, 32, 52, 2), (8, 5, 2, 3), (15, 11, 8, 21), (23, 20, 7, 12), (31, 44), (12, 13, 19)
+    elif a.square:
+        base, ch, boiler, hall, towers, size = (4, 56, 56, 3), (4, 7, 4, 7), (14, 24, 10, 32), (24, 40, 8, 16), (33, 47), (13, 28, 28)
+    else:
+        base, ch, boiler, hall, towers, size = (3, 56, 42, 3), (3, 6, 4, 7), (11, 22, 8, 34), (19, 40, 4, 16), (24, 35), (10, 32, 24)
+    a.box(*base)
+    for i in range(10):
+        a.box(ch[0], ch[3] + i * (ch[2] + 1), ch[1], ch[2], "y" if i == 0 else "m")
+    a.box(*boiler); a.box(*hall)
+    wide, top, deep = size                                # cooling towers, flaring to the ground in shorter and shorter steps
+    for x in towers:
+        for r in range(deep):
+            inset = sum(r < deep * f for f in ((.5, .8) if a.wide or a.tall else (.4, .65, .85)))
+            a.box(x + inset, top + r, wide - 2 * inset, 1)
+        u = 2 if a.wide else 3                            # three puffs of steam
+        for i, dx in enumerate((0, u, -1)):
+            a.box(x + wide // 2 - u // 2 + dx, top - (i + 1) * (u + 1), u, u, "s")
+
+
+def frictions(a):
+    """A container ship carrying five boxes, one for each kind of flow the
+    article scores: trade, capital, technology, data and finance. The three
+    yellow ones are those where India's friction is rated high."""
+    if a.wide:
+        hull, fore, bridge, glass, funnel, sea = (6, 57, 23, 8, 5), (53, 21, 5, 2), (8, 10, 7, 13), (9, 12, 5, 1), (10, 6, 3, 4), (4, 31, 56, 2)
+        size, spots = (10, 5), ((18, 18, "y"), (29, 18, "m"), (40, 18, "y"), (18, 12, "m"), (29, 12, "y"))
+    elif a.square:
+        hull, fore, bridge, glass, funnel, sea = (4, 59, 44, 12, 8), (54, 41, 6, 3), (6, 17, 9, 27), (7, 20, 7, 2), (8, 10, 4, 7), (3, 56, 58, 2)
+        size, spots = (11, 9), ((18, 35, "y"), (30, 35, "m"), (42, 35, "y"), (18, 25, "m"), (30, 25, "y"))
+    else:
+        hull, fore, bridge, glass, funnel, sea = (3, 44, 45, 12, 8), (40, 42, 5, 3), (5, 19, 7, 26), (6, 22, 5, 2), (6, 13, 4, 6), (3, 57, 42, 2)
+        size, spots = (12, 7), ((14, 38, "y"), (27, 38, "m"), (14, 30, "m"), (27, 30, "y"), (14, 22, "y"))
+    x0, x1, top, rows, flat = hull
+    for j in range(rows):                                 # the bow slopes, the stern is cut under
+        left = x0 + max(0, j - flat)
+        a.box(left, top + j, x1 - j - left + 1, 1)
+    a.box(*fore); a.box(*bridge); a.box(*glass, "g"); a.box(*funnel)
+    for x, y, k in spots:
+        a.box(x, y, *size, k)
+    a.box(*sea, "s")
+
+
+def kerala(a):
+    """Two stacks of coins. On the left, every ten rupees deposited in
+    Kerala's banks: about seven by residents, three by non-residents, in the
+    paler shade. On the right, in yellow, what the banks lend in the state:
+    about seven (a credit-deposit ratio of 72.9%), which is as much as
+    residents deposit (104.3% of it)."""
+    if a.wide:
+        base, xs, rx, ry, h, gap = 800, (520, 1080), 195, 38, 50, 10
+    elif a.square:
+        base, xs, rx, ry, h, gap = 1420, (430, 1170), 285, 56, 96, 14
+    else:
+        base, xs, rx, ry, h, gap = 1440, (325, 875), 222, 46, 100, 14
+    turn = np.linspace(0, TAU, 80)
+
+    def coin(x, top, k):
+        a.poly([(x - rx, top), (x + rx, top), (x + rx, top + h), (x - rx, top + h)], k)
+        for y in (top, top + h):
+            a.poly([(x + rx * math.cos(t), y + ry * math.sin(t)) for t in turn], k)
+    for x, kinds in zip(xs, ("mmmmmmmsss", "yyyyyyy")):
+        for i, k in enumerate(kinds):
+            top = base - h - i * (h + gap)
+            if i:
+                a.poly([(x - rx, top + ry), (x + rx, top + ry), (x + rx, top + h + gap), (x - rx, top + h + gap)], "g")
+                a.poly([(x + rx * math.cos(t), top + h + gap + ry * math.sin(t)) for t in turn], "g")
+            coin(x, top, k)
+        a.line([(x + rx * math.cos(t), top + ry * math.sin(t)) for t in np.linspace(0, math.pi, 60)], gap * .7, "g")
+
+
+def fairytales(a):
+    """A tower among lower buildings, its top three floors yellow: floor
+    space sold above the ordinary limit, the kind of land-based finance the
+    review asks Indian cities to count as revenue in its own right. Nine
+    floors and three are illustrative."""
+    if a.wide:
+        base, x, wide, top, pitch, wins, glass, low = (8, 32, 48, 2), 25, 14, 3, 3, (2, 6, 10), (2, 2), ((12, 17, 10, (2, 6)), (42, 22, 10, (2, 6)))
+    elif a.square:
+        base, x, wide, top, pitch, wins, glass, low = (5, 57, 54, 3), 22, 20, 10, 5, (2, 8, 14), (4, 3), ((8, 33, 12, (2, 7)), (44, 41, 12, (2, 7)))
+    else:
+        base, x, wide, top, pitch, wins, glass, low = (3, 57, 42, 3), 14, 20, 10, 5, (2, 8, 14), (4, 3), ((3, 34, 9, (3,)), (36, 43, 9, (3,)))
+    floor = base[1]
+    a.box(*base)
+    for bx, by, bw, offs in low:
+        a.box(bx, by, bw, floor - by, "s")
+        for wy in range(by + 2, floor - glass[1] - 1, glass[1] + 2):
+            for dx in offs:
+                a.box(bx + dx, wy, min(3, glass[0]), glass[1], "g")
+    a.box(x, top, wide, floor - top)
+    a.box(x, top, wide, 1 + 3 * pitch, "y")
+    for i in range(9):
+        for dx in wins:
+            a.box(x + dx, top + 1 + i * pitch + (i > 2), *glass, "m" if i < 3 else "g")
+
+
+def storage(a):
+    """Night. A solar panel, and beside it a battery still full of the day's
+    sun: the thermal-mimic auction asked solar with storage to supply power
+    through the evening and night as a coal plant would, and it was bid at
+    less than new coal. The four bars are illustrative."""
+    if a.wide:
+        panel, body, cap, bar, ground, moon = (7, 10, 6, 4, 8), (38, 12, 18, 20), (43, 10, 8, 2), 3, (4, 32, 56, 1), (35, 5, 3)
+        stars = ((5, 4), (22, 3), (47, 4), (59, 7), (60, 20))
+    elif a.square:
+        panel, body, cap, bar, ground, moon = (5, 30, 6, 6, 7), (38, 22, 20, 35), (44, 19, 8, 3), 7, (3, 57, 58, 2), (30, 11, 5)
+        stars = ((7, 9), (15, 19), (47, 7), (57, 13), (22, 4))
+    else:
+        panel, body, cap, bar, ground, moon = (4, 32, 4, 5, 8), (29, 18, 16, 39), (33, 15, 8, 3), 8, (3, 57, 42, 2), (13, 12, 5)
+        stars = ((5, 4), (36, 6), (43, 11), (22, 21), (30, 3))
+    a.box(*ground, "s")
+    for sx, sy in stars:
+        a.box(sx, sy, 1, 1, "s")
+    cx, cy, R = moon
+    for dy in range(-R, R + 1):
+        for dx in range(-R, R + 1):
+            if dx * dx + dy * dy <= R * R + R * .6 and (dx - R * .7) ** 2 + (dy + R * .35) ** 2 > R * R:
+                a.box(cx + dx, cy + dy)
+    px, py, cell, deep, legs = panel                      # three rows of four cells
+    for k in range(3):
+        for j in range(4):
+            a.box(px + j * (cell + 1), py + k * (deep + 1), cell, deep)
+    for x in (px + cell - 1, px + 3 * cell + 2):
+        a.box(x, py + 3 * deep + 2, 2, legs)
+    bx, by, bw, bh = body
+    a.box(*body); a.box(bx + 1, by + 1, bw - 2, bh - 2, "g"); a.box(*cap)
+    for i in range(4):
+        a.box(bx + 2, by + 2 + i * (bar + 1), bw - 4, bar, "y")
+
+
+def regulators(a):
+    """A checklist for making a regulation. Two steps are ticked: every one
+    of the six financial regulators now has a written procedure, and four of
+    the six papers said what problem they meant to solve. The two yellow
+    boxes are the steps none of the six took: weighing alternatives, and
+    counting costs against benefits."""
+    if a.wide:
+        board, paper, clip, x, box, pitch, y0, bars, tick = (19, 4, 26, 30), (21, 7, 22, 25), (27, 2, 10, 5), 23, 5, 6, 8, (10, 7, 11, 8), ((1, 2), (2, 3), (3, 2), (3, 1))
+    elif a.square:
+        board, paper, clip, x, box, pitch, y0, bars, tick = (10, 8, 44, 52), (13, 13, 38, 44), (24, 4, 16, 8), 17, 7, 10, 17, (19, 14, 20, 16), ((1, 3), (2, 4), (3, 5), (4, 3), (5, 1), (4, 4), (5, 2))
+    else:
+        board, paper, clip, x, box, pitch, y0, bars, tick = (5, 7, 38, 54), (8, 12, 32, 46), (17, 3, 14, 8), 11, 7, 11, 16, (16, 12, 17, 13), ((1, 3), (2, 4), (3, 5), (4, 3), (5, 1), (4, 4), (5, 2))
+    a.box(*board); a.box(*paper, "g"); a.box(*clip)
+    a.box(clip[0] + clip[2] // 2 - 1, clip[1] + 1, 2, 1 if a.wide else 2, "g")
+    for i, w in enumerate(bars):
+        y = y0 + i * pitch
+        a.box(x, y, box, box, "m" if i < 2 else "y")
+        if i < 2:
+            for p, q in tick:
+                a.box(x + p, y + q, 1, 1, "g")
+        a.box(x + box + 2, y + (box - 3) // 2, w, 3)
+
+
+def rupee(a):
+    """Two banknotes. The dark one lies almost flat, as the rupee did when it
+    was pegged to the dollar (volatility of 1.43%). The yellow one ripples
+    about five times as much, as it did when the RBI stayed out of the market
+    from June 2009 to October 2011 (7.4%). The two ripples are in that
+    proportion."""
+    if a.wide:
+        W, H, ys, amp = 900, 270, (245, 620), 62
+    elif a.square:
+        W, H, ys, amp = 1260, 430, (430, 1110), 100
+    else:
+        W, H, ys, amp = 1010, 460, (430, 1130), 104
+    x0 = a.cx - W / 2
+    for cy, swing, body, ink in ((ys[0], amp * 1.43 / 7.4, "m", "g"), (ys[1], amp, "y", "m")):
+        wave = lambda x: swing * math.sin(TAU * 1.5 * (x - x0) / W)
+        xs = np.linspace(x0, x0 + W, 140)
+        a.poly([(x, cy - H / 2 + wave(x)) for x in xs] + [(x, cy + H / 2 + wave(x)) for x in xs[::-1]], body)
+        m = H * .15
+        xi = np.linspace(x0 + m, x0 + W - m, 60)
+        frame = [(x, cy - H / 2 + m + wave(x)) for x in xi] + [(x, cy + H / 2 - m + wave(x)) for x in xi[::-1]]
+        a.line(frame + frame[:1], H * .045, ink)
+        a.dot(a.cx, cy + wave(a.cx), H * .2, ink)
+        for s in (-1, 1):
+            x = a.cx + s * W * .3
+            a.dot(x, cy + wave(x), H * .07, ink)
+
+
+def frontrunning(a):
+    """A trading screen with its queue of orders. The long dark bar is a
+    large order; the yellow one has got in ahead of it, and its end breaks
+    up into loose pixels, because the law never says where front running
+    begins and ends."""
+    if a.wide:
+        screen, edge, x, pitch, deep, rows, stand, foot = (11, 3, 42, 25), 1, 15, 5, 3, (9, 33, 22, 15), (30, 28, 4, 3), (23, 31, 18, 2)
+    elif a.square:
+        screen, edge, x, pitch, deep, rows, stand, foot = (5, 9, 54, 41), 2, 11, 9, 6, (10, 40, 28, 18), (29, 50, 6, 4), (20, 54, 24, 3)
+    else:
+        screen, edge, x, pitch, deep, rows, stand, foot = (4, 7, 40, 43), 2, 9, 9, 6, (8, 30, 21, 14), (21, 50, 6, 5), (13, 55, 22, 3)
+    sx, sy, sw, sh = screen
+    a.box(*screen); a.box(sx + edge, sy + edge, sw - 2 * edge, sh - 2 * edge, "g")
+    a.box(*stand); a.box(*foot)
+    y0 = sy + (sh - 3 * pitch - deep + 1) // 2
+    for i, w in enumerate(rows):
+        a.box(x, y0 + i * pitch, w, deep, "ymss"[i])
+    u = deep // 3
+    for i, j in ((1, 0), (1, 2), (3, 1), (5, 0), (5, 2), (8, 1)):     # the yellow order's far end, coming apart
+        a.box(x + rows[0] + i * u, y0 + j * u, u, u, "y")
+
+
 ARTICLES = [
+    ("2026/12/why-and-when-governments-should-lease-land", "sage", Pixel, lease),
     ("2026/12/platform-capabilities-demonstration", "beige", Pixel, platform),
     ("2026/12/renewable-energy-capacity-india", "sage", Clean, renewable),
     ("2026/11/let-there-be-light-hansalpur", "black", Clean, hansalpur),
@@ -538,6 +812,15 @@ ARTICLES = [
     ("2026/10/a-district-level-dataset-of-building", "black", Clean, districts),
     ("2026/10/better-public-procurement-for-it-in", "sage", Pixel, procurement),
     ("2026/10/spending-as-planned-efficiency-of-drug", "beige", Pixel, drugs),
+    ("2026/10/supply-stress-and-shortfalls-how-india", "blush", Clean, shortfall),
+    ("2026/10/solar-and-batteries-have-beaten-coal", "sage", Pixel, coal),
+    ("2026/10/cross-border-frictions-in-india-and", "beige", Pixel, frictions),
+    ("2026/10/deposit-surplus-credit-deficient-non", "sage", Clean, kerala),
+    ("2026/10/fairy-tales-of-western-development-by", "blush", Pixel, fairytales),
+    ("2026/09/renewable-energy-with-storage-can-match", "black", Pixel, storage),
+    ("2026/09/regulating-regulators-assessing", "sage", Pixel, regulators),
+    ("2026/09/envisioning-inr-as-floating-exchange", "blush", Clean, rupee),
+    ("2026/09/the-curious-case-of-definition-and", "beige", Pixel, frontrunning),
     ("announcements/2026/07/cross-border-flows-conference", "blush", Pixel, conference),
 ]
 
