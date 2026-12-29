@@ -9,8 +9,8 @@ author:
       family: Vardhan
 date: 2026-02-02
 description: "An overlooked yet transformative pillar of India’s evolving securitisation framework is the newfound empowerment of lenders to undertake the securitisation of a single, standard asset (Master Direction – Reserve Bank of India (Securitisation of Standard Assets) Directions, 2021."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Securities Regulation, Infrastructure]
 aliases:
   - /2026/02/beyond-syndication-unlocking-power-of.html

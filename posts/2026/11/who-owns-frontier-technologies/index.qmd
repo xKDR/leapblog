@@ -9,8 +9,8 @@ author:
       family: Patnaik
 date: 2026-11-21
 description: "Governments around the world are subsidising frontier technologies such as chips, computer hardware and software, and the systems used to train and run artificial intelligence (AI)."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [China, Innovation Policy, Technology Policy, Trade]
 aliases:
   - /2026/11/who-owns-frontier-technologies.html

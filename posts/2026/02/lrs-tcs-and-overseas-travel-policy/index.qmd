@@ -6,8 +6,8 @@ author:
       family: Burman
 date: 2026-02-18
 description: "Transaction taxes introduce frictions in transactions."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Capital Controls, Financial Sector Regulation, Regulatory Governance]
 aliases:
   - /2026/02/lrs-tcs-and-overseas-travel-policy.html

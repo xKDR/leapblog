@@ -9,8 +9,8 @@ author:
       family: Ramesh
 date: 2026-02-08
 description: "Indian courts are drowning in third-party motor accident claims."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Legal System]
 aliases:
   - /2026/02/the-mact-litigation-overload-how-indias.html

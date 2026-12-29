@@ -12,8 +12,8 @@ author:
       family: Patel
 date: 2026-09-02
 description: "One of the core legislative mandates of the Securities and Exchange Board of India (SEBI) is to prohibit fraudulent and unfair trade practices (FUTP) relating to securities markets."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Securities Regulation, Regulatory Governance, Financial Sector Regulation, Enforcement, Legal Framework]
 aliases:
   - /2026/09/the-curious-case-of-definition-and.html

@@ -12,8 +12,8 @@ author:
       family: Thomas
 date: 2026-11-20
 description: "Indian equity markets are some of the most active in the world today."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Derivatives, Equity, Financial Market Liquidity]
 aliases:
   - /2026/11/concentration-in-market-liquidity-of.html

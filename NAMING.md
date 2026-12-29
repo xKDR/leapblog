@@ -29,9 +29,8 @@ commit; it reads and never renames.
 | File | Name | Rule |
 |---|---|---|
 | The article | `index.qmd` | always |
-| Thumbnail, wide | `thumbnail.png` | PNG, 1600 x 900. Named in the front matter as `image: thumbnail.png` |
-| Thumbnail, square | `thumbnail-square.png` | PNG, 1600 x 1600 |
-| Thumbnail, tall | `thumbnail-tall.png` | PNG, 1200 x 1600 |
+| Thumbnail, square | `thumbnail-square.png` | PNG, 1600 x 1600. The picture the site shows, everywhere |
+| Thumbnail, wide | `thumbnail.png` | PNG, 1600 x 900. For link-preview cards only. Named in the front matter as `image: thumbnail.png` |
 | Figure | `NN-short-description.ext` | two digits, in order of first appearance: `01-cpi-trend.png`, `02-state-shares.png` |
 | The same figure in a second form | same name, other extension | `03-buildout.gif` on the web, `03-buildout.png` for the PDF |
 | Panels of one figure | the figure's number, each its own description | `06-ulsan-before-after.png`, `06-wolfsburg-before-after.png` |
@@ -44,7 +43,7 @@ commit; it reads and never renames.
   file can be found from the page and the page from a file.
 - A figure's description says what it shows in two to five words. It is not
   the caption and not the variable name in the code.
-- All three thumbnails are required. How to make them, and what they must
+- Both thumbnails are required. There is no tall one any more. How to make them, and what they must
   look like, is in `prompts/thumbnails/README.md`.
 - Thumbnails sent outside the repository travel in a folder or zip named with
   the slug. Their own names do not change.
@@ -56,7 +55,7 @@ no dates (the folder carries the date); no abbreviations that will not be
 obvious in ten years. `scripts/new-post.py` derives slugs automatically.
 
 An announcement is the same: `announcements/YYYY/MM/slug/` with `index.qmd`
-and, if it has a picture, all three thumbnails.
+and, if it has a picture, both thumbnails.
 
 ## Everything else
 

@@ -12,8 +12,8 @@ author:
       family: Paliwal
 date: 2026-09-23
 description: "Despite dramatic declines in clean-energy costs, more than \\$1 trillion investments in new coal and gas plants is under consideration worldwide, largely because conventional plants are assumed to be the only economical way to provide reliable, round-the-clock power, such as that required by data cent"
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Electricity, Climate Change, Renewable Energy, Energy Storage, Reverse Auctions]
 aliases:
   - /2026/09/renewable-energy-with-storage-can-match.html

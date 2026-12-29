@@ -12,8 +12,8 @@ author:
       family: Sane
 date: 2026-05-11
 description: "Market integrity depends on effective enforcement against market abuse."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Securities Regulation, Equity, Regulatory Effectiveness]
 aliases:
   - /2026/05/market-reaction-to-insider-trading.html

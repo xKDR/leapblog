@@ -5,8 +5,8 @@ author:
       literal: Abhilash S.
 date: 2026-10-08
 description: "Kerala carries a familiar label: “deposit-surplus, credit-deficient.” Deposits in its banks exceed what those banks lend, and its credit-deposit (CD) ratio runs below the national figure."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: []
 aliases:
   - /2026/10/deposit-surplus-credit-deficient-non.html

@@ -263,8 +263,8 @@ def front_matter(meta, cats, url):
         out.append("abstract: |")
         out += ["  " + l if l else "" for l in meta["abstract"].strip().split("\n")]
     out.append("description: " + q(meta["description"]))
-    out.append("image: thumbnail.png              # 16:9 — listings, cards, link previews")
-    out.append("image-square: thumbnail-square.png  # 1:1 — the open article's header")
+    out.append("image: thumbnail.png              # 16:9: link-preview cards only")
+    out.append("image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere")
     out.append("categories: [%s]" % ", ".join(cats))
     out += ["aliases:", "  - " + url]
     return "\n".join(out) + "\n"

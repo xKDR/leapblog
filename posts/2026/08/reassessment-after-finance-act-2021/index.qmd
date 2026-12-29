@@ -12,8 +12,8 @@ author:
       family: Pandey
 date: 2026-08-26
 description: "Tax statutes globally provide for reassessment power to an Assessing Officer (AO) enabling them to relook at a filed assessment."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance (Tax), Tax Administration, Legal System, Drafting of Law]
 aliases:
   - /2026/08/reassessment-after-finance-act-2021.html

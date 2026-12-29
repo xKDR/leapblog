@@ -51,7 +51,7 @@ def main() -> int:
     print(f"created {post_dir.relative_to(ROOT)}/index.qmd")
     rel = post_dir.relative_to(ROOT)
     print("next: 1. write the article; name its figures 01-short-description.png, 02-... (NAMING.md)")
-    print(f"      2. make the three thumbnails:  scripts/new-thumbnail.sh {rel}")
+    print(f"      2. make the two thumbnails:  scripts/new-thumbnail.sh {rel}")
     print("         (or by hand: prompts/thumbnails/README.md)")
     print(f"      3. check:  .venv/bin/python scripts/check-names.py {rel}")
     print("      4. set draft: false, `quarto preview`, then commit and push.")

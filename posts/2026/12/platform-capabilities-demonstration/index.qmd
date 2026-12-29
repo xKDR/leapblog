@@ -11,8 +11,8 @@ abstract: >
   citations-grade pull quotes. Everything on this page is reproducible —
   the code that made each figure is right beside it.
 description: "A living tour of the new platform: executable charts, computed tables, mathematics, and reproducible analysis."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Demonstration]
 jupyter: python3   # the project's own Python, whatever other kernels a machine has
 ---

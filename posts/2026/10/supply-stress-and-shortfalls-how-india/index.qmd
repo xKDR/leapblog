@@ -9,8 +9,8 @@ author:
       family: Sane
 date: 2026-10-20
 description: "India has been touching new electricity demand peaks this year: 256.1 GW on 25th April, 265 GW on 20th May, and an all-time peak of 270.8 GW on 21st May."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Electricity, Energy, Renewable Energy]
 aliases:
   - /2026/10/supply-stress-and-shortfalls-how-india.html

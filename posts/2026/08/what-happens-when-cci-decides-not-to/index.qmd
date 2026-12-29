@@ -18,8 +18,8 @@ author:
       family: Suresh
 date: 2026-08-16
 description: "The Competition Commission of India’s (the “CCI’s”) orders under Section 26(2) of the Competition Act, 2002 (the “Act”) are an important part of it’s preliminary screening function: they close proceedings at the threshold without directing an investigation, are appealable, and impact informants’ rig"
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Competition, Regulatory Governance, State Capacity]
 aliases:
   - /2026/08/what-happens-when-cci-decides-not-to.html

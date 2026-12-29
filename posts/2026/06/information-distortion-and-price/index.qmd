@@ -9,8 +9,8 @@ author:
       family: Sharma
 date: 2026-06-04
 description: "The main paradigm in finance is the efficient market hypothesis which suggests that as soon as there is new information, the news is rapidly incorporated in the price."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Market Liquidity]
 aliases:
   - /2026/06/information-distortion-and-price.html

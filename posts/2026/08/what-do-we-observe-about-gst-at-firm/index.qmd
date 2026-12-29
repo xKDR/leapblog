@@ -9,8 +9,8 @@ author:
       family: Sharma
 date: 2026-08-11
 description: "The introduction of the Goods and Services Tax (GST) in 2017, was an important milestone in the evolution of Indian tax policy."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance (Tax)]
 aliases:
   - /2026/08/what-do-we-observe-about-gst-at-firm.html

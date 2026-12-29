@@ -6,8 +6,8 @@ author:
       family: Krishnan
 date: 2026-05-28
 description: "Commentators and investors often judge companies, including state-owned firms, by their profitability."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Market Failure, Privatisation, Incentives]
 aliases:
   - /2026/05/a-market-failure-framework-for.html

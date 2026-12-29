@@ -9,8 +9,8 @@ author:
       family: Shah
 date: 2026-05-19
 description: "The most important price in any economy is the exchange rate."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Monetary Policy, Currency Regime]
 aliases:
   - /2026/05/words-and-deeds-in-indian-exchange-rate.html

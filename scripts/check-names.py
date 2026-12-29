@@ -11,8 +11,8 @@ error, so it can sit in front of a commit or a deploy. What it checks:
                theme, script and asset folder
   articles     posts/YYYY/MM/slug/ and announcements/YYYY/MM/slug/, each
                with index.qmd
-  thumbnails   thumbnail.png 1600x900, thumbnail-square.png 1600x1600,
-               thumbnail-tall.png 1200x1600, and `image: thumbnail.png`
+  thumbnails   thumbnail-square.png 1600x1600 (the one the site shows) and
+               thumbnail.png 1600x900 (link previews), and `image: thumbnail.png`
   figures      NN-short-description.ext, beside index.qmd
   authors      authors/first-last.qmd with authors/img/first-last.png
 
@@ -33,7 +33,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME = re.compile(r"^_?[a-z0-9]+(?:[-.][a-z0-9]+)*$")          # kebab-case, optional leading _ for infrastructure
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FIGURE = re.compile(r"^\d\d-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|jpe?g|gif|svg|webp|mp4|webm)$")
-THUMBS = {"thumbnail.png": (1600, 900), "thumbnail-square.png": (1600, 1600), "thumbnail-tall.png": (1200, 1600)}
+# Two shapes since 2026-12-30: the site shows the square everywhere; the wide
+# one is for link-preview cards. The tall shape was dropped.
+THUMBS = {"thumbnail.png": (1600, 900), "thumbnail-square.png": (1600, 1600)}
 ARTICLE_FILES = {"index.qmd", "refs.bib", *THUMBS}
 # what a render leaves beside an article; never content, never checked
 BUILT = {"index.html", "index.pdf", "index.tex", "index.aux", "index.log", "index_files", "index-listing.json",
@@ -117,7 +119,7 @@ def check_article(folder):
             err(f"{r}/index.qmd", "front matter needs `image: thumbnail.png`")
     for stray in sorted(folder.glob("thumbnail*")):
         if stray.name not in THUMBS:
-            err(rel(stray), "not one of the three thumbnail names (" + ", ".join(THUMBS) + ")")
+            err(rel(stray), "not one of the two thumbnail names (" + ", ".join(THUMBS) + ")")
 
     for p in sorted(folder.iterdir()):
         pr = rel(p)

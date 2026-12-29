@@ -9,8 +9,8 @@ author:
       family: Sane
 date: 2026-04-02
 description: "Section 29A of the Arbitration and Conciliation Act 1996 was introduced to deal with delays in arbitration."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Drafting of Law, Enforcement, Legal System, Regulatory Governance]
 aliases:
   - /2026/04/what-happens-when-arbitration-deadlines.html

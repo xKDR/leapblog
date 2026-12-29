@@ -1,6 +1,6 @@
 # Article to thumbnail
 
-Paste everything below the line into Claude and attach the article (the `.qmd`, or its text). Claude draws four options, A to D. Reply with a letter, and it makes the three final files.
+Paste everything below the line into Claude and attach the article (the `.qmd`, or its text). Claude draws four options, A to D. Reply with a letter, and it makes the two final files.
 
 ---
 
@@ -71,14 +71,13 @@ Then say which one you would pick, and why. Stop there and wait for our answer.
 
 Make any changes we ask for and leave everything else as it was. Then save:
 
-- `thumbnail.png`, 1600 by 900 (pixel grid 64 by 36)
 - `thumbnail-square.png`, 1600 by 1600 (pixel grid 64 by 64)
-- `thumbnail-tall.png`, 1200 by 1600 (pixel grid 48 by 64)
+- `thumbnail.png`, 1600 by 900 (pixel grid 64 by 36)
 
-The website shows whichever is closest to the space it has, so all three must work alone. Draw each one separately from the same parts, in the same colours, with the same counts:
+The website shows the square everywhere, so the square is the picture that matters most: compose it first. The wide one is what chat and social apps show when someone pastes a link. Each must work alone. Draw each one separately from the same parts, in the same colours, with the same counts:
 
-- Rearrange the parts to fill the shape. Things side by side in the wide one can be stacked in the tall one; a path can turn more often; a building can have taller columns. Never crop one version to make another, stretch it, or leave a third of it empty.
+- Rearrange the parts to fill the shape. Things side by side in the wide one can be stacked in the square; a path can turn more often; a building can have taller columns. Never crop one version to make the other, stretch it, or leave a third of it empty.
 - Keep the same edges as before: plain paper on the left, right and top, with only the bottom touched, unless the scene fills the whole frame. The website extends the paper colour sideways and upwards, so water or ground that touches the sides would end in a hard line.
-- Put the three side by side and check that they are clearly the same picture, that yellow is in all three, and that nothing is cut.
+- Put the two side by side and check that they are clearly the same picture, that yellow is in both, and that nothing is cut.
 
 Finish with one sentence of alt text.

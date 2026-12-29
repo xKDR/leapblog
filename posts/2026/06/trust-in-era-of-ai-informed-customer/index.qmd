@@ -6,8 +6,8 @@ author:
       family: Juneja
 date: 2026-06-07
 description: "A patient grappling with a longstanding eye problem was diagnosed with MGD (Meibomian Gland Dysfunction) by an eye specialist."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Sector Policy, Consumer Protection, The Firm, Information Technology]
 aliases:
   - /2026/06/trust-in-era-of-ai-informed-customer.html
