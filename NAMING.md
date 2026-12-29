@@ -63,8 +63,11 @@ and, if it has a picture, all three thumbnails.
 | Thing | Pattern | Example |
 |---|---|---|
 | Article URL | `/posts/YYYY/MM/slug/` | derived from the folder |
-| Author page | `authors/firstname-lastname.qmd` | `authors/ajay-shah.qmd` |
-| Author picture | `authors/img/firstname-lastname.png`, square | `authors/img/ajay-shah.png` |
+| Author page | `authors/firstname-lastname.qmd`: the name as bylined, lower case, hyphens; initials keep their letters (`k-p-krishnan`). Written by `scripts/make-authors.py`. | `authors/ajay-shah.qmd` |
+| Author photograph | `authors/photos/firstname-lastname.jpg` (or `.jpeg`, `.png`): the same name as the page. Any size from 600 px on the short side, face near the middle. This is the file a person supplies. | `authors/photos/ajay-shah.jpg` |
+| Author picture on the site | `authors/img/firstname-lastname.png`, 600 x 600. Made by `scripts/make-authors.py` from the photograph, or from the initials when there is none. Never supplied by hand. | `authors/img/ajay-shah.png` |
+| Author registry | `authors/_authors.yml`: everyone's name and how it is cited | see `CITATIONS.md` |
+| Migration tracker | `migration/tracker.csv`; later posts as `migration/additions/YYYY-MM-DD-slug.json` | see `MIGRATION.md` |
 | Site page | flat at root or in its section folder | `about.qmd`, `authoring/submit-a-manuscript.qmd` |
 | Icon | `assets/icons/what-it-shows.svg` | `assets/icons/magnifying-glass.svg` |
 | Logo | `assets/logo/leap-variant.svg` | `assets/logo/leap-logo-white.svg` |
@@ -95,7 +98,8 @@ These do not follow the rules, on purpose. The checker skips them.
 ```
 posts/          articles (the journal's content, one folder per article)
 announcements/  events, calls for papers (same folder convention)
-authors/        author pages, and img/ for their pictures
+authors/        author pages; _authors.yml, the registry; photos/ as supplied; img/ as shown
+migration/      the tracker of every post of the old blog, and posts added since the export
 authoring/      static how-to-publish pages
 articles/       the all-articles listing page (page, not content)
 theme/          SCSS + template partials (the design lives here, only here)

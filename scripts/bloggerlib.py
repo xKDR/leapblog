@@ -1,0 +1,224 @@
+"""Shared by the Blogger migration scripts (blogger-inventory.py,
+blogger-convert.py, blogger-verify.py).
+
+The source is the Google Takeout of the old blog:
+  reference material for claude/old leap materials/Blogger/Blogs/The Leap Blog/feed.atom
+plus, for posts published after the export, one JSON file per post under
+migration/additions/ (the entry as Blogger's public feed gives it).
+
+Run these scripts with /usr/bin/python3 or .venv/bin/python: the Homebrew
+python3 on the editors' machine has a broken XML parser.
+"""
+import csv
+import html
+import json
+import re
+import unicodedata
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FEED = ROOT / "reference material for claude/old leap materials/Blogger/Blogs/The Leap Blog/feed.atom"
+ADDITIONS = ROOT / "migration" / "additions"
+TRACKER = ROOT / "migration" / "tracker.csv"
+REGISTRY = ROOT / "authors" / "_authors.yml"
+EXPORT_DATE = "2026-12-21"
+IST = timezone(timedelta(hours=5, minutes=30))
+NS = {"a": "http://www.w3.org/2005/Atom", "b": "http://schemas.google.com/blogger/2018"}
+
+# What the tracker records. The columns after `new_path` are filled in by
+# hand or by the scripts as each article passes that check: yes / no / n-a.
+COLUMNS = ["n", "blogger_id", "date", "old_url", "title", "kind", "authors",
+           "author_source", "labels", "words", "images", "tables", "needs_care",
+           "batch", "new_path", "converted", "text_checked", "images_done",
+           "citation_checked", "thumbnails", "reviewed", "notes"]
+STATUS = COLUMNS[COLUMNS.index("batch"):]
+
+
+def _ist(stamp):
+    """Blogger's UTC timestamp -> the IST date the post carried on the blog."""
+    d = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    return d.astimezone(IST)
+
+
+def load_posts():
+    """Every live post, newest first: export, then additions not in it."""
+    posts, seen = [], set()
+    for e in ET.parse(FEED).getroot().findall("a:entry", NS):
+        if e.findtext("b:type", namespaces=NS) != "POST":
+            continue
+        if e.findtext("b:status", namespaces=NS) != "LIVE":
+            continue
+        url = e.findtext("b:filename", namespaces=NS)
+        seen.add(url)
+        posts.append({
+            "id": e.findtext("a:id", namespaces=NS).split("post-")[1],
+            "title": (e.findtext("a:title", namespaces=NS) or "").strip(),
+            "when": _ist(e.findtext("a:published", namespaces=NS)),
+            "url": url,
+            "labels": [c.attrib["term"] for c in e.findall("a:category", NS) if c.attrib.get("term")],
+            "html": e.findtext("a:content", namespaces=NS) or "",
+            "account": e.findtext("a:author/a:name", namespaces=NS) or "",
+            "source": "export",
+        })
+    for f in sorted(ADDITIONS.glob("*.json")) if ADDITIONS.exists() else []:
+        e = json.loads(f.read_text())
+        url = re.sub(r"^https?://[^/]+", "", next(l["href"] for l in e["link"] if l["rel"] == "alternate"))
+        if url in seen:
+            continue
+        posts.append({
+            "id": e["id"]["$t"].split("post-")[1],
+            "title": e["title"]["$t"].strip(),
+            "when": _ist(e["published"]["$t"]),
+            "url": url,
+            "labels": [c["term"] for c in e.get("category", [])],
+            "html": e["content"]["$t"],
+            "account": e["author"][0]["name"]["$t"],
+            "source": f.name,
+        })
+    posts.sort(key=lambda p: p["when"], reverse=True)
+    return posts
+
+
+# ---- the byline ------------------------------------------------------------
+_BYLINE = re.compile(
+    r"(?is)^\s*(?:<(?:div|p|i|em|span)[^>]*>\s*)*by\s+(?P<names>.{2,400}?)\.?\s*"
+    r"(?:</(?:i|em|span)>\s*)*(?:</p>|</div>|<br\s*/?>\s*<br\s*/?>|\n\s*\n)")
+_NOT_A_NAME = re.compile(r"\d|appeared|anonymous|:|\bLtd\b|\bthey\b|\bI have\b", re.I)
+
+
+def strip_tags(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def byline(post_html):
+    """(names, html without the byline). names is [] when the post has no
+    'by A, B and C.' line, or the line does not read as a list of names."""
+    m = _BYLINE.match(post_html)
+    if not m:
+        return [], post_html
+    text = strip_tags(m.group("names")).rstrip(". ")
+    names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*", text) if n.strip()]
+    if not names or any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 5 for n in names):
+        return [], post_html
+    return names, post_html[m.end():]
+
+
+def kind(post):
+    t, labels = post["title"].lower(), [l.lower() for l in post["labels"]]
+    if re.search(r"/author-[^/]*\.html$", post["url"]):
+        return "author-page"
+    if "announcements" in labels or t.startswith("announcement"):
+        return "announcement"
+    if t.startswith("interesting readings"):
+        return "readings"
+    return "article"
+
+
+def run_pandoc(text, args):
+    """pandoc, called directly and through files.
+
+    Not `quarto pandoc` with pipes: piped through Quarto's wrapper, the output
+    now and then arrived with a piece of about 1,500 characters missing from
+    its middle (two articles in the first two batches, a different one each
+    run). The word check caught both. Files do not have the problem."""
+    import shutil
+    import subprocess
+    import tempfile
+    exe = shutil.which("pandoc")
+    if not exe:
+        q = shutil.which("quarto")
+        if not q:
+            raise SystemExit("neither pandoc nor quarto is on the PATH")
+        tools = Path(q).resolve().parent / "tools"
+        exe = next((str(p) for p in list(tools.glob("*/pandoc")) + [tools / "pandoc"] if p.is_file()), None)
+        if not exe:
+            raise SystemExit(f"no pandoc inside {tools}")
+    with tempfile.TemporaryDirectory() as d:
+        src, out = Path(d) / "in.txt", Path(d) / "out.txt"
+        src.write_text(text, encoding="utf-8")
+        r = subprocess.run([exe, str(src), "-o", str(out)] + args, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(r.stderr)
+        return out.read_text(encoding="utf-8")
+
+
+def references_heading(post_html):
+    """The one change of wording the migration makes, by the editors' rule:
+    the closing list is headed "References" on this site, so a heading that
+    reads "Bibliography" (or "Selected bibliography") is renamed. Used by the
+    converter, and by the checker so that it expects exactly this and
+    nothing else."""
+    def swap(m):
+        word = "references" if m.group(3).islower() else "References"
+        return m.group(1) + (m.group(2) or "") + word + m.group(4)
+    return re.sub(r"(?i)(<h[1-6][^>]*>\s*)(selected\s+)?(bibliography)(\s*</h[1-6]>)", swap, post_html)
+
+
+def slug(s):
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+# ---- words, read straight from the HTML -------------------------------------
+# An independent reading of the Blogger post (no pandoc), so the word-for-word
+# check does not share a blind spot with the converter.
+class _Words(HTMLParser):
+    SKIP = {"script", "style"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skip += 1
+        self.out.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.skip:
+            self.skip -= 1
+        self.out.append(" ")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(data)
+
+
+_PUNCT = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+                        "\u2013": "-", "\u2014": "-", "\u2212": "-", "\u00a0": " ",
+                        "\u2026": "...", "\u200b": "", "\ufeff": ""})
+
+
+def normal(text):
+    """Text with typographic variants folded, so 'smart' punctuation that the
+    site adds on its own is not reported as a change of wording."""
+    text = unicodedata.normalize("NFKC", text).translate(_PUNCT)
+    text = re.sub(r"-{2,}", "-", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def words_of_html(h):
+    p = _Words()
+    p.feed(h)
+    return normal("".join(p.out)).split()
+
+
+# ---- the tracker -------------------------------------------------------------
+def read_tracker():
+    if not TRACKER.exists():
+        return {}
+    with TRACKER.open(newline="", encoding="utf-8") as f:
+        return {r["blogger_id"]: r for r in csv.DictReader(f)}
+
+
+def write_tracker(rows):
+    TRACKER.parent.mkdir(exist_ok=True)
+    with TRACKER.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in COLUMNS})

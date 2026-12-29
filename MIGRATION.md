@@ -1,0 +1,86 @@
+# Moving the old blog here
+
+The old blog has 2,193 posts. They come across in **batches of ten
+articles, newest first**, and nothing counts as moved until it has passed
+every check below and somebody has read it on the page.
+
+- The state of every post: `migration/tracker.csv` (opens in any spreadsheet).
+- The source: the Google Takeout under `reference material for claude/old
+  leap materials/`, plus one file per later post in `migration/additions/`.
+- How names are cited: `CITATIONS.md`. What is still undecided: `TODO.md`.
+
+## The rule
+
+The text is the published post. It is converted by machine and never
+retyped, summarised or corrected. If a post has a mistake, the mistake comes
+too; corrections are an editorial decision, made afterwards and on purpose.
+
+## One batch
+
+Run everything from the repository folder, with `.venv/bin/python`.
+
+1. **Deal the batch.** `scripts/blogger-inventory.py --batch 10` gives the
+   next batch number to the ten newest articles that have none.
+2. **Names.** Every author must be in `authors/_authors.yml` before
+   conversion (the converter stops and names anyone missing). For a new
+   name, use the brief in `prompts/citations/check-names.md`.
+3. **Convert.** `scripts/blogger-convert.py --batch N`.
+4. **Check against the old post.** `scripts/blogger-verify.py --batch N`
+   compares every word, link, picture and table with the Blogger post and
+   must end "10 of 10 the same". A difference is fixed in the article, or
+   explained in the tracker's `notes`.
+5. **Read each article once** in `quarto preview`: headings in the right
+   order, tables with the right header row, each figure with its caption,
+   the closing author note in italics, references folded under "References".
+6. **Thumbnails.** `scripts/new-thumbnail.sh posts/YYYY/MM/slug` for each
+   (see `prompts/thumbnails/README.md`).
+7. **Authors.** `scripts/make-authors.py` writes pages for any new authors.
+8. **Build and check.** `quarto render`, then
+   `scripts/check-citations.py` (every citation exact) and
+   `scripts/check-names.py` (every file named by the rules).
+9. **Tick the sheet.** The scripts fill `converted`, `text_checked`,
+   `images_done` and `citation_checked`. A person fills `thumbnails` and
+   `reviewed`.
+
+## What the converter does, and only this
+
+- "by A, B and C." becomes the article's `author:`, each name in the parts
+  the registry gives.
+- The date is the Blogger date in Indian time. The old address is kept as an
+  alias, so old links keep working.
+- The old labels become topics (`categories`), in Title Case, without the
+  `author: …` labels.
+- A post that opens with an "Abstract" heading has that text as its
+  abstract. Otherwise no abstract is written, and `description` is the
+  article's own first sentence.
+- The lowest heading level in the post becomes a section heading.
+- Pictures are fetched at full size into the article's folder, numbered in
+  order. A line "Figure N: …" beside a picture becomes its caption, and the
+  file is named after it; "Table N: …" beside a table becomes the table's
+  caption. The words do not change.
+- A table with no header cells has its first row taken as the header (noted
+  in the tracker, to be looked at).
+- The closing lines about the authors become the author note.
+- A closing heading "Bibliography" is renamed "References", the name this
+  site uses. It is the only wording the converter changes, and the checker
+  expects exactly that.
+- On the page, every picture an author sent sits in the Leap frame with the
+  logo, and its download carries the article's citation. Nothing is done to
+  the picture itself.
+
+## The tracker's columns
+
+| Column | Meaning |
+|---|---|
+| `kind` | article, announcement, readings (the "Interesting readings" lists) or author-page. Only articles are dealt into batches. |
+| `authors`, `author_source` | Who wrote it, and how we know: `byline`, `label` (an `author:` label), `account (unconfirmed)` (no byline: the Blogger account that posted it) or `none`. |
+| `needs_care` | Things the converter does not handle by itself: footnotes, maths, embeds, code, styled text. |
+| `batch`, `new_path` | The batch and the article's folder here. Batch 0 was done by hand before this process existed. |
+| `converted` … `citation_checked` | yes, no or n-a, set by the scripts. |
+| `thumbnails`, `reviewed` | Set by a person. `reviewed` means somebody read the article on the page. |
+
+## Not moved
+
+Comments stay on the old blog for now. Announcements, the reading lists and
+the old author pages are not articles; the author pages' one-line bios were
+copied into the registry.

@@ -1,8 +1,12 @@
 ---
 title: "How courts choose arbitrators"
 author:
-  - name: Animesh Bordoloi
-  - name: Prashant Narang
+  - name:
+      given: Animesh
+      family: Bordoloi
+  - name:
+      given: Prashant
+      family: Narang
 date: 2026-11-03
 description: "A court hearing an application under section 11 of the Arbitration and Conciliation Act 1996 must answer two questions. Should an arbitrator be appointed? If so, who should it be?"
 image: thumbnail.png              # 16:9 — listings, cards, link previews

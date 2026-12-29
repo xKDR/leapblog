@@ -16,6 +16,14 @@ website:
   site-url: "https://blog.theleapjournal.org"
   description: "A place for original work in law, economics and policy."
   favicon: assets/logo/leap-logomark.svg
+  # Link-preview tags: the card a chat or social app shows when someone
+  # pastes a link. Built from each page's title, description and `image:`.
+  # Articles use their 16:9 thumbnail. Pages with no `image:` get a card
+  # without a picture until a site-wide `image:` is added here.
+  open-graph:
+    site-name: "The Leap Journal"
+  twitter-card:
+    card-style: summary_large_image
   navbar:
     logo: assets/logo/leap-logo.svg
     logo-alt: "The Leap Journal"
@@ -57,6 +65,9 @@ format:
     respect-user-color-scheme: true   # follow the reader's system setting; the nav toggle overrides it
     template-partials:
       - theme/partials/title-block.html
+    # <link rel="canonical">: tells search engines the one official address
+    # of each page (the short form ending in "/"), built from site-url.
+    canonical-url: true
     include-in-header: includes/fonts.html
     include-after-body: includes/site-footer.html
     code-fold: true          # code collapsed by default; readers opt in

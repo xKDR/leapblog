@@ -1,7 +1,8 @@
 ---
 title: "What this platform can do: a working demonstration"
 author:
-  - name: The Leap Journal Editors
+  - name:
+      literal: The Leap Journal Editors
 date: 2026-12-01
 abstract: >
   A tour of the publishing machinery, as a living article: executable code

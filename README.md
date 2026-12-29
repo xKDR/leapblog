@@ -33,6 +33,13 @@ git add -A && git commit -m "New post: title" && git push
 No Claude Code on your machine? `prompts/thumbnails/README.md` has the
 by-hand route: the same prompt, pasted into Claude, and the same three files.
 
+## Other guides
+
+- `MIGRATION.md`: moving the old blog here, ten articles at a time; `migration/tracker.csv` is the sheet.
+- `CITATIONS.md`: how articles are cited (Chicago, author-date) and how names are split.
+- `NAMING.md`: what every file is called.
+- `TODO.md`: what is known to be unfinished.
+
 ## Layout
 
 ```

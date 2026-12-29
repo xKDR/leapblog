@@ -1,8 +1,12 @@
 ---
 title: "A District-Level Dataset of Building Volume and Nighttime Lights"
 author:
-  - name: Ayush Patnaik
-  - name: Kapilan Mahalingam
+  - name:
+      given: Ayush
+      family: Patnaik
+  - name:
+      given: Kapilan
+      family: Mahalingam
 date: 2026-10-22
 description: "How fast is Pune growing, compared with Nagpur? Is Coimbatore catching up with Chennai? In India, these simple questions are surprisingly hard to answer."
 image: thumbnail.png              # 16:9 — listings, cards, link previews

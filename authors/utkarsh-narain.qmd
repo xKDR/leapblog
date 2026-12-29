@@ -13,6 +13,9 @@ listing:
   template: ../ejs/article-rows.ejs
 ---
 
+<!-- Written by scripts/make-authors.py from authors/_authors.yml. Do not edit:
+     change the registry and run the script again. -->
+
 ```{=html}
 <div class="leap-page-banner leap-masthead leap-masthead-author">
   <div class="leap-masthead-band">
@@ -21,7 +24,6 @@ listing:
         <div class="leap-masthead-kicker">Author</div>
         <span class="leap-masthead-title" role="heading" aria-level="1">Utkarsh Narain</span>
         <div class="leap-masthead-role">Researcher, XKDR Forum</div>
-        <div class="leap-masthead-dek">Bio to come — this is a placeholder author page. Each author's page lists everything they have written for The Leap Journal, newest first.</div>
       </div>
       <img class="leap-masthead-photo leap-initials" src="/authors/img/utkarsh-narain.png" alt="Utkarsh Narain" />
     </div>
@@ -30,13 +32,9 @@ listing:
     <div class="leap-masthead-bar-inner">
       <div class="leap-masthead-tools">
         <div class="leap-topics" data-leap-topics></div>
-        <label>Year <select id="leap-year" aria-label="Filter by year">
-          <option value="">All years</option>
-        </select></label>
         <label>Sort <select id="leap-sort" aria-label="Sort articles">
           <option value="latest">Latest first</option>
           <option value="oldest">Oldest first</option>
-          <option value="title">Title A&ndash;Z</option>
         </select></label>
       </div>
     </div>

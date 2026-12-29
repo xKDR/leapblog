@@ -1,0 +1,757 @@
+# Everyone who has written for the journal, and how each name is cited.
+#
+# This file decides the citation. An article's `author:` is written from it
+# (scripts/blogger-convert.py, scripts/new-post.py), and
+# scripts/check-citations.py checks every built article against it.
+#
+#   key      the name as it is bylined, in lower case with hyphens
+#   given, family   the two halves Chicago style inverts for the first author:
+#                   "Singh, Ashok Pal". Initials go with the given name.
+#   literal  for a body that is not a person, or a name with no family name
+#            (an initial only): printed as written, never inverted
+#   page     the author page, when it is not the key (two bylines, one person)
+#   role     the line under the name on the author page
+#   bio      one or two sentences; those marked "old blog" in the tracker
+#            notes came from the old blog's author pages and may be dated
+#   photo    filled in by scripts/make-authors.py when authors/photos/ has one
+#   confirm  a judgement somebody who knows the person should confirm; delete
+#            the line once it is settled. check-citations.py lists these.
+#
+# The rules, with examples, are in CITATIONS.md.
+
+authors:
+  aakriti-narang:
+    given: "Aakriti"
+    family: "Narang"
+    role: "Researcher, XKDR Forum"
+  abhay-bhatt:
+    given: "Abhay"
+    family: "Bhatt"
+  abhilash-s:
+    literal: "Abhilash S."
+    confirm: "an initial, not a family name: cited as written, not inverted"
+  abhishek-gorsi:
+    given: "Abhishek"
+    family: "Gorsi"
+  adam-feibelman:
+    given: "Adam"
+    family: "Feibelman"
+    bio: "Adam Feibelman is a Professor of Law and Director of the Center on Law and the Economy at Tulane Law School."
+  aditi-mascarenhas:
+    given: "Aditi"
+    family: "Mascarenhas"
+    role: "Researcher, XKDR Forum"
+  aishwarya-gawali:
+    given: "Aishwarya"
+    family: "Gawali"
+  ajay-shah:
+    given: "Ajay"
+    family: "Shah"
+    role: "Researcher, XKDR Forum"
+  ajit-ranade:
+    given: "Ajit"
+    family: "Ranade"
+  akhil-dua:
+    given: "Akhil"
+    family: "Dua"
+  akshay-jaitly:
+    given: "Akshay"
+    family: "Jaitly"
+    bio: "Akshay Jaitly is Co founder Trilegal and Co founder Trustbridge Rule of Law Foundation."
+  alok-prasanna-kumar:
+    given: "Alok Prasanna"
+    family: "Kumar"
+    confirm: "family name taken as Kumar"
+  amba-kak:
+    given: "Amba"
+    family: "Kak"
+  amey-sapre:
+    given: "Amey"
+    family: "Sapre"
+  ameya-paleja:
+    given: "Ameya"
+    family: "Paleja"
+  amol-kulkarni:
+    given: "Amol"
+    family: "Kulkarni"
+  amol-phadke:
+    given: "Amol"
+    family: "Phadke"
+  amrita-agarwal:
+    given: "Amrita"
+    family: "Agarwal"
+  ananya-goyal:
+    given: "Ananya"
+    family: "Goyal"
+  aneesha-chitgupi:
+    given: "Aneesha"
+    family: "Chitgupi"
+    bio: "Aneesha Chitgupi is a researcher at XKDR Forum."
+  animesh-bordoloi:
+    given: "Animesh"
+    family: "Bordoloi"
+    role: "Senior International Case Counsel, Asian International Arbitration Centre, Malaysia"
+  anirudh-burman:
+    given: "Anirudh"
+    family: "Burman"
+    role: "Researcher, XKDR Forum"
+    bio: "Anirudh Burman is a researcher at the XKDR Forum."
+  anjali-sharma:
+    given: "Anjali"
+    family: "Sharma"
+    bio: "Anjali Sharma is a Research Director at TrustBridge."
+  anshul-tayal:
+    given: "Anshul"
+    family: "Tayal"
+  antaraa-vasudev:
+    given: "Antaraa"
+    family: "Vasudev"
+  anurag-dutt:
+    given: "Anurag"
+    family: "Dutt"
+  aparna-ravi:
+    given: "Aparna"
+    family: "Ravi"
+  apoorva-gupta:
+    given: "Apoorva"
+    family: "Gupta"
+  apurav-yash-bhatiya:
+    given: "Apurav Yash"
+    family: "Bhatiya"
+  arbind-modi:
+    given: "Arbind"
+    family: "Modi"
+  arjun-gupta:
+    given: "Arjun"
+    family: "Gupta"
+  arjun-krishnan:
+    given: "Arjun"
+    family: "Krishnan"
+  arjun-rajagopal:
+    given: "Arjun"
+    family: "Rajagopal"
+  arpita-pattanaik:
+    given: "Arpita"
+    family: "Pattanaik"
+  aryan-pandey:
+    given: "Aryan"
+    family: "Pandey"
+  ashish-aggarwal:
+    given: "Ashish"
+    family: "Aggarwal"
+    bio: "Ashish Aggarwal is a researcher at the National Institute for Public Finance and Policy."
+  ashok-pal-singh:
+    given: "Ashok Pal"
+    family: "Singh"
+    role: "Retired civil servant; former Deputy Director General, Unique Identification Authority of India"
+    confirm: "family name taken as Singh, not Pal Singh"
+  atibhi-sharma:
+    given: "Atibhi"
+    family: "Sharma"
+    role: "Research associate, XKDR Forum"
+  avinash-persaud:
+    given: "Avinash"
+    family: "Persaud"
+  ayush-patnaik:
+    given: "Ayush"
+    family: "Patnaik"
+    role: "Researcher, XKDR Forum"
+  b-n-srikrishna:
+    given: "B. N."
+    family: "Srikrishna"
+  bhargavi-zaveri:
+    given: "Bhargavi"
+    family: "Zaveri"
+    page: bhargavi-zaveri-shah
+    bio: "Bhargavi Zaveri is a researcher at the Indira Gandhi Institute for Development Research."
+    confirm: "earlier byline of Bhargavi Zaveri-Shah: one page"
+  bhargavi-zaveri-shah:
+    given: "Bhargavi"
+    family: "Zaveri-Shah"
+  bhavin-patel:
+    given: "Bhavin"
+    family: "Patel"
+    bio: "Bhavin Patel is a Researcher at TrustBridge Rule of Law Foundation, New Delhi."
+  bhavyaa-sharma:
+    given: "Bhavyaa"
+    family: "Sharma"
+  bhuvana-anand:
+    given: "Bhuvana"
+    family: "Anand"
+  bikku-kuruvila:
+    given: "Bikku"
+    family: "Kuruvila"
+  bindu-ananth:
+    given: "Bindu"
+    family: "Ananth"
+  charmi-mehta:
+    given: "Charmi"
+    family: "Mehta"
+    bio: "Charmi Mehta is a Researcher at XKDR Forum, Mumbai."
+  chetna-batra:
+    given: "Chetna"
+    family: "Batra"
+  chirag-anand:
+    given: "Chirag"
+    family: "Anand"
+    bio: "Chirag Anand is a researcher in the field of technology and policy."
+  chitrakshi-jain:
+    given: "Chitrakshi"
+    family: "Jain"
+  devendra-damle:
+    given: "Devendra"
+    family: "Damle"
+    bio: "Devendra Damle is a researcher at the National Institute of Public Finance and Policy."
+  devendra-nath-goburdhun:
+    given: "Devendra Nath"
+    family: "Goburdhun"
+  dhananjay-ghei:
+    given: "Dhananjay"
+    family: "Ghei"
+    bio: "Dhananjay Ghei is a researcher at the National Institute for Public Finance and Policy."
+  dhirendra-swarup:
+    given: "Dhirendra"
+    family: "Swarup"
+  diya-uday:
+    given: "Diya"
+    family: "Uday"
+    bio: "Diya Uday is a senior researcher at the Finance Research Group, Mumbai and visiting faculty at the Tata Institute of Social Science, Mumbai."
+  faiza-rahman:
+    given: "Faiza"
+    family: "Rahman"
+    bio: "Faiza Rahman is a researcher at the National Institute of Public Finance and Policy."
+  g-padmanabhan:
+    given: "G."
+    family: "Padmanabhan"
+  ganesh-natarajan:
+    given: "Ganesh"
+    family: "Natarajan"
+  gaurav-s-ghosh:
+    given: "Gaurav S."
+    family: "Ghosh"
+  gausia-shaikh:
+    given: "Gausia"
+    family: "Shaikh"
+    bio: "Gausia Shaikh is a researcher at the Indira Gandhi Institute of Development Research."
+  gautam-bambawale:
+    given: "Gautam"
+    family: "Bambawale"
+  geetika-palta:
+    given: "Geetika"
+    family: "Palta"
+  gurnain-k-pasricha:
+    given: "Gurnain K."
+    family: "Pasricha"
+    page: gurnain-kaur-pasricha
+    confirm: "same person as Gurnain Kaur Pasricha: one page"
+  gurnain-kaur-pasricha:
+    given: "Gurnain Kaur"
+    family: "Pasricha"
+  harleen-kaur:
+    given: "Harleen"
+    family: "Kaur"
+    bio: "Harleen Kaur is a regulatory affairs and public policy researcher and lawyer practising in a Delhi-based law firm."
+  harsh-vardhan:
+    given: "Harsh"
+    family: "Vardhan"
+    confirm: "family name taken as Vardhan; it may be one given name"
+  hasita-pattipaty:
+    given: "Hasita"
+    family: "Pattipaty"
+    role: "Research assistant, IIM Ahmedabad"
+  ila-patnaik:
+    given: "Ila"
+    family: "Patnaik"
+  indira-unninayar:
+    given: "Indira"
+    family: "Unninayar"
+  iravati-damle:
+    given: "Iravati"
+    family: "Damle"
+  jack-mintz:
+    given: "Jack"
+    family: "Mintz"
+  jai-vipra:
+    given: "Jai"
+    family: "Vipra"
+  jay-kulkarni:
+    given: "Jay"
+    family: "Kulkarni"
+  jayana-bedi:
+    given: "Jayana"
+    family: "Bedi"
+  jeffrey-s-hammer:
+    given: "Jeffrey S."
+    family: "Hammer"
+  josh-felman:
+    given: "Josh"
+    family: "Felman"
+    bio: "Josh Felman is the principal at JH Consulting."
+  k-p-krishnan:
+    given: "K. P."
+    family: "Krishnan"
+  kangan-upadhye:
+    given: "Kangan"
+    family: "Upadhye"
+  kanwalpreet-singh:
+    given: "Kanwalpreet"
+    family: "Singh"
+  kapilan-mahalingam:
+    given: "Kapilan"
+    family: "Mahalingam"
+    role: "Researcher, XKDR Forum"
+  karan-gulati:
+    given: "Karan"
+    family: "Gulati"
+    bio: "Karan Gulati is a Researcher at the TrustBridge Rule of Law Foundation, New Delhi."
+  karan-singh:
+    given: "Karan"
+    family: "Singh"
+  karthik-suresh:
+    given: "Karthik"
+    family: "Suresh"
+    role: "Assistant Professor, National Law School, Bengaluru"
+    bio: "Karthik Suresh is a researcher at XKDR Forum, Mumbai."
+  karuna-krishnaswamy:
+    given: "Karuna"
+    family: "Krishnaswamy"
+  kusan-biswas:
+    given: "Kusan"
+    family: "Biswas"
+  lalita-som:
+    given: "Lalita"
+    family: "Som"
+  lant-pritchett:
+    given: "Lant"
+    family: "Pritchett"
+  laveesh-bhandari:
+    given: "Laveesh"
+    family: "Bhandari"
+  m-govinda-rao:
+    given: "M. Govinda"
+    family: "Rao"
+  madalasa-venkataraman:
+    given: "Madalasa"
+    family: "Venkataraman"
+  madhav-goel:
+    given: "Madhav"
+    family: "Goel"
+  madhavi-pundit:
+    given: "Madhavi"
+    family: "Pundit"
+  madhur-mehta:
+    given: "Madhur"
+    family: "Mehta"
+  malay-makkar:
+    given: "Malay"
+    family: "Makkar"
+  mallika-dandekar:
+    given: "Mallika"
+    family: "Dandekar"
+  maninder-singh-juneja:
+    given: "Maninder Singh"
+    family: "Juneja"
+  manish-kumar-singh:
+    given: "Manish Kumar"
+    family: "Singh"
+    bio: "Manish Kumar Singh is a researcher at IIT Roorkee."
+  matthew-morris:
+    given: "Matthew"
+    family: "Morris"
+  maya-ramesh:
+    given: "Maya"
+    family: "Ramesh"
+  mayank-mishra:
+    given: "Mayank"
+    family: "Mishra"
+  meenaz-munshi:
+    given: "Meenaz"
+    family: "Munshi"
+  megha-patnaik:
+    given: "Megha"
+    family: "Patnaik"
+    role: "LUISS University and CEPR; cofounder, LEAP Insights and India Productivity Lab"
+  mithila-a-sarah:
+    given: "Mithila A."
+    family: "Sarah"
+    confirm: "family name taken as Sarah"
+  mohd-shadab-danish:
+    given: "Mohd Shadab"
+    family: "Danish"
+    role: "Faculty, Indian Institute of Management Raipur"
+    confirm: "family name taken as Danish"
+  monika-halan:
+    given: "Monika"
+    family: "Halan"
+  monika-yadav:
+    given: "Monika"
+    family: "Yadav"
+  mugdha-mohapatra:
+    given: "Mugdha"
+    family: "Mohapatra"
+  nachiket-mor:
+    given: "Nachiket"
+    family: "Mor"
+  naman-pugalia:
+    given: "Naman"
+    family: "Pugalia"
+  naman-shah:
+    given: "Naman"
+    family: "Shah"
+  nancy-gupta:
+    given: "Nancy"
+    family: "Gupta"
+  nandkumar-saravade:
+    given: "Nandkumar"
+    family: "Saravade"
+  natasha-agarwal:
+    given: "Natasha"
+    family: "Agarwal"
+    confirm: "is this Natasha Aggarwal, misspelt on two posts?"
+  natasha-aggarwal:
+    given: "Natasha"
+    family: "Aggarwal"
+    bio: "Natasha Aggarwal is a researcher at TrustBridge Rule of Law Foundation."
+  neha-sinha:
+    given: "Neha"
+    family: "Sinha"
+  nidhi-aggarwal:
+    given: "Nidhi"
+    family: "Aggarwal"
+  niharika-yadav:
+    given: "Niharika"
+    family: "Yadav"
+  nikit-abhyankar:
+    given: "Nikit"
+    family: "Abhyankar"
+  nikita-singh:
+    given: "Nikita"
+    family: "Singh"
+  nirvikar-singh:
+    given: "Nirvikar"
+    family: "Singh"
+  nitin-pai:
+    given: "Nitin"
+    family: "Pai"
+  p-v-shathish:
+    given: "P. V."
+    family: "Shathish"
+  parikshit-kabra:
+    given: "Parikshit"
+    family: "Kabra"
+  parth-shah:
+    given: "Parth"
+    family: "Shah"
+  pavithra-manivannan:
+    given: "Pavithra"
+    family: "Manivannan"
+    role: "Researcher, XKDR Forum"
+    bio: "Pavithra Manivannan is a Senior Research Associate at XKDR Forum and Chennai Mathematical Institute."
+  percy-mistry:
+    given: "Percy"
+    family: "Mistry"
+  percy-s-mistry:
+    given: "Percy S."
+    family: "Mistry"
+    page: percy-mistry
+    confirm: "same person as Percy Mistry: one page"
+  pinaki-mukherjee:
+    given: "Pinaki"
+    family: "Mukherjee"
+  pradnya-saravade:
+    given: "Pradnya"
+    family: "Saravade"
+  pramod-sinha:
+    given: "Pramod"
+    family: "Sinha"
+    bio: "Pramod Sinha is a researcher at the National Institute for Public Finance and Policy."
+  prasanth-regy:
+    given: "Prasanth"
+    family: "Regy"
+    bio: "Prasanth Regy is a researcher at the National Institute for Public Finance and Policy."
+  prashant-narang:
+    given: "Prashant"
+    family: "Narang"
+    role: "Researcher, TrustBridge Rule of Law Foundation, New Delhi"
+    bio: "Prashant Narang is a researcher at TrustBridge Rule of Law Foundation."
+  prateek-misra:
+    given: "Prateek"
+    family: "Misra"
+  pratik-datta:
+    given: "Pratik"
+    family: "Datta"
+    bio: "Pratik Datta is a lawyer"
+  praveen-chakravarty:
+    given: "Praveen"
+    family: "Chakravarty"
+  r-a-mashelkar:
+    given: "R. A."
+    family: "Mashelkar"
+    page: raghunath-mashelkar
+    confirm: "same person as Raghunath Mashelkar: one page"
+  rabia-khatun:
+    given: "Rabia"
+    family: "Khatun"
+  radhika-pandey:
+    given: "Radhika"
+    family: "Pandey"
+    bio: "Radhika Pandey is a researcher at the National Institute for Public Finance and Policy."
+  raghunath-mashelkar:
+    given: "Raghunath"
+    family: "Mashelkar"
+  rajat-asthana:
+    given: "Rajat"
+    family: "Asthana"
+  rajat-tayal:
+    given: "Rajat"
+    family: "Tayal"
+  rajeeva-karandikar:
+    given: "Rajeeva"
+    family: "Karandikar"
+    bio: "Rajeeva Karandikar is Director at Chennai Mathematical Institute."
+  rajeswari-sengupta:
+    given: "Rajeswari"
+    family: "Sengupta"
+    bio: "Rajeswari Sengupta is a researcher at the Indira Gandhi Institute of Development Research."
+  rajiv-seturam:
+    given: "Rajiv"
+    family: "Seturam"
+  ram-sewak-sharma:
+    given: "Ram Sewak"
+    family: "Sharma"
+  rashika-narain:
+    given: "Rashika"
+    family: "Narain"
+  ravi-purohit:
+    given: "Ravi"
+    family: "Purohit"
+  renuka-sane:
+    given: "Renuka"
+    family: "Sane"
+  richa-roy:
+    given: "Richa"
+    family: "Roy"
+  ridhi-varma:
+    given: "Ridhi"
+    family: "Varma"
+  rishab-bailey:
+    given: "Rishab"
+    family: "Bailey"
+    bio: "Rishab Bailey is a Lawyer, Technology Policy Researcher and Visiting Fellow, XKDR Forum, Mumbai."
+  rishika-r:
+    literal: "Rishika R."
+    confirm: "an initial, not a family name: cited as written; is this Rishika Rangarajan?"
+  rishika-rangarajan:
+    given: "Rishika"
+    family: "Rangarajan"
+    confirm: "is Rishika R the same person?"
+  ritika-chhabra:
+    given: "Ritika"
+    family: "Chhabra"
+  ritika-shah:
+    given: "Ritika"
+    family: "Shah"
+  rohini-grover:
+    given: "Rohini"
+    family: "Grover"
+  rounak-hande:
+    given: "Rounak"
+    family: "Hande"
+    role: "Researcher, XKDR Forum"
+  rudrani-bhattacharya:
+    given: "Rudrani"
+    family: "Bhattacharya"
+  s-v-subramaniam:
+    given: "S. V."
+    family: "Subramaniam"
+  s-vivek:
+    given: "S."
+    family: "Vivek"
+    confirm: "cited as Vivek, S."
+  sabyasachi-das:
+    given: "Sabyasachi"
+    family: "Das"
+  sahil-gandhi:
+    given: "Sahil"
+    family: "Gandhi"
+  samrudha-surana:
+    given: "Samrudha"
+    family: "Surana"
+  sanhita-sapatnekar:
+    given: "Sanhita"
+    family: "Sapatnekar"
+  sanjay-jain:
+    given: "Sanjay"
+    family: "Jain"
+  sanjeev-gupta:
+    given: "Sanjeev"
+    family: "Gupta"
+  sanjuktha-athreya:
+    given: "Sanjuktha"
+    family: "Athreya"
+  sarang-moharir:
+    given: "Sarang"
+    family: "Moharir"
+  sargam-jain:
+    given: "Sargam"
+    family: "Jain"
+  satya-poddar:
+    given: "Satya"
+    family: "Poddar"
+  sayan-dasgupta:
+    given: "Sayan"
+    family: "Dasgupta"
+  shefali-malhotra:
+    given: "Shefali"
+    family: "Malhotra"
+    bio: "Shefali Malhotra is a researcher at the National Institute for Public Finance and Policy."
+  shivangi-tyagi:
+    given: "Shivangi"
+    family: "Tyagi"
+  shreya-garg:
+    given: "Shreya"
+    family: "Garg"
+  shreya-rao:
+    given: "Shreya"
+    family: "Rao"
+  shruti-aji-murali:
+    given: "Shruti Aji"
+    family: "Murali"
+    confirm: "family name taken as Murali"
+  shubhashis-gangopadhyay:
+    given: "Shubhashis"
+    family: "Gangopadhyay"
+  shubho-roy:
+    given: "Shubho"
+    family: "Roy"
+    bio: "Shubho Roy is a researcher at the National Institute for Public Finance and Policy."
+  shyama-nagarajan:
+    given: "Shyama"
+    family: "Nagarajan"
+  siddarth-raman:
+    given: "Siddarth"
+    family: "Raman"
+    bio: "Siddarth Raman is a senior research lead at XKDR Forum."
+  siddhartha-srivastava:
+    given: "Siddhartha"
+    family: "Srivastava"
+  smriti-parsheera:
+    given: "Smriti"
+    family: "Parsheera"
+    bio: "Smriti Parsheera is a Fellow with the CyberBRICS Project hosted by FGV Law School, Brazil. She was previously a researcher at the National Institute for Public Finance and Policy."
+  smriti-sharma:
+    given: "Smriti"
+    family: "Sharma"
+    bio: "Smriti Sharma is a researcher at the National Institute for Public Finance and Policy."
+  somasekhar-sundaresan:
+    given: "Somasekhar"
+    family: "Sundaresan"
+  sonam-patel:
+    given: "Sonam"
+    family: "Patel"
+  sourish-das:
+    given: "Sourish"
+    family: "Das"
+  srishti-sharma:
+    given: "Srishti"
+    family: "Sharma"
+  subhamoy-chakraborty:
+    given: "Subhamoy"
+    family: "Chakraborty"
+  sudipto-banerjee:
+    given: "Sudipto"
+    family: "Banerjee"
+    bio: "Sudipto Banerjee is a researcher at the National Institute of Public Finance and Policy."
+  suja-thomas:
+    given: "Suja"
+    family: "Thomas"
+  sumant-prashant:
+    given: "Sumant"
+    family: "Prashant"
+    bio: "Sumant Prashant is a researcher at the National Institute for Public Finance and Policy."
+  sumathi-chandrashekaran:
+    given: "Sumathi"
+    family: "Chandrashekaran"
+  supriya-krishnan:
+    given: "Supriya"
+    family: "Krishnan"
+  surbhi-bhatia:
+    given: "Surbhi"
+    family: "Bhatia"
+  surya-prakash-b-s:
+    literal: "Surya Prakash B. S."
+    confirm: "initials, not a family name: cited as written, not inverted"
+  susan-das:
+    given: "Susan"
+    family: "Das"
+  susan-thomas:
+    given: "Susan"
+    family: "Thomas"
+    role: "Co-founder and Senior Research Fellow, XKDR Forum"
+  suyash-rai:
+    given: "Suyash"
+    family: "Rai"
+    bio: "Suyash Rai is a researcher at the National Institute for Public Finance and Policy."
+  swapnika-ramu:
+    given: "Swapnika"
+    family: "Ramu"
+  tapishnu-samanta:
+    given: "Tapishnu"
+    family: "Samanta"
+  tarini-sudhakar:
+    given: "Tarini"
+    family: "Sudhakar"
+  the-leap-journal-editors:
+    literal: "The Leap Journal Editors"
+    page: leap-journal-editors
+    role: "Editorial desk"
+  tirthankar-roy:
+    given: "Tirthankar"
+    family: "Roy"
+  trishee-goyal:
+    given: "Trishee"
+    family: "Goyal"
+  tushar-anand:
+    given: "Tushar"
+    family: "Anand"
+  umed-paliwal:
+    given: "Umed"
+    family: "Paliwal"
+  upasa-borah:
+    given: "Upasa"
+    family: "Borah"
+  utkarsh-narain:
+    given: "Utkarsh"
+    family: "Narain"
+    role: "Researcher, XKDR Forum"
+  varun-marwah:
+    given: "Varun"
+    family: "Marwah"
+  venkatesh-panchapagesan:
+    given: "Venkatesh"
+    family: "Panchapagesan"
+  vijay-kelkar:
+    given: "Vijay"
+    family: "Kelkar"
+  vijay-singh-chauhan:
+    given: "Vijay Singh"
+    family: "Chauhan"
+  vimal-balasubramaniam:
+    given: "Vimal"
+    family: "Balasubramaniam"
+  viral-acharya:
+    given: "Viral"
+    family: "Acharya"
+  viral-shah:
+    given: "Viral"
+    family: "Shah"
+  vishal-trehan:
+    given: "Vishal"
+    family: "Trehan"
+  vishnu-suresh:
+    given: "Vishnu"
+    family: "Suresh"
+  vrinda-bhandari:
+    given: "Vrinda"
+    family: "Bhandari"
+    bio: "Vrinda Bhandari is a practicing advocate in Delhi."

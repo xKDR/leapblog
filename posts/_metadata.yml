@@ -11,8 +11,12 @@ pdf-url: index.pdf
 # the formatted citation (moved above the references by js/article-cite.js) and
 # the BibTeX entry (the copyable box at the end of the article).
 citation:
-  type: article-journal
+  type: article-magazine   # Chicago: "The Leap Journal, October 21, 2026." (no volume or issue)
   container-title: "The Leap Journal"
+# Google Scholar tags (citation_title, citation_author, ...) in the head of
+# every article, built from the same citation data. Set here, not site-wide,
+# so announcements and other pages never claim to be papers.
+google-scholar: true
 format:
   html: default
   pdf:
