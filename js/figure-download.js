@@ -13,14 +13,18 @@
 // keep a small download button in their top-right corner: PNG only.
 //
 // The PNG: title band (title + subtitle), the figure, then a band with the
-// notes and the yellow Leap logo beneath them. Everything is drawn from
-// files on this site, so nothing leaves the browser.
+// notes and, under a rule, the credit: the yellow Leap logo beside how to
+// cite the article the figure came from (authors, year, the article's name,
+// the journal and the address). A picture an author sent in gets the same
+// band, so it carries the journal and the article wherever it is pasted.
+// Everything is drawn from files on this site, so nothing leaves the browser.
 document.addEventListener("DOMContentLoaded", function () {
   var main = document.querySelector("main.content");
   if (!main || !document.createElement("canvas").getContext) return;
 
   // ---- tokens (theme/leap.scss, dataviz guide) ----------------------------
   var INK = "#161615", CANVAS = "#FFFEFA", GREY = "#8E8E88", PANEL = "#F2F1EC";
+  var SOFT = "#4A4A46";                      // the credit line: ink, a step quieter
   var DISPLAY = '"Loretta", "Spectral", Georgia, serif';
   var SERIF = '"Spectral", Georgia, serif';
   var SANS = '"Public Sans", "Helvetica Neue", Arial, sans-serif';
@@ -228,6 +232,13 @@ document.addEventListener("DOMContentLoaded", function () {
     var cite = document.querySelector(".leap-cite-text a[href^='http'], .quarto-appendix-citeas a[href^='http']");
     return ((c && c.href) || (cite && cite.href) || location.href).split("#")[0];
   }
+  // How to cite the article, word for word as the box at its end gives it
+  // (js/article-cite.js). Pages without one get the title and the address.
+  function citation() {
+    var c = document.querySelector(".leap-cite-text, .quarto-appendix-citeas");
+    var t = clean(c ? c.textContent : "");
+    return t || clean(articleTitle() + ". The Leap Journal. " + pageHref());
+  }
   function save(blob, filename) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -256,7 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // What goes in the PNG for this figure: title, subtitle, notes, image
   function collect(f) {
-    var root = f.root, out = { title: "", subtitle: "", notes: "" };
+    var root = f.root, out = { title: "", subtitle: "", notes: "", cite: citation() };
     if (f.kind === "card") {
       out.title = clean((root.querySelector(".leap-figure-title, .leap-figure-head h4") || {}).textContent);
       out.subtitle = clean((root.querySelector(".leap-figure-head p") || {}).textContent);
@@ -303,8 +314,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // 863 design px wide. Title band: panel fill, 48px padding, Loretta 36/43.2
   // title, 14px, Spectral Light 18/27 subtitle. The figure on the canvas
   // white, 48px in from each side. Notes band: panel fill, 24/48 padding,
-  // Public Sans Light 16/19 notes, 24px, the Leap logo 150 x 31.22. Bands
-  // are ruled off in 0.5px grey.
+  // Public Sans Light 16/19 notes, a 0.5px rule, then the credit row: the Leap
+  // logo 150 x 31.22 and, 32px to its right, the citation in Public Sans
+  // Light 12.5/17 (not in Figma: added so a downloaded figure names its
+  // article). Bands are ruled off in 0.5px grey.
   function compose(parts, pic, mark) {
     var iw = pic.naturalWidth || pic.width, ih = pic.naturalHeight || pic.height;
     var D = 863, PAD = 48, TEXT = D - 2 * PAD;           // design px
@@ -313,19 +326,22 @@ document.addEventListener("DOMContentLoaded", function () {
     var F = {
       title: "400 " + 36 * k + "px " + DISPLAY,
       sub: "300 " + 18 * k + "px " + SERIF,
-      notes: "300 " + 16 * k + "px " + SANS
+      notes: "300 " + 16 * k + "px " + SANS,
+      cite: "300 " + 12.5 * k + "px " + SANS
     };
-    var LH = { title: 43.2, sub: 27, notes: 19 };
+    var LH = { title: 43.2, sub: 27, notes: 19, cite: 17 };
+    var markW = 150, markH = 31.22, CITE_X = PAD + markW + 32, CITE_W = TEXT - markW - 32;
     ctx.font = F.title;  var tl = parts.title ? wrap(ctx, parts.title, TEXT * k) : [];
     ctx.font = F.sub;    var sl = parts.subtitle ? wrap(ctx, parts.subtitle, TEXT * k) : [];
     ctx.font = F.notes;  var nl = parts.notes ? wrap(ctx, parts.notes, TEXT * k) : [];
+    ctx.font = F.cite;   var cl = parts.cite ? wrap(ctx, "Cite as: " + parts.cite, CITE_W * k) : [];
 
     var headH = tl.length || sl.length
       ? 48 + tl.length * LH.title + (tl.length && sl.length ? 14 : 0) + sl.length * LH.sub + 48 : 0;
     var picH = ih * (TEXT / iw);
     var bodyH = 24 + picH + 24;
-    var markW = 150, markH = 31.22;
-    var footH = 24 + nl.length * LH.notes + (nl.length ? 24 : 0) + markH + 24;
+    var creditH = Math.max(markH, cl.length * LH.cite);
+    var footH = 24 + nl.length * LH.notes + (nl.length ? 20 + 20 : 0) + creditH + 24;
     var H = headH + bodyH + footH;
 
     c.width = Math.round(D * k);
@@ -354,8 +370,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     y = headH + bodyH + 24;
     text(nl, F.notes, LH.notes, 16, PAD, y);
-    y += nl.length * LH.notes + (nl.length ? 24 : 0);
+    y += nl.length * LH.notes;
+    var ruleY = 0;
+    if (nl.length) { ruleY = y + 20; y += 40; }
     ctx.drawImage(mark, PAD, y, markW, markH);
+    ctx.fillStyle = SOFT;
+    text(cl, F.cite, LH.cite, 12.5, CITE_X, y + (cl.length === 1 ? (markH - LH.cite) / 2 : 0));
+    ctx.fillStyle = INK;
 
     // 0.5px rules: around the whole image and between the bands
     ctx.strokeStyle = GREY; ctx.lineWidth = 0.5;
@@ -364,6 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!ly) return;
       ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(D, ly); ctx.stroke();
     });
+    if (ruleY) { ctx.beginPath(); ctx.moveTo(PAD, ruleY); ctx.lineTo(D - PAD, ruleY); ctx.stroke(); }
     return c;
   }
 

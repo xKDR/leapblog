@@ -13,6 +13,7 @@ description: "A living tour of the new platform: executable charts, computed tab
 image: thumbnail.png              # 16:9 — listings, cards, link previews
 image-square: thumbnail-square.png  # 1:1 — the open article's header
 categories: [Demonstration]
+jupyter: python3   # the project's own Python, whatever other kernels a machine has
 ---
 
 <!-- DEMONSTRATION ARTICLE: synthetic data throughout. Delete or set
@@ -51,10 +52,11 @@ long = df.melt("date", var_name="series", value_name="percent")
 
 fig = px.line(long, x="date", y="percent", color="series")
 fig.update_layout(height=430, legend_title_text="")
+leaptheme.mark(fig, "2020-03-01", "2021-09-01")   # the finding, in yellow
 ```
 
 ```{=html}
-<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Inflation and the policy rate, simulated</span><p>Two synthetic monthly series, 2010&ndash;2026. Hover anywhere: dotted crosshairs and a unified tooltip report both series at that date.</p></div><div class="leap-figure-body">
+<figure class="leap-figure"><div class="leap-figure-head"><span class="leap-figure-title">Inflation and the policy rate, simulated</span><p>Two synthetic monthly series, 2010&ndash;2026. Hover anywhere: dotted crosshairs and a unified tooltip report both series at that date. The yellow band marks the stretch worth a second look.</p></div><div class="leap-figure-body">
 ```
 
 ```{python}
@@ -76,9 +78,9 @@ their chart in it with a few lines of boilerplate from the article template.
 ## 2. The same style, across chart forms
 
 One theme, every form an article needs. The series colours follow a fixed
-order — sky, peach, then the darker shades; never brand yellow — machine-validated for colour-vision
+order — ink first, then clay, mist, sage and sand; brand yellow only ever marks the finding — machine-validated for colour-vision
 separation, and each colour stays glued to its entity (coal is always
-mud, never "whatever came third"). All data below is simulated.
+ink, never "whatever came third"). All data below is simulated.
 
 **Grouped bars** — comparing two entities across periods:
 
@@ -126,8 +128,8 @@ mix = pd.DataFrame({
     "Wind":  np.linspace(4, 10, len(yrs)) + rng.normal(0, 0.4, len(yrs)),
     "Solar": np.linspace(0.3, 20, len(yrs)) + rng.normal(0, 0.5, len(yrs)),
 }, index=yrs)
-fuel_colors = {"Coal": leaptheme.MUD, "Hydro": leaptheme.SAPPHIRE,
-               "Wind": leaptheme.SKY, "Solar": leaptheme.JADE}
+fuel_colors = {"Coal": leaptheme.INK, "Hydro": leaptheme.MIST,
+               "Wind": leaptheme.SAND, "Solar": leaptheme.SAGE}
 area = go.Figure()
 for fuel in ["Coal", "Hydro", "Wind", "Solar"]:
     area.add_trace(go.Scatter(
@@ -162,13 +164,13 @@ coef = np.polyfit(x, y, 1)
 xs = np.linspace(x.min(), x.max(), 10)
 sc = go.Figure([
     go.Scatter(x=x, y=y, mode="markers", name="States",
-               marker=dict(size=9, color=leaptheme.SAPPHIRE, opacity=0.75)),
+               marker=dict(size=9, color=leaptheme.INK, opacity=0.75)),
     go.Scatter(x=xs, y=np.polyval(coef, xs), mode="lines", name="Fit",
-               line=dict(color=leaptheme.MUD, width=2.2, dash="dot")),
+               line=dict(color=leaptheme.CLAY, width=2.2, dash="dot")),
 ])
 sc.add_annotation(x=xs[-2], y=np.polyval(coef, xs[-2]) - 8,
                   text="OLS fit", showarrow=False,
-                  font=dict(color=leaptheme.MUD))
+                  font=dict(color=leaptheme.INK))
 sc.update_layout(height=430, showlegend=False,
                  xaxis_title="Electrification, %",
                  yaxis_title="Output per head, index")
@@ -230,7 +232,7 @@ import matplotlib.pyplot as plt
 states = ["Rajasthan", "Gujarat", "Karnataka", "Tamil Nadu",
           "Maharashtra", "Telangana", "Madhya Pradesh"]
 vals = sorted(rng.uniform(5, 26, len(states)))[::-1]
-cols = [leaptheme.SAPPHIRE] + [leaptheme.SKY] * (len(states) - 1)
+cols = [leaptheme.INK] + [leaptheme.SAND_MID] * (len(states) - 1)
 figm, ax = plt.subplots(figsize=(8, 4))
 rects = ax.barh(states, vals, color=cols)
 ax.bar_label(rects, fmt="%.1f GW", padding=6, fontsize=10)

@@ -47,6 +47,15 @@ component guidance with no token yet, that's because component SCSS
 
 ### Colour
 
+> **Editorial decision, 2026-12-30 (chart colours; overrides the colour
+> section of the dataviz guide):** charts use the thumbnail family, not the
+> six bright brand colours. Ink leads; then clay `#843C35`, mist `#518FC2`,
+> sage `#228161` and sand `#9F873A`, each with a mid and a pale shade (the
+> pale shades are the thumbnail papers). A chart reaches for another shade
+> before another colour. Yellow only marks the finding: one band, bar or dot
+> a chart. The values, the order and the checks are in
+> `theme/charts/leaptheme.py`. Lines, gridlines and type still follow the guide.
+
 > **Editorial decision, 2026-12-29 (overrides the paragraphs below):** the
 > journal is interdisciplinary and does not sort, label or colour-code
 > articles by Law, Economics and Policy. Peach, jade, sky and their tints

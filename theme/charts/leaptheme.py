@@ -1,8 +1,11 @@
 """The Leap Journal house chart style.
 
-The rules come from the written dataviz guide (_design/dataviz-style-guide):
+The rules come from the written dataviz guide (_design/dataviz-style-guide),
+except colour, which changed on 2026-12-30 (see _design/design-system.md):
 
-  colour     sky / peach lead; yellow is never a data series
+  colour     ink leads; then clay, mist, sage, sand: the thumbnail colours,
+             deepened until a line reads on paper. Each has a mid and a pale
+             shade for "the same thing, again". Yellow only marks the finding.
   lines      3px, no markers along the line
   gridlines  horizontal only, 1px #E8E6DF; the zero baseline is 1.5px ink;
              no vertical grid, no box
@@ -26,22 +29,63 @@ from pathlib import Path
 # ---- tokens --------------------------------------------------------------
 WHITE, BLACK = "#FFFEFA", "#161615"
 GREY, BEIGE = "#8E8E88", "#F0EDE0"
-YELLOW, SAPPHIRE, MUD, FOREST = "#FFCE00", "#002668", "#87270E", "#003F24"
-SKY, PEACH, JADE = "#00B7E2", "#FF5F57", "#13A555"
+YELLOW = "#FFCE00"
 
-#: Fixed categorical order — never cycled, never re-ranked per chart.
-#: Per the dataviz style guide: YELLOW IS NEVER A DATA SERIES (it belongs
-#: to the brand and fails on a light canvas). Sky+peach lead — they are also
-#: the diverging pair (positive/negative). Order is machine-validated for
-#: colour-vision separation (worst adjacent dE 18.0, protan).
-SERIES = [SKY, PEACH, FOREST, JADE, SAPPHIRE, MUD]
-#: Where a chart belongs to a research vertical, use its family:
-VERTICALS = {"law": (PEACH, MUD), "economics": (JADE, FOREST),
-             "policy": (SKY, SAPPHIRE)}
-#: Diverging values (in/out, up/down): positive sky, negative peach (guide).
-DIVERGING = (SKY, PEACH)
+# ---- colour ---------------------------------------------------------------
+# One family with the thumbnails (scripts/make-thumbnails.py): ink on pale
+# paper, a few muted colours, and yellow for the finding. Every colour comes
+# in three shades:
+#   deep   lines, dots and bars: the colour of a series
+#   mid    the same thing a second time (last year beside this year)
+#   pale   bands and areas behind the data (the thumbnail papers themselves)
+# A chart reaches for another shade before it reaches for another colour.
+INK, INK_MID, INK_PALE = BLACK, GREY, "#DAD8D0"
+CLAY, CLAY_MID, CLAY_PALE = "#843C35", "#CF9D90", "#F3D6CC"   # the blush paper
+MIST, MIST_MID, MIST_PALE = "#518FC2", "#A1C2DF", "#D7E7F5"
+SAGE, SAGE_MID, SAGE_PALE = "#228161", "#94AC99", "#CFDDD0"   # the sage paper
+SAND, SAND_MID, SAND_PALE = "#9F873A", "#C3B797", "#F1E9D6"   # the beige paper
+SHADES = {INK: (INK, INK_MID, INK_PALE), CLAY: (CLAY, CLAY_MID, CLAY_PALE),
+          MIST: (MIST, MIST_MID, MIST_PALE), SAGE: (SAGE, SAGE_MID, SAGE_PALE),
+          SAND: (SAND, SAND_MID, SAND_PALE)}
+
+#: Fixed order, never cycled, never re-ranked per chart. One series is ink.
+#: The four colours pass the palette checker on the paper canvas, every pair
+#: against every other: colour-blind separation 8.1 at worst (sand against
+#: sage; the target is 8), contrast 3:1 or better, so a line needs no help.
+#: A sixth series is not a sixth colour: use a mid shade, small multiples or
+#: "Other".
+SERIES = [INK, CLAY, MIST, SAGE, SAND]
+#: Yellow is the finding, as in the thumbnails: one band, one bar or one dot
+#: a chart, never a line and never one series among others (1.5:1 on paper).
+HIGHLIGHT = YELLOW
+#: Diverging values (in/out, up/down): positive mist, negative clay, and a
+#: neutral middle (the panel grey), never a colour at zero.
+DIVERGING = (MIST, CLAY)
+DIVERGING_SCALE = [(0.0, CLAY), (0.5, "#F2F1EC"), (1.0, MIST)]
 #: Sequential (magnitude) scale: one blue family, light to dark.
-SEQUENTIAL = [(0.0, WHITE), (0.33, "#C4F7FF"), (0.66, SKY), (1.0, SAPPHIRE)]
+SEQUENTIAL = [(0.0, WHITE), (0.25, MIST_PALE), (0.5, MIST_MID),
+              (0.75, MIST), (1.0, "#114B75")]
+
+# The colours before 2026-12-30, kept as names so an older article still
+# builds. They no longer stand for Law, Economics and Policy, and a new chart
+# should not use them.
+PEACH, MUD, JADE, FOREST, SKY, SAPPHIRE = CLAY, CLAY, SAGE, SAGE, MIST, MIST
+
+
+def shades(colour):
+    """(deep, mid, pale) for one of the series colours."""
+    return SHADES[colour]
+
+
+def mark(target, start, end):
+    """Mark the finding: a yellow band from `start` to `end` on the x axis,
+    behind the data. `target` is a plotly figure or a matplotlib axes."""
+    if hasattr(target, "add_vrect"):
+        target.add_vrect(x0=start, x1=end, fillcolor=HIGHLIGHT, opacity=0.45,
+                         layer="below", line_width=0)
+    else:
+        target.axvspan(start, end, color=HIGHLIGHT, alpha=0.45, lw=0, zorder=0)
+    return target
 GRID = "#E8E6DF"          # guide: pale rule colour, horizontal only
 GRID_WIDTH = 1            # guide: 1px gridlines ...
 BASELINE_WIDTH = 1.5      # ... and a 1.5px ink zero line
