@@ -61,6 +61,9 @@ Run everything from the repository folder, with `.venv/bin/python`.
 - A table with no header cells has its first row taken as the header (noted
   in the tracker, to be looked at).
 - The closing lines about the authors become the author note.
+- A closing heading "Bibliography" is renamed "References", the name this
+  site uses. It is the only wording the converter changes, and the checker
+  expects exactly that.
 - On the page, every picture an author sent sits in the Leap frame with the
   logo, and its download carries the article's citation. Nothing is done to
   the picture itself.

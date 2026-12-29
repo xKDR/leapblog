@@ -38,16 +38,13 @@ def words(text):
 
 
 def render(md):
-    r = subprocess.run(["quarto", "pandoc", "-f", "markdown", "-t", "html", "--wrap=none", "--mathjax"],
-                       input=md, capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(r.stderr)
-    return r.stdout
+    return B.run_pandoc(md, ["-f", "markdown", "-t", "html", "--wrap=none", "--mathjax"])
 
 
 def hrefs(h):
     out = []
-    for u in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', h, re.I):
+    # href="…", href='…' or href=… : old posts use all three
+    for u in (a or b or c for a, b, c in re.findall(r"""<a\b[^>]*\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""", h, re.I)):
         u = html.unescape(u).strip()
         if u.startswith("#") or "#fn" in u:
             continue
@@ -60,6 +57,7 @@ def check(post, folder):
     _, front, body = qmd.split("---\n", 2)
     meta = yaml.safe_load(front)
     names, src = B.byline(post["html"])
+    src = B.references_heading(src)                         # the one rename the editors asked for
     problems = []
 
     # ---- words

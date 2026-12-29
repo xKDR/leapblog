@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function foldReferences() {
     var h = Array.prototype.filter.call(content.querySelectorAll("section > h2"), function (h) {
       return !h.closest("#quarto-appendix") &&
-             /^(references|bibliography)$/i.test(h.textContent.trim());
+             /^(selected )?(references|bibliography)$/i.test(h.textContent.trim());
     }).pop();
     if (!h) return null;
     var section = h.parentElement;

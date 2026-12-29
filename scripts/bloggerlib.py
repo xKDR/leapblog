@@ -117,6 +117,46 @@ def kind(post):
     return "article"
 
 
+def run_pandoc(text, args):
+    """pandoc, called directly and through files.
+
+    Not `quarto pandoc` with pipes: piped through Quarto's wrapper, the output
+    now and then arrived with a piece of about 1,500 characters missing from
+    its middle (two articles in the first two batches, a different one each
+    run). The word check caught both. Files do not have the problem."""
+    import shutil
+    import subprocess
+    import tempfile
+    exe = shutil.which("pandoc")
+    if not exe:
+        q = shutil.which("quarto")
+        if not q:
+            raise SystemExit("neither pandoc nor quarto is on the PATH")
+        tools = Path(q).resolve().parent / "tools"
+        exe = next((str(p) for p in list(tools.glob("*/pandoc")) + [tools / "pandoc"] if p.is_file()), None)
+        if not exe:
+            raise SystemExit(f"no pandoc inside {tools}")
+    with tempfile.TemporaryDirectory() as d:
+        src, out = Path(d) / "in.txt", Path(d) / "out.txt"
+        src.write_text(text, encoding="utf-8")
+        r = subprocess.run([exe, str(src), "-o", str(out)] + args, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(r.stderr)
+        return out.read_text(encoding="utf-8")
+
+
+def references_heading(post_html):
+    """The one change of wording the migration makes, by the editors' rule:
+    the closing list is headed "References" on this site, so a heading that
+    reads "Bibliography" (or "Selected bibliography") is renamed. Used by the
+    converter, and by the checker so that it expects exactly this and
+    nothing else."""
+    def swap(m):
+        word = "references" if m.group(3).islower() else "References"
+        return m.group(1) + (m.group(2) or "") + word + m.group(4)
+    return re.sub(r"(?i)(<h[1-6][^>]*>\s*)(selected\s+)?(bibliography)(\s*</h[1-6]>)", swap, post_html)
+
+
 def slug(s):
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")

@@ -44,8 +44,8 @@ def title_case(label):
             out.append(w)                               # GDP, eKYC: leave alone
         elif i and w.lower() in SMALL:
             out.append(w.lower())
-        else:
-            out.append(w[:1].upper() + w[1:])
+        else:                                           # "(tax)" -> "(Tax)"
+            out.append(re.sub(r"[^\W\d_]", lambda m: m.group(0).upper(), w, count=1))
     return " ".join(out)
 
 
@@ -129,15 +129,10 @@ def pictures(html_, folder):
 # ---- text ---------------------------------------------------------------------
 def pandoc(html_, to="markdown-raw_html-native_divs-native_spans-bracketed_spans-fenced_divs"
                       "-header_attributes-link_attributes-smart"):
-    r = subprocess.run(
-        ["quarto", "pandoc", "-f", "html+tex_math_dollars+tex_math_single_backslash",
-         # one paragraph a line: wrapped lines can begin with "2011." and
-         # be read back as a numbered list (caught by blogger-verify.py)
-         "-t", to, "--wrap=none"],
-        input=html_, capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(r.stderr)
-    return r.stdout
+    # one paragraph a line: wrapped lines can begin with "2011." and be read
+    # back as a numbered list (caught by blogger-verify.py)
+    return B.run_pandoc(html_, ["-f", "html+tex_math_dollars+tex_math_single_backslash",
+                                "-t", to, "--wrap=none"])
 
 
 def lift_headings(html_):
@@ -170,9 +165,7 @@ def first_sentence(md):
 
 
 def pandoc_plain(md):
-    r = subprocess.run(["quarto", "pandoc", "-f", "markdown", "-t", "plain", "--wrap=none"],
-                       input=md, capture_output=True, text=True)
-    return r.stdout
+    return B.run_pandoc(md, ["-f", "markdown", "-t", "plain", "--wrap=none"])
 
 
 def captions(md, folder):
@@ -188,7 +181,8 @@ def captions(md, folder):
             ("Figure", "fig", lambda b: re.fullmatch(r"!\[\]\(([^)\s]+)\)", b.strip())),
             # a pandoc table: pipes, a grid, or a header line over a line of dashes
             ("Table", "tbl", lambda b: b.lstrip().startswith(("|", "+-")) or re.search(r"(?m)^\s*-{3,}[- ]*$", b))):
-        cap = re.compile(r"(?s)(\*{0,2})%s (\d+)\s*[:.]\s*(.+?)\1" % kind)   # some captions were set in italics
+        # "Figure 1: …", "*Figure 1: …*", "**Figure 1.** …": the label's styling is dropped, the words kept
+        cap = re.compile(r"(?s)(\*{0,2})%s (\d+)\s*[:.]\*{0,2}\s*(.+?)\*{0,2}" % kind)
         pairs = []                                   # (index of the thing, index of its caption, N, words)
         for i, b in enumerate(blocks):
             m = cap.fullmatch(" ".join(b.split())) if "\n" not in b.strip() or kind == "Figure" else None
@@ -242,6 +236,10 @@ def end_note(md):
     blocks = re.split(r"\n\s*\n", md.strip())
     cut = max((i for i, b in enumerate(blocks) if b.strip() in ("\\", "------------------------------------------------------------------------") or re.fullmatch(r"-{5,}", b.strip())), default=-1)
     tail = blocks[cut + 1:]
+    # no rule or blank line before it: the last paragraph, when it plainly is about the authors
+    if cut < 0 and re.match(r"(The authors? (is|are|thanks?|would)\b|[A-Z][\w.\- ]{2,60}? (is|are) (a|an|the|researchers?|with|at)\b)", blocks[-1]) \
+            and len(blocks[-1]) <= 900:
+        return "\n\n".join(blocks[:-1] + ["::: {.leap-author-note}", blocks[-1], ":::"]) + "\n", True
     if cut < 0 or not 1 <= len(tail) <= 2 or sum(len(b) for b in tail) > 900 or any(b.lstrip().startswith(("#", "|", "!", "-", "[^")) for b in tail):
         return md, False
     return "\n\n".join(blocks[:cut] + ["::: {.leap-author-note}"] + tail + [":::"]) + "\n", True
@@ -283,7 +281,7 @@ def convert(post, row, reg, name=None):
     authors = [author_yaml(n, reg) for n in names]            # fails before anything is written
     folder.mkdir(parents=True, exist_ok=True)
     body, n_img = pictures(body, folder)
-    body = lift_headings(body)
+    body = lift_headings(B.references_heading(body))
     body, promoted = tables(body)
     abstract, body = abstract_of(body)
     md, notes = captions(pandoc(body), folder)
