@@ -4,6 +4,9 @@ $-- and largest, the authors directly beneath it, then the date, the journal,
 $-- the abstract. The commands are defined at the end of preamble.tex.
 \thispagestyle{leapfirst}
 \leaptitle{$title$}
+$if(subtitle)$
+\leapsubtitle{$subtitle$}
+$endif$
 $if(leap-pdf.authors)$
 \leapauthors{$leap-pdf.authors$}
 $endif$

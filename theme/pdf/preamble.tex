@@ -168,7 +168,11 @@
 % \leapneed{<height>}: start a new page here unless that much of this one is
 % left. (The needspace package does this with stretchable glue, which on a
 % ragged-bottom page with little stretch ends the page before every heading.)
-\newcommand\leapneed[1]{\par\begingroup
+% The first penalty is a place where TeX may (but would rather not) break the
+% page, which makes it bring the page up to date. Without it \pagetotal can
+% be that of a page already too full, whose last two lines then start a new
+% page that is ended at once.
+\newcommand\leapneed[1]{\par\penalty9999 \begingroup
   \dimen@=\dimexpr#1\relax \dimen@ii=\pagegoal \advance\dimen@ii-\pagetotal
   \ifdim\pagetotal>\z@ \ifdim\dimen@ii<\dimen@ \penalty-10000 \fi\fi
   \endgroup}
@@ -231,6 +235,12 @@
     \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
     \else\usebox{\pandoc@box}%
     \fi}}
+% Pictures side by side (`layout-ncol=2`): their tops level, a gutter between.
+\newcommand\leap@figminipage[2][t]{\leap@minipage[#1]{\dimexpr#2-6pt\relax}}
+\newcommand\leap@figendminipage{\leap@endminipage\hspace{6pt}}
+\AtBeginEnvironment{figure}{%
+  \let\leap@minipage\minipage \let\leap@endminipage\endminipage
+  \let\minipage\leap@figminipage \let\endminipage\leap@figendminipage}
 \usepackage{pdflscape}   % a table too wide for the page is set on one turned sideways
 \usepackage{caption}
 \DeclareCaptionFont{leapcap}{\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\color{leapink}}
@@ -262,6 +272,9 @@
   \setlength\tabcolsep{4.5pt}\renewcommand\arraystretch{1.12}%
   \setlength\parskip{0pt}\hyphenpenalty=200 }
 \AtBeginEnvironment{tabular}{\leaptablefont\leaptablesize\setlength\tabcolsep{4.5pt}}
+% A table caption the author numbered by hand, set as typed (leap-pdf.lua).
+\newcommand\leaptypedcaption[1]{{\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\raggedright
+  #1\par}\nobreak\vskip-4pt}
 % A note under a table or figure ("Source: ...").
 \newenvironment{leapnote}{\par\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\raggedright}{\par}
 
@@ -313,6 +326,9 @@
 \newcommand\leaptitle[1]{%
   {\color{leapyellow}\hrule width 22mm height 3.2pt}\vskip 13pt
   {\leapdisplay\fontsize{25pt}{28.5pt}\selectfont\color{leapink}\raggedright
+   \hyphenpenalty=10000 \exhyphenpenalty=10000 #1\par}}
+\newcommand\leapsubtitle[1]{\vskip 5pt
+  {\leapdisplay\fontsize{15pt}{18.5pt}\selectfont\color{leapink}\raggedright
    \hyphenpenalty=10000 \exhyphenpenalty=10000 #1\par}}
 \newcommand\leapauthors[1]{\vskip 11pt
   {\fontsize{13pt}{17pt}\selectfont\raggedright\hyphenpenalty=10000 #1\par}}

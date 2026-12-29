@@ -31,6 +31,7 @@ format:
     citecolor: leaplink
     filecolor: leaplink
     microtypeoptions: ["stretch=12", "shrink=12"]   # how far a line's letters may be squeezed or stretched: 1.2%
+    fig-pos: "!htbp"         # a picture that does not fit where it is written moves on, and the text runs on
     echo: false              # the code behind a chart is folded on the web; it is left out on paper
     csl: ../theme/pdf/chicago-author-date.csl   # formatted references: Chicago author-date
     include-in-header: ../theme/pdf/preamble.tex

@@ -544,6 +544,8 @@ local function fit_table(tbl)
           -- no-break space for a space and cuts the character in two)
           for word in line:gmatch("[^ \t\r\n]+") do
             local ww = em_width(word) * bold
+            -- a long word can be hyphenated, a figure cannot
+            if #word >= 10 and word:match("^%a[%a%-]+%p?$") then ww = ww * 0.62 end
             if ww > min[col] then min[col] = ww end
           end
         end
@@ -565,11 +567,27 @@ local function fit_table(tbl)
       col = col + cell.col_span
     end
   end
+  local changed = false
   for i = 1, n do
     local a = tbl.colspecs[i][1]
     if seen[i] and seen[i] ~= "AlignDefault" and (a == "AlignDefault" or a == "AlignLeft") then
       tbl.colspecs[i][1] = seen[i]
+      changed = true
     end
+  end
+  if changed then
+    -- a cell across several columns (a panel's heading) with no alignment of
+    -- its own starts at the left, as a browser sets it
+    local function left(rows)
+      for _, row in ipairs(rows) do
+        for _, cell in ipairs(row.cells) do
+          if cell.col_span > 1 and cell.alignment == "AlignDefault" then cell.alignment = "AlignLeft" end
+        end
+      end
+    end
+    left(tbl.head.rows)
+    for _, body in ipairs(tbl.bodies) do left(body.head) left(body.body) end
+    left(tbl.foot.rows)
   end
 
   -- pandoc's table: the columns share (linewidth - 2 tabcolsep (n - 1))
@@ -657,7 +675,7 @@ local function fit_table(tbl)
     lines = lines + most
   end
   local height = lines * SIZES[chosen][2] * 1.12
-  local need = height <= 0.30 * TEXT_HEIGHT_PT and height or 8 * SIZES[chosen][2]
+  local need = height <= 0.40 * TEXT_HEIGHT_PT and height or 8 * SIZES[chosen][2]
   local before = string.format("\\leapnexttable{\\fontsize{%.1fpt}{%.1fpt}\\selectfont}", size, SIZES[chosen][2])
   tbl.classes:insert("leap-fitted")
   if landscape then
@@ -695,11 +713,32 @@ local function fit_float(float, node)
   return out
 end
 
+-- A caption the author numbered by hand ("Table 1: ..."), on a table with no
+-- {#tbl-} label. LaTeX would number it again ("Table 1: Table 1: ..."), so it
+-- is set above the table as it was typed, in the caption's type.
+local function typed_caption(tbl)
+  local long = tbl.caption.long
+  if #long ~= 1 or (long[1].t ~= "Plain" and long[1].t ~= "Para") then return nil end
+  local il = long[1].content
+  if #il < 3 or il[1].t ~= "Str" or il[1].text ~= "Table" or il[2].t ~= "Space"
+    or il[3].t ~= "Str" or not il[3].text:match("^%d+[:.]$") then
+    return nil
+  end
+  local out = pandoc.Inlines({ ilatex("\\leaptypedcaption{"),
+    pandoc.Strong({ il[1], il[2], il[3] }) })
+  for i = 4, #il do out:insert(il[i]) end
+  out:insert(ilatex("}"))
+  tbl.caption = pandoc.Caption()
+  return pandoc.Plain(out)
+end
+
 local function fit_plain(tbl)
   if tbl.classes:includes("leap-fitted") then return nil end
+  local caption = typed_caption(tbl)
   local before, after = fit_table(tbl)
   if not before then return nil end
   local out = pandoc.Blocks(before)
+  if caption then out:insert(caption) end
   out:insert(tbl)
   out:extend(after)
   return out
