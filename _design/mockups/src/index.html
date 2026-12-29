@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leap Journal · design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@300..500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+body { padding-top: 0; }
+.wrap { max-width: 1296px; margin: 0 auto; padding: 0 48px; }
+.caps { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+header.top { padding: 40px 0 44px; border-bottom: 3px solid var(--ink); }
+header.top img { height: 40px; margin-bottom: 40px; }
+header.top h1 { font: 500 60px/1.03 var(--display); letter-spacing: -.015em; max-width: 14em; margin: 16px 0 20px; }
+header.top p { font: 400 21px/1.5 var(--serif); max-width: 40em; color: #3A3A37; }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.jump a { font: 500 14px/1 var(--sans); padding: 12px 14px; border: 1px solid var(--ink); }
+.jump a:hover { background: var(--leap); border-color: var(--leap); }
+
+section { padding: 56px 0; border-bottom: 1px solid var(--ink); }
+section > h2 { font: 500 38px/1.08 var(--display); margin: 14px 0 12px; }
+section > .intro { font: 400 19px/1.55 var(--serif); max-width: 42em; color: #3A3A37; margin-bottom: 36px; }
+
+/* findings */
+.finds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+.find { border-top: 1px solid var(--ink); padding: 18px 0 30px; display: grid; grid-template-columns: 38px 1fr; }
+.find b { font: 300 28px/1 var(--display); color: #8E8E88; }
+.find h3 { font: 500 22px/1.2 var(--display); margin-bottom: 8px; }
+.find p { font: 400 16px/1.5 var(--serif); color: #3A3A37; grid-column: 2; }
+.sheet { margin-top: 12px; }
+.sheet img { width: 100%; border: 1px solid var(--hair); }
+.sheet figcaption { font: 400 13px/1.45 var(--sans); color: #55554F; margin-top: 10px; max-width: 70em; }
+
+/* directions */
+.dir { padding: 44px 0 48px; border-top: 1px solid var(--ink); }
+.dir:first-of-type { border-top: 3px solid var(--ink); }
+.dir .hd { display: grid; grid-template-columns: 96px 1fr auto; align-items: end; margin-bottom: 26px; }
+.dir .hd b { font: 300 76px/.82 var(--display); letter-spacing: -.03em; }
+.dir .hd h3 { font: 500 38px/1.05 var(--display); margin-bottom: 8px; }
+.dir .hd p { font: 400 19px/1.45 var(--serif); color: #3A3A37; max-width: 38em; }
+.dir .hd .open { display: flex; gap: 8px; }
+.dir .hd .open a { font: 600 14px/1 var(--sans); padding: 14px 16px; border: 1px solid var(--ink); }
+.dir .hd .open a:first-child { background: var(--leap); border-color: var(--leap); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.shot { display: block; position: relative; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid #CFCDC4; background: #fff; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot span { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--paper); font: 600 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 8px 10px; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 26px; }
+.notes div { border-top: 1px solid var(--hair); padding-top: 14px; }
+.notes .caps { display: block; font-size: 11px; color: #6E6E69; margin-bottom: 8px; }
+.notes p { font: 400 16px/1.5 var(--serif); color: #3A3A37; }
+
+/* whatever you pick */
+.recs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; counter-reset: r; }
+.rec { counter-increment: r; border-top: 1px solid var(--ink); padding: 18px 0 28px; display: grid; grid-template-columns: 38px 1fr; }
+.rec::before { content: counter(r); font: 300 28px/1 var(--display); color: #8E8E88; }
+.rec h3 { font: 500 22px/1.2 var(--display); margin-bottom: 8px; }
+.rec p { font: 400 16.5px/1.5 var(--serif); color: #3A3A37; }
+.pick { background: var(--cream); border: 1px solid #EFE6BE; padding: 28px 32px; margin-bottom: 40px; }
+.pick h3 { font: 500 26px/1.2 var(--display); margin: 12px 0 10px; }
+.pick p { font: 400 18px/1.55 var(--serif); max-width: 46em; }
+.pick p + p { margin-top: 10px; }
+.small li { font: 400 15.5px/1.5 var(--serif); color: #3A3A37; padding: 10px 0; border-top: 1px solid var(--hair); max-width: 52em; }
+.small li b { font-weight: 500; color: var(--ink); }
+code { font: 400 .88em var(--mono); background: #F2F1EC; padding: 1px 5px; }
+footer { padding: 32px 0 64px; font: 400 13px/1.5 var(--sans); color: #6E6E69; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="logo/leap-logo.svg" alt="Leap Journal">
+  <span class="caps">Design review · 21 December 2026</span>
+  <h1>Six ways to make the Leap Journal read like a journal</h1>
+  <p>Each direction is a working page built from the journal's own ten latest articles, its own fonts (Loretta for titles, Spectral for reading, Public Sans for labels) and its own palette. Every one has a home page and an article page. Each direction is its own file. Open one and use the grey bar at the top to switch between its home page and its article page.</p>
+  <nav class="jump" id="jump"></nav>
+</header>
+
+<section>
+  <span class="caps">Part one</span>
+  <h2>What feels missing</h2>
+  <p class="intro">It is not one thing. The site has good parts (the Loretta titles, the cream paper, the yellow, the chart cards) but they are arranged like a product website with blog cards. What is missing is an editorial system: one grid, a clear order of importance, and the small pieces of furniture that tell a reader what kind of thing they are looking at. These are the specifics, measured on the current build at 1440px wide.</p>
+  <div class="finds">
+    <div class="find"><b>1</b><h3>Three left edges</h3><p>The logo, hero and footer start 122px from the left. The article cards start about 245px in, and their heading further still. On the article page the text starts at 503px. Your sense of “too much white space” is really this: the space is not too large, it is unorganised, so nothing lines up as you scroll.</p></div>
+    <div class="find"><b>2</b><h3>The first screen is a welcome</h3><p>The hero is 680px tall and half of it is a black panel saying “Welcome to the Leap Journal”. The featured article is a 476px picture with its title set as a caption. A journal's front page should be its best article.</p></div>
+    <div class="find"><b>3</b><h3>Four cards, all equal</h3><p>The home page shows four articles, each with a title, names and a date. There is no lead, no summary, no subject and no type, so a first-time visitor cannot tell what the journal covers or which piece matters most.</p></div>
+    <div class="find"><b>4</b><h3>Boxes everywhere</h3><p>Cards have a border and inner padding around the picture. The article page adds a citation box, an abstract box, a boxed contents list, a boxed sort bar and tag pills. Journals separate things with rules and space. Boxes are what make a page feel like an app.</p></div>
+    <div class="find"><b>5</b><h3>No journal furniture</h3><p>Nothing says Research, Data release or Book review. Nothing says Law, Economics or Policy. No standfirst, no reading time, no issue or number. The article page opens with a monospace citation before the abstract, which puts the admin ahead of the idea.</p></div>
+    <div class="find"><b>6</b><h3>Thumbnails in three languages</h3><p>Of eleven thumbnails, five are sepia parchment sketches, three are dark glowing data drawings and three are flat patterns. The parchment texture is the odd one out against a flat, digital brand. See the sheet below.</p></div>
+    <div class="find"><b>7</b><h3>Colour without jobs</h3><p>Yellow logo and button, sky-blue links, a peach active state, a blue icon, a green icon, a grey button, a beige band, a cream band and a black panel. The three vertical colours in the brand are never used as verticals. The sky-blue link on cream has a contrast of about 2.3 to 1, where 4.5 to 1 is the usual minimum for text.</p></div>
+    <div class="find"><b>8</b><h3>Summaries that are not summaries</h3><p>Seven of the ten articles have no abstract, so their description is simply the article's opening sentence (“Indian equity markets are some of the most active in the world today.”). Any design that shows a standfirst needs one written per article.</p></div>
+    <div class="find"><b>9</b><h3>Small inconsistencies add up</h3><p>Titles mix Title Case and sentence case. Section pages spend a tall band on one word and an icon, each icon in a different colour. The footer logo is 586px wide, twice the size of the one in the header. None is serious alone. Together they read as unfinished.</p></div>
+  </div>
+  <figure class="sheet"><img src="img/_thumbs.jpg" alt="All eleven current thumbnails side by side">
+    <figcaption>The eleven current thumbnails. The three families: parchment sketches (parks, arbitrators, frontier technologies, IT procurement, platform demo), dark data drawings (district dataset, Hansalpur, renewables) and flat patterns (drug procurement, liquidity, land finance).</figcaption></figure>
+</section>
+
+<section>
+  <span class="caps">Part two</span>
+  <h2>Six directions</h2>
+  <p class="intro">They run from least change to most. The same ten articles and the same Hansalpur article appear in each, so differences are in the design and not in the content.</p>
+  <div id="dirs"></div>
+</section>
+
+<section>
+  <span class="caps">Part three</span>
+  <h2>What I would do</h2>
+  <div class="pick">
+    <span class="caps">Recommendation</span>
+    <h3>Build 02 Contents page, and borrow two ideas</h3>
+    <p>The journal publishes a handful of careful pieces a month. A contents page suits that pace: it looks full with ten articles, it reads as a journal in one glance, and it does not depend on a thumbnail for every article, which removes the weakest part of the current site. From 03 take the “At a glance” column of key numbers on the article page. From 05 take the rule that an article's picture is its own best chart.</p>
+    <p>If reopening the design with your designer is not on the table, 01 Tune-up gets most of the benefit inside the existing Figma design.</p>
+  </div>
+  <div class="recs">
+    <div class="rec"><div><h3>One grid, one left edge</h3><p>Pick a single container (the mockups use 1296px with 48px margins and twelve columns) and hang the logo, every heading, every list and the footer from it.</p></div></div>
+    <div class="rec"><div><h3>Lead with an article</h3><p>Reduce the welcome to one line under the logo. Give the first screen to one article with a large title, a standfirst and its authors.</p></div></div>
+    <div class="rec"><div><h3>Give every article its furniture</h3><p>Section, type, standfirst, authors, date, reading time, always in the same order. This needs two new front-matter fields (<code>vertical</code>, <code>type</code>) and a written <code>description</code>. Reading time can be computed.</p></div></div>
+    <div class="rec"><div><h3>Rules, not boxes</h3><p>Remove card borders and inner padding. Separate with a hairline or with space. Keep a filled background for one thing only, the announcement.</p></div></div>
+    <div class="rec"><div><h3>One image language</h3><p>Choose one of four: redraw the five parchment thumbnails as data drawings in brand colours (the Hansalpur and renewables pieces are the best thing you have, and nobody else has them); print every image in two inks (04); use the article's own chart (05); or drop list images (02).</p></div></div>
+    <div class="rec"><div><h3>Give each colour one job</h3><p>Ink for text and links, with an underline. Yellow for the brand and the one thing you want clicked. Peach, jade and sky only as Law, Economics and Policy. Retire sky-blue links and the multicoloured page icons.</p></div></div>
+    <div class="rec"><div><h3>Give each typeface one job</h3><p>Loretta for titles and nothing else. Spectral for anything you read in sentences. Public Sans, small and letterspaced, for every label, date and name. Mono only for code and identifiers.</p></div></div>
+    <div class="rec"><div><h3>Reconsider the reading size</h3><p>Body text is Spectral Light at 24/36. It is handsome, but a Light weight is thin for 5,000-word articles. The mockups use Regular at 19 to 20px with the same 65-character line. This departs from the Figma file, so it is your call.</p></div></div>
+    <div class="rec"><div><h3>Sentence-case every headline</h3><p>“A district-level dataset of building volume and nighttime lights”, not Title Case. It is calmer, and it is what most journals now do. The mockups show all ten this way.</p></div></div>
+    <div class="rec"><div><h3>Add the signals of a journal</h3><p>A volume and number, or a running article number. Cite and PDF as quiet actions beside the byline, not a box. If being cited matters, an ISSN and DOIs are worth looking into.</p></div></div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <span class="caps">Read before judging</span>
+  <h2>What is placeholder in the mockups</h2>
+  <ul class="small">
+    <li><b>Real:</b> titles, authors, dates, descriptions, the Hansalpur abstract and body text, every image and chart, the call for papers.</li>
+    <li><b>My guess:</b> which vertical each article belongs to (Law, Economics or Policy) and its type (Research, Research note, Data release, Essay, Book review, Policy note). You would assign these.</li>
+    <li><b>Invented to show the idea:</b> article numbers (No. 38 to 47), “Vol. 22 · No. 4” (volume counted from 2005, issue by quarter), the back-issue shelf in 06, and the picture captions on the lead image.</li>
+    <li><b>Changed:</b> titles are sentence-cased, and the land finance review title is shortened. Reading time is the word count divided by 230.</li>
+    <li><b>Not done:</b> phone layouts. These are desktop mockups, best seen at 1280px wide or more. Links inside a mockup go to its article page, nowhere else.</li>
+  </ul>
+</section>
+
+<footer>Files: <code>_design/mockups/</code>. Each direction is one self-contained HTML file, built by <code>build.py</code> from <code>src/</code>. Shared content is in <code>src/shared/data.js</code>.</footer>
+</div>
+
+<script src="shared/data.js"></script>
+<script>
+const U = p => (window.LEAP_ASSETS || {})[p] || p;   // pictures are carried inside the built page
+const DIRS = [
+  ['01', 'Tune-up', '01-tune-up.html',
+   'Today\'s design, corrected. Same navigation, yellow button, cream band and black footer.',
+   'Everything sits on one grid. The welcome panel becomes one line and the lead article takes the first screen. Cards lose their boxes and gain a section, type, standfirst and reading time. On the article page the abstract comes first and Cite becomes a button.',
+   'Unchanged, so the three thumbnail families are still visible side by side. This direction fixes the layout and leaves the image problem for you to solve separately.',
+   'Smallest change and the closest to the Figma file. It will look clearly better, though less distinctive than the others.'],
+  ['02', 'Contents page', '02-contents-page.html',
+   'The home page is the table of contents of a printed journal: a centred masthead, one lead article, then a ruled list.',
+   'A masthead with volume and number. Type does nearly all the work: small-caps labels, italic bylines, dotted leaders to the reading time. The article page is centred, with a drop cap, numbered sections and figures that break out wider than the text.',
+   'One image on the whole home page, for the lead. No thumbnails are needed in the list, so the coherence problem disappears.',
+   'The most journal-like of the six and the cheapest to keep up. Quieter, and less visual for readers arriving from social media.'],
+  ['03', 'Broadsheet', '03-broadsheet.html',
+   'A dense newspaper front page. All ten articles are visible in a screen and a half.',
+   'A dateline, a heavy rule and a row of sections. Three columns divided by hairlines: short pieces on the left, the lead in the middle, the announcement and a numbered list on the right. The article page gains an “At a glance” column of key numbers.',
+   'The lead runs in full colour. Every other image is printed in newsprint grey, which makes the three families sit together.',
+   'Solves the white space most directly and makes the journal look busy. It needs a steady flow of pieces, and someone choosing the lead.'],
+  ['04', 'Three verticals', '04-three-verticals.html',
+   'Law, Economics and Policy each already own a colour in the brand. Here that becomes the whole system.',
+   'Three colour-coded sections in the navigation and three columns on the home page. Each article wears its vertical\'s colour in its label, its header band, its links and its pull quotes.',
+   'Every image is printed in its vertical\'s two inks (dark shade on tint). Any picture, in any style, then belongs. This is done in CSS, so existing thumbnails need no rework.',
+   'The most colourful and the most recognisably Leap. Every article must be filed under exactly one vertical, and the palette is louder than a traditional journal.'],
+  ['05', 'Working paper', '05-working-paper.html',
+   'The scholarly end of the range: a research series, with the journal in a fixed sidebar.',
+   'Each article is a numbered entry with its abstract and its actions (Read, PDF, Cite, Data). Filters by section and type. The article page puts figure captions and the suggested citation in the margin and numbers its sections.',
+   'No illustrations. Where an article has a chart, its key figure is the picture. Articles without one show none.',
+   'Reads as serious research and scales to thousands of entries, which suits the archive. The least magazine-like, and it shows up the uneven chart styles in older posts.'],
+  ['06', 'The issue', '06-the-issue.html',
+   'The stream of posts is bound into quarterly issues, each with a cover, a cover story and a running order.',
+   'A yellow cover with a large issue number and the cover image. Articles are numbered 01 to 10 within the issue. Past issues sit on a shelf. The article page shows where you are in the issue and what comes next.',
+   'Thumbnails in full colour at one fixed shape, with the strongest as the cover. The cover gives the dark data drawings the scale they deserve.',
+   'The most striking, and it gives the journal a rhythm and a reason to email subscribers. It is also an editorial commitment: someone must close an issue every quarter.']
+];
+document.getElementById('jump').innerHTML = DIRS.map(d => `<a href="${d[2]}">${d[0]} ${d[1]}</a>`).join('');
+document.getElementById('dirs').innerHTML = DIRS.map(d => `
+<article class="dir">
+  <div class="hd"><b>${d[0]}</b><div><h3>${d[1]}</h3><p>${d[3]}</p></div>
+    <div class="open"><a href="${d[2]}">Open home page</a><a href="${d[2]}#article">Open article</a></div></div>
+  <div class="shots">
+    <a class="shot" href="${d[2]}"><img src="${U(`img/_shot-${d[0]}-home.jpg`)}" alt="${d[1]}, home page"><span>Home</span></a>
+    <a class="shot" href="${d[2]}#article"><img src="${U(`img/_shot-${d[0]}-article.jpg`)}" alt="${d[1]}, article page"><span>Article</span></a>
+  </div>
+  <div class="notes">
+    <div><span class="caps">What changes</span><p>${d[4]}</p></div>
+    <div><span class="caps">Images</span><p>${d[5]}</p></div>
+    <div><span class="caps">Trade-off</span><p>${d[6]}</p></div>
+  </div>
+</article>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Three verticals · Leap mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@300..500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* 04 THREE VERTICALS — the brand already gives Law, Economics and Policy a
+   colour, a dark shade and a tint each. Here that becomes the whole system:
+   every article wears its vertical's colour, and every image is printed in
+   that vertical's two inks, so any picture belongs. */
+.law       { --c: var(--law);       --d: var(--law-dark);       --t: var(--law-tint); }
+.economics { --c: var(--economics); --d: var(--economics-dark); --t: var(--economics-tint); }
+.policy    { --c: var(--policy);    --d: var(--policy-dark);    --t: var(--policy-tint); }
+.wrap { max-width: 1296px; margin: 0 auto; padding: 0 48px; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--d); }
+.tag::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+.tag span { font-weight: 400; }
+.by { font: 500 14px/1.4 var(--sans); }
+.m { font: 400 13px/1.4 var(--sans); color: #6E6E69; }
+
+/* two-ink image */
+.duo { position: relative; isolation: isolate; background: var(--t); overflow: hidden; }
+.duo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+.duo::after { content: ""; position: absolute; inset: 0; background: var(--d); mix-blend-mode: lighten; pointer-events: none; }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--ink); }
+.nav .wrap { display: flex; align-items: center; height: 84px; }
+.nav img { height: 42px; }
+.nav .v { display: flex; gap: 6px; margin: 0 auto 0 56px; }
+.nav .v a { display: flex; align-items: center; gap: 9px; font: 600 15px/1 var(--sans); padding: 12px 16px; }
+.nav .v a::before { content: ""; width: 11px; height: 11px; background: var(--c); }
+.nav .v a.on { background: var(--t); color: var(--d); }
+.nav .o { display: flex; gap: 28px; align-items: center; font: 500 14px/1 var(--sans); }
+.nav .sub { background: var(--ink); color: var(--paper); padding: 13px 18px; }
+
+/* lead band */
+.band { background: var(--t); color: var(--d); }
+.band .grid { align-items: center; padding-block: 56px; }
+.band .txt { grid-column: span 6; }
+.band h1 { font: 500 54px/1.05 var(--display); letter-spacing: -.012em; margin: 22px 0 18px; }
+.band .dek { font: 400 21px/1.45 var(--serif); margin-bottom: 22px; }
+.band .m { color: var(--d); opacity: .8; }
+.band .duo { grid-column: span 6; aspect-ratio: 16/10; }
+
+/* three columns */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; padding-top: 56px; align-items: start; }
+.col header { border-top: 8px solid var(--c); display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 22px; }
+.col header h2 { font: 500 32px/1 var(--display); color: var(--d); }
+.col header a { font: 500 13px/1 var(--sans); color: var(--d); }
+.item { display: block; padding: 22px 0 24px; border-top: 1px solid var(--hair); }
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item .duo { aspect-ratio: 16/9; margin-bottom: 16px; }
+.item h3 { font: 500 24px/1.16 var(--display); margin: 12px 0 8px; }
+.item:first-of-type h3 { font-size: 27px; }
+.item p { font: 400 16px/1.45 var(--serif); color: #3A3A37; margin-bottom: 12px; }
+.call { background: var(--cream); padding: 24px; margin-top: 8px; }
+.call .tag { color: var(--ink); } .call .tag::before { background: var(--leap); }
+.call h3 { font: 500 22px/1.18 var(--display); margin: 14px 0 8px; }
+.call p { font: 400 15px/1.45 var(--serif); }
+.call .m { margin-top: 10px; }
+
+.foot { margin-top: 80px; background: var(--ink); color: var(--paper); }
+.foot .stripe { display: grid; grid-template-columns: repeat(3, 1fr); height: 8px; }
+.foot .stripe i { background: var(--c); }
+.foot .grid { padding-block: 48px; }
+.foot img { height: 38px; margin-bottom: 16px; }
+.foot .a { grid-column: span 5; font: 400 16px/1.5 var(--serif); }
+.foot ul { grid-column: span 2; display: grid; gap: 11px; font: 500 14px/1.2 var(--sans); align-content: start; }
+.foot ul:first-of-type { grid-column: 7 / span 2; }
+.foot li::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--c, transparent); margin-right: 8px; }
+.foot ul:not(.vs) li::before { display: none; }
+
+/* ---- article ---- */
+.prog { height: 4px; background: var(--t); position: sticky; top: var(--bar); z-index: 5; }
+.prog i { display: block; width: 18%; height: 100%; background: var(--c); }
+.aband .grid { padding-block: 60px; }
+.aband .txt { grid-column: span 8; }
+.aband h1 { font-size: 58px; }
+.aband .dek { max-width: 32em; }
+.aband .duo { grid-column: 10 / span 3; aspect-ratio: 1; }
+.aband .acts { display: flex; gap: 10px; margin-top: 24px; }
+.aband .acts a { font: 600 13px/1 var(--sans); padding: 11px 15px; border: 1px solid var(--d); }
+.aband .acts a:first-child { background: var(--d); color: var(--t); }
+.abody { padding-top: 48px; }
+.toc { grid-column: span 3; position: sticky; top: calc(var(--bar) + 28px); align-self: start; }
+.toc b { display: block; font: 600 11px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--d); padding-bottom: 12px; }
+.toc li { font: 400 14px/1.35 var(--sans); padding: 9px 0 9px 14px; border-left: 3px solid var(--hair); color: #55554F; }
+.toc li.on { border-left-color: var(--c); color: var(--d); font-weight: 600; background: linear-gradient(90deg, var(--t), transparent); }
+.text { grid-column: 4 / span 7; }
+.abs { background: var(--t); color: var(--d); padding: 26px 28px; margin-bottom: 40px; }
+.abs b { display: block; font: 600 11px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 12px; }
+.abs p { font: 400 19px/1.5 var(--serif); margin: 0; }
+.text p { font: 400 20px/1.62 var(--serif); margin-bottom: 22px; }
+.text p a { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.text h2 { font: 500 32px/1.15 var(--display); color: var(--d); margin: 48px 0 18px; }
+.text h2::before { content: ""; display: block; width: 40px; height: 6px; background: var(--c); margin-bottom: 16px; }
+.text .fig { margin: 36px 0; }
+.text .fig img { width: 100%; border: 1px solid var(--hair); }
+.text figcaption { font: 400 13px/1.45 var(--sans); color: #55554F; margin-top: 10px; }
+.text figcaption b { color: var(--d); }
+.text .pull { font: 500 28px/1.26 var(--display); color: var(--d); border-left: 6px solid var(--c); padding-left: 26px; margin: 40px 0; }
+.next { margin-top: 64px; }
+.next header { border-top: 8px solid var(--c); padding: 14px 0 22px; }
+.next header h2 { font: 500 28px/1 var(--display); color: var(--d); }
+.next .row { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+.next .item { border-top: 0; padding-top: 0; }
+</style>
+</head>
+<body>
+<div data-view="home"></div>
+<div data-view="article" hidden></div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+const L = LEAP, A = L.articles, lead = L.get('hansalpur'), rest = A.filter(a => a !== lead);
+const tag = a => `<span class="tag">${L.V[a.vertical]}<span>· ${a.type}</span></span>`;
+const meta = a => `<div class="by">${L.by(a)}</div><div class="m">${L.date(a)} · ${a.mins} min read</div>`;
+const item = (a, pic) => `
+<a class="item ${a.vertical}" href="#article">${pic ? `<div class="duo"><img src="${L.img(a)}" alt=""></div>` : ''}
+  ${tag(a)}<h3>${a.title}</h3><p>${a.dek}</p>${meta(a)}</a>`;
+const nav = on => `
+<header class="nav"><div class="wrap">
+  <a href="#home"><img src="${L.logo}" alt="Leap Journal"></a>
+  <nav class="v">${['law', 'economics', 'policy'].map(v => `<a class="${v} ${v === on ? 'on' : ''}">${L.V[v]}</a>`).join('')}</nav>
+  <nav class="o"><a>Authors</a><a>Announcements</a><a>For authors</a><a>About</a><a class="sub">Subscribe</a></nav>
+</div></header>`;
+const foot = `
+<footer class="foot"><div class="stripe"><i class="law"></i><i class="economics"></i><i class="policy"></i></div>
+  <div class="wrap grid">
+    <div class="a"><img src="${L.logoWhite}" alt="">${L.strap} ${L.about}</div>
+    <ul class="vs"><li class="law">Law</li><li class="economics">Economics</li><li class="policy">Policy</li></ul>
+    <ul><li>About</li><li>Authors</li><li>Announcements</li><li>Subscribe</li></ul>
+    <ul><li>Instructions for authors</li><li>Submit a manuscript</li><li>Rules for syndication</li></ul>
+  </div></footer>`;
+const column = v => {
+  const list = rest.filter(a => a.vertical === v);
+  return `<section class="col ${v}"><header><h2>${L.V[v]}</h2><a>All ${A.filter(a => a.vertical === v).length} articles →</a></header>
+    ${list.map((a, i) => item(a, i === 0)).join('')}
+    ${v === 'law' ? `<div class="call"><span class="tag">Call for papers</span><h3>Cross-Border Flows and Frictions in India</h3>
+      <p>${L.announcement.text}</p><div class="m">${L.announcement.date} · ${L.announcement.venue} · ${L.announcement.mode}</div></div>` : ''}
+  </section>`;
+};
+
+document.querySelector('[data-view=home]').innerHTML = nav() + `
+<a class="band ${lead.vertical}" href="#article" style="display:block"><div class="wrap grid">
+  <div class="txt">${tag(lead)}<h1>${lead.title}</h1><p class="dek">${lead.dek}</p>${meta(lead)}</div>
+  <div class="duo"><img src="${L.img(lead)}" alt=""></div>
+</div></a>
+<main class="wrap"><div class="three">${['law', 'economics', 'policy'].map(column).join('')}</div></main>` + foot;
+
+document.querySelector('[data-view=article]').innerHTML = `<div class="${lead.vertical}">` + nav(lead.vertical) + `
+<div class="prog"><i></i></div>
+<header class="band aband"><div class="wrap grid">
+  <div class="txt">${tag(lead)}<h1>${lead.title}</h1><p class="dek">${lead.dek}</p>${meta(lead)}
+    <div class="acts"><a>Download PDF</a><a>Cite this article</a><a>Share</a></div></div>
+  <div class="duo"><img src="${L.sq(lead)}" alt=""></div>
+</div></header>
+<main class="wrap">
+  <div class="abody grid">
+    <nav class="toc"><b>On this page</b><ul>${L.sections.map((s, i) => `<li class="${i ? '' : 'on'}">${s}</li>`).join('')}</ul></nav>
+    <article class="text"><div class="abs"><b>Abstract</b><p>${L.abstract}</p></div>${L.body()}</article>
+  </div>
+  <section class="next"><header><h2>More in Economics</h2></header>
+    <div class="row">${['renewable', 'liquidity', 'district'].map(id => item(L.get(id), true)).join('')}</div></section>
+</main></div>` + foot;
+</script>
+</body>
+</html>

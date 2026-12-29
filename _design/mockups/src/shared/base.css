@@ -1,0 +1,52 @@
+/* Shared by every mockup: the site's own fonts, the brand tokens, a reset,
+   and the grey "mockup bar" that sits above each design (not part of it). */
+
+@font-face { font-family: "Loretta"; font-weight: 300; font-style: normal; font-display: swap; src: url("../../../assets/fonts/loretta/Loretta-Light.woff2") format("woff2"); }
+@font-face { font-family: "Loretta"; font-weight: 300; font-style: italic; font-display: swap; src: url("../../../assets/fonts/loretta/Loretta-LightItalic.woff2") format("woff2"); }
+@font-face { font-family: "Loretta"; font-weight: 500; font-style: normal; font-display: swap; src: url("../../../assets/fonts/loretta/Loretta-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Loretta"; font-weight: 500; font-style: italic; font-display: swap; src: url("../../../assets/fonts/loretta/Loretta-MediumItalic.woff2") format("woff2"); }
+@font-face { font-family: "Loretta"; font-weight: 700; font-style: normal; font-display: swap; src: url("../../../assets/fonts/loretta/Loretta-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Loretta"; font-weight: 700; font-style: italic; font-display: swap; src: url("../../../assets/fonts/loretta/Loretta-BoldItalic.woff2") format("woff2"); }
+
+:root {
+  /* brand palette (_brand.yml) */
+  --ink: #161615; --paper: #FFFEFA; --grey: #8E8E88; --hair: #E8E6DF;
+  --leap: #FFCE00; --cream: #FFF9E0;
+  --law: #FF5F57; --law-dark: #87270E; --law-tint: #FED2D1;
+  --economics: #13A555; --economics-dark: #003F24; --economics-tint: #BFF9D8;
+  --policy: #00B7E2; --policy-dark: #002668; --policy-tint: #C4F7FF;
+  /* the site's three families, plus the mono it already uses for code */
+  --display: "Loretta", "Spectral", Georgia, serif;
+  --serif: "Spectral", Georgia, serif;
+  --sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bar: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding-top: var(--bar); background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body.embedded { padding-top: 0; --bar: 0px; }
+h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---- mockup bar ---------------------------------------------------------- */
+.mockbar { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 1000;
+  display: flex; align-items: center; gap: 4px; padding: 0 12px;
+  background: #2B2B29; color: #D9D8D2; font: 500 12px/1 system-ui, -apple-system, sans-serif;
+  white-space: nowrap; overflow-x: auto; }
+.mockbar a, .mockbar button { display: inline-flex; align-items: center; height: 26px; padding: 0 10px;
+  border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.mockbar a:hover, .mockbar button:hover { background: #40403D; color: #fff; }
+.mockbar .on { background: #FFCE00; color: #161615; }
+.mockbar .on:hover { background: #FFCE00; color: #161615; }
+.mockbar .sep { flex: 1; min-width: 16px; }
+.mockbar .lbl { color: #8E8E88; padding: 0 6px 0 2px; font: inherit; letter-spacing: 0; text-transform: none; display: inline; margin: 0; border: 0; }
+.mockbar .all { color: #fff; font-weight: 600; }
+.mockbar .d { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 4px; }

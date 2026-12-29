@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 Broadsheet · Leap mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@300..500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* 03 BROADSHEET — a dense front page. Every recent article is visible in a
+   screen and a half; column rules, not boxes, hold it together. One image in
+   colour (the lead); the rest in newsprint grey. */
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+.caps { font: 600 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.by { font: 500 13px/1.35 var(--sans); }
+.m { font: 400 12.5px/1.35 var(--sans); color: #6E6E69; }
+
+/* masthead */
+.util { display: flex; justify-content: space-between; align-items: center; height: 36px; font: 400 12.5px/1 var(--sans); color: #55554F; border-bottom: 1px solid var(--hair); }
+.util b { color: var(--ink); font-weight: 600; }
+.util .r { display: flex; gap: 20px; align-items: center; }
+.util .sub { background: var(--leap); color: var(--ink); font-weight: 600; padding: 7px 12px; }
+.mast { display: flex; align-items: flex-end; justify-content: space-between; padding: 24px 0 20px; }
+.mast img { height: 58px; }
+.mast i { font: italic 400 18px/1.3 var(--serif); max-width: 21em; text-align: right; }
+.secs { display: flex; gap: 30px; align-items: center; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); height: 46px; }
+.secs a { font: 600 12.5px/1 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.secs a.on { box-shadow: inset 0 -4px 0 var(--leap); padding: 16px 0; }
+.secs .s { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; color: #55554F; }
+
+/* front page */
+.front { display: grid; grid-template-columns: 3fr 6fr 3fr; padding: 28px 0 32px; }
+.front > * { padding: 0 28px; border-left: 1px solid var(--hair); }
+.front > :first-child { padding-left: 0; border-left: 0; }
+.front > :last-child { padding-right: 0; }
+.story { display: block; padding: 20px 0; border-top: 1px solid var(--hair); }
+.story:first-child { padding-top: 0; border-top: 0; }
+.story h3 { font: 500 23px/1.14 var(--display); margin: 10px 0 8px; }
+.story p { font: 400 15.5px/1.45 var(--serif); color: #3A3A37; margin-bottom: 10px; }
+.story .caps { color: #55554F; }
+.top img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 20px; }
+.top h1 { font: 500 48px/1.04 var(--display); letter-spacing: -.012em; margin: 12px 0 14px; }
+.top p { font: 400 20px/1.45 var(--serif); color: #3A3A37; margin-bottom: 16px; }
+.rail .hd { display: block; border-top: 4px solid var(--ink); padding: 12px 0 14px; }
+.notice { border-top-color: var(--leap) !important; }
+.notice-b h3 { font: 500 22px/1.16 var(--display); margin-bottom: 10px; }
+.notice-b p { font: 400 15px/1.45 var(--serif); color: #3A3A37; }
+.notice-b dl { margin: 14px 0 28px; font: 400 13px/1.5 var(--sans); display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
+.notice-b dt { color: #6E6E69; } .notice-b dd { margin: 0; }
+.brief { display: grid; grid-template-columns: 34px 1fr; padding: 14px 0; border-top: 1px solid var(--hair); }
+.brief b { font: 300 30px/1 var(--display); color: #8E8E88; }
+.brief h4 { font: 500 18px/1.2 var(--display); margin-bottom: 6px; }
+
+/* second deck */
+.deck { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 -24px; }
+.deck .hd { grid-column: 1 / -1; margin: 0 24px 18px; padding-top: 12px; border-top: 4px solid var(--ink); }
+.deck > a, .deck > div { padding: 0 24px 8px; border-left: 1px solid var(--hair); }
+.deck > :nth-child(2) { border-left: 0; }
+.grey { background: #ECE9DF; margin-bottom: 16px; }
+.grey img { width: 100%; aspect-ratio: 3/2; object-fit: cover; filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+.deck h3 { font: 500 21px/1.16 var(--display); margin: 10px 0 8px; }
+.deck p { font: 400 15px/1.45 var(--serif); color: #3A3A37; margin-bottom: 10px; }
+.join { background: var(--cream); padding: 22px !important; border-left: 0 !important; margin: 0 24px; align-self: start; }
+.join h3 { margin-top: 0; }
+.join input { width: 100%; border: 1px solid var(--ink); background: var(--paper); padding: 11px 12px; font: 400 14px var(--sans); margin: 6px 0 8px; }
+.join button { width: 100%; border: 0; background: var(--ink); color: var(--paper); padding: 13px; cursor: pointer; }
+
+.foot { margin-top: 64px; border-top: 4px solid var(--ink); padding: 28px 0 44px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+.foot img { height: 36px; margin-bottom: 14px; }
+.foot p { font: 400 15px/1.5 var(--serif); max-width: 26em; color: #3A3A37; }
+.foot li { font: 400 14px/1 var(--sans); padding: 7px 0; }
+.foot .caps { display: block; margin-bottom: 10px; }
+
+/* ---- article ---- */
+.crumb { padding: 28px 0 0; color: #55554F; }
+.hl { max-width: 1010px; padding: 14px 0 26px; }
+.hl h1 { font: 500 60px/1.03 var(--display); letter-spacing: -.015em; margin-bottom: 18px; }
+.hl p { font: 400 23px/1.42 var(--serif); color: #3A3A37; max-width: 34em; }
+.bar { display: flex; gap: 28px; align-items: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); height: 50px; font: 400 13.5px/1 var(--sans); }
+.bar b { font-weight: 600; }
+.bar .r { margin-left: auto; display: flex; gap: 22px; font-weight: 600; }
+.sheet { display: grid; grid-template-columns: 7fr 1fr 4fr; padding-top: 32px; }
+.text > img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.text .cap { font: 400 12.5px/1.4 var(--sans); color: #6E6E69; margin: 8px 0 28px; }
+.text .abs { font: 500 21px/1.5 var(--serif); margin-bottom: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--hair); }
+.text p { font: 400 19px/1.6 var(--serif); margin-bottom: 20px; }
+.text p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.text h2 { font: 500 30px/1.16 var(--display); margin: 40px 0 16px; padding-top: 22px; border-top: 1px solid var(--ink); }
+.text .fig { margin: 32px 0; }
+.text .fig img { width: 100%; border: 1px solid var(--hair); }
+.text figcaption { font: 400 13px/1.45 var(--sans); color: #55554F; margin-top: 10px; }
+.text figcaption b { color: var(--ink); }
+.text .pull { font: 500 27px/1.26 var(--display); border-left: 4px solid var(--leap); padding-left: 24px; margin: 36px 0; }
+.aside { grid-column: 3; position: sticky; top: calc(var(--bar) + 24px); align-self: start; }
+.aside .hd { display: block; border-top: 4px solid var(--ink); padding: 12px 0 6px; }
+.fact { padding: 14px 0 16px; border-bottom: 1px solid var(--hair); }
+.fact b { display: block; font: 500 40px/1 var(--display); letter-spacing: -.01em; margin-bottom: 8px; }
+.fact span { font: 400 14px/1.4 var(--sans); color: #3A3A37; }
+.aside ol { counter-reset: s; margin-bottom: 28px; }
+.aside li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; font: 400 14px/1.35 var(--sans); padding: 9px 0; border-bottom: 1px solid var(--hair); }
+.aside li::before { content: counter(s); color: #8E8E88; }
+.aside li.on { font-weight: 600; }
+.aside .facts { margin-bottom: 32px; }
+</style>
+</head>
+<body>
+<div data-view="home"></div>
+<div data-view="article" hidden></div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+const L = LEAP, g = L.get, lead = g('hansalpur');
+const kick = a => `<span class="caps">${L.V[a.vertical]} · ${a.type}</span>`;
+const meta = a => `<div class="by">${L.by(a)}</div><div class="m">${L.date(a, 'short')} · ${a.mins} min</div>`;
+const head = `
+<div class="wrap">
+  <div class="util"><span><b>Monday, 21 December 2026</b> · Vol. 22</span>
+    <span class="r"><a>Instructions for authors</a><a>Submit a manuscript</a><a class="sub">Subscribe</a></span></div>
+  <div class="mast"><a href="#home"><img src="${L.logo}" alt="Leap Journal"></a><i>${L.strap}</i></div>
+  <nav class="secs"><a class="on">Latest</a><a>Law</a><a>Economics</a><a>Policy</a><a>Data</a><a>Reviews</a><a>Announcements</a><a>Authors</a><a>About</a><a class="s">Search</a></nav>
+</div>`;
+const foot = `
+<footer class="wrap"><div class="foot">
+  <div><img src="${L.logo}" alt=""><p>${L.strap} ${L.about}</p></div>
+  <ul><span class="caps">Read</span><li>Latest</li><li>Law</li><li>Economics</li><li>Policy</li></ul>
+  <ul><span class="caps">Journal</span><li>About</li><li>Authors</li><li>Announcements</li><li>Subscribe</li></ul>
+  <ul><span class="caps">Write</span><li>Instructions for authors</li><li>Submit a manuscript</li><li>Rules for syndication</li></ul>
+</div></footer>`;
+const story = a => `<a class="story" href="#article">${kick(a)}<h3>${a.title}</h3><p>${a.dek}</p>${meta(a)}</a>`;
+const brief = (a, i) => `<a class="brief" href="#article"><b>${i + 1}</b><div><h4>${a.title}</h4><div class="m">${a.type} · ${L.by(a, 2)} · ${a.mins} min</div></div></a>`;
+const card = a => `<a href="#article"><div class="grey"><img src="${L.img(a)}" alt=""></div>${kick(a)}<h3>${a.title}</h3><p>${a.dek}</p>${meta(a)}</a>`;
+
+document.querySelector('[data-view=home]').innerHTML = head + `
+<main class="wrap">
+  <div class="front">
+    <div>${['renewable', 'frontier', 'liquidity'].map(id => story(g(id))).join('')}</div>
+    <a class="top" href="#article"><img src="${L.img(lead)}" alt="">${kick(lead)}
+      <h1>${lead.title}</h1><p>${lead.dek}</p>${meta(lead)}</a>
+    <div class="rail">
+      <span class="hd caps notice">Announcement</span>
+      <div class="notice-b"><h3>${L.announcement.title}</h3><p>${L.announcement.text}</p>
+        <dl><dt>Date</dt><dd>${L.announcement.date}</dd><dt>Venue</dt><dd>${L.announcement.venue}</dd><dt>Mode</dt><dd>${L.announcement.mode}</dd></dl></div>
+      <span class="hd caps">Notes and reviews</span>
+      ${['arbitrators', 'land', 'itproc'].map((id, i) => brief(g(id), i)).join('')}
+    </div>
+  </div>
+  <div class="deck"><span class="hd caps">More research</span>
+    ${['parks', 'district', 'drugs'].map(id => card(g(id))).join('')}
+    <div class="join"><span class="caps">Subscribe</span><h3 style="margin-top:12px">New articles by email</h3>
+      <p>Original work in law, economics and policy, as it is published.</p>
+      <input placeholder="Email address"><button class="caps">Subscribe</button></div>
+  </div>
+</main>` + foot;
+
+document.querySelector('[data-view=article]').innerHTML = head + `
+<main class="wrap">
+  <div class="crumb caps">${L.V[lead.vertical]} · ${lead.type}</div>
+  <div class="hl"><h1>${lead.title}</h1><p>${lead.dek}</p></div>
+  <div class="bar"><span>By <b>${L.by(lead)}</b></span><span>${L.date(lead)}</span><span>${lead.mins} min read</span>
+    <span class="r"><a>Download PDF</a><a>Cite</a><a>Share</a></span></div>
+  <div class="sheet">
+    <article class="text"><img src="${L.img(lead)}" alt="">
+      <div class="cap">The Hansalpur complex and its supplier rings, drawn from nighttime lights.</div>
+      <p class="abs">${L.abstract}</p>${L.body()}</article>
+    <aside class="aside">
+      <span class="hd caps">At a glance</span>
+      <div class="facts">${L.facts.map(f => `<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+      <span class="hd caps">In this article</span>
+      <ol>${L.sections.map((s, i) => `<li class="${i ? '' : 'on'}">${s}</li>`).join('')}</ol>
+    </aside>
+  </div>
+</main>` + foot;
+</script>
+</body>
+</html>

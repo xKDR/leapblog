@@ -18,6 +18,15 @@
         "import functools, http.server as h\nclass H(h.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\nh.ThreadingHTTPServer(('', 4322), functools.partial(H, directory='_site')).serve_forever()"
       ],
       "port": 4322
+    },
+    {
+      "name": "mockups",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-c",
+        "import functools, http.server as h\nclass H(h.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\nh.ThreadingHTTPServer(('', 4323), functools.partial(H, directory='.')).serve_forever()"
+      ],
+      "port": 4323
     }
   ]
 }

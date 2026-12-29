@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 Tune-up · Leap mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@300..500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* 01 TUNE-UP — today's design, corrected. Same nav, yellow button, cream band,
+   black footer and card grid; what changes is the grid, the hierarchy and the
+   furniture around each article. */
+.wrap { max-width: 1296px; margin: 0 auto; padding: 0 48px; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 32px; }
+.kick { font: 600 12px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.kick::before { content: ""; width: 8px; height: 8px; background: var(--leap); }
+.meta { font: 400 13px/1.4 var(--sans); color: #6E6E69; }
+.by { font: 500 14px/1.4 var(--sans); }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--hair); }
+.nav .wrap { display: flex; align-items: center; height: 88px; gap: 36px; }
+.nav img { height: 44px; margin-right: auto; }
+.nav a { font: 500 15px/1 var(--sans); }
+.nav .sub { background: var(--leap); padding: 13px 18px; }
+.strap { border-bottom: 1px solid var(--hair); }
+.strap .wrap { display: flex; justify-content: space-between; align-items: baseline; height: 44px; align-items: center; }
+.strap i { font: italic 400 16px/1 var(--serif); }
+.strap span { font: 400 13px/1 var(--sans); color: #6E6E69; }
+
+/* lead */
+.lead { padding: 48px 0 56px; align-items: center; }
+.lead .pic { grid-column: span 7; }
+.lead .pic img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.lead .txt { grid-column: span 5; }
+.lead h1 { font: 500 46px/1.08 var(--display); letter-spacing: -.01em; margin: 18px 0 16px; }
+.lead .dek { font: 400 20px/1.45 var(--serif); color: #3A3A37; margin-bottom: 20px; }
+.lead .meta { margin-top: 4px; }
+
+/* section head */
+.head { display: flex; align-items: baseline; justify-content: space-between; border-top: 2px solid var(--ink); padding: 16px 0 28px; }
+.head h2 { font: 500 28px/1 var(--display); }
+.head a { font: 500 14px/1 var(--sans); border-bottom: 2px solid var(--leap); padding-bottom: 3px; }
+
+/* cards: no boxes, the image and a rule do the work */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; padding-bottom: 56px; }
+.card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 16px; }
+.card h3 { font: 500 24px/1.16 var(--display); margin: 12px 0 8px; }
+.card .dek { font: 400 16px/1.45 var(--serif); color: #3A3A37; margin-bottom: 12px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; padding-bottom: 40px; }
+.more .card { border-top: 1px solid var(--hair); padding-top: 20px; }
+.btns { display: flex; gap: 16px; padding-bottom: 72px; }
+.btn { font: 500 15px/1 var(--sans); padding: 16px 22px; border: 1px solid var(--ink); }
+.btn.y { background: var(--leap); border-color: var(--leap); }
+
+/* announcement band */
+.ann { background: var(--cream); border-block: 1px solid #EFE6BE; padding: 40px 0; }
+.ann .grid { align-items: start; }
+.ann .t { grid-column: span 8; }
+.ann h3 { font: 500 30px/1.15 var(--display); margin: 16px 0 10px; }
+.ann p { font: 400 17px/1.5 var(--serif); max-width: 60ch; }
+.ann dl { grid-column: 10 / span 3; margin: 0; display: grid; gap: 14px; padding-top: 28px; }
+.ann dt { font: 600 11px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; margin-bottom: 5px; }
+.ann dd { margin: 0; font: 400 15px/1.3 var(--sans); }
+
+/* footer */
+.foot { background: var(--ink); color: var(--paper); padding: 56px 0 40px; margin-top: 72px; }
+.foot img { height: 40px; margin-bottom: 18px; }
+.foot .a { grid-column: span 5; font: 400 16px/1.5 var(--serif); }
+.foot ul { grid-column: span 2; display: grid; gap: 12px; font: 500 14px/1.2 var(--sans); }
+.foot ul:first-of-type { grid-column: 8 / span 2; }
+.foot small { grid-column: 1 / -1; margin-top: 40px; padding-top: 20px; border-top: 1px solid #3A3A37; font: 400 12px/1 var(--sans); color: #A9A8A2; }
+
+/* ---- article ---- */
+.ahead { padding: 56px 0 48px; align-items: center; border-bottom: 1px solid var(--hair); }
+.ahead .txt { grid-column: span 8; }
+.ahead .pic { grid-column: 10 / span 3; }
+.ahead h1 { font: 500 56px/1.06 var(--display); letter-spacing: -.012em; margin: 20px 0 18px; }
+.ahead .dek { font: 400 22px/1.45 var(--serif); color: #3A3A37; max-width: 34em; margin-bottom: 24px; }
+.ahead .by a { border-bottom: 1px solid var(--ink); }
+.ahead .acts { display: flex; gap: 12px; margin-top: 26px; }
+.ahead .acts a { font: 500 14px/1 var(--sans); padding: 11px 16px; border: 1px solid var(--ink); }
+.ahead .acts a + a { border-color: transparent; padding-inline: 8px; text-decoration: underline; text-underline-offset: 4px; }
+.abody { padding-top: 48px; }
+.toc { grid-column: span 3; position: sticky; top: calc(var(--bar) + 24px); align-self: start; }
+.toc b { display: block; font: 600 11px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.toc li { font: 400 14px/1.35 var(--sans); padding: 11px 0 11px 14px; border-bottom: 1px solid var(--hair); color: #55554F; position: relative; }
+.toc li.on { color: var(--ink); font-weight: 600; }
+.toc li.on::before { content: ""; position: absolute; left: 0; top: 15px; width: 6px; height: 6px; background: var(--leap); }
+.text { grid-column: 4 / span 7; }
+.abs { border-left: 3px solid var(--leap); padding-left: 22px; margin-bottom: 40px; }
+.abs b { font: 600 11px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+.abs p { font: italic 400 20px/1.5 var(--serif); margin: 0; }
+.text p { font: 400 20px/1.62 var(--serif); margin-bottom: 22px; }
+.text p a { text-decoration: underline; text-decoration-color: var(--leap); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.text h2 { font: 500 32px/1.15 var(--display); margin: 48px 0 18px; }
+.text .fig { margin: 36px 0; }
+.text .fig img { width: 100%; border: 1px solid var(--hair); }
+.text figcaption { font: 400 13px/1.45 var(--sans); color: #55554F; margin-top: 10px; }
+.text figcaption b { color: var(--ink); }
+.text .pull { font: 500 28px/1.25 var(--display); border-top: 2px solid var(--ink); padding: 22px 0 4px; margin: 40px 0; }
+</style>
+</head>
+<body>
+<div data-view="home"></div>
+<div data-view="article" hidden></div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+const L = LEAP, A = L.articles, lead = L.get('hansalpur'), rest = A.filter(a => a !== lead);
+const kick = a => `<div class="kick">${L.V[a.vertical]} · ${a.type}</div>`;
+const meta = a => `<div class="meta">${L.date(a)} · ${a.mins} min read</div>`;
+const nav = `
+<header class="nav"><div class="wrap">
+  <img src="${L.logo}" alt="Leap Journal">
+  <a>About</a><a>Articles</a><a>Announcements</a><a>Authors</a><a>Authoring</a><a class="sub">Subscribe</a>
+</div></header>`;
+const foot = `
+<footer class="foot"><div class="wrap grid">
+  <div class="a"><img src="${L.logoWhite}" alt="">${L.strap} ${L.about}</div>
+  <ul><li>About</li><li>Articles</li><li>Authors</li><li>Announcements</li></ul>
+  <ul><li>Instructions for Authors</li><li>Submit a Manuscript</li><li>Rules for Syndication</li><li>Subscribe</li></ul>
+  <small>The Leap Journal</small>
+</div></footer>`;
+const card = (a, pic) => `
+<a class="card" href="#article">${pic ? `<img src="${L.img(a)}" alt="">` : ''}${kick(a)}
+  <h3>${a.title}</h3><p class="dek">${a.dek}</p><div class="by">${L.by(a)}</div>${meta(a)}</a>`;
+
+document.querySelector('[data-view=home]').innerHTML = nav + `
+<div class="strap"><div class="wrap"><i>${L.strap}</i><span>Publishing since 2005</span></div></div>
+<main class="wrap">
+  <a class="lead grid" href="#article">
+    <div class="pic"><img src="${L.img(lead)}" alt=""></div>
+    <div class="txt">${kick(lead)}<h1>${lead.title}</h1><p class="dek">${lead.dek}</p>
+      <div class="by">${L.by(lead)}</div>${meta(lead)}</div>
+  </a>
+  <div class="head"><h2>Latest articles</h2><a>All articles</a></div>
+  <div class="cards">${rest.slice(0, 6).map(a => card(a, true)).join('')}</div>
+  <div class="more">${rest.slice(6).map(a => card(a, false)).join('')}</div>
+  <div class="btns"><a class="btn y">Read all articles</a><a class="btn">See all authors</a></div>
+</main>
+<section class="ann"><div class="wrap grid">
+  <div class="t"><div class="kick">Announcement</div><h3>${L.announcement.title}</h3><p>${L.announcement.text}</p></div>
+  <dl><div><dt>Date</dt><dd>${L.announcement.date}</dd></div><div><dt>Venue</dt><dd>${L.announcement.venue}</dd></div><div><dt>Mode</dt><dd>${L.announcement.mode}</dd></div></dl>
+</div></section>` + foot;
+
+document.querySelector('[data-view=article]').innerHTML = nav + `
+<main class="wrap">
+  <header class="ahead grid">
+    <div class="txt">${kick(lead)}<h1>${lead.title}</h1><p class="dek">${lead.dek}</p>
+      <div class="by">${lead.authors.map(n => `<a>${n}</a>`).join(' and ')}</div>${meta(lead)}
+      <div class="acts"><a>Download PDF</a><a>Cite this article</a><a>Share</a></div></div>
+    <div class="pic"><img src="${L.sq(lead)}" alt=""></div>
+  </header>
+  <div class="abody grid">
+    <nav class="toc"><b>On this page</b><ul>${L.sections.map((s, i) => `<li class="${i ? '' : 'on'}">${s}</li>`).join('')}</ul></nav>
+    <article class="text"><div class="abs"><b>Abstract</b><p>${L.abstract}</p></div>${L.body()}</article>
+  </div>
+</main>` + foot;
+</script>
+</body>
+</html>

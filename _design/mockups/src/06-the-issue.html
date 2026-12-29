@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 The issue · Leap mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..700;1,300..700&family=Geist+Mono:wght@300..500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* 06 THE ISSUE — the stream of posts is bound into quarterly issues. Each
+   issue has a cover, a cover story and a numbered running order, and past
+   issues sit on a shelf. Leap yellow is the cover stock. */
+.wrap { max-width: 1296px; margin: 0 auto; padding: 0 48px; }
+.caps { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.by { font: 500 14px/1.4 var(--sans); }
+.m { font: 400 13px/1.4 var(--sans); color: #6E6E69; }
+
+.nav { border-bottom: 1px solid var(--ink); }
+.nav .wrap { display: flex; align-items: center; height: 80px; gap: 32px; }
+.nav img { height: 42px; margin-right: auto; }
+.nav a { font: 500 15px/1 var(--sans); }
+.nav a.on { box-shadow: 0 3px 0 var(--leap); padding-bottom: 6px; }
+.nav .sub { background: var(--ink); color: var(--paper); padding: 13px 18px; }
+
+/* cover */
+.cover { display: grid; grid-template-columns: 5fr 7fr; min-height: 640px; border-bottom: 1px solid var(--ink); }
+.cover .y { background: var(--leap); padding: 40px 48px 36px max(48px, calc((100vw - 1296px) / 2 + 48px)); display: flex; flex-direction: column; }
+.cover .top { display: flex; justify-content: space-between; }
+.cover .no { font: 500 168px/.86 var(--display); letter-spacing: -.04em; margin: 44px 0 6px -6px; }
+.cover .yr { font: 300 40px/1 var(--display); margin-bottom: auto; }
+.cover ol { border-top: 2px solid var(--ink); margin-top: 40px; }
+.cover li { display: grid; grid-template-columns: 34px 1fr; padding: 10px 0; border-bottom: 1px solid rgba(22,22,21,.28); font: 500 17px/1.25 var(--display); }
+.cover li span { font: 400 12px/1.7 var(--mono); }
+.cover .all { margin-top: 14px; }
+.cover .pic { position: relative; background: #0B1B4A; }
+.cover .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover .pic span { position: absolute; left: 28px; bottom: 24px; right: 28px; color: #fff; font: 400 13px/1.4 var(--sans); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+
+/* cover story */
+.cs { display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; padding: 48px 0 52px; align-items: end; }
+.cs h1 { font: 500 56px/1.04 var(--display); letter-spacing: -.014em; margin-top: 18px; }
+.cs p { font: 400 21px/1.45 var(--serif); color: #3A3A37; margin-bottom: 18px; }
+.mark { display: inline-block; background: var(--leap); padding: 6px 9px; }
+
+/* running order */
+.order { border-top: 3px solid var(--ink); padding-top: 18px; }
+.order > .caps { display: block; margin-bottom: 26px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
+.card .n { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--ink); padding: 10px 0 12px; }
+.card .n b { font: 300 34px/1 var(--display); }
+.card .n span { font: 600 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #55554F; }
+.card img { width: 100%; aspect-ratio: 3/2; object-fit: cover; margin-bottom: 16px; }
+.card h3 { font: 500 25px/1.15 var(--display); margin-bottom: 8px; }
+.card p { font: 400 16px/1.45 var(--serif); color: #3A3A37; margin-bottom: 12px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* shelf */
+.shelf { background: var(--cream); margin-top: 72px; padding: 44px 0 52px; border-block: 1px solid #EFE6BE; }
+.shelf .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+.shelf h2 { font: 500 30px/1 var(--display); }
+.shelf .hd a { font: 500 14px/1 var(--sans); border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+.issues { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.iss { aspect-ratio: 3/4; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--ink); }
+.iss b { font: 500 76px/.9 var(--display); letter-spacing: -.03em; }
+.iss small { font: 500 12px/1.4 var(--sans); }
+.iss.call { background: var(--paper); justify-content: flex-start; gap: 12px; }
+.iss.call h3 { font: 500 21px/1.18 var(--display); }
+.iss.call p { font: 400 13px/1.45 var(--sans); margin-top: auto; }
+
+.foot { background: var(--ink); color: var(--paper); padding: 48px 0; }
+.foot .wrap { display: flex; align-items: center; gap: 36px; }
+.foot img { height: 38px; margin-right: auto; }
+.foot a { font: 500 14px/1 var(--sans); }
+
+/* ---- article ---- */
+.strip { background: var(--leap); }
+.strip .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 44px; }
+.strip span:last-child { text-align: right; }
+.ahead { display: grid; grid-template-columns: 8fr 1fr 3fr; padding: 52px 0 40px; align-items: end; }
+.ahead h1 { font: 500 64px/1.02 var(--display); letter-spacing: -.018em; margin: 20px 0 20px; }
+.ahead .dek { font: 400 23px/1.42 var(--serif); color: #3A3A37; max-width: 32em; }
+.ahead dl { grid-column: 3; margin: 0; border-top: 3px solid var(--ink); }
+.ahead dl div { padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.ahead dt { font: 600 10.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #6E6E69; margin-bottom: 6px; }
+.ahead dd { margin: 0; font: 500 14.5px/1.35 var(--sans); }
+.ahead dd a { text-decoration: underline; text-underline-offset: 3px; margin-right: 12px; }
+.plate img { width: 100%; aspect-ratio: 21/9; object-fit: cover; }
+.plate .m { margin-top: 8px; }
+.read { display: grid; grid-template-columns: 3fr 7fr 2fr; column-gap: 32px; padding-top: 48px; }
+.list { position: sticky; top: calc(var(--bar) + 24px); align-self: start; }
+.list .caps { display: block; font-size: 11px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+.list li { display: grid; grid-template-columns: 30px 1fr; font: 500 15px/1.25 var(--display); padding: 10px 6px 10px 0; border-bottom: 1px solid var(--hair); color: #55554F; }
+.list li span { font: 400 11.5px/1.7 var(--mono); }
+.list li.on { color: var(--ink); background: linear-gradient(var(--leap), var(--leap)) no-repeat 0 0 / 4px 100%; padding-left: 12px; grid-template-columns: 30px 1fr; }
+.text .abs { font: 500 22px/1.5 var(--serif); margin-bottom: 30px; }
+.text p { font: 400 20px/1.62 var(--serif); margin-bottom: 22px; }
+.text p a { text-decoration: underline; text-decoration-color: var(--leap); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.text h2 { font: 500 34px/1.14 var(--display); margin: 52px 0 18px; }
+.text .fig { margin: 36px 0; }
+.text .fig img { width: 100%; border: 1px solid var(--hair); }
+.text figcaption { font: 400 13px/1.45 var(--sans); color: #55554F; margin-top: 10px; }
+.text figcaption b { color: var(--ink); }
+.text .pull { background: var(--leap); font: 500 30px/1.22 var(--display); padding: 34px 36px; margin: 44px -36px; }
+.nextup { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 24px 0; margin: 64px 0 80px; }
+.nextup b { font: 300 64px/1 var(--display); }
+.nextup h3 { font: 500 30px/1.12 var(--display); margin-top: 8px; }
+.nextup i { font: normal 300 44px/1 var(--display); }
+</style>
+</head>
+<body>
+<div data-view="home"></div>
+<div data-view="article" hidden></div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+const L = LEAP, A = L.articles, lead = L.get('hansalpur');
+const order = [lead, ...A.filter(a => a !== lead)];          // cover story first
+const n = i => String(i + 1).padStart(2, '0');
+const last = a => a.authors.map(x => x.split(' ').pop()).join(', ');
+const nav = `
+<header class="nav"><div class="wrap">
+  <a href="#home" style="margin-right:auto"><img src="${L.logo}" alt="Leap Journal"></a>
+  <a class="on">Current issue</a><a>All issues</a><a>Authors</a><a>Announcements</a><a>For authors</a><a>About</a><a class="sub">Subscribe</a>
+</div></header>`;
+const foot = `
+<footer class="foot"><div class="wrap"><img src="${L.logoWhite}" alt="">
+  <a>About</a><a>All issues</a><a>Authors</a><a>Instructions for authors</a><a>Submit a manuscript</a><a>Subscribe</a></div></footer>`;
+const tints = ['#FED2D1', '#BFF9D8', '#C4F7FF', '#FFCE00'];
+const back = [['3', 'July–September 2026'], ['2', 'April–June 2026'], ['1', 'January–March 2026'], ['4', 'October–December 2025']];
+
+document.querySelector('[data-view=home]').innerHTML = nav + `
+<section class="cover">
+  <div class="y">
+    <div class="top caps"><span>Volume 22</span><span>October–December 2026</span></div>
+    <div class="no">No. 4</div><div class="yr">2026</div>
+    <ol>${order.slice(0, 5).map((a, i) => `<li><span>${n(i)}</span>${a.title}</li>`).join('')}</ol>
+    <a class="all caps" href="#home">and five more ↓</a>
+  </div>
+  <a class="pic" href="#article"><img src="${L.img(lead)}" alt="">
+    <span>On the cover: the Maruti Suzuki plant at Hansalpur and its supplier rings, drawn from nighttime lights.</span></a>
+</section>
+<main class="wrap">
+  <a class="cs" href="#article">
+    <div><span class="mark caps">01 · Cover story</span><h1>${lead.title}</h1></div>
+    <div><p>${lead.dek}</p><div class="by">${L.by(lead)}</div><div class="m">${L.V[lead.vertical]} · ${lead.type} · ${lead.mins} min read</div></div>
+  </a>
+  <section class="order"><span class="caps">In this issue</span>
+    <div class="cards">${order.slice(1).map((a, i) => `
+      <a class="card" href="#article"><div class="n"><b>${n(i + 1)}</b><span>${L.V[a.vertical]} · ${a.type}</span></div>
+        <img src="${L.img(a)}" alt=""><h3>${a.title}</h3><p>${a.dek}</p>
+        <div class="by">${L.by(a)}</div><div class="m">${L.date(a)} · ${a.mins} min read</div></a>`).join('')}
+    </div></section>
+</main>
+<section class="shelf"><div class="wrap">
+  <div class="hd"><h2>Back issues</h2><a>Every issue since 2005</a></div>
+  <div class="issues">
+    ${back.map((b, i) => `<a class="iss" style="background:${tints[i]}"><small class="caps">Volume ${b[1].slice(-4) - 2004}</small><b>No. ${b[0]}</b><small>${b[1]}</small></a>`).join('')}
+    <div class="iss call"><small class="caps">Call for papers</small><h3>Cross-Border Flows and Frictions in India</h3>
+      <p>${L.announcement.date}<br>${L.announcement.venue} · ${L.announcement.mode}</p></div>
+  </div>
+</div></section>` + foot;
+
+document.querySelector('[data-view=article]').innerHTML = nav + `
+<div class="strip"><div class="wrap caps"><span>Vol. 22 · No. 4 · October–December 2026</span><span>01 of 10</span><span>Next article →</span></div></div>
+<main class="wrap">
+  <header class="ahead">
+    <div><span class="caps">Cover story · ${L.V[lead.vertical]}</span><h1>${lead.title}</h1><p class="dek">${lead.dek}</p></div>
+    <dl><div><dt>Authors</dt><dd>${lead.authors.join('<br>')}</dd></div>
+      <div><dt>Published</dt><dd>${L.date(lead)}</dd></div>
+      <div><dt>Reading time</dt><dd>${lead.mins} minutes</dd></div>
+      <div><dt>Take away</dt><dd><a>PDF</a><a>Cite</a><a>Share</a></dd></div></dl>
+  </header>
+  <figure class="plate"><img src="${L.img(lead)}" alt=""><div class="m">The Hansalpur complex and its supplier rings, drawn from nighttime lights.</div></figure>
+  <div class="read">
+    <nav class="list"><span class="caps">In this issue</span><ol>${order.map((a, i) => `<li class="${i ? '' : 'on'}"><span>${n(i)}</span>${a.title}</li>`).join('')}</ol></nav>
+    <article class="text"><p class="abs">${L.abstract}</p>${L.body()}
+      <a class="nextup" href="#article"><b>02</b><div><span class="caps">Next in this issue</span><h3>${order[1].title}</h3></div><i>→</i></a>
+    </article>
+  </div>
+</main>` + foot;
+</script>
+</body>
+</html>
