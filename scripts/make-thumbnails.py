@@ -5,8 +5,8 @@ One recognisable object per article, large and centred on a plain paper, with
 Leap yellow marking the finding. Built or digital things are drawn in chunky
 pixels; things that need a curve or a taper are drawn clean. The rules, and
 the prompt that applies them to a new article, are in
-prompts/thumbnail_prompts/. Each function's docstring says what its picture
-shows.
+prompts/thumbnails/. Each function's docstring says what its picture
+shows. For a new article, scripts/new-thumbnail.sh starts Claude Code on it.
 
 Each article gets three files, each composed for its own shape. The site
 shows whichever is closest to the space there is (scripts/optimize-site.py):

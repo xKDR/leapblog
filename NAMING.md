@@ -1,54 +1,109 @@
 # Naming manual
 
 Every URL this site mints is a permanent commitment. Names are **derived,
-not invented** — two people naming the same thing must produce the same
+not invented**: two people naming the same thing must produce the same
 name. Published names never change (a rename after publication requires an
 `aliases:` entry, allowed but exceptional).
 
+`scripts/check-names.py` checks everything on this page. Run it before a
+commit; it reads and never renames.
+
 ## Principles
 
-1. Lowercase ASCII letters, digits and hyphens only — never spaces,
-   underscores, uppercase or unicode in any file name or URL.
+1. Lowercase ASCII letters, digits and hyphens only. Never spaces,
+   underscores, uppercase or unicode in a file name, a folder name or a URL.
 2. **One folder per piece of content holds everything it owns** (text,
-   images, data, PDF). The URL mirrors the folder path.
-3. Files and folders starting with `_` are build infrastructure, never
-   content (`_quarto.yml`, `_metadata.yml`, `_template.qmd`).
+   figures, thumbnails, data, references). The URL mirrors the folder path.
+3. **The folder carries the identity, the file name carries the role.** Inside
+   an article's folder a file is `index.qmd`, `thumbnail.png`, `refs.bib`,
+   never `my-slug-thumbnail.png`. The same role has the same name everywhere.
+4. No dates, version numbers, initials or words like `final` and `new` in a
+   name. Git keeps the history.
+5. Files and folders starting with `_` are build infrastructure, never
+   content (`_quarto.yml`, `_metadata.yml`, `_template.qmd`, `_cache/`).
 
-## The scheme
+## An article's folder
+
+`posts/YYYY/MM/slug/`, where YYYY/MM is the month of publication.
+
+| File | Name | Rule |
+|---|---|---|
+| The article | `index.qmd` | always |
+| Thumbnail, wide | `thumbnail.png` | PNG, 1600 x 900. Named in the front matter as `image: thumbnail.png` |
+| Thumbnail, square | `thumbnail-square.png` | PNG, 1600 x 1600 |
+| Thumbnail, tall | `thumbnail-tall.png` | PNG, 1200 x 1600 |
+| Figure | `NN-short-description.ext` | two digits, in order of first appearance: `01-cpi-trend.png`, `02-state-shares.png` |
+| The same figure in a second form | same name, other extension | `03-buildout.gif` on the web, `03-buildout.png` for the PDF |
+| Data behind the article | `data/short-description.csv` | `data/` is the only folder an article may contain |
+| References | `refs.bib` | |
+| PDF | `index.pdf` | built by Quarto, never committed |
+
+- Figures sit beside `index.qmd`, not in a subfolder.
+- A figure's description says what it shows in two to five words. It is not
+  the caption and not the variable name in the code.
+- All three thumbnails are required. How to make them, and what they must
+  look like, is in `prompts/thumbnails/README.md`.
+- Thumbnails sent outside the repository travel in a folder or zip named with
+  the slug. Their own names do not change.
+- Working files (thumbnail options, drawing scripts, drafts) live in
+  `_cache/`, which git ignores, never in the article folder.
+
+**Slug rules:** 3 to 8 words from the title; drop stopwords (the, a, of, and);
+no dates (the folder carries the date); no abbreviations that will not be
+obvious in ten years. `scripts/new-post.py` derives slugs automatically.
+
+An announcement is the same: `announcements/YYYY/MM/slug/` with `index.qmd`
+and, if it has a picture, all three thumbnails.
+
+## Everything else
 
 | Thing | Pattern | Example |
 |---|---|---|
-| Article | `posts/YYYY/MM/slug/index.qmd` | `posts/2026/11/who-owns-frontier-technologies/index.qmd` |
 | Article URL | `/posts/YYYY/MM/slug/` | derived from the folder |
-| Article image | `NN-short-description.ext`, in order of appearance | `01-cpi-trend.png` |
-| Thumbnail | `thumbnail.png` in the article folder (16:9) | referenced by `image:` |
-| Article PDF | `slug.pdf` in the article folder | arrives with the PDF pipeline |
-| Article data | `data/` inside the article folder | `data/cpi-monthly.csv` |
-| Citations | `refs.bib` in the article folder | arrives with the ingestion pipeline |
-| Announcement | `announcements/YYYY/MM/slug/index.qmd` | `announcements/2026/07/cross-border-flows-conference/` |
 | Author page | `authors/firstname-lastname.qmd` | `authors/ajay-shah.qmd` |
+| Author picture | `authors/img/firstname-lastname.png`, square | `authors/img/ajay-shah.png` |
 | Site page | flat at root or in its section folder | `about.qmd`, `authoring/submit-a-manuscript.qmd` |
-| Theme/code | kebab-case | `theme/leap.scss`, `scripts/new-post.py`, `ejs/article-cards.ejs` |
+| Icon | `assets/icons/what-it-shows.svg` | `assets/icons/magnifying-glass.svg` |
+| Logo | `assets/logo/leap-variant.svg` | `assets/logo/leap-logo-white.svg` |
+| Site image | `assets/images/what-it-is.png` | `assets/images/thumbnail-placeholder.png` |
+| Stylesheet | `theme/leap-part.scss` | `theme/leap.scss`, `theme/leap-dark.scss` |
+| Page script | `js/what-it-does.js` | `js/highlight-share.js` |
+| Listing template | `ejs/what-it-lists.ejs` | `ejs/article-rows.ejs` |
+| Repo script | `scripts/verb-noun.py` or `.sh` | `scripts/new-post.py`, `scripts/check-names.py` |
+| Prompt | `prompts/topic/what-it-does.md` | `prompts/thumbnails/article-to-thumbnail.md` |
+| CSS class | `leap-` then kebab-case | `leap-masthead-title` |
+| Front-matter key | kebab-case | `image-square`, `event-date`, `banner-kicker` |
+| Topic (`categories`) | Title Case, the same spelling every time | `Public Finance` |
+| Date | ISO, `YYYY-MM-DD` | `2026-11-23` |
 
-**Slug rules:** 3–8 words from the title; drop stopwords (the/a/of/and); no
-dates (the folder carries the date); no abbreviations that won't be obvious
-in ten years. `scripts/new-post.py` derives slugs automatically.
+## Kept as they came
 
-**Migrated posts are grandfathered:** their slugs will come verbatim from
-Blogger (URL preservation outranks naming beauty); this manual governs
-everything created after.
+These do not follow the rules, on purpose. The checker skips them.
+
+- `assets/logo/official/`: the designer's original logo files, under their own names.
+- `assets/fonts/`: font files keep the foundry's names.
+- `js/vendor/`: third-party scripts.
+- `README.md` and `NAMING.md`: documents named by convention.
+- **Migrated posts:** their slugs come verbatim from Blogger. Keeping every old
+  URL alive outranks a tidy name. This manual governs everything created after.
+- `posts/2026/11/let-there-be-light-hansalpur/figures/`: written before the
+  figure rule. The checker lists it as a known exception until it is renamed.
 
 ## Directory roles
 
 ```
 posts/          articles (the journal's content, one folder per article)
 announcements/  events, calls for papers (same folder convention)
-authors/        author pages
+authors/        author pages, and img/ for their pictures
 authoring/      static how-to-publish pages
 articles/       the all-articles listing page (page, not content)
 theme/          SCSS + template partials (the design lives here, only here)
-ejs/            listing templates (cards, bands)
+ejs/            listing templates (cards, rows, bands)
+js/             page scripts; vendor/ for third-party ones
 includes/       HTML fragments injected into every page (fonts, footer)
-assets/         logo/ images/ fonts/ — site-wide static assets
-scripts/        repo tooling
+assets/         logo/ icons/ images/ fonts/: site-wide static assets
+scripts/        repo tooling: new-post, new-thumbnail, make-thumbnails, check-names, optimize-site
+prompts/        prompts we reuse, one folder per job (thumbnails/)
+_design/        design references and mockups; not part of the site
+_cache/         working files and encoded images; ignored by git
 ```

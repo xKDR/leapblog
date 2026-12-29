@@ -9,8 +9,11 @@ abstract: >
   TWO TO FOUR SENTENCES. This is the abstract shown in the article header
   and, later, in the citable PDF. Keep it self-contained.
 description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
-image: thumbnail.png          # 16:9 image in this folder; delete line to use placeholder
-image-square: thumbnail-square.png  # 1:1 version, shown in the article's own header
+# Three thumbnails sit beside this file, always under these names (NAMING.md):
+#   thumbnail.png 1600x900 · thumbnail-square.png 1600x1600 · thumbnail-tall.png 1200x1600
+# Make them with scripts/new-thumbnail.sh; the site picks the shape that fits.
+image: thumbnail.png
+image-square: thumbnail-square.png
 categories: [TOPIC ONE, TOPIC TWO]
 draft: true                   # flip to false when ready to publish
 ---

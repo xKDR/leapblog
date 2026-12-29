@@ -49,9 +49,12 @@ def main() -> int:
     post_dir.mkdir(parents=True)
     (post_dir / "index.qmd").write_text(body)
     print(f"created {post_dir.relative_to(ROOT)}/index.qmd")
-    print("next: write the article, add thumbnail.png (16:9), thumbnail-square.png (1:1) and thumbnail-tall.png (3:4)")
-    print("      beside it (see prompts/thumbnail_prompts/README.md),")
-    print("      set draft: false, then `quarto preview` and push.")
+    rel = post_dir.relative_to(ROOT)
+    print("next: 1. write the article; name its figures 01-short-description.png, 02-... (NAMING.md)")
+    print(f"      2. make the three thumbnails:  scripts/new-thumbnail.sh {rel}")
+    print("         (or by hand: prompts/thumbnails/README.md)")
+    print(f"      3. check:  .venv/bin/python scripts/check-names.py {rel}")
+    print("      4. set draft: false, `quarto preview`, then commit and push.")
     return 0
 
 

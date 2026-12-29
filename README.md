@@ -20,10 +20,18 @@ Naming is law — see `NAMING.md`.
 git pull
 python3 scripts/new-post.py "Title of the article" --author "Your Name"
 #  → posts/2026/12/title-of-article/index.qmd
-#  write; add the three thumbnails (prompts/thumbnail_prompts/); set draft: false
-quarto preview       # watch it live while writing
+#  write the article; figures are 01-short-description.png, 02-… beside it
+scripts/new-thumbnail.sh posts/2026/12/title-of-article
+#  → Claude draws four options; pick one; it saves the three thumbnails
+.venv/bin/python scripts/check-names.py posts/2026/12/title-of-article
+#  → names and sizes are right
+#  set draft: false
+quarto preview       # look at the home page, Articles and the article
 git add -A && git commit -m "New post: title" && git push
 ```
+
+No Claude Code on your machine? `prompts/thumbnails/README.md` has the
+by-hand route: the same prompt, pasted into Claude, and the same three files.
 
 ## Layout
 
