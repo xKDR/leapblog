@@ -84,7 +84,9 @@ def load_posts():
 
 # ---- the byline ------------------------------------------------------------
 _BYLINE = re.compile(
-    r"(?is)^\s*(?:<(?:div|p|i|em|span)[^>]*>\s*)*by\s+(?P<names>.{2,400}?)\.?\s*"
+    # up to 4,000 characters: five linked names are that long in the HTML.
+    # What is accepted as names is judged on the text, in byline() below.
+    r"(?is)^\s*(?:<(?:div|p|i|em|span)[^>]*>\s*)*by\s+(?P<names>.{2,4000}?)\.?\s*"
     r"(?:</(?:i|em|span)>\s*)*(?:</p>|</div>|<br\s*/?>\s*<br\s*/?>|\n\s*\n)")
 _NOT_A_NAME = re.compile(r"\d|appeared|anonymous|:|\bLtd\b|\bthey\b|\bI have\b", re.I)
 
@@ -101,7 +103,7 @@ def byline(post_html):
         return [], post_html
     text = strip_tags(m.group("names")).rstrip(". ")
     names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*", text) if n.strip()]
-    if not names or any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 5 for n in names):
+    if not names or len(names) > 15 or any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 5 for n in names):
         return [], post_html
     return names, post_html[m.end():]
 

@@ -1,0 +1,100 @@
+---
+title: "Are all regulators equal? The Supreme Court doesn't think so"
+author:
+  - name:
+      given: Chitrakshi
+      family: Jain
+  - name:
+      given: Bhavin
+      family: Patel
+date: 2026-02-02
+description: "The judiciary has played a very important role in the development of the regulatory state in India."
+image: thumbnail.png              # 16:9 — listings, cards, link previews
+image-square: thumbnail-square.png  # 1:1 — the open article's header
+categories: [Regulatory Governance, Regulatory Effectiveness]
+aliases:
+  - /2026/02/are-all-regulators-equal-supreme-court.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## Introduction
+
+The judiciary has played a very important role in the development of the regulatory state in India. Thiruvengadam and Joshi (2013) [argue](https://www.sustainablefutures.org/wp-content/uploads/2024/03/Navroz-The-Rise-of-the-Regulatory-State-of-the-South-Infrastructure-and-Development-in-Emerging-Economies-2013.pdf#page=151) that this is dissimilar to the evolution of the regulatory state in the global North, where courts have been marginal actors. In contrast, the Indian Supreme Court, they reveal, has on multiple occasions mediated conflicts that arose during the reform of telecom regulation and in this process imparted institutional credibility to the sectoral regulator. Consequently, the Supreme Court's role in designing the regulatory state should be studied more closely. In this article, we examine the implications of select Supreme Court decisions which shape the characterisation of regulators' functions and their appellatory rights.
+
+It bears repeating that regulators in India accumulate executive, legislative, and quasi-judicial functions. This accumulation of functions combined with ambiguous laws that outline the powers of regulators has led to a scenario where the courts have been asked to clarify the character and nature of functions and the corresponding appellate remedies.
+
+Regulators in India are not similarly situated vis-a-vis the powers that they have been bestowed with. This complicates matters even further. In the case of utilities, regulators are tasked with the crucial function of determining tariffs (amongst others). The allocation of this function to regulators was critical in ensuring that these sectors are depoliticised, for state governments perceivably manipulate rational determination of tariff to advance their political interests. Regulators are instead expected to rely on their expert knowledge and make tariff determination a rational and efficient exercise which protects consumer interest.
+
+In three decisions, *[PTC v CERC](https://indiankanoon.org/doc/395434/)* (2010), *[GRIDCO v Western Electricity Supply Company of Orissa Ltd and Ors.](https://api.sci.gov.in/supremecourt/2007/3042/3042_2007_11_1501_47367_Judgement_05-Oct-2023.pdf)* (2023), and *[AERA v Delhi International Airport Ltd.](https://api.sci.gov.in/supremecourt/2023/14927/14927_2023_1_1502_56564_Judgement_18-Oct-2024.pdf)* (2024), the Supreme Court has been asked to rule on the nature of tariff determination in regulators, especially the various Electricity Regulatory Commissions (ERCs). In this article, we examine how these decisions have shaped regulatory practices and study whether the interventions by the Supreme Court have:
+
+1.  been consistent in identifying the nature of tariff determination across regulators;
+2.  led to inconsistency in the substantive appellate rights of regulated entities in sectors governed by different regulators.
+
+We first outline the reasoning from the recent decisions of the Supreme Court on tariff determination. We proceed to identify the challenges they create for the development of regulatory theory in India generally. Lastly, we conclude with the suggestion to legislate based on principles that should apply uniformly across regulators.
+
+## Judicial decisions
+
+The *PTC*, *GRIDCO*, and *AERA* decisions have a bearing on the following issues:
+
+1.  What is the nature of tariff determination? Is it a quasi-judicial function?
+2.  Can a regulator prefer an appeal against an adverse appellate order which modified or overruled the regulator's tariff order?
+
+In PTC, the Supreme Court was asked to clarify whether APTEL has the power of judicial review and the authority to decide on the validity of regulations made by the Central Electricity Regulatory Commission (CERC). In the course of its reasoning, the Court observed that tariff determination, while being legislative in character, is made quasi-judicial in the context of the CERC because the Electricity Act, 2003 (Electricity Act) has made tariff orders appealable to APTEL. The judgment was rendered by a constitution bench (5 judge) of the Court and limited the scope of its application to the statutory scheme in the Electricity Act. This has not stopped parties from invoking the reasoning given in *PTC* in matters where other regulators are involved. For example, counsels for Delhi International Airport Ltd., in *AERA* placed reliance on *PTC* to argue that tariff determination is a quasi-judicial function.
+
+In *GRIDCO*, a division bench of the Supreme Court developed upon the reasoning in *PTC* (that tariff determination is a quasi-judicial function) and extended it to argue that it would be improper for regulators to prefer appeals against orders of the APTEL to the Supreme Court. While the Court did not sufficiently explain its reasoning, it implies that regulators cannot be parties to appeals against orders which are passed while discharging a quasi-judicial function.
+
+Finally, in *AERA*, a full bench of the Court clarified the law on impleadment of regulators as parties in appeals. It held that while an authority discharging a quasi-judicial function should not be impleaded as a party to an appeal, such an authority must be impleaded as a respondent in an appeal against its order if it was issued in exercise of its regulatory role or if its participation can further effective adjudication. The Court said that the PTC judgment should be treated as authoritative only to argue that classifying tariff determination as legislative or an adjudicatory function should depend on the statute which distributes the powers to the relevant authority. To hold that AERA is allowed to appeal, the Court after reading the statute argues that tariff determination for aeronautical services is a 'regulatory' function.
+
+Collectively read, these judgments fall short of clearly articulating an objective criteria for demarcating the different functions exercised by regulators. Consequently, these determinations have to be located in the laws that create each individual regulator, and post facto by judicial interpretation. The lack of a well-defined objective criteria for identification of different functions has serious implications for Indian regulatory theory.
+
+## Problems for regulatory theory
+
+These cases raise three major problems for Indian regulatory theory:
+
+*SRAs are treated differently*
+
+While *PTC* and *GRIDCO* hold that tariff determination by ERCs is a quasi-judicial function, *AERA* holds that a similar exercise by the regulator would be a 'regulatory' function. All three cases rely on interpretations of the SRAs' parent statutes to arrive at this conclusion. The judicial discussion hinges on points such as whether the statute provides an appellate mechanism against tariff determination orders. But this does not answer the question of what the core characteristics of quasi-judicial or regulatory functions are. This is ad hoc and intricate statutory interpretation which does not illuminate any underlying principles of Indian regulatory jurisprudence.
+
+While *GRIDCO* casts doubts on an ERC's ability to file an appeal against an adverse APTEL order on an appeal from its quasi-judicial orders (which, as we have noted above, include tariff determination orders), AERA can file appeals against TDSAT orders arising out of its tariff determination orders. This creates an arbitrary distinction between these two SRAs. The court decisions turn on intricate statutory interpretation, but do not tell us anything about the distinguishing features of the underlying nature of tariff determination at these two SRAs.
+
+*No ex ante certainty on nature and appealability of orders*
+
+Since no clear rules emerge from these decisions regarding how to distinguish between quasi-judicial and regulatory orders, or whether SRAs can file appeals against adverse appellate tribunal decisions in appeals against their quasi-judicial orders, there is no clarity on these points as regards other SRAs. Whether a particular order passed by an SRA is quasi-judicial or regulatory, or whether it can file an appeal to defend such orders, has to be decided on a case-by-case basis. The answers to these questions can only obtain certainty when the Court pronounces on them.
+
+This means that there is no ex ante conclusive answer to these questions in Indian regulatory jurisprudence. SRAs, regulated entities, and other concerned parties have a tough enough job navigating the maze of Indian regulatory case law as matters stand - they do not need the added uncertainty created by these decisions to make things worse. It is also deeply concerning that fundamental questions about character of functions and right to appeal are being decided decades after these laws were enacted.
+
+The lack of ex ante clarity on these matters also complicates the job of the appellate tribunals, who have to justify choosing between precedents that are not consistent with each other. For example, very recently APTEL had to [carefully navigate](https://aptel.gov.in/sites/default/files/2025-11/Final%20Judgment%20dtd%2028.11.2025%20%20%20APPEAL%20No%2098%20OF%202021.pdf) its way through *PTC*, *GRIDCO* and *AERA* to justify placing reliance on *AERA* and argue that tariff orders are also legislative and regulatory in character and that regulators should be allowed to defend their orders.
+
+*APTEL becomes the final authority on tariff determination*
+
+Tariff determination is delegated to ERCs via legislative mandate. The reasons traditionally offered for this include sectoral expertise and independence from the political executive. In addition, we may note that ERCs are much closer to the ground, as it were, and have (or should have) access to much more information about factors for tariff determination. As such it is ERCs, and nobody else, who should determine tariffs.
+
+But if an ERC passes a tariff determination order, and APTEL sets it aside or modifies it, then the ERC cannot file a second appeal before the Supreme Court, even when they are the only contesting parties. This effectively means that APTEL's decision on tariff determination automatically trumps the decision of the expert body specifically identified by Parliament to take such decisions. Additionally, if APTEL makes an erroneous decision, the possibility of it being corrected is diluted unless regulated entities challenge it before the Supreme Court.
+
+This amounts to an egregious violation of the principle of separation of powers across Parliament and the judiciary.
+
+## Conclusion
+
+The problems identified above all point to the need for a better theory of institutional design for Indian regulators. One can take the view that this is still a relatively new area of Indian jurisprudence, since regulators are (other than the RBI) a fairly modern addition to the structure of the Indian government. That said, the ERCs were created in 1998, and it has been 28 years since. Similarly, it has now been well over three decades that SEBI was established, and over a quarter of a century since TRAI was set up. Surely enough jurisprudential mileage has been accumulated now to warrant some stock-taking:
+
+1.  We need a clear articulation of the different types of functions that regulators may discharge, and a categorisation of these functions into the three broad heads of executive, quasi-legislative, and quasi-judicial. Such a theoretical categorisation is necessary because judicial interpretation has led to varying, ad hoc categorisation across SRAs. Without a strong justification - which cannot be based on statutory hair-splitting - this is arbitrary, since it means that regulated entities in different sectors are treated differently. Calling a function 'quasi-judicial' means something: appellate rights exist, and certain judicial procedures have to be followed in discharging them; calling it 'executive' means limited grounds of judicial review are available through writ proceedings, and fewer procedural safeguards apply.
+2.  The Tinbergen Rule may help here - for each policy target a regulator is expected to influence (tariffs, enforcing regulation, contractual disputes, etc.), they must use a distinct instrument. This way each policy target stands a better chance of being achieved, and no conflicts arise from attempts to use the same instrument to achieve multiple targets. Law makers will have to think harder about the specific targets they want regulators to achieve, and for each, describe the instrument they must use. This legislative prophylaxis eliminates the risk of contradictory judicial interpretations later.
+3.  Pertinently, in its 31st report, the Parliamentary Standing Committee on Energy [reviewed](https://eparlib.sansad.in/bitstream/123456789/63654/1/13_Energy_31.pdf) the Electricity Bill 2002 and acknowledged that assigning all the three functions to the same institution can create challenges and had asked for a reconsideration of the clauses assigning functions to the regulators. It is unclear whether a careful examination of the relevant provisions has since been undertaken; however, the implications of not delineating the functions in the statute itself can be seen in the repeated litigations before the courts.
+4.  Tariff rationalisation is listed as an objective in the long title of the Act. Regulators have expertise and independence from the executive, hence they are entrusted with such functions in infrastructure industries like electricity. Regulators are also obliged to ensure costs are efficiently allocated and consumer interest is protected at the same time. If we expect regulators to be accountable, they should also have the right to defend their decisions on tariff determination in a second appeal; not allowing this prevents them from discharging their function effectively.
+5.  Given the need for a uniform theory across regulators, and the need to avoid ex post determination through the judicial machinery, the categorisation of functions we propose should be done through a statutory instrument. The American Administrative Procedure Act is one example of how this can be done. It is possible that new functions emerge with changing circumstances; these can be addressed through amendment, rather than judicial review.
+
+These measures will help achieve the goals of uniformity across regulators, non-arbitrariness in classification of functions, and greater certainty and predictability for regulated entities. The current proliferation of judicially-determined, ad hoc rules is undesirable, and helps with none of these objectives.
+
+## References
+
+[Judiciaries as Crucial Actors in Regulatory Systems of the Global South: The Indian Judiciary and Telecom Regulation (1991-2012)](https://www.sustainablefutures.org/wp-content/uploads/2024/03/Navroz-The-Rise-of-the-Regulatory-State-of-the-South-Infrastructure-and-Development-in-Emerging-Economies-2013.pdf#page=151) by Arun K Thiruvengadam and Piyush Joshi \[2013\] Oxford University Press.
+
+[Electricity Tariffs](https://doi.org/10.1007/978-1-4471-5034-3_8) by Javier Reneses, MarÃ­a PÃ­a RodrÃ­guez and Ignacio J.P. Arriaga \[2013\] Springer.
+
+::: {.leap-author-note}
+
+Chitrakshi Jain and Bhavin Patel are researchers at the TrustBridge Rule of Law Foundation and would like to thank Renuka Sane and Ajay Shah for useful feedback.
+
+:::

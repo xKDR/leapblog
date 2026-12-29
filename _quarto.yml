@@ -10,6 +10,7 @@ project:
   post-render:
     - scripts/localize-plotly.py   # self-host plotly.js — no CDN dependency
     - scripts/optimize-site.py     # load only what each page needs, when it needs it
+    - scripts/label-articles.py    # structured data and the Scholar tags Quarto leaves out
 
 website:
   title: "The Leap Journal"
