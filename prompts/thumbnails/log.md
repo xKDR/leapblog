@@ -326,3 +326,103 @@ A Market Failure Framework for Evaluating Public Sector Undertakings
 - Idea: A public enterprise should be judged by whether it corrects the market failure it exists for, and at what cost, not by its profit: a state bus by whether it reaches the remote village.
 - Shows: A state bus and its route, which thins to loose pixels as it climbs away from town and ends at one stop.
 - Yellow: the remote stop at the end of the route.
+
+## 2026-05-19 · words-and-deeds-in-indian-exchange-rate
+
+Words and deeds in the Indian exchange rate
+
+- Folder: `posts/2026/05/words-and-deeds-in-indian-exchange-rate/`
+- Paper: beige. Drawn: pixel. In code: `regimes()`.
+- Idea: The data show six exchange rate regimes since 2000, from a float (volatility of 8.7%) to a near-peg (1.5%, the lowest in 25 years), while the official description of a market-determined rupee never changed.
+- Shows: A chart recorder and its tape, with two pens. One draws what was said: a straight, unbroken band ending in a pixel. The other draws what the rupee did, in loose pixels: six stretches, each scattered as widely as its volatility in that regime (2.2%, 4.1%, 8.7%, 5%, 1.5% and 5%). The six are drawn the same length, which they were not. In the square the tape hangs down; in the wide one it runs across.
+- Yellow: the stretch of tape for the near-peg of September 2023 to December 2024.
+
+## 2026-05-11 · market-reaction-to-insider-trading
+
+Market Reaction to Insider Trading: Evidence from Regulatory Orders in India
+
+- Folder: `posts/2026/05/market-reaction-to-insider-trading/`
+- Paper: blush. Drawn: pixel. In code: `stamp()`.
+- Idea: Share prices do not react to insider trading orders: around 176 final orders of SEBI and 42 of the appeal tribunal, the abnormal return over 21 days cannot be told from zero.
+- Shows: A rubber stamp, and the mark it left: only a faint frame of loose pixels, much of it missing. Which pixels are missing is illustrative. In the square the mark is under the stamp; in the wide one it is beside it.
+- Yellow: the mark the order did not leave.
+
+## 2026-04-02 · what-happens-when-arbitration-deadlines
+
+What happens when arbitration deadlines are missed
+
+- Folder: `posts/2026/04/what-happens-when-arbitration-deadlines/`
+- Paper: sage. Drawn: clean. In code: `hourglass()`.
+- Idea: When the time limit for an arbitral award ran out, the Delhi High Court extended it in 198 of 202 cases (98%) and almost never imposed a consequence: no fees cut, costs in 6 cases, an arbitrator replaced in 4.
+- Shows: Two hourglasses, the sand in dots. In the first it has all run out. The second has simply been set running. The amount of sand is illustrative.
+- Yellow: the sand in the second glass, the extension.
+
+## 2026-04-01 · evaluating-indias-energy-ambitions
+
+Evaluating India's Energy Ambitions: Evidence from Electricity Generation Project-Level Data
+
+- Folder: `posts/2026/04/evaluating-indias-energy-ambitions/`
+- Paper: beige. Drawn: pixel. In code: `unbuilt()`.
+- Idea: Far more generating capacity is announced than built: 15% of the conventional capacity ever announced has been completed and 9% of the renewable, so the 2030 targets are likely to be missed.
+- Shows: A tower crane over a power station's cooling tower. Only the base is built, the bottom 15% of its height; the rest of the tower is its outline in loose pixels.
+- Yellow: the part that was built.
+
+## 2026-04-01 · comments-on-securities-market-code-bill
+
+Comments on the Securities Market Code Bill, 2025
+
+- Folder: `posts/2026/04/comments-on-securities-market-code-bill/`
+- Paper: blush. Drawn: pixel. In code: `doors()`.
+- Idea: The Bill improves on the SEBI Act but keeps three powers in one place: the same regulator defines the offences, investigates them and adjudicates on them, under regulations of its own design.
+- Shows: Three doors, only one of them real, and it carries three plates. The other two doors are drawn in loose pixels: the separate offices that are not there.
+- Yellow: the three plates on the one door.
+
+## 2026-03-27 · gains-from-messy-regulatory-footprints
+
+Gains from messy regulatory footprints
+
+- Folder: `posts/2026/03/gains-from-messy-regulatory-footprints/`
+- Paper: sage. Drawn: pixel. In code: `footprints()`.
+- Idea: A tidy block diagram with one box for each regulator and a sharp perimeter is not the ideal. Where footprints overlap and the lines blur, people can choose who regulates them, and power is checked.
+- Shows: The block diagram redrawn: three regulators' boxes overlap, their perimeters only loose pixels. A firm, the small square, sits in each overlap, and one sits outside all three. Three boxes are illustrative.
+- Yellow: the overlaps, where a firm has a choice of regulator.
+
+## 2026-02-18 · lrs-tcs-and-overseas-travel-policy
+
+LRS TCS and Overseas Travel: A Policy Design Critique
+
+- Folder: `posts/2026/02/lrs-tcs-and-overseas-travel-policy/`
+- Paper: beige. Drawn: pixel. In code: `ticket()`.
+- Idea: The tax collected at source on money sent abroad and on overseas tour packages is a large friction on one kind of transaction, taken up front whatever tax is finally due, at rates of up to 20%, and redesigned more than a dozen times since 2020.
+- Shows: An air ticket with its stub torn off along the perforation, in loose pixels. The stub is a fifth of the ticket, as the tax is 20%.
+- Yellow: the stub, the part taken at the counter.
+
+## 2026-02-08 · the-mact-litigation-overload-how-indias
+
+The MACT Litigation Overload: How India's Regulatory Trifecta Forces Cases into Court
+
+- Folder: `posts/2026/02/the-mact-litigation-overload-how-indias/`
+- Paper: blush. Drawn: pixel. In code: `crossroads()`.
+- Idea: More than a million motor accident claims are pending because of how the insurance is regulated: cover is compulsory, the premium is fixed and liability is uncapped, so fighting every claim in the tribunal is the only lever an insurer has left.
+- Shows: A crossroads seen from above. Three roads are barred and break up into loose pixels: no choice of customer, no price, no cap. The cars queue down the one road left open. The number of cars is illustrative. In the square the open road runs down; in the wide one it runs to the right.
+- Yellow: the one open road, to the tribunal.
+
+## 2026-02-02 · beyond-syndication-unlocking-power-of
+
+Beyond Syndication: Unlocking the Power of Single-Asset Securitisation
+
+- Folder: `posts/2026/02/beyond-syndication-unlocking-power-of/`
+- Paper: sage. Drawn: clean. In code: `bridge()`.
+- Idea: Since 2021 a lender may securitise a single project loan, turning one large, illiquid exposure into securities that many investors can hold. Stamp duty and listing rules have so far kept anyone from doing it.
+- Shows: A cable-stayed bridge. The deck is the one loan. It hangs from many stays, drawn only in dots: the investors who could each hold a part of it, and are not there yet. Twelve stays are illustrative.
+- Yellow: the deck, the single asset.
+
+## 2026-02-02 · are-all-regulators-equal-supreme-court
+
+Are all regulators equal? The Supreme Court doesn't think so
+
+- Folder: `posts/2026/02/are-all-regulators-equal-supreme-court/`
+- Paper: beige. Drawn: pixel. In code: `stairs()`.
+- Idea: For the same work, setting a tariff, the Supreme Court lets the airports regulator appeal when a tribunal overturns it, and has held that an electricity commission should not: one function is called regulatory, the other quasi-judicial.
+- Shows: Two flights of stairs to the same landing, and at the foot of each a regulator, drawn as equal squares. One flight is solid. The other is only loose pixels.
+- Yellow: the flight that is not there, the appeal an electricity commission does not have.

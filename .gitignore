@@ -22,3 +22,6 @@ assets/fonts/loretta/*.ttf
 
 # WebP versions made by scripts/optimize-site.py (rebuilt on demand)
 _cache/
+
+# Python leftovers
+__pycache__/
