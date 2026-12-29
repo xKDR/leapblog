@@ -40,6 +40,9 @@ $deep: #0E0E0D;
 .leap-hero .leap-hero-panel, .leap-hero .leap-hero-text { background: $deep; color: $paper;
   h1, h2, p, a { color: $paper; } }
 .leap-hero .leap-hero-media .leap-hero-caption, .leap-hero .leap-hero-authors { color: $paper; }
+// slide markers are drawn in "white" on the ink half: keep them light here
+.leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash { background: rgba($paper, 0.35); }
+.leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
 
 // ---- Line icons drawn in ink -----------------------------------------
 // (image files and data-URI carets with a #161615 stroke)

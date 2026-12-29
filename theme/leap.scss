@@ -49,7 +49,7 @@ $font-mono:    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;  //
 // now come from _brand.yml — only layout-level type choices live here.
 $leap-hairline: if($leap-dark, #35342F, #E8E6DF);   // official rule/border token
 $link-decoration: underline;
-$link-color: $leap-black;          // identity pass: links are ink, underlined in yellow (section 12)
+$link-color: $leap-black;          // identity pass: links are ink, underlined in yellow (section 15)
 $link-hover-color: $leap-black;
 $primary: $leap-black;             // _brand.yml makes sky the primary; here Bootstrap's own states (focus, selected search result) are ink
 $font-size-root: 16px;            // Quarto defaults to 17px; Figma is built on 16
@@ -2259,7 +2259,7 @@ main.content a { overflow-wrap: anywhere; }
   }
 }
 
-// ==============================================================
+// =====================================================================
 // 14. Thumbnails in three shapes
 // =====================================================================
 // scripts/optimize-site.py wraps each article thumbnail in a .leap-thumb box
@@ -2296,15 +2296,15 @@ main.content a { overflow-wrap: anywhere; }
   .leap-article-header-media > .leap-thumb { position: absolute; inset: 0; width: 100%; height: 100%;
     max-width: none; aspect-ratio: auto; }
 }
-=======
 
 // =====================================================================
-// 12. Identity pass (branch `identity-pass`, 2026-12-29)
+// 15. Identity pass (branch `identity-pass`, 2026-12-29)
 // =====================================================================
 // Not from Figma. A first pass at making the site read as one thing:
 // ink, paper and Leap yellow do all the work; yellow is the mark of a link;
 // the burst from the logo is the one recurring graphic. Everything here
 // overrides the layers above, so dropping this section restores them.
+// (It was numbered 12 before the thumbnails section arrived.)
 
 $burst-on-ink:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.83 53.53'%3E%3Cpath fill='%23FFCE00' d='M4.88335 4.8672H0V53.5224H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFCE00' d='M4.88335 48.6552H0V53.5224H4.88335V48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L4.88335 53.5224L34.1708 4.8672L29.2917 0L0 48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M7.32081 21.894L12.2042 26.7612L4.88335 53.5224L0 48.6552L7.32081 21.894Z'/%3E%3Cpath fill='%23FFCE00' d='M29.2917 38.925L34.1708 43.7922L4.88335 53.5224L0 48.6552L29.2917 38.925Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L34.1708 19.4646L39.0542 24.3276L4.88335 53.5224L0 48.6552Z'/%3E%3Cpath fill='%23FFFEFA' d='M4.88335 4.8672H0V9.7344H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFFEFA' d='M34.175 0H29.2917V4.8672H34.175V0Z'/%3E%3Cpath fill='%23FFFEFA' d='M12.2042 21.894H7.3208V26.7612H12.2042V21.894Z'/%3E%3Cpath fill='%23FFFEFA' d='M34.175 38.925H29.2917V43.7922H34.175V38.925Z'/%3E%3Cpath fill='%23FFFEFA' d='M39.0542 19.4646H34.1708V24.3318H39.0542V19.4646Z'/%3E%3Cpath fill='%23FFCE00' d='M48.8293 48.6552H0V53.5224H48.8293V48.6552Z'/%3E%3Cpath fill='%23FFFEFA' d='M43.946 48.6552V53.5224H48.8293V48.6552H43.946Z'/%3E%3C/svg%3E");
 $burst-on-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.83 53.53'%3E%3Cpath fill='%23FFCE00' d='M4.88335 4.8672H0V53.5224H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFCE00' d='M4.88335 48.6552H0V53.5224H4.88335V48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L4.88335 53.5224L34.1708 4.8672L29.2917 0L0 48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M7.32081 21.894L12.2042 26.7612L4.88335 53.5224L0 48.6552L7.32081 21.894Z'/%3E%3Cpath fill='%23FFCE00' d='M29.2917 38.925L34.1708 43.7922L4.88335 53.5224L0 48.6552L29.2917 38.925Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L34.1708 19.4646L39.0542 24.3276L4.88335 53.5224L0 48.6552Z'/%3E%3Cpath fill='%23161615' d='M4.88335 4.8672H0V9.7344H4.88335V4.8672Z'/%3E%3Cpath fill='%23161615' d='M34.175 0H29.2917V4.8672H34.175V0Z'/%3E%3Cpath fill='%23161615' d='M12.2042 21.894H7.3208V26.7612H12.2042V21.894Z'/%3E%3Cpath fill='%23161615' d='M34.175 38.925H29.2917V43.7922H34.175V38.925Z'/%3E%3Cpath fill='%23161615' d='M39.0542 19.4646H34.1708V24.3318H39.0542V19.4646Z'/%3E%3Cpath fill='%23FFCE00' d='M48.8293 48.6552H0V53.5224H48.8293V48.6552Z'/%3E%3Cpath fill='%23161615' d='M43.946 48.6552V53.5224H48.8293V48.6552H43.946Z'/%3E%3C/svg%3E");
@@ -2322,7 +2322,7 @@ $mh-role:   if($mh-dark, rgba($paper, 0.72), $ink-soft);
 $mh-on-dark: $mh-dark or $leap-dark;        // is the masthead on a dark ground, by tone or by scheme
 $mh-burst:  if($mh-on-dark, $burst-on-ink, $burst-on-paper);
 
-// ---- 12a. Section masthead ------------------------------------------
+// ---- 15a. Section masthead ------------------------------------------
 // Replaces the beige band + illustration on Articles, Authors,
 // Announcements, the author pages and the text pages. Two parts:
 //   band  full bleed: (kicker) title (line of description), burst right
@@ -2421,14 +2421,14 @@ header#title-block-header.leap-page-banner.leap-masthead { margin-top: 0; margin
   header#title-block-header.leap-page-banner.leap-masthead { margin-bottom: 24px; }
 }
 
-// ---- 12b. Links: ink, with the yellow underline --------------------
+// ---- 15b. Links: ink, with the yellow underline --------------------
 // Yellow is what a link looks like, everywhere a reader meets one in text.
 main.content a { text-decoration-color: $leap-yellow; text-decoration-thickness: 0.11em;
   text-underline-offset: 0.16em; text-decoration-skip-ink: none; }
 main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hover {
   background: $leap-yellow; color: $ink; text-decoration-color: $leap-yellow; }
 
-// ---- 12c. Contents box: yellow marks the place, not peach ----------
+// ---- 15c. Contents box: yellow marks the place, not peach ----------
 .leap-toc, .leap-toc-mobile {
   a:hover, a:focus-visible { color: $leap-black; background: transparent;
     text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px;
@@ -2442,29 +2442,29 @@ main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hove
   color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow;
   text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-// ---- 12d. Buttons: yellow is the main action, ink outline the other -
+// ---- 15d. Buttons: yellow is the main action, ink outline the other -
 .btn-leap-grey { background: transparent; color: $leap-black; box-shadow: inset 0 0 0 1px $leap-black;
   &:hover { background: $leap-black; color: $leap-white; filter: none; } }
 
-// ---- 12e. Type: mono is for code; one bold ---------------------------
+// ---- 15e. Type: mono is for code; one bold ---------------------------
 .leap-author-grid .leap-author-card p { font-family: $font-ui; font-weight: 400; font-size: 13px;
   line-height: 20px; letter-spacing: 0.04em; }
 main.content strong, main.content b { font-weight: 600; }
 
-// ---- 12f. The end of an article: the burst -------------------------
+// ---- 15f. The end of an article: the burst -------------------------
 main.content .leap-cite::before { content: ""; display: block; width: 26px; height: 28.5px;
   background: if($leap-dark, $burst-on-ink, $burst-on-paper) no-repeat center / contain; margin-bottom: 8px; }
 
-// ---- 12g. Home: "Latest Articles" stands on the masthead's ink rule ---
+// ---- 15g. Home: "Latest Articles" stands on the masthead's ink rule ---
 // (the scales beside it are gone: a symbol of law over a list of everything)
 .leap-section-head { border-bottom: 2px solid $leap-black; }
 
-// ---- 12h. The light/dark toggle sits 24px from Subscribe, as the search icon does
+// ---- 15h. The light/dark toggle sits 24px from Subscribe, as the search icon does
 .navbar .quarto-navbar-tools { margin-left: 24px; }
 .navbar .quarto-color-scheme-toggle { display: inline-flex; align-items: center; justify-content: center;
   width: 24px; height: 24px; padding: 0 !important; color: $leap-black; }
 
-// ---- 12i. Phone home: the title article, no welcome ------------------
+// ---- 15i. Phone home: the title article, no welcome ------------------
 // Below 992px the page opened with the picture, its title as an 11px
 // caption, and a black "Welcome to the Leap Journal" panel. The welcome is
 // gone (kept, as on the web view, only as the page's hidden h1). The
@@ -2484,6 +2484,10 @@ main.content .leap-cite::before { content: ""; display: block; width: 26px; heig
     .leap-hero-media .leap-hero-slide.is-on { visibility: visible; }
     .leap-hero-media .leap-hero-slide img { display: block; width: 100%; max-width: none; height: auto;
       aspect-ratio: 1 / 1; object-fit: cover; }
+    // (section 14 wraps the picture in a .leap-thumb box holding its three shapes:
+    //  a square box here, so the square drawing is the one shown, whole)
+    .leap-hero-media .leap-hero-slide > .leap-thumb { width: 100%; max-width: none; height: auto;
+      aspect-ratio: 1 / 1; }
     .leap-hero-media .leap-hero-text { background: $ink; min-width: 0;
       display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 60px 24px; }
     .leap-hero-media .leap-hero-caption { font-family: $font-heading; font-weight: 500; font-size: 28px;
