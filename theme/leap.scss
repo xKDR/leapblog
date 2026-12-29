@@ -2295,16 +2295,28 @@ $burst-on-ink:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 $burst-on-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.83 53.53'%3E%3Cpath fill='%23FFCE00' d='M4.88335 4.8672H0V53.5224H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFCE00' d='M4.88335 48.6552H0V53.5224H4.88335V48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L4.88335 53.5224L34.1708 4.8672L29.2917 0L0 48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M7.32081 21.894L12.2042 26.7612L4.88335 53.5224L0 48.6552L7.32081 21.894Z'/%3E%3Cpath fill='%23FFCE00' d='M29.2917 38.925L34.1708 43.7922L4.88335 53.5224L0 48.6552L29.2917 38.925Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L34.1708 19.4646L39.0542 24.3276L4.88335 53.5224L0 48.6552Z'/%3E%3Cpath fill='%23161615' d='M4.88335 4.8672H0V9.7344H4.88335V4.8672Z'/%3E%3Cpath fill='%23161615' d='M34.175 0H29.2917V4.8672H34.175V0Z'/%3E%3Cpath fill='%23161615' d='M12.2042 21.894H7.3208V26.7612H12.2042V21.894Z'/%3E%3Cpath fill='%23161615' d='M34.175 38.925H29.2917V43.7922H34.175V38.925Z'/%3E%3Cpath fill='%23161615' d='M39.0542 19.4646H34.1708V24.3318H39.0542V19.4646Z'/%3E%3Cpath fill='%23FFCE00' d='M48.8293 48.6552H0V53.5224H48.8293V48.6552Z'/%3E%3Cpath fill='%23161615' d='M43.946 48.6552V53.5224H48.8293V48.6552H43.946Z'/%3E%3C/svg%3E");
 $ink-soft: rgba($leap-black, 0.64);   // secondary text that still passes contrast on paper
 
+// The section masthead comes in two tones. `light` sets the title in ink on
+// the page's own paper, over a heavy ink rule; `dark` is an ink band with
+// the title in white. Change this one word and rebuild to switch.
+$masthead-tone: light;
+$mh-dark:   $masthead-tone == dark;
+$mh-bg:     if($mh-dark, $leap-black, $leap-white);
+$mh-fg:     if($mh-dark, $leap-white, $leap-black);
+$mh-dek:    if($mh-dark, rgba($leap-white, 0.82), rgba($leap-black, 0.74));
+$mh-role:   if($mh-dark, rgba($leap-white, 0.72), $ink-soft);
+$mh-burst:  if($mh-dark, $burst-on-ink, $burst-on-paper);
+
 // ---- 12a. Section masthead ------------------------------------------
 // Replaces the beige band + illustration on Articles, Authors,
 // Announcements, the author pages and the text pages. Two parts:
-//   band  ink, full bleed: (kicker) title (line of description), burst right
+//   band  full bleed: (kicker) title (line of description), burst right
 //   bar   paper: what the page holds and the tools to work it
 // Both sit on the 952px content column, so the title, the count, the
 // controls and the list below share one left edge.
 .leap-page-banner.leap-masthead {
   background: transparent; border: 0;
-  .leap-masthead-band { background: $leap-black; color: $leap-white; }
+  .leap-masthead-band { background: $mh-bg; color: $mh-fg;
+    @if not $mh-dark { border-bottom: 2px solid $leap-black; } }
   .leap-masthead-inner {
     max-width: $col; margin: 0 auto; box-sizing: content-box;
     padding: clamp(36px, 7.20vw, 72px) 24px 0 24px;
@@ -2312,19 +2324,23 @@ $ink-soft: rgba($leap-black, 0.64);   // secondary text that still passes contra
   }
   .leap-masthead-text { min-width: 0; padding-bottom: clamp(32px, 6.40vw, 64px); }
   .leap-masthead-kicker { font-family: $font-ui; font-weight: 500; font-size: 14px; line-height: 1.2;
-    letter-spacing: 0.08em; text-transform: uppercase; color: $leap-yellow; margin: 0 0 16px 0; }
+    letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px 0;
+    @if $mh-dark { color: $leap-yellow; }
+    // on paper yellow cannot be text, so it is the highlighter behind it
+    @else { display: table; color: $leap-black; padding: 0 3px; margin-left: -3px;
+      background: linear-gradient(transparent 52%, $leap-yellow 52%); } }
   .leap-masthead-title { display: block; font-family: $font-heading; font-weight: 500;
-    font-size: clamp(34px, 6.40vw, 64px); line-height: 1.1; color: $leap-white;
+    font-size: clamp(34px, 6.40vw, 64px); line-height: 1.1; color: $mh-fg;
     margin: 0; max-width: 14em; }
   .leap-masthead-role { font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 1.4;
-    color: rgba($leap-white, 0.72); margin: 16px 0 0 0; max-width: 36em; }
+    color: $mh-role; margin: 16px 0 0 0; max-width: 36em; }
   .leap-masthead-dek { font-family: $font-body; font-weight: 300;
-    font-size: clamp(17px, 2.20vw, 22px); line-height: 1.4; color: rgba($leap-white, 0.82);
+    font-size: clamp(17px, 2.20vw, 22px); line-height: 1.4; color: $mh-dek;
     margin: 16px 0 0 0; max-width: 30em; }
   // the burst stands on the band's lower edge, as it stands on its own base line in the logo
   .leap-masthead-burst { flex: none; align-self: flex-end;
     width: clamp(84px, 18.00vw, 180px); aspect-ratio: 48.83 / 53.53;
-    background: $burst-on-ink no-repeat left bottom / contain; }
+    background: $mh-burst no-repeat left bottom / contain; }
   img.leap-masthead-photo { flex: none; align-self: center; width: clamp(96px, 20.00vw, 200px);
     height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: clamp(32px, 6.40vw, 64px); }
 
