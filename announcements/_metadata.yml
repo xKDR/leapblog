@@ -1,0 +1,6 @@
+# Applies to every announcement under announcements/.
+# The page opens with the section masthead (theme/partials/title-block.html):
+# "Announcement" above the title, and the event's date, venue and mode below it.
+# (announcements/index.qmd hides its title and draws its own masthead.)
+leap-banner: true
+banner-kicker: "Announcement"

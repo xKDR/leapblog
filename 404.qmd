@@ -1,6 +1,7 @@
 ---
 title: "Page not found"
 toc: false
+leap-banner: true   # section masthead (theme/partials/title-block.html)
 ---
 
 The page you were looking for does not exist at this address — or has not

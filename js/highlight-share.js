@@ -1,6 +1,7 @@
 // Highlight-to-share — Figma "Leap Website", node 2096:678.
 //
-// Select any passage in an article body: the selection is tinted blush and a
+// Select any passage in an article's abstract or body: it is highlighted in
+// yellow and a
 // black toolbar appears directly above it, flush with where the selection
 // starts:  Copy | X | LinkedIn | Share.
 //
@@ -44,10 +45,11 @@ document.addEventListener("DOMContentLoaded", function () {
     var range = sel.getRangeAt(0);
     var node = range.commonAncestorContainer;
     var el = node.nodeType === 1 ? node : node.parentElement;
-    // article prose only: not the title block, the contents box, code,
-    // charts or form fields
+    // article prose only: not the contents box, code, charts or form fields,
+    // and in the title block only the abstract (not the title, date, names)
     if (!el || !content.contains(el)) return null;
-    if (el.closest(".leap-article-header, .leap-toc-mobile, pre, .js-plotly-plot, input, textarea, select")) return null;
+    if (el.closest(".leap-toc-mobile, pre, .js-plotly-plot, input, textarea, select, button")) return null;
+    if (el.closest(".leap-article-header") && !el.closest(".leap-gist-body")) return null;
     var text = sel.toString().replace(/\s+/g, " ").trim();
     if (text.length < 3) return null;
     return { text: text, range: range };

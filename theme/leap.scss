@@ -586,6 +586,8 @@ body.leap-can-highlight main.content {
   ::selection { background: $leap-yellow; color: $ink; }
   .leap-article-header ::selection, pre ::selection {
     background: Highlight; color: HighlightText; }
+  // the abstract is prose: it highlights and shares like the body
+  .leap-article-header .leap-gist-body ::selection { background: $leap-yellow; color: $ink; }
 }
 .leap-highlight-bar {
   position: absolute; z-index: 1040;
@@ -2512,3 +2514,116 @@ main.content .leap-cite::before { content: ""; display: block; width: 26px; heig
 }
 // the slide you are on is marked in yellow, at every width
 .leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
+
+// ---- 15j. Menus: one language for every list that drops down --------
+// Sort and Topic, the Authoring menu in the nav, and the search panel. A
+// square paper panel with an ink outline; the row under the pointer or the
+// arrow keys is the yellow highlighter; the current choice carries the same
+// yellow bar as the current section in the contents box.
+@mixin leap-menu-panel {
+  background: $leap-white; border: 1px solid $leap-black; border-radius: 0; box-shadow: none;
+  margin: 0; padding: 6px 0; list-style: none;
+}
+@mixin leap-menu-row {
+  display: block; padding: 11px 20px 11px 14px; border: 0; border-left: 4px solid transparent;
+  background: transparent; color: $leap-black; text-decoration: none; cursor: pointer;
+  font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 1.25; white-space: nowrap;
+}
+
+// Sort and Topic (js/listing-controls.js)
+.leap-select { position: relative; display: inline-block; }
+.leap-select-native { position: absolute !important; width: 1px !important; height: 1px !important;
+  margin: -1px; padding: 0 !important; border: 0 !important; overflow: hidden; clip-path: inset(50%); }
+.leap-page-banner.leap-masthead .leap-masthead-tools .leap-select-btn {
+  appearance: none; border: 0; border-radius: 0; border-bottom: 2px solid $leap-yellow;
+  background: transparent; color: $leap-black; cursor: pointer; text-align: left;
+  font-family: $font-ui; font-weight: 500; font-size: 16px; line-height: 1.2;
+  padding: 8px 24px 8px 0; min-width: 132px; max-width: 240px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23161615' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right center;
+  &:focus-visible { outline: 0; border-bottom-color: $leap-black; }
+  &[aria-expanded="true"] { border-bottom-color: $leap-black; }
+}
+.leap-menu, main.content ul.leap-menu { @include leap-menu-panel; }
+.leap-select-list, main.content ul.leap-select-list {
+  position: absolute; z-index: 1035; top: calc(100% + 6px); right: 0; left: auto;
+  min-width: max(100%, 208px); max-width: min(340px, calc(100vw - 32px));
+  max-height: min(60vh, 412px); overflow-y: auto; overscroll-behavior: contain; outline: 0;
+  &.is-left { left: 0; right: auto; }
+  &[hidden] { display: none; }
+}
+// (main.content prefix: the article-measure rules size every li in the page)
+.leap-menu-item, main.content .leap-menu .leap-menu-item { @include leap-menu-row; margin: 0; max-width: none;
+  overflow: hidden; text-overflow: ellipsis; }
+main.content .leap-menu .leap-menu-item[aria-selected="true"] { border-left-color: $leap-yellow; font-weight: 600; }
+main.content .leap-menu .leap-menu-item.is-hot { background: $leap-yellow; color: $ink; }
+main.content .leap-menu .leap-menu-item.is-hot[aria-selected="true"] { border-left-color: $ink; }
+
+// The Authoring menu (web view; the phone menu lists its links in line)
+@media (min-width: 992px) {
+  #quarto-header .navbar .navbar-nav .dropdown-menu { @include leap-menu-panel; min-width: 264px; margin-top: 14px; }
+  #quarto-header .navbar .navbar-nav .dropdown-menu .dropdown-item {
+    @include leap-menu-row;
+    &:hover, &:focus, &:focus-visible { background: $leap-yellow; color: $ink; text-decoration: none; outline: 0; }
+    &.active, &[aria-current] { border-left-color: $leap-yellow; font-weight: 600; background: transparent; color: $leap-black; }
+    &.active:hover, &.active:focus { background: $leap-yellow; color: $ink; border-left-color: $ink; }
+  }
+}
+
+// Search (Quarto's autocomplete panel)
+.aa-DetachedContainer, .aa-DetachedContainer--modal {
+  background: $leap-white; border: 1px solid $leap-black; border-radius: 0; box-shadow: none; }
+.aa-DetachedContainer .aa-DetachedFormContainer { padding: 18px 20px 14px 20px; border: 0; }
+.aa-DetachedFormContainer .aa-Form, .aa-Autocomplete .aa-Form {
+  border: 0; border-bottom: 2px solid $leap-yellow; border-radius: 0; background: transparent;
+  font-family: $font-ui; font-size: 18px;
+  &:focus-within { box-shadow: none; outline: 0; border-bottom-color: $leap-black; }
+  .aa-InputWrapper .aa-Input { font-family: $font-ui; font-weight: 400; font-size: 18px; height: 40px; color: $leap-black;
+    &::placeholder { color: $ink-soft; opacity: 1; } }
+  .aa-InputWrapperPrefix .aa-Label svg, .aa-InputWrapperPrefix .aa-LoadingIndicator svg { color: $leap-black; opacity: 1; }
+}
+.aa-DetachedCancelButton { border-radius: 0; font-family: $font-ui; font-weight: 500; font-size: 14px; color: $leap-black;
+  text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px;
+  &:hover, &:focus { box-shadow: none; outline: 0; background: $leap-yellow; color: $ink; } }
+.aa-DetachedOverlay, #quarto-search-results {
+  .aa-Panel { background: $leap-white; }
+  .aa-SourceHeader .search-result-header { background: transparent; color: $ink-soft;
+    font-family: $font-ui; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 6px 20px 10px 20px; }
+  .aa-Item .search-result-doc { border-top: $rule; }
+  .aa-Item .search-item { background: $leap-white; color: $leap-black; border-color: transparent; }
+  .aa-Item .search-item i.bi { display: none; }
+  .aa-Item .search-result-title-container { padding: 12px 20px 4px 16px; border-left: 4px solid transparent; background: transparent; }
+  .aa-Item .search-item .search-result-title { font-family: $font-heading; font-weight: 500; font-size: 20px;
+    line-height: 1.2; margin: 0; }
+  .aa-Item .search-result-text-container { margin-left: 0; padding: 0 20px 12px 20px; }
+  .aa-Item .search-result-doc-section, .aa-Item .search-result-more { padding: 8px 20px 8px 20px; }
+  .search-result-section { font-family: $font-ui; font-weight: 600; font-size: 14px; }
+  .search-result-text { font-family: $font-body; font-weight: 300; font-size: 16px; line-height: 1.35; max-height: none; }
+  .aa-Item .search-result-more { font-family: $font-ui; font-size: 13px; color: $ink-soft; }
+  // the row the arrow keys or the pointer are on: panel tint and the yellow bar
+  li.aa-Item[aria-selected="true"] .search-item,
+  li.aa-Item[aria-selected="true"] .search-item .search-result-title-container,
+  li.aa-Item[aria-selected="true"] .search-item .search-result-text-container {
+    background-color: $leap-panel !important; color: $leap-black !important; }
+  li.aa-Item[aria-selected="true"] .search-item .search-result-text,
+  li.aa-Item[aria-selected="true"] .search-item .search-result-section {
+    background-color: transparent !important; color: $leap-black !important; }
+  li.aa-Item[aria-selected="true"] .search-item.search-result-more {
+    background-color: $leap-panel !important; color: $leap-black !important; }
+  li.aa-Item[aria-selected="true"] .search-item { box-shadow: inset 4px 0 0 $leap-yellow; }
+  li.aa-Item[aria-selected="true"] .search-item *:not(mark) { color: $leap-black !important; }
+  li.aa-Item[aria-selected="false"] .search-item,
+  .aa-Item .search-result-doc:not(.document-selectable) .search-result-title-container { background-color: $leap-white; color: $leap-black; }
+  // the words that matched: the highlighter
+  li.aa-Item .search-item mark.search-match, li.aa-Item .search-item .search-match.mark {
+    background-color: $leap-yellow !important; color: $ink !important; padding: 0 1px; }
+}
+// on a phone the two menus share one line of the bar
+@media (max-width: 767.98px) {
+  .leap-page-banner.leap-masthead .leap-masthead-tools .leap-select-btn { font-size: 13px; padding: 6px 18px 6px 0;
+    min-width: 0; max-width: 128px; }
+  .leap-select-list, main.content ul.leap-select-list { min-width: 200px; max-width: calc(100vw - 48px); }
+  .leap-menu-item, main.content .leap-menu .leap-menu-item { font-size: 15px; padding: 10px 16px 10px 12px; }
+}

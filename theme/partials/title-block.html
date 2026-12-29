@@ -63,6 +63,9 @@ $endif$
 $if(banner-dek)$
         <div class="leap-masthead-dek">$banner-dek$</div>
 $endif$
+$if(event-date)$
+        <div class="leap-masthead-dek">$event-date$$if(venue)$ · $venue$$endif$$if(mode)$ · $mode$$endif$</div>
+$endif$
       </div>
       <span class="leap-masthead-burst" aria-hidden="true"></span>
     </div>
