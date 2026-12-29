@@ -71,7 +71,7 @@ python scripts/build-pdfs.py --force                  # all of them again
 The PDF goes to `_site/posts/YYYY/MM/slug/index.pdf`, where the full build
 puts it. An article is skipped when its PDF is newer than everything it is
 made from. One article takes 10 to 30 seconds; all of them, about ten
-minutes.
+minutes. Building one article leaves the rest of `_site/` as it was.
 
 ## Checking
 
@@ -96,7 +96,8 @@ python scripts/build-pdfs.py --check                  # build, then check
 - every currency and mathematical sign in the text is there (a font without
   the rupee sign would drop it without a word);
 - two figures side by side in a table are not run together into one;
-- nothing is printed in the margins, on any page.
+- nothing is printed in the margins, and no page before the last is left
+  almost empty.
 
 A stretch shorter than about three words that cannot be found is printed as
 a line beginning `look:` and does not fail the check. There are none today;
@@ -114,7 +115,7 @@ the web page is read.
   GIF, which is rarely the frame worth printing.
 - **A caption on every figure and table**, written as the template shows:
   `![Caption](01-name.png){#fig-1}` and `: Caption {#tbl-1}`. The PDF
-  numbers them.
+  numbers them, so the caption itself does not begin "Figure 1:".
 - **`description:` in the header.** It becomes the PDF's Subject.
   `categories:` become its Keywords, unless the header has `keywords:`.
 - **References, one of two ways.** Typed under `## References`: they are
@@ -135,7 +136,14 @@ the web page is read.
 ## What a machine needs
 
 - Quarto 1.8, and LaTeX with LuaLaTeX. `quarto install tinytex` is enough:
-  Quarto fetches the LaTeX packages the first time they are missing.
+  Quarto fetches the LaTeX packages the first time they are missing (on a
+  new machine the first PDF is slow for that reason). To fetch them
+  beforehand: `tlmgr install luatexbase selnolig fvextra luacode hyperxmp
+  titlesec enumitem footmisc tcolorbox pdflscape fancyhdr caption microtype
+  babel-english hyphen-english`.
+- Know that when a LaTeX run fails, Quarto first updates every package of
+  its TinyTeX and tries again. On a slow connection that takes a long time.
+  `quarto render -M latex-auto-install:false` turns it off.
 - Python with Pillow, for resampling pictures. Without it the build still
   works, says so, and uses the pictures as they are, which can put a PDF
   over 5 MB.
@@ -160,10 +168,16 @@ changes.
 ## Known limits
 
 - **Interactive (Plotly) charts are not drawn in the PDF.** Quarto records
-  such a chart as HTML only, and the PDF prints a line with the article's
-  address in its place. To print the chart, the chart has to be drawn as a
-  picture when the article is executed for the PDF.
+  such a chart as HTML only, and the PDF prints one line in its place, with
+  the article's address. The chart can only be turned into a picture while
+  the article's code is running, which is the chart style's job
+  (`theme/charts/leaptheme.py`, in `use_plotly()`): when Quarto is
+  executing an article for its PDF, set plotly's renderer to `"pdf"`.
+  Tried and working, with `kaleido` installed; it is not in the repository
+  yet. A matplotlib chart is printed as it is.
 - A table is never moved away from where it is written, so a short table
   that does not fit at the foot of a page leaves white space above it.
+- A very long abstract can push "Topics", or in the extreme "Cite as", from
+  the first page to the second.
 - A caption or a table set in Public Sans has no true italic: the upright
   is slanted.
