@@ -47,6 +47,13 @@ component guidance with no token yet, that's because component SCSS
 
 ### Colour
 
+> **Editorial decision, 2026-12-29 (overrides the paragraphs below):** the
+> journal is interdisciplinary and does not sort, label or colour-code
+> articles by Law, Economics and Policy. Peach, jade, sky and their tints
+> carry no discipline meaning. In the interface use ink, paper and Leap
+> yellow only; keep the other colours for charts and illustrations. Browse
+> by topic (`categories`), never by vertical.
+
 Three verticals, each with a base and a dark shade for emphasis:
 
 | Role | Token | Hex |

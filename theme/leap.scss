@@ -25,12 +25,16 @@ $leap-beige:    if($leap-dark, #201F1D, #F2F1EC);  // was #F0EDE0; identity pass
 $leap-panel:    if($leap-dark, #201F1D, #F2F1EC);  // Figma figure + code card fill
 $leap-yellow:   #FFCE00;  // Primary/Bright Yellow — the brand accent (LEAP)
 $leap-cream:    if($leap-dark, #29251A, #FFF9E0);  // Supplementary/Cream — announcement band
-$leap-peach:    #FF5F57;  // Primary/Peach — Law
-$leap-jade:     #13A555;  // Primary/Jade — Economics
-$leap-sky:      #00B7E2;  // Primary/Sky — Policy
-$leap-blush:    if($leap-dark, #6A2E2B, #FED2D1);  $leap-mud:     #87270E;   // Law light/dark
-$leap-mint:     #BFF9D8;  $leap-forest:  #003F24;   // Economics light/dark
-$leap-ice:      #C4F7FF;  $leap-sapphire:#002668;   // Policy light/dark
+// Peach, jade, sky and their tints do NOT stand for Law, Economics and Policy
+// on this site. The journal is interdisciplinary and does not sort or
+// colour-code by discipline (editorial decision, 2026-12-29). These nine are
+// for charts and illustrations; nothing in the interface uses them.
+$leap-peach:    #FF5F57;  // Primary/Peach
+$leap-jade:     #13A555;  // Primary/Jade
+$leap-sky:      #00B7E2;  // Primary/Sky
+$leap-blush:    if($leap-dark, #6A2E2B, #FED2D1);  $leap-mud:     #87270E;   // peach light/dark
+$leap-mint:     #BFF9D8;  $leap-forest:  #003F24;   // jade light/dark
+$leap-ice:      #C4F7FF;  $leap-sapphire:#002668;   // sky light/dark
 
 // ---- Type tokens ----
 // Loretta is commercial (Nova Type Foundry); until licensed, Spectral Medium
@@ -47,6 +51,7 @@ $leap-hairline: if($leap-dark, #35342F, #E8E6DF);   // official rule/border toke
 $link-decoration: underline;
 $link-color: $leap-black;          // identity pass: links are ink, underlined in yellow (section 12)
 $link-hover-color: $leap-black;
+$primary: $leap-black;             // _brand.yml makes sky the primary; here Bootstrap's own states (focus, selected search result) are ink
 $font-size-root: 16px;            // Quarto defaults to 17px; Figma is built on 16
 $font-size-base: 1rem;
 $enable-rounded: false;               // square corners everywhere — design law
@@ -500,7 +505,7 @@ $toc-rule: rgba($leap-grey, 0.5);
     &:last-child { border-bottom: none; } }
   a { display: block; color: $leap-black; text-decoration: none;
       overflow-wrap: anywhere; }
-  a:hover, a:focus-visible { color: $leap-peach; }
+  a:hover, a:focus-visible { color: $leap-black; }
   .leap-toc-link { padding: 24px; }
   // the section being read opens to show its points
   .leap-toc-sub { display: none; position: relative;
@@ -509,10 +514,10 @@ $toc-rule: rgba($leap-grey, 0.5);
     // grey rule down the left of the points ...
     &::before { content: ""; position: absolute; left: 48px; top: 12px; bottom: 24px;
       border-left: 0.5px solid $toc-rule; }
-    // ... and the peach marker beside the one being read
+    // ... and the yellow marker beside the one being read
     &::after { content: ""; position: absolute; left: 47px; width: 2px;
       top: var(--marker-y, 0); height: var(--marker-h, 0);
-      background: $leap-peach; transition: top 0.2s ease; }
+      background: $leap-yellow; transition: top 0.2s ease; }
   }
   .leap-toc-item.is-open {
     &.has-sub > .leap-toc-link { padding-bottom: 12px; }
@@ -520,7 +525,7 @@ $toc-rule: rgba($leap-grey, 0.5);
   }
   // highlight: the section, or the point within it, that is on screen
   .leap-toc-item.is-active > .leap-toc-link,
-  .leap-toc-sublink.is-active { color: $leap-peach; }
+  .leap-toc-sublink.is-active { color: $leap-black; }
 }
 
 .leap-toc {
@@ -576,9 +581,9 @@ $toc-rule: rgba($leap-grey, 0.5);
 // =====================================================================
 // 6c. Highlight-to-share (js/highlight-share.js) — Figma node 2096:678
 // =====================================================================
-// A selected passage is tinted blush; a black toolbar sits on top of it.
+// A selected passage is highlighted in yellow; a black toolbar sits on top of it.
 body.leap-can-highlight main.content {
-  ::selection { background: $leap-blush; color: $leap-black; }
+  ::selection { background: $leap-yellow; color: $ink; }
   .leap-article-header ::selection, pre ::selection {
     background: Highlight; color: HighlightText; }
 }
@@ -1753,7 +1758,7 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
       .dropdown-item { padding: 0 0 0 10px; background: transparent;
         font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
         color: $leap-black; white-space: nowrap; }
-      .dropdown-item:hover, .dropdown-item:focus { background: transparent; color: $leap-peach; }
+      .dropdown-item:hover, .dropdown-item:focus { background: transparent; color: $leap-black; }
     }
     // Subscribe: yellow, 10px padding (2053:550)
     .nav-item a.nav-link[href$="subscribe.html"] {
@@ -2449,3 +2454,12 @@ main.content strong, main.content b { font-weight: 600; }
 // ---- 12f. The end of an article: the burst -------------------------
 main.content .leap-cite::before { content: ""; display: block; width: 26px; height: 28.5px;
   background: if($leap-dark, $burst-on-ink, $burst-on-paper) no-repeat center / contain; margin-bottom: 8px; }
+
+// ---- 12g. Home: "Latest Articles" stands on the masthead's ink rule ---
+// (the scales beside it are gone: a symbol of law over a list of everything)
+.leap-section-head { border-bottom: 2px solid $leap-black; }
+
+// ---- 12h. The light/dark toggle sits 24px from Subscribe, as the search icon does
+.navbar .quarto-navbar-tools { margin-left: 24px; }
+.navbar .quarto-color-scheme-toggle { display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0 !important; color: $leap-black; }

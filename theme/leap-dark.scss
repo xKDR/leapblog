@@ -48,9 +48,9 @@ $deep: #0E0E0D;
 .navbar .dropdown-toggle::after, main.content .leap-refs summary::after,
 .leap-toc-mobile summary::after { filter: invert(1) hue-rotate(180deg); }
 .btn-leap-yellow .leap-arrow { filter: none; }
-.leap-masthead .leap-masthead-tools select {
+.leap-page-banner.leap-masthead .leap-masthead-tools select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F3F1E9' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); }
-.leap-masthead .leap-masthead-tools select option { background: $ink; color: #F3F1E9; }
+.leap-page-banner.leap-masthead .leap-masthead-tools select option { background: $ink; color: #F3F1E9; }
 
 // ---- Evidence keeps its paper ----------------------------------------
 // Charts are drawn for a light ground: ink labels, pale gridlines. They stay
