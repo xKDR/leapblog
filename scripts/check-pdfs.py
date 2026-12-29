@@ -16,7 +16,8 @@ was made. Exit status 1 if any article fails. What is checked:
               authors (all, in order), description (or abstract) and keywords
               (or topics); the Creator names The Leap Journal; the XMP packet
               carries the article's address
-  first page  begins with the title, then the authors, before anything else
+  first page  begins with the title (and subtitle, if there is one), then
+              the authors, before anything else
   citation    "Cite as" is the Chicago author-date citation, character for
               character: the one scripts/check-citations.py composes, and the
               one on the built web page when the site has been built
@@ -34,7 +35,8 @@ was made. Exit status 1 if any article fails. What is checked:
               rupee sign, for one) appear in the PDF at least as often: a
               font without the glyph would drop them silently
   margins     nothing is printed outside the text block (a line, a table or
-              a picture running into the margin), on any page
+              a picture running into the margin), on any page; and no page
+              before the last is left almost empty
   columns     two figures side by side in a table are two figures in the
               PDF, not run together into one (the columns of a table too wide
               for its page)
@@ -490,6 +492,10 @@ def check_margins(pdf):
                     hit = dark.crop(box).getbbox()
                     if hit:
                         out.append(f"page {n}: something is printed in the {name}")
+                # a page that is not the last and is all but empty: a page break gone wrong
+                body = dark.crop((0, int(30 * px), w, int(266 * px))).getbbox()
+                if n < len(pages) and (body is None or body[3] < 0.2 * (266 - 30) * px):
+                    out.append(f"page {n} is almost empty: a page break has gone wrong")
     return out, len(pages)
 
 
@@ -548,12 +554,12 @@ def check(folder, reg):
     # first page: title, then authors, before anything else
     _, first, _ = run([tool("pdftotext"), "-f", "1", "-l", "1", "-raw", "-enc", "UTF-8", str(pdf), "-"])
     head = nospace(first)
-    t, authors = nospace(title), nospace(", ".join(names))
+    t, authors = nospace(title + as_read(meta.get("subtitle"))), nospace(", ".join(names))
     if not head.startswith(t):
         bad.append(f"the first page does not begin with the title: it begins “{fold(first)[:80]}”")
     elif not head[len(t):].startswith(authors):
         bad.append("the authors do not follow the title directly: after it comes "
-                   f"“{fold(first)[len(fold(title)):][:80].strip()}”")
+                   f"“{fold(first)[len(fold(title + as_read(meta.get('subtitle')))):][:80].strip()}”")
     if CC.JOURNAL not in fold(first):
         bad.append(f"the first page does not name {CC.JOURNAL}")
     if url not in nospace(first):
