@@ -17,8 +17,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // slide images are lazy (scripts/optimize-site.py) and a hidden slide's
   // never starts on its own: fetch the next one before it's due
   function prefetch(n) {
-    var im = slides[n % slides.length].querySelector("img");
-    if (im) im.loading = "eager";
+    // each slide holds its picture in up to three shapes: only the one in use
+    slides[n % slides.length].querySelectorAll("img").forEach(function (im) {
+      if (getComputedStyle(im).display !== "none") im.loading = "eager";
+    });
   }
   function start() { timer = setInterval(function () { show(i + 1); }, 6000); }
   function stop() { if (timer) clearInterval(timer); }

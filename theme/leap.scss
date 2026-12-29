@@ -2165,13 +2165,14 @@ main.content a { overflow-wrap: anywhere; }
       font-size: clamp(40px, 4.444vw, 64px); line-height: 1.2; overflow-wrap: break-word; }   // 64 at 1440
     .leap-hero-authors { display: block; font-family: $font-body; font-weight: 300;
       font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
-    // 2206:2114: dashes over the picture, 122px in, 73px from its foot
+    // 2206:2114 has the dashes over the picture; they sit under the title
+    // instead, where they neither cut across a thumbnail nor get lost in it
     .leap-hero-media .leap-hero-dashes {
-      position: absolute; z-index: 1; left: $gutter; bottom: 73px; margin: 0;
-      width: calc(50% - 2 * #{$gutter}); max-width: 476px; gap: 9px;
-      .leap-hero-dash { flex: 1 1 0; height: 2px; position: relative; background: rgba($leap-white, 0.5);
+      position: absolute; z-index: 1; left: calc(50% + 60px); bottom: 40px; margin: 0;
+      width: calc(50% - 60px - #{$gutter}); max-width: 476px; gap: 9px;
+      .leap-hero-dash { flex: 1 1 0; height: 2px; position: relative; background: rgba($leap-white, 0.35);
         &::after { content: ""; position: absolute; inset: -11px 0; } }   // easier to click
-      .leap-hero-dash.is-active { background: rgba($leap-grey, 0.5); }
+      .leap-hero-dash.is-active { background: $leap-white; }
     }
   }
 
@@ -2239,4 +2240,42 @@ main.content a { overflow-wrap: anywhere; }
     content: ""; position: absolute; top: 0; bottom: 0; pointer-events: none;
     left: calc(var(--toc-gutter) + #{$toc-width}); border-left: $rule;
   }
+}
+
+// =====================================================================
+// 14. Thumbnails in three shapes
+// =====================================================================
+// scripts/optimize-site.py wraps each article thumbnail in a .leap-thumb box
+// holding its square, wide and tall versions. The box takes the size the
+// layout gives it; the picture closest to that shape is shown, whole. Paper
+// colour fills whatever is left over, so nothing is ever cut off.
+// (!important: the older rules above size a lone <img> in these places.)
+.leap-thumb {
+  display: block; position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: var(--paper); container: leap-thumb / size;
+  img { display: none !important; position: absolute !important; inset: 0 !important; margin: 0 !important;
+    width: 100% !important; height: 100% !important; max-width: none !important;
+    aspect-ratio: auto !important; object-fit: contain !important; }
+  .leap-thumb-square { display: block !important; }
+  &[data-fit="ground"] img { object-position: bottom; }
+  &[data-fit="fill"] img { object-fit: cover !important; }
+}
+@container leap-thumb (min-aspect-ratio: 135/100) {
+  .leap-thumb[data-has~="wide"] img { display: none !important; }
+  .leap-thumb[data-has~="wide"] .leap-thumb-wide { display: block !important; }
+}
+@container leap-thumb (max-aspect-ratio: 87/100) {
+  .leap-thumb[data-has~="tall"] img { display: none !important; }
+  .leap-thumb[data-has~="tall"] .leap-thumb-tall { display: block !important; }
+}
+// where the layout sized the image itself, size the box the same way
+.leap-hero-slide > .leap-thumb, .leap-article-header-media > .leap-thumb {
+  height: auto; max-width: 476px; aspect-ratio: 1114 / 1020; }
+@media (max-width: 767px) {
+  .leap-hero-slide > .leap-thumb, .leap-article-header-media > .leap-thumb { max-width: none; } }
+@media (min-width: 992px) {
+  .leap-hero-slide > .leap-thumb { position: absolute; left: 0; top: 0; width: 50%; height: 100%;
+    max-width: none; aspect-ratio: auto; }
+  .leap-article-header-media > .leap-thumb { position: absolute; inset: 0; width: 100%; height: 100%;
+    max-width: none; aspect-ratio: auto; }
 }

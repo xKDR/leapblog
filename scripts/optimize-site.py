@@ -31,7 +31,19 @@ partial `quarto render some/page.qmd` is safe.
    Encoded files are cached in _cache/img by content hash, so a rebuild
    only encodes images that changed.
 
-4. Render-blocking
+4. Article thumbnails
+   Each article has three: thumbnail.png (wide), thumbnail-square.png and
+   thumbnail-tall.png. Wherever a page shows one, all that exist are put in a
+   .leap-thumb box, and the stylesheet shows the one closest in shape to the
+   box (the others are never downloaded). So nothing is cropped, the box also
+   gets data-fit:
+     - "whole"   the picture sits on plain paper: show all of it, and let the
+                 paper colour (--paper, read from the file) fill the rest
+     - "ground"  the same, but it stands on the bottom edge
+     - "fill"    the picture runs off its edges (a map, a city): fill the box
+   Nothing to set in the article: the three files only have to be there.
+
+5. Render-blocking
    - Quarto's head scripts (search, Bootstrap, tippy, clipboard, nav) get
      `defer`: all their callers wait for DOMContentLoaded, which deferred
      scripts still run before.
@@ -58,6 +70,64 @@ except ImportError:            # images are skipped, everything else still runs
 
 CWEBP = shutil.which("cwebp")
 GIF2WEBP = shutil.which("gif2webp")
+
+# ---------------------------------------------------------------------------
+# 4. article thumbnails
+# ---------------------------------------------------------------------------
+THUMB = re.compile(r'<img\b[^>]*\ssrc="([^"]*/|)thumbnail(?:-square)?\.png"[^>]*>')
+SHAPES = (("square", "thumbnail-square.png"), ("wide", "thumbnail.png"), ("tall", "thumbnail-tall.png"))
+_fit = {}
+
+
+def fit(path):
+    """How a picture meets its edges, and the colour of its paper."""
+    if path not in _fit:
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+            w, h = im.size
+            paper = im.getpixel((0, 0))
+            same = lambda box: all(abs(a - p) < 6 and abs(b - p) < 6
+                                   for (a, b), p in zip(im.crop(box).getextrema(), paper))
+            sides = same((0, 0, w, 4)) and same((0, 0, 4, h - 4)) and same((w - 4, 0, w, h - 4))
+            _fit[path] = ("fill" if not sides else "whole" if same((0, h - 4, w, h)) else "ground",
+                          "#%02x%02x%02x" % paper)
+    return _fit[path]
+
+
+def thumbnails(html, page):
+    if Image is None:
+        return html
+
+    def box(m):
+        tag, folder = m.group(0), m.group(1)
+        before = html[max(0, m.start() - 200):m.start()]
+        if "leap-thumb-" in tag:
+            return tag
+        first = resolve(attr(tag, "src"), page)
+        if not first:
+            return tag
+        # Quarto copies only the files a page names: bring the others along
+        source = ROOT / first.parent.relative_to(OUT)
+        found = []
+        for shape, name in SHAPES:
+            built = first.with_name(name)
+            if (source / name).is_file() and not built.is_file():
+                shutil.copyfile(source / name, built)
+            if built.is_file():
+                found.append((shape, name, *fit(built)))
+        if len(found) < 2:
+            return tag
+        slot = next((s for s in ("leap-article-image", "leap-hero", "leap-card", "leap-row")
+                     if s in before + tag), "leap-card")
+        kinds = {f[2] for f in found}
+        how = "fill" if "fill" in kinds else "ground" if "ground" in kinds else "whole"
+        imgs = "".join(f'<img class="leap-thumb-{shape} {slot}-shape" src="{folder}{name}" alt="">'
+                       for shape, name, *_ in found)
+        has = " ".join(f[0] for f in found)
+        return (f'<span class="leap-thumb" data-fit="{how}" data-has="{has}" '
+                f'style="--paper: {found[0][3]}">{imgs}</span>')
+    return THUMB.sub(box, html)
+
 
 # ---------------------------------------------------------------------------
 # 1. charts
@@ -235,7 +305,9 @@ def images(html, page):
         tag = set_attr(tag, "width", str(w))
         tag = set_attr(tag, "height", str(h))
         first_hero = "leap-hero" in html[max(0, m.start() - 200):m.start()] and "is-on" in html[max(0, m.start() - 200):m.start()]
-        eager = "leap-article-image" in tag or first_hero
+        lead = "leap-article-image" in tag or first_hero
+        # a thumbnail in three shapes stays lazy, or all three would download
+        eager = lead and "leap-thumb-" not in tag
         if eager:
             # the lead image is painted with the page, never after it
             tag = set_attr(tag, "decoding", "sync")
@@ -243,6 +315,8 @@ def images(html, page):
         else:
             tag = set_attr(tag, "decoding", "async")
             tag = set_attr(tag, "loading", "lazy")
+            if lead:
+                tag = set_attr(tag, "fetchpriority", "high")
 
         sizes = pick_sizes(html, m.start(), tag)
         srcset = []
@@ -275,7 +349,7 @@ def main():
     for page in pages:
         html = page.read_text(encoding="utf-8")
         new = unblock(mathjax(lazy_charts(html)))
-        new = images(new, page)
+        new = images(thumbnails(new, page), page)
         if new != html:
             page.write_text(new, encoding="utf-8")
             changed += 1

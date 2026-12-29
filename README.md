@@ -20,7 +20,7 @@ Naming is law — see `NAMING.md`.
 git pull
 python3 scripts/new-post.py "Title of the article" --author "Your Name"
 #  → posts/2026/12/title-of-article/index.qmd
-#  write; add a 16:9 thumbnail.png; set draft: false
+#  write; add the three thumbnails (prompts/thumbnail_prompts/); set draft: false
 quarto preview       # watch it live while writing
 git add -A && git commit -m "New post: title" && git push
 ```
