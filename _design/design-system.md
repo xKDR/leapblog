@@ -47,6 +47,11 @@ component guidance with no token yet, that's because component SCSS
 
 ### Colour
 
+> **Editorial decision, 2026-12-30 (highlighted text):** yellow keeps its
+> jobs as line, button, burst and hover. Words that are picked out and stay
+> picked out (a search match, a selected passage) are sand `#F1E9D6`, the
+> beige of the thumbnail papers, over a yellow line. `theme/leap.scss` 15n.
+
 > **Editorial decision, 2026-12-30 (chart colours; overrides the colour
 > section of the dataviz guide):** charts use the thumbnail family, not the
 > six bright brand colours. Ink leads; then clay `#843C35`, mist `#518FC2`,

@@ -7,15 +7,21 @@ function leapSlug(s) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// Lists of articles (.leap-row-list): search, topics, year, sort, ten to a page.
+// Lists of articles (.leap-row-list): search, topics, sort, ten to a page.
 //
 //   search   words typed must each begin a word in the title, the authors, the
 //            topics or the description. Title counts most, then authors,
-//            topics, description; ties go to the newest.
+//            topics, description; ties go to the newest. Enter (or a comma)
+//            keeps what was typed as a tag and clears the field, so several
+//            searches narrow the list together, like topics do.
+//            Exact first: only when nothing matches are near-misses shown
+//            (one wrong letter in a word of 4 to 7, two in a longer one), and
+//            the line under the bar says so.
 //   topics   several at once, and each one narrows the list (AND). The picker
 //            offers only topics that still leave something, with the number.
 //   address  the whole view is in it, so it can be shared and Back works:
-//            /articles/?q=land&topic=public-finance,cities&year=2026&sort=oldest&page=2
+//            /articles/?find=land,lease&q=fin&topic=public-finance,cities&sort=oldest&page=2
+//            (find: the kept tags; q: what is in the field)
 //
 // Every control is optional: a page uses the ones its bar contains.
 document.addEventListener("DOMContentLoaded", function () {
@@ -47,6 +53,8 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     c.f = { title: fold(c.title), authors: fold(el.dataset.authors || c.authors),
             topics: fold(topics.join(" | ")), desc: fold(c.desc) };
+    c.w = {};                                       // the same, as lists of words (for near-misses)
+    Object.keys(c.f).forEach(function (k) { c.w[k] = c.f[k].split(/[^a-z0-9]+/).filter(Boolean); });
     return c;
   });
   var allTopics = [], bySlug = {};
@@ -56,35 +64,67 @@ document.addEventListener("DOMContentLoaded", function () {
   allTopics.sort();
 
   // ---- the view ------------------------------------------------------------
-  var S = { q: "", topics: [], year: "", sort: "latest", page: 1 };
+  var S = { q: "", terms: [], topics: [], year: "", sort: "latest", page: 1 };
+  var loose = false;                              // the list on screen shows near-misses
   function tokens(q) { return fold(q).split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 2; }); }
-  function begins(text, t) {                      // t at the start of a word in text
-    var i = text.indexOf(t);
-    while (i !== -1) {
-      if (i === 0 || !/[a-z0-9]/.test(text.charAt(i - 1))) return true;
-      i = text.indexOf(t, i + 1);
+  // every word being searched for: the kept tags, then what is in the field
+  function wanted(v) { return tokens((v.terms || []).concat(v.q || "").join(" ")); }
+  // how many letters two words differ by, given up once it passes `max`
+  function apart(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i], low = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  // does `t` begin the word `w`? In near mode, with one slip (two in a long word)
+  function starts(w, t, near) {
+    if (w.indexOf(t) === 0) return true;
+    if (!near || t.length < 4) return false;
+    var max = t.length >= 8 ? 2 : 1;
+    for (var d = -1; d <= 1; d++) {
+      var part = w.slice(0, t.length + d);
+      if (part.length >= 3 && apart(t, part, max) <= max) return true;
     }
     return false;
   }
-  function score(c, toks) {
+  function begins(list, t, near) {                // t at the start of one of the words
+    for (var i = 0; i < list.length; i++) if (starts(list[i], t, near)) return true;
+    return false;
+  }
+  function score(c, toks, near) {
     var total = 1;
     for (var i = 0; i < toks.length; i++) {
       var t = toks[i];
-      var s = (begins(c.f.title, t) ? 8 : 0) + (begins(c.f.authors, t) ? 4 : 0) +
-              (begins(c.f.topics, t) ? 2 : 0) + (begins(c.f.desc, t) ? 1 : 0);
+      var s = (begins(c.w.title, t, near) ? 8 : 0) + (begins(c.w.authors, t, near) ? 4 : 0) +
+              (begins(c.w.topics, t, near) ? 2 : 0) + (begins(c.w.desc, t, near) ? 1 : 0);
       if (!s) return 0;
       total += s;
     }
     return total;
   }
-  function hitsFor(v) {                           // the rows a view would show, in order
-    var toks = tokens(v.q), out = [];
-    cards.forEach(function (c) {
-      if (v.year && c.year !== v.year) return;
-      for (var i = 0; i < v.topics.length; i++) if (c.topics.indexOf(v.topics[i]) === -1) return;
-      var sc = score(c, toks);
-      if (sc) out.push({ c: c, score: sc });
-    });
+  function hitsFor(v, report) {                   // the rows a view would show, in order
+    var toks = wanted(v), out = [], near = false;
+    function gather() {
+      out = [];
+      cards.forEach(function (c) {
+        if (v.year && c.year !== v.year) return;
+        for (var i = 0; i < v.topics.length; i++) if (c.topics.indexOf(v.topics[i]) === -1) return;
+        var sc = score(c, toks, near);
+        if (sc) out.push({ c: c, score: sc });
+      });
+    }
+    gather();
+    if (!out.length && toks.length) { near = true; gather(); }   // nothing exact: try near-misses
+    if (report) loose = near && out.length > 0;
     out.sort(function (a, b) {
       switch (v.sort) {
         case "oldest": return a.c.time - b.c.time;
@@ -95,7 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     return out.map(function (h) { return h.c; });
   }
-  function narrowed() { return !!(tokens(S.q).length || S.topics.length || S.year); }
+  function narrowed() { return !!(wanted(S).length || S.topics.length || S.year); }
   function noun(n) { return n === 1 ? words[0] : words[1]; }
 
   // matched words wear the highlighter
@@ -104,7 +144,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var out = "", re = /[A-Za-z0-9\u00C0-\u024F]+/g, last = 0, m;
     while ((m = re.exec(text))) {
       var w = fold(m[0]), len = 0;
-      toks.forEach(function (t) { if (w.indexOf(t) === 0 && t.length > len) len = t.length; });
+      toks.forEach(function (t) {
+        if (w.indexOf(t) === 0) { if (t.length > len) len = t.length; }
+        else if (loose && starts(w, t, true)) len = m[0].length;      // a near-miss: the whole word
+      });
       out += esc(text.slice(last, m.index));
       out += len ? "<mark class=\"leap-hit\">" + esc(m[0].slice(0, len)) + "</mark>" + esc(m[0].slice(len)) : esc(m[0]);
       last = m.index + m[0].length;
@@ -192,7 +235,7 @@ document.addEventListener("DOMContentLoaded", function () {
     S.topics.forEach(function (t) { rows.push({ t: t, n: null, on: true }); });
     allTopics.forEach(function (t) {
       if (S.topics.indexOf(t) !== -1) return;
-      var n = hitsFor({ q: S.q, topics: S.topics.concat(t), year: S.year, sort: "latest" }).length;
+      var n = hitsFor({ q: S.q, terms: S.terms, topics: S.topics.concat(t), year: S.year, sort: "latest" }).length;
       if (n) rows.push({ t: t, n: n, on: false });
     });
     rows = rows.filter(function (r) { return !find || fold(r.t).indexOf(find) !== -1; });
@@ -211,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---- drawing ---------------------------------------------------------------
   function render() {
     // "Best match" exists only while there is something to match
-    var toks = tokens(S.q);
+    var toks = wanted(S);
     if (sortSel) {
       var best = sortSel.querySelector('option[value="best"]');
       if (toks.length && !best) {
@@ -229,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (yearSel) { yearSel.value = S.year; yearSel.dispatchEvent(new Event("leap:options")); }
     if (qBox && qBox.value !== S.q && document.activeElement !== qBox) qBox.value = S.q;
 
-    var hits = hitsFor(S);
+    var hits = hitsFor(S, true);
     var pages = Math.max(1, Math.ceil(hits.length / PER_PAGE));
     S.page = Math.min(Math.max(1, S.page), pages);
     cards.forEach(function (c) { c.el.style.display = "none"; });
@@ -241,10 +284,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (c.authorsEl) c.authorsEl.innerHTML = marked(c.authors, toks);
       // a match that is not in the title or the names is shown where it was found
       var extra = c.el.querySelector(".leap-row-match"), why = "";
-      if (toks.length && !toks.some(function (t) { return begins(c.f.title, t) || begins(c.f.authors, t); })) {
-        if (toks.some(function (t) { return begins(c.f.desc, t); })) why = marked(c.desc, toks);
+      if (toks.length && !toks.some(function (t) { return begins(c.w.title, t, loose) || begins(c.w.authors, t, loose); })) {
+        if (toks.some(function (t) { return begins(c.w.desc, t, loose); })) why = marked(c.desc, toks);
         else why = "Topic: " + marked(c.topics.filter(function (t) {
-          return toks.some(function (k) { return begins(fold(t), k); }); }).join(", "), toks);
+          return toks.some(function (k) { return begins(fold(t).split(/[^a-z0-9]+/), k, loose); }); }).join(", "), toks);
       }
       if (why) {
         if (!extra) {
@@ -280,11 +323,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     S.topics.slice().forEach(function (t) { chip(t, "the topic " + t, function () { S.topics.splice(S.topics.indexOf(t), 1); }); });
     if (S.year) chip(S.year, "the year " + S.year, function () { S.year = ""; });
-    if (tokens(S.q).length) chip("\u201c" + S.q.trim() + "\u201d", "the search", function () { S.q = ""; if (qBox) qBox.value = ""; });
+    S.terms.slice().forEach(function (t) {
+      chip("\u201c" + t + "\u201d", "the search for " + t, function () { S.terms.splice(S.terms.indexOf(t), 1); });
+    });
+    // what is in the field can be kept as a tag: say so, and let a click do it
+    if (qBox && tokens(S.q).length) {
+      var k = document.createElement("button");
+      k.type = "button"; k.className = "leap-pick leap-pick-keep";
+      k.setAttribute("aria-label", "Keep " + S.q.trim() + " as a tag");
+      k.innerHTML = "\u201c" + esc(S.q.trim()) + "\u201d<span aria-hidden=\"true\">\u21b5 keep</span>";
+      k.addEventListener("click", function () { keep(); qBox.focus(); });
+      stateEl.appendChild(k);
+    }
+    if (loose) {
+      var note = document.createElement("span");
+      note.className = "leap-state-note"; note.textContent = "No exact match: showing the closest";
+      stateEl.appendChild(note);
+    }
     var clear = document.createElement("button");
     clear.type = "button"; clear.className = "leap-state-clear"; clear.textContent = "Clear all";
     clear.addEventListener("click", function () {
-      S.q = ""; S.topics = []; S.year = ""; S.page = 1; if (qBox) qBox.value = ""; render(); push();
+      S.q = ""; S.terms = []; S.topics = []; S.year = ""; S.page = 1; if (qBox) qBox.value = ""; render(); push();
     });
     stateEl.appendChild(clear);
   }
@@ -295,7 +354,8 @@ document.addEventListener("DOMContentLoaded", function () {
     empty.innerHTML = "";
     if (n > 0) return;
     var asked = [];
-    if (tokens(S.q).length) asked.push("\u201c" + S.q.trim() + "\u201d");
+    var said = S.terms.concat(tokens(S.q).length ? [S.q.trim()] : []);
+    if (said.length) asked.push(said.map(function (t) { return "\u201c" + t + "\u201d"; }).join(" and "));
     if (S.topics.length) asked.push("in " + S.topics.join(" and "));
     if (S.year) asked.push("from " + S.year);
     var p = document.createElement("p");
@@ -313,13 +373,17 @@ document.addEventListener("DOMContentLoaded", function () {
       b.addEventListener("click", function () { apply(); S.page = 1; if (qBox) qBox.value = S.q; render(); push(); });
       row.appendChild(b);
     }
-    if (S.year) way("Any year", { q: S.q, topics: S.topics, year: "", sort: S.sort }, function () { S.year = ""; });
+    if (S.year) way("Any year", { q: S.q, terms: S.terms, topics: S.topics, year: "", sort: S.sort }, function () { S.year = ""; });
     S.topics.forEach(function (t) {
       var rest = S.topics.filter(function (x) { return x !== t; });
-      way("Without " + t, { q: S.q, topics: rest, year: S.year, sort: S.sort }, function () { S.topics = rest; });
+      way("Without " + t, { q: S.q, terms: S.terms, topics: rest, year: S.year, sort: S.sort }, function () { S.topics = rest; });
     });
-    if (tokens(S.q).length) way("Without the search", { q: "", topics: S.topics, year: S.year, sort: S.sort }, function () { S.q = ""; });
-    way("Everything", { q: "", topics: [], year: "", sort: S.sort }, function () { S.q = ""; S.topics = []; S.year = ""; });
+    S.terms.forEach(function (t) {
+      var rest = S.terms.filter(function (x) { return x !== t; });
+      way("Without \u201c" + t + "\u201d", { q: S.q, terms: rest, topics: S.topics, year: S.year, sort: S.sort }, function () { S.terms = rest; });
+    });
+    if (said.length) way("Without the search", { q: "", terms: [], topics: S.topics, year: S.year, sort: S.sort }, function () { S.q = ""; S.terms = []; });
+    way("Everything", { q: "", terms: [], topics: [], year: "", sort: S.sort }, function () { S.q = ""; S.terms = []; S.topics = []; S.year = ""; });
     empty.appendChild(row);
   }
 
@@ -359,6 +423,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---- the address -----------------------------------------------------------
   function address() {
     var p = [];
+    if (S.terms.length) p.push("find=" + S.terms.map(encodeURIComponent).join(","));
     if (S.q.trim()) p.push("q=" + encodeURIComponent(S.q.trim()));
     if (S.topics.length) p.push("topic=" + S.topics.map(leapSlug).join(","));
     if (S.year) p.push("year=" + S.year);
@@ -371,6 +436,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function read() {
     var u = new URLSearchParams(location.search);
     S.q = u.get("q") || "";
+    S.terms = (u.get("find") || "").split(",").map(function (t) { return t.trim(); }).filter(function (t) { return tokens(t).length; });
     S.topics = (u.get("topic") || "").split(",").map(function (s) { return bySlug[s]; }).filter(Boolean);
     S.year = u.get("year") || "";
     S.sort = u.get("sort") || "latest";
@@ -389,6 +455,18 @@ document.addEventListener("DOMContentLoaded", function () {
   if (qBox) qBox.addEventListener("input", function () {
     clearTimeout(typing);
     typing = setTimeout(function () { S.q = qBox.value; S.page = 1; render(); replace(); }, 120);
+  });
+  // Enter or a comma keeps what is typed as a tag; Backspace in the empty field takes the last one back
+  function keep() {
+    clearTimeout(typing);
+    var t = qBox.value.replace(/,/g, " ").replace(/\s+/g, " ").trim();
+    qBox.value = ""; S.q = "";
+    if (tokens(t).length && S.terms.map(fold).indexOf(fold(t)) === -1) S.terms.push(t);
+    S.page = 1; render(); push();
+  }
+  if (qBox) qBox.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === ",") { e.preventDefault(); keep(); }
+    else if (e.key === "Backspace" && !qBox.value && S.terms.length) { S.terms.pop(); S.page = 1; render(); push(); }
   });
   if (sortSel) sortSel.addEventListener("change", function () { S.sort = sortSel.value; S.page = 1; render(); push(); });
   if (yearSel) yearSel.addEventListener("change", function () { S.year = yearSel.value; S.page = 1; render(); push(); });

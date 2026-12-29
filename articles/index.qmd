@@ -31,13 +31,9 @@ listing:
         <input id="leap-q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" /></label>
       <div class="leap-masthead-tools">
         <div class="leap-topics" data-leap-topics></div>
-        <label>Year <select id="leap-year" aria-label="Filter by year">
-          <option value="">All years</option>
-        </select></label>
         <label>Sort <select id="leap-sort" aria-label="Sort articles">
           <option value="latest">Latest first</option>
           <option value="oldest">Oldest first</option>
-          <option value="title">Title A&ndash;Z</option>
         </select></label>
       </div>
     </div>

@@ -2782,3 +2782,25 @@ main.content .leap-row-card .leap-row-match { font-family: $font-body; font-weig
   }
   .leap-pager { font-size: 14px; .leap-pager-page { min-width: 30px; padding: 8px 6px; } }
 }
+
+// ---- 15n. Highlighted text is sand, not yellow (decided 2026-12-30) -----
+// Yellow was doing every job: lines, the button, the burst, hover, and every
+// highlighted word. It keeps the first four. Words that are picked out and
+// stay picked out (a search match, a selected passage) take the sand of the
+// thumbnail papers and the charts, with the yellow as a line beneath, so the
+// page is not washed in yellow and a highlight still reads as Leap's.
+$leap-sand: if($leap-dark, #4A4231, #F1E9D6);
+body.leap-can-highlight main.content {
+  ::selection { background: $leap-sand; color: $leap-black; }
+  .leap-article-header ::selection, pre ::selection { background: Highlight; color: HighlightText; }
+  .leap-article-header .leap-gist-body ::selection { background: $leap-sand; color: $leap-black; }
+}
+mark.leap-hit { background: $leap-sand; color: $leap-black; padding: 0 1px;
+  box-shadow: inset 0 -2px 0 $leap-yellow; }
+// search tags: the one being typed is offered with a dashed edge; a note when the list shows near-misses
+.leap-page-banner.leap-masthead {
+  .leap-pick.leap-pick-keep { background: transparent; box-shadow: inset 0 0 0 1px rgba($leap-grey, 0.9);
+    span { font-size: 12px; color: $ink-soft; }
+    &:hover, &:focus-visible { background: $leap-yellow; box-shadow: none; span { color: $ink; } } }
+  .leap-state-note { color: $ink-soft; font-style: italic; }
+}
