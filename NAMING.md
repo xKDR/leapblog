@@ -34,11 +34,14 @@ commit; it reads and never renames.
 | Thumbnail, tall | `thumbnail-tall.png` | PNG, 1200 x 1600 |
 | Figure | `NN-short-description.ext` | two digits, in order of first appearance: `01-cpi-trend.png`, `02-state-shares.png` |
 | The same figure in a second form | same name, other extension | `03-buildout.gif` on the web, `03-buildout.png` for the PDF |
+| Panels of one figure | the figure's number, each its own description | `06-ulsan-before-after.png`, `06-wolfsburg-before-after.png` |
 | Data behind the article | `data/short-description.csv` | `data/` is the only folder an article may contain |
 | References | `refs.bib` | |
 | PDF | `index.pdf` | built by Quarto, never committed |
 
 - Figures sit beside `index.qmd`, not in a subfolder.
+- The number is the figure's number in the article (Figure 3 is `03-…`), so a
+  file can be found from the page and the page from a file.
 - A figure's description says what it shows in two to five words. It is not
   the caption and not the variable name in the code.
 - All three thumbnails are required. How to make them, and what they must
@@ -86,8 +89,6 @@ These do not follow the rules, on purpose. The checker skips them.
 - `README.md` and `NAMING.md`: documents named by convention.
 - **Migrated posts:** their slugs come verbatim from Blogger. Keeping every old
   URL alive outranks a tidy name. This manual governs everything created after.
-- `posts/2026/11/let-there-be-light-hansalpur/figures/`: written before the
-  figure rule. The checker lists it as a known exception until it is renamed.
 
 ## Directory roles
 

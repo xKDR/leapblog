@@ -50,8 +50,7 @@ FOREIGN = ["assets/logo/official",     # the designer's original logo files
            "js/vendor"]                # third-party scripts
 # older than the rule: reported, not failed. Remove a line when it is fixed.
 KNOWN = {
-    "posts/2026/11/let-there-be-light-hansalpur/figures":
-        "figures are in a subfolder and named with underscores, not NN-short-description beside index.qmd",
+    # "posts/YYYY/MM/slug/some-folder": "what is wrong with it",
 }
 
 errors, known = [], []

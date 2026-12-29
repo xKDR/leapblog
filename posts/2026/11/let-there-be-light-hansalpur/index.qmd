@@ -42,18 +42,18 @@ We explore these questions across time and space. In time, we follow the buildou
 Using Google Earth's Historical Imagery feature, we built a [time-lapse](https://github.com/cynicalcyanide/satellite-gif) of the farmland at Hansalpur turning into an industrial park (@fig-timelapse).
 
 ::: {.content-visible when-format="html"}
-![Hansalpur, 2013–2026: farmland to a million-car factory. Source: Google Earth historical imagery](figures/intro_timelapse.gif){#fig-timelapse}
+![Hansalpur, 2013–2026: farmland to a million-car factory. Source: Google Earth historical imagery](01-hansalpur-timelapse.gif){#fig-timelapse}
 :::
 
 ::: {.content-visible unless-format="html"}
-![The first and last frames of the time-lapse: Hansalpur in 2013 (above) and 2026 (below). Source: Google Earth](figures/intro_before_after.png){#fig-timelapse}
+![The first and last frames of the time-lapse: Hansalpur in 2013 (above) and 2026 (below). Source: Google Earth](01-hansalpur-timelapse.png){#fig-timelapse}
 :::
 
 ## How a mega-factory was built
 
 Between the farmland and the finished complex in @fig-timelapse, Hansalpur went up over eleven years. Matching CMIE Capex project records against the satellite frames shows four clear breaks in what was built on the ground (@fig-timeline). In the *Groundwork* period (2008–2014), satellite frames show only flat, rain-fed farmland, even as the state and Suzuki signed the land agreement and notified an investment region. We return to these steps in the section on what the state did.
 
-![The buildout of the Hansalpur complex across the four periods, 2008–2026: Rs.283.7 billion (about \$3.1 billion) across nine CMIE Capex projects](figures/s1_buildout_timeline.png){#fig-timeline}
+![The buildout of the Hansalpur complex across the four periods, 2008–2026: Rs.283.7 billion (about \$3.1 billion) across nine CMIE Capex projects](02-buildout-timeline.png){#fig-timeline}
 
 ### First line (2015–2017): Grading and the first line
 
@@ -68,11 +68,11 @@ To keep these three car lines fed without having to truck heavy mechanical parts
 Meanwhile, tightening fuel-efficiency norms meant Suzuki was pairing its petrol engines with mild-hybrid systems. Rather than importing small hybrid batteries from Japan, Suzuki partnered with Toshiba and Denso to build a lithium-ion battery factory (TDSG) right next door, which opened in December 2021. TDSG has an annual capacity of about 0.23 gigawatt-hours (GWh). That is enough for the small battery packs in Suzuki's petrol-hybrid fleet, but a fraction of what full electric cars require.
 
 ::: {.content-visible when-format="html"}
-![First line and expansion (2015–2021), animated: Plant A going up first, followed by Plant B with the engine-and-transmission (powertrain) plant, Plant C, and the TDSG hybrid battery plant filling in the same frame](figures/s1_wave1_buildout.gif){#fig-wave1}
+![First line and expansion (2015–2021), animated: Plant A going up first, followed by Plant B with the engine-and-transmission (powertrain) plant, Plant C, and the TDSG hybrid battery plant filling in the same frame](03-first-line-and-expansion.gif){#fig-wave1}
 :::
 
 ::: {.content-visible unless-format="html"}
-![First line and expansion (2015–2021): Plant A, Plant B with the engine-and-transmission (powertrain) plant, Plant C, and the TDSG hybrid battery plant](figures/s1_wave1_buildout_grid.png){#fig-wave1}
+![First line and expansion (2015–2021): Plant A, Plant B with the engine-and-transmission (powertrain) plant, Plant C, and the TDSG hybrid battery plant](03-first-line-and-expansion.png){#fig-wave1}
 :::
 
 ### Rail and electric cars (2022–2026): Turning to rail and pivoting to electric cars
@@ -81,11 +81,11 @@ Making cars and moving them are both prerequisites for a working factory. Initia
 
 To solve this, Maruti Suzuki turned to rail: India's first in-plant automobile railway siding, which began operations in [March 2023](https://www.marutisuzuki.com/corporate/media/press-releases/2026/may/maruti-suzuki-crosses-3-million-cumulative-vehicle-dispatches-through-railways) and was formally inaugurated in [March 2024](https://marutisuzuki.com/corporate/media/press-releases/2024/march/honourable-prime-minister-of-india-12-march2024). @fig-rail shows the rail spur branching off the Becharaji–Ranuj line and running directly into the factory dispatch yard. Double-decker freight trains now pull inside the factory fence and can carry 300,000 cars a year along the Western Dedicated Freight Corridor straight to Mundra port (about 250 km away) and Pipavav port.
 
-![The in-plant railway siding, with directions and crow-flies distances to Mundra and Pipavav ports](figures/s1_wave2_rail_siding.png){#fig-rail}
+![The in-plant railway siding, with directions and crow-flies distances to Mundra and Pipavav ports](04-rail-siding.png){#fig-rail}
 
 At the same time, the complex pivoted from petrol hybrids to battery-electric vehicles (EVs). In [July 2026](https://www.marutisuzuki.com/corporate/media/press-releases/2026/july/maruti-suzukis-hansalpur-facility-attains-1-million-annual-capacity-with-the-start-of-production-at-fourth-plant), Maruti Suzuki started commercial production at Plant D (@fig-wave3), a Rs.39 billion (about \$425 million) dedicated electric vehicle line adding 250,000 units of annual capacity and pushing Hansalpur to the one-million mark. It builds the e VITARA, an electric SUV whose early export runs began on Plant C in August 2025. The model has since crossed 50,000 exports and accounted for [nearly 93% of India's electric car exports](https://www.bseindia.com/xml-data/corpfiling/AttachLive/95d1017a-3e9d-46db-ba54-ca6ae2c6dfbe.pdf) between April and September 2026.
 
-![Rail and electric cars: the south edge of the plant in November 2023 and September 2026, before and after the halls of Plant D (EV Line) went up](figures/s1_wave3_plant_d.png){#fig-wave3}
+![Rail and electric cars: the south edge of the plant in November 2023 and September 2026, before and after the halls of Plant D (EV Line) went up](05-plant-d.png){#fig-wave3}
 
 A pure electric vehicle changes the battery maths completely. Each e VITARA carries a 49 or 61 kWh battery pack, accounting for nearly 40% of the car's cost and holding roughly a hundred times the energy of a hybrid pack. Feeding Plant D's 250,000-car line at full capacity takes \~15 GWh of batteries a year, more than fifty times TDSG's capacity. Alongside TDSG's planned expansion (announced in 2019), Maruti Suzuki launched its largest single capital project at the site: a standalone Rs.73 billion (about \$795 million) EV battery manufacturing plant beside Plant D (CMIE Capex).
 
@@ -116,10 +116,10 @@ Before looking outside the factory fence, it helps to see how Hansalpur's finish
 <div class="hx-carousel" id="hx-global" tabindex="0" aria-roledescription="carousel" aria-label="Before and after at each plant">
   <div class="hx-stage">
     <button type="button" class="hx-btn hx-prev" aria-label="Previous plant">&#8249;</button>
-    <figure class="hx-slide" data-name="Hyundai Ulsan, South Korea, 1985 and 2026"><img src="figures/s5_ulsan_before_after.png" alt="Hyundai Ulsan, South Korea: the same ground before and after"></figure>
-    <figure class="hx-slide" data-name="Hansalpur, India, 2013 and 2026"><img src="figures/s5_hansalpur_before_after.png" alt="Hansalpur, India: the same ground before and after"></figure>
-    <figure class="hx-slide" data-name="Tesla Giga Shanghai, China, 2019 and 2025"><img src="figures/s5_giga_shanghai_before_after.png" alt="Tesla Giga Shanghai, China: the same ground before and after"></figure>
-    <figure class="hx-slide" data-name="VW Wolfsburg, Germany, 1985 and 2025"><img src="figures/s5_wolfsburg_before_after.png" alt="VW Wolfsburg, Germany: the same ground before and after"></figure>
+    <figure class="hx-slide" data-name="Hyundai Ulsan, South Korea, 1985 and 2026"><img src="06-ulsan-before-after.png" alt="Hyundai Ulsan, South Korea: the same ground before and after"></figure>
+    <figure class="hx-slide" data-name="Hansalpur, India, 2013 and 2026"><img src="06-hansalpur-before-after.png" alt="Hansalpur, India: the same ground before and after"></figure>
+    <figure class="hx-slide" data-name="Tesla Giga Shanghai, China, 2019 and 2025"><img src="06-giga-shanghai-before-after.png" alt="Tesla Giga Shanghai, China: the same ground before and after"></figure>
+    <figure class="hx-slide" data-name="VW Wolfsburg, Germany, 1985 and 2025"><img src="06-wolfsburg-before-after.png" alt="VW Wolfsburg, Germany: the same ground before and after"></figure>
     <button type="button" class="hx-btn hx-next" aria-label="Next plant">&#8250;</button>
   </div>
   <div class="hx-bar"><span class="hx-name"></span><span class="hx-dots"><button type="button" class="hx-dot" aria-label="Show Hyundai Ulsan, South Korea"></button><button type="button" class="hx-dot" aria-label="Show Hansalpur, India"></button><button type="button" class="hx-dot" aria-label="Show Tesla Giga Shanghai, China"></button><button type="button" class="hx-dot" aria-label="Show VW Wolfsburg, Germany"></button></span></div>
@@ -161,13 +161,13 @@ The same ground, before and after, at the plants in @tbl-global, in the table's 
 
 ::: {.content-visible unless-format="html"}
 ::: {#fig-global layout-ncol=2}
-![Hyundai Ulsan, South Korea, 1985 and 2026](figures/s5_ulsan_before_after.png){#fig-global-print-1}
+![Hyundai Ulsan, South Korea, 1985 and 2026](06-ulsan-before-after.png){#fig-global-print-1}
 
-![Hansalpur, India, 2013 and 2026](figures/s5_hansalpur_before_after.png){#fig-global-print-2}
+![Hansalpur, India, 2013 and 2026](06-hansalpur-before-after.png){#fig-global-print-2}
 
-![Tesla Giga Shanghai, China, 2019 and 2025](figures/s5_giga_shanghai_before_after.png){#fig-global-print-3}
+![Tesla Giga Shanghai, China, 2019 and 2025](06-giga-shanghai-before-after.png){#fig-global-print-3}
 
-![VW Wolfsburg, Germany, 1985 and 2025](figures/s5_wolfsburg_before_after.png){#fig-global-print-4}
+![VW Wolfsburg, Germany, 1985 and 2025](06-wolfsburg-before-after.png){#fig-global-print-4}
 
 The same ground, before and after, at the plants in @tbl-global. Source: Google Earth Historical Imagery
 :::
@@ -199,7 +199,7 @@ Thousands of components have to reach the assembly line in the right colour and 
 
 Right on the edge of the main Suzuki campus sits a dedicated supplier park (@fig-ring1). The factories here make the parts that are either too bulky to truck from far away or need to feed straight onto the conveyor belt in sequence: car seats, moulded door trims and floor carpets, exhaust systems, high-tensile welded chassis parts, wheel assemblies, plastic fuel tanks, and hybrid battery cells (CMIE Capex).
 
-![Ring 1 (0 to 1 km): the supplier park against the fence, and, on the right, where it sits inside one kilometre of the plant](figures/s2_ring1_supplier_park.png){#fig-ring1}
+![Ring 1 (0 to 1 km): the supplier park against the fence, and, on the right, where it sits inside one kilometre of the plant](07-ring-1-supplier-park.png){#fig-ring1}
 
 ### Ring 2: The immediate belt (1 to 4 km)
 
@@ -209,7 +209,7 @@ Factories do not just attract other factories; each manufacturing job also suppo
 
 A few kilometres further down the road (@fig-rings23), another ring of component factories emerged in surrounding villages such as Naviyani, Jalisana, Chandroda, and Vanod. These plants make wiring harnesses, steering assemblies, floor carpets, trims, aluminium alloys, and sheet-metal brackets (CMIE Capex). They sit further out for two reasons. First, they employ thousands of workers and need larger, cheaper plots than the tight supplier park can offer. Second, their parts are light enough to truck a few kilometres down the highway.
 
-![Rings 2, 3, and 4 around the plant. Ring 2 is in dark green (1 to 4 km, around Becharaji town), Ring 3's factories are in rust (4 to 12 km), and Ring 4's are in teal (12 to 17 km). The two Japanese hotels are the green pins. The key gives each site's distance from the plant](figures/s2_rings23_hotels_map.png){#fig-rings23 height=88%}
+![Rings 2, 3, and 4 around the plant. Ring 2 is in dark green (1 to 4 km, around Becharaji town), Ring 3's factories are in rust (4 to 12 km), and Ring 4's are in teal (12 to 17 km). The two Japanese hotels are the green pins. The key gives each site's distance from the plant](08-rings-2-3-4-map.png){#fig-rings23 height=88%}
 
 ### Ring 4: The second anchor and the Japanese park (12 to 17 km)
 
@@ -236,11 +236,11 @@ Satellites record the light that reaches them at night from street lamps, homes,
 Using Google Earth Engine, we pulled annual VIIRS nighttime lights composites for every year from 2014 to 2023 and tracked brightness across the four rings. @fig-ntl maps the lights around the plant from 2014 to 2023, for each of the four rings:
 
 ::: {.content-visible when-format="html"}
-![VIIRS nighttime lights around Hansalpur, year by year from 2014 to 2023, on one logarithmic colour scale. Each frame names its period. The dashed circles are the outer edges of Rings 1 to 4 (1, 4, 12, and 17 km), and the key gives each ring's mean radiance in that year. Source: NOAA VIIRS nighttime lights](figures/s4_nightlights_2014_2023.gif){#fig-ntl}
+![VIIRS nighttime lights around Hansalpur, year by year from 2014 to 2023, on one logarithmic colour scale. Each frame names its period. The dashed circles are the outer edges of Rings 1 to 4 (1, 4, 12, and 17 km), and the key gives each ring's mean radiance in that year. Source: NOAA VIIRS nighttime lights](09-nightlights-2014-2023.gif){#fig-ntl}
 :::
 
 ::: {.content-visible unless-format="html"}
-![VIIRS nighttime lights around Hansalpur, 2014 and 2023, on one logarithmic colour scale. The dashed circles are the outer edges of Rings 1 to 4 (1, 4, 12, and 17 km), and the key gives each ring's mean radiance in the two years. Source: NOAA VIIRS nighttime lights](figures/s4_nightlights_2014_2023.png){#fig-ntl}
+![VIIRS nighttime lights around Hansalpur, 2014 and 2023, on one logarithmic colour scale. The dashed circles are the outer edges of Rings 1 to 4 (1, 4, 12, and 17 km), and the key gives each ring's mean radiance in the two years. Source: NOAA VIIRS nighttime lights](09-nightlights-2014-2023.png){#fig-ntl}
 :::
 
 The satellite data (@fig-ntl) tell a three-part story:
@@ -253,7 +253,7 @@ Third, the decay curve (@fig-decay) shows how far the spillover travels. The spi
 
 This steep decay matches what economists find elsewhere: the benefits of proximity fall off sharply over the first few miles, then much more slowly (Rosenthal and Strange 2003). Around India's special economic zones, Hyun and Ravi (2018) find much the same distance: the rise in lights is strongest within about 4 km of a zone, and areas more than 5 km away return to their usual growth.
 
-![The distance decay curve: the radiance each 1 km band gained between 2014 and 2023, against distance from the plant, on a linear scale from zero. The shading marks Rings 1 to 4. Source: NOAA VIIRS nighttime lights](figures/s4_distance_decay.png){#fig-decay}
+![The distance decay curve: the radiance each 1 km band gained between 2014 and 2023, against distance from the plant, on a linear scale from zero. The shading marks Rings 1 to 4. Source: NOAA VIIRS nighttime lights](10-distance-decay.png){#fig-decay}
 
 The lights show where and when activity grew around the plant, which leaves the question of why a plant of this size was built in this field at all.
 
