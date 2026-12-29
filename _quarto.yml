@@ -45,9 +45,16 @@ website:
 format:
   html:
     theme:
-      - brand                  # _brand.yml — official palette + typography
-      - theme/leap-fonts.scss  # Loretta @font-face (licensed, self-hosted)
-      - theme/leap.scss        # component layer built on the brand
+      light:
+        - brand                  # _brand.yml — official palette + typography
+        - theme/leap-fonts.scss  # Loretta @font-face (licensed, self-hosted)
+        - theme/leap.scss        # component layer built on the brand
+      dark:                      # the same three, then the dark switch + corrections
+        - brand
+        - theme/leap-fonts.scss
+        - theme/leap.scss
+        - theme/leap-dark.scss
+    respect-user-color-scheme: true   # follow the reader's system setting; the nav toggle overrides it
     template-partials:
       - theme/partials/title-block.html
     include-in-header: includes/fonts.html

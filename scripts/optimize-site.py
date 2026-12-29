@@ -47,9 +47,9 @@ partial `quarto render some/page.qmd` is safe.
    - Quarto's head scripts (search, Bootstrap, tippy, clipboard, nav) get
      `defer`: all their callers wait for DOMContentLoaded, which deferred
      scripts still run before.
-   - The site has no dark mode, but Quarto 1.8 still ships a 558 KB dark
-     copy of the stylesheet (and a dark syntax theme) as blocking <link>s.
-     They are removed.
+   - The dark stylesheet (and dark syntax theme) stay: the site has a dark
+     theme (theme/leap-dark.scss). They used to be removed, when Quarto
+     shipped an unused dark copy.
 """
 import hashlib
 import os
@@ -186,7 +186,7 @@ HEAD_LIB = re.compile(r'<script src="([^"]*site_libs/[^"]+\.js)"></script>')
 
 
 def unblock(html):
-    html = DARK_LINK.sub("", html)
+    # (dark theme in use: its <link>s are kept; see the note at the top)
     head_end = html.find("</head>")
     head = HEAD_LIB.sub(r'<script defer src="\1"></script>', html[:head_end])
     return head + html[head_end:]

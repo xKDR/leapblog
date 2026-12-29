@@ -7,18 +7,28 @@
 
 /*-- scss:defaults --*/
 
+// ---- Colour scheme ----
+// theme/leap-dark.scss (listed after this file for the dark theme in
+// _quarto.yml) sets $leap-dark. The neutrals below then trade places, so
+// every rule that means "page ground" or "text" follows without edits.
+// $paper and $ink are the two real colours, for the few things that must
+// not trade: text on yellow, the footer, the logo.
+$leap-dark: false !default;
+$paper: #FFFEFA;
+$ink:   #161615;
+
 // ---- Colour tokens (named paint styles in Figma) ----
-$leap-white:    #FFFEFA;  // Neutral/White — warm page ground
-$leap-black:    #161615;  // Neutral/Black — warm text black
+$leap-white:    if($leap-dark, $ink, $paper);     // Neutral/White — warm page ground
+$leap-black:    if($leap-dark, #F3F1E9, $ink);    // Neutral/Black — warm text black (a touch dimmer on dark)
 $leap-grey:     #8E8E88;  // Neutral/Grey — secondary text, hairlines
-$leap-beige:    #F2F1EC;  // was #F0EDE0; identity pass: one panel tint, same as $leap-panel
-$leap-panel:    #F2F1EC;  // Figma figure + code card fill
+$leap-beige:    if($leap-dark, #201F1D, #F2F1EC);  // was #F0EDE0; identity pass: one panel tint, same as $leap-panel
+$leap-panel:    if($leap-dark, #201F1D, #F2F1EC);  // Figma figure + code card fill
 $leap-yellow:   #FFCE00;  // Primary/Bright Yellow — the brand accent (LEAP)
-$leap-cream:    #FFF9E0;  // Supplementary/Cream — announcement band
+$leap-cream:    if($leap-dark, #29251A, #FFF9E0);  // Supplementary/Cream — announcement band
 $leap-peach:    #FF5F57;  // Primary/Peach — Law
 $leap-jade:     #13A555;  // Primary/Jade — Economics
 $leap-sky:      #00B7E2;  // Primary/Sky — Policy
-$leap-blush:    #FED2D1;  $leap-mud:     #87270E;   // Law light/dark
+$leap-blush:    if($leap-dark, #6A2E2B, #FED2D1);  $leap-mud:     #87270E;   // Law light/dark
 $leap-mint:     #BFF9D8;  $leap-forest:  #003F24;   // Economics light/dark
 $leap-ice:      #C4F7FF;  $leap-sapphire:#002668;   // Policy light/dark
 
@@ -33,7 +43,7 @@ $font-mono:    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;  //
 // ---- Bootstrap wiring ----
 // Body family/weight, link colour (primary = policy sky) and heading stack
 // now come from _brand.yml — only layout-level type choices live here.
-$leap-hairline: #E8E6DF;              // official rule/border token
+$leap-hairline: if($leap-dark, #35342F, #E8E6DF);   // official rule/border token
 $link-decoration: underline;
 $link-color: $leap-black;          // identity pass: links are ink, underlined in yellow (section 12)
 $link-hover-color: $leap-black;
@@ -2300,11 +2310,12 @@ $ink-soft: rgba($leap-black, 0.64);   // secondary text that still passes contra
 // the title in white. Change this one word and rebuild to switch.
 $masthead-tone: light;
 $mh-dark:   $masthead-tone == dark;
-$mh-bg:     if($mh-dark, $leap-black, $leap-white);
-$mh-fg:     if($mh-dark, $leap-white, $leap-black);
-$mh-dek:    if($mh-dark, rgba($leap-white, 0.82), rgba($leap-black, 0.74));
-$mh-role:   if($mh-dark, rgba($leap-white, 0.72), $ink-soft);
-$mh-burst:  if($mh-dark, $burst-on-ink, $burst-on-paper);
+$mh-bg:     if($mh-dark, $ink, $leap-white);
+$mh-fg:     if($mh-dark, $paper, $leap-black);
+$mh-dek:    if($mh-dark, rgba($paper, 0.82), rgba($leap-black, 0.74));
+$mh-role:   if($mh-dark, rgba($paper, 0.72), $ink-soft);
+$mh-on-dark: $mh-dark or $leap-dark;        // is the masthead on a dark ground, by tone or by scheme
+$mh-burst:  if($mh-on-dark, $burst-on-ink, $burst-on-paper);
 
 // ---- 12a. Section masthead ------------------------------------------
 // Replaces the beige band + illustration on Articles, Authors,
@@ -2325,7 +2336,7 @@ $mh-burst:  if($mh-dark, $burst-on-ink, $burst-on-paper);
   .leap-masthead-text { min-width: 0; padding-bottom: clamp(32px, 6.40vw, 64px); }
   .leap-masthead-kicker { font-family: $font-ui; font-weight: 500; font-size: 14px; line-height: 1.2;
     letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px 0;
-    @if $mh-dark { color: $leap-yellow; }
+    @if $mh-on-dark { color: $leap-yellow; }
     // on paper yellow cannot be text, so it is the highlighter behind it
     @else { display: table; color: $leap-black; padding: 0 3px; margin-left: -3px;
       background: linear-gradient(transparent 52%, $leap-yellow 52%); } }
@@ -2410,7 +2421,7 @@ header#title-block-header.leap-page-banner.leap-masthead { margin-top: 0; margin
 main.content a { text-decoration-color: $leap-yellow; text-decoration-thickness: 0.11em;
   text-underline-offset: 0.16em; text-decoration-skip-ink: none; }
 main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hover {
-  background: $leap-yellow; color: $leap-black; text-decoration-color: $leap-yellow; }
+  background: $leap-yellow; color: $ink; text-decoration-color: $leap-yellow; }
 
 // ---- 12c. Contents box: yellow marks the place, not peach ----------
 .leap-toc, .leap-toc-mobile {
@@ -2437,4 +2448,4 @@ main.content strong, main.content b { font-weight: 600; }
 
 // ---- 12f. The end of an article: the burst -------------------------
 main.content .leap-cite::before { content: ""; display: block; width: 26px; height: 28.5px;
-  background: $burst-on-paper no-repeat center / contain; margin-bottom: 8px; }
+  background: if($leap-dark, $burst-on-ink, $burst-on-paper) no-repeat center / contain; margin-bottom: 8px; }

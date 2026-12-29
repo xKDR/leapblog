@@ -1,0 +1,66 @@
+/*
+ * The Leap Journal — dark theme
+ *
+ * Listed after theme/leap.scss for the dark theme in _quarto.yml. It does two
+ * things. In the defaults it sets $leap-dark, which makes leap.scss trade its
+ * two neutrals (ground becomes ink, text becomes paper) and darken its tints.
+ * In the rules it corrects what must not simply invert.
+ *
+ * The design, in five lines:
+ *   ground   the brand's own ink, #161615; raised surfaces one step lighter
+ *   text     paper, slightly dimmed; secondary text the brand grey
+ *   yellow   unchanged, and still the only accent: links, fields, the active item
+ *   on yellow  text is always ink, in both themes
+ *   evidence   charts, figures and thumbnails keep their own paper and colours
+ */
+
+/*-- scss:defaults --*/
+$leap-dark: true;
+$body-bg: #161615;
+$body-color: #F3F1E9;
+
+/*-- scss:rules --*/
+
+// ---- Text on yellow is ink -------------------------------------------
+.btn-leap-yellow, .btn-leap-yellow:hover,
+.navbar .nav-item a.nav-link[href$="subscribe.html"],
+.navbar .nav-item a.nav-link[href$="subscribe.html"]:hover,
+.navbar .nav-item a.nav-link[href$="subscribe.html"] .menu-text { color: $ink !important; }
+
+// ---- Logo: the white wordmark ----------------------------------------
+#quarto-header .navbar img.navbar-logo { content: url("/assets/logo/leap-logo-white.svg"); }
+
+// ---- Large dark surfaces stay dark -----------------------------------
+// leap.scss paints these "black with white text"; with the neutrals traded
+// that would be a paper-coloured slab. They sit one step below the ground.
+$deep: #0E0E0D;
+.leap-footer { background: $deep; color: $paper; border-top: 0.5px solid rgba($leap-grey, 0.5);
+  .leap-footer-links a { color: $paper; }
+  .leap-footer-links a:hover { color: $leap-yellow; } }
+.leap-hero .leap-hero-panel, .leap-hero .leap-hero-text { background: $deep; color: $paper;
+  h1, h2, p, a { color: $paper; } }
+.leap-hero .leap-hero-media .leap-hero-caption, .leap-hero .leap-hero-authors { color: $paper; }
+
+// ---- Line icons drawn in ink -----------------------------------------
+// (image files and data-URI carets with a #161615 stroke)
+.leap-copy-btn img, .leap-arrow,
+.navbar .aa-DetachedSearchButton, .navbar-toggler .navbar-toggler-icon,
+.navbar .dropdown-toggle::after, main.content .leap-refs summary::after,
+.leap-toc-mobile summary::after { filter: invert(1) hue-rotate(180deg); }
+.btn-leap-yellow .leap-arrow { filter: none; }
+.leap-masthead .leap-masthead-tools select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F3F1E9' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); }
+.leap-masthead .leap-masthead-tools select option { background: $ink; color: #F3F1E9; }
+
+// ---- Evidence keeps its paper ----------------------------------------
+// Charts are drawn for a light ground: ink labels, pale gridlines. They stay
+// on a paper plot area inside the dark card, the way a printed figure would.
+.leap-figure .js-plotly-plot, .leap-figure .plot-container, .leap-figure .leap-figure-plot,
+.cell-output-display .js-plotly-plot { background: $paper; }
+main.content figure img { background: $paper; }
+
+// ---- Author tiles ------------------------------------------------------
+// The initials tiles are pictures (ink on the light panel tint). Until
+// portraits replace them they are turned into the dark panel with light
+// initials. Portraits must not carry the `leap-initials` class.
+img.leap-initials { filter: invert(1) hue-rotate(180deg) brightness(1.7); }

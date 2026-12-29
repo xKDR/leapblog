@@ -23,7 +23,7 @@ listing:
         <div class="leap-masthead-role">Editorial desk</div>
         <div class="leap-masthead-dek">Bio to come — this is a placeholder author page. Each author's page lists everything they have written for The Leap Journal, newest first.</div>
       </div>
-      <img class="leap-masthead-photo" src="/authors/img/leap-journal-editors.png" alt="The Leap Journal Editors" />
+      <img class="leap-masthead-photo leap-initials" src="/authors/img/leap-journal-editors.png" alt="The Leap Journal Editors" />
     </div>
   </div>
   <div class="leap-masthead-bar">
