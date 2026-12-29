@@ -6,8 +6,8 @@ author:
       family: Burman
 date: 2026-08-13
 description: "Policy makers have traditionally considered the state’s use of land for economic development as only a property rights problem."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Legal System, Public Administration, Land, Urban Reforms, Public Finance]
 aliases:
   - /2026/08/using-land-for-economic-development.html

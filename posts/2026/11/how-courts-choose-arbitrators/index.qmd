@@ -9,8 +9,8 @@ author:
       family: Narang
 date: 2026-11-03
 description: "A court hearing an application under section 11 of the Arbitration and Conciliation Act 1996 must answer two questions. Should an arbitrator be appointed? If so, who should it be?"
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Legal System, Court Reforms, Bombay, State Capacity]
 aliases:
   - /2026/11/how-courts-choose-arbitrators.html

@@ -12,8 +12,8 @@ author:
       family: Shah
 date: 2026-09-04
 description: "A central question in macroeconomic policy is the exchange rate regime."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Currency Regime, Monetary Policy, Volatility, Reserves]
 aliases:
   - /2026/09/envisioning-inr-as-floating-exchange.html

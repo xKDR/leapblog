@@ -27,8 +27,8 @@ author:
       family: Zaveri-Shah
 date: 2026-04-01
 description: "Finance is the brain of the economy. It dictates allocative efficiency."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Sector Regulation, Legal System, Securities Regulation, Legal Framework, Drafting of Law]
 aliases:
   - /2026/04/comments-on-securities-market-code-bill.html

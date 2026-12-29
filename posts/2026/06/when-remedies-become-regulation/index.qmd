@@ -12,8 +12,8 @@ author:
       family: Unninayar
 date: 2026-06-09
 description: "On 19 September 2025, the Karnataka High Court delivered its decision in Karnataka Pradesh Hotel & Restaurants Association v."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Legal Framework, Legal System, Policy Process, State Capacity]
 aliases:
   - /2026/06/when-remedies-become-regulation.html

@@ -6,8 +6,8 @@ author:
       family: Burman
 date: 2026-11-11
 description: "Indian public bodies use several distinct land-related instruments for generating revenues from land-use."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance, Urban Reforms, Taxation, Tax Administration, State Capacity]
 aliases:
   - /2026/11/saul-kriger-wilson-origins-of-land.html

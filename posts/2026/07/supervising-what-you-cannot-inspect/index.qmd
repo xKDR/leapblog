@@ -9,8 +9,8 @@ author:
       family: Sane
 date: 2026-07-24
 description: "In traditional financial regulation, supervisors are able to inspect the thing being regulated."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Banking, Consumer Protection, Financial Sector Policy, Information Technology, Market Failure, Prudential Regulation, Risk Management, Systemic Risk, Artificial Intelligence]
 aliases:
   - /2026/07/supervising-what-you-cannot-inspect.html

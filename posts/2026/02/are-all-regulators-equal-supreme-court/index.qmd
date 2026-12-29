@@ -9,8 +9,8 @@ author:
       family: Patel
 date: 2026-02-02
 description: "The judiciary has played a very important role in the development of the regulatory state in India."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Regulatory Governance, Regulatory Effectiveness]
 aliases:
   - /2026/02/are-all-regulators-equal-supreme-court.html

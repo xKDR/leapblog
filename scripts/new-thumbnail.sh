@@ -7,7 +7,7 @@
 # It starts Claude Code in this repository with the stable prompt
 # (prompts/thumbnails/article-to-thumbnail.md) and the article. Claude draws
 # four options, A to D, and waits. Answer with a letter and any changes; it
-# then saves thumbnail.png, thumbnail-square.png and thumbnail-tall.png in the
+# then saves thumbnail-square.png and thumbnail.png in the
 # article's folder, adds the drawing to scripts/make-thumbnails.py and an
 # entry to prompts/thumbnails/log.md, and runs scripts/check-names.py.
 #
@@ -51,7 +51,7 @@ Where things are, for this repository (these add to the prompt above and do not 
 - Run Python with \`.venv/bin/python\`. Pillow and numpy are installed.
 - Until an option is chosen, write only in \`$work/\` (create it): your drawing script and \`options.png\`. Put nothing in the article's folder yet.
 - After step 4, stop and wait for my answer.
-- In step 5, save the three files in \`$dir/\` under exactly these names: \`thumbnail.png\` (1600 x 900), \`thumbnail-square.png\` (1600 x 1600), \`thumbnail-tall.png\` (1200 x 1600).
+- In step 5, save the two files in \`$dir/\` under exactly these names: \`thumbnail-square.png\` (1600 x 1600) and \`thumbnail.png\` (1600 x 900).
 - Then add the drawing to \`scripts/make-thumbnails.py\`: one function with a docstring saying what the picture shows, built with that file's Pixel or Clean helpers, and one line in ARTICLES, so that \`.venv/bin/python scripts/make-thumbnails.py --only $slug\` writes the same three files. Run it and confirm it does.
 - Add an entry at the top of \`prompts/thumbnails/log.md\`, in the form of the ones already there.
 - Run \`.venv/bin/python scripts/check-names.py $dir\` and fix anything it reports.

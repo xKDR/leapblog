@@ -9,8 +9,8 @@ author:
       family: Mahalingam
 date: 2026-10-22
 description: "How fast is Pune growing, compared with Nagpur? Is Coimbatore catching up with Chennai? In India, these simple questions are surprisingly hard to answer."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Data Release, Infrastructure, Geography, Information Technology, Statistical System]
 aliases:
   - /2026/10/a-district-level-dataset-of-building.html

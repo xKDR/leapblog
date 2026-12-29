@@ -6,8 +6,8 @@ author:
       family: Athreya
 date: 2026-08-20
 description: "In 2026, many have expressed concern about the flight of foreign portfolio investors from India."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Equity, Global Macro]
 aliases:
   - /2026/08/foreign-equity-investment-in-india.html

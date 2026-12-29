@@ -6,8 +6,8 @@ author:
       family: Burman
 date: 2026-10-08
 description: "Yuen Yuen Ang’s “Fairy Tales of Western Development: The Non-Democratic Origins of Fiscal Capacity in Britain, the US, and China” challenges an influential account of fiscal-state formation."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance, Urban Reforms, Taxation, Tax Administration, State Capacity]
 aliases:
   - /2026/10/fairy-tales-of-western-development-by.html

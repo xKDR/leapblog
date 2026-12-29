@@ -12,8 +12,8 @@ author:
       family: Shah
 date: 2026-10-16
 description: "We recently published three articles, triggered by the remarkable SECI tender for thermal-mimicking power, where solar power and batteries achieved a lower price than new coal:"
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: []
 aliases:
   - /2026/10/solar-and-batteries-have-beaten-coal.html

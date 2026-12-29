@@ -22,7 +22,7 @@ python3 scripts/new-post.py "Title of the article" --author "Your Name"
 #  → posts/2026/12/title-of-article/index.qmd
 #  write the article; figures are 01-short-description.png, 02-… beside it
 scripts/new-thumbnail.sh posts/2026/12/title-of-article
-#  → Claude draws four options; pick one; it saves the three thumbnails
+#  → Claude draws four options; pick one; it saves the two thumbnails
 .venv/bin/python scripts/check-names.py posts/2026/12/title-of-article
 #  → names and sizes are right
 #  set draft: false
@@ -31,7 +31,7 @@ git add -A && git commit -m "New post: title" && git push
 ```
 
 No Claude Code on your machine? `prompts/thumbnails/README.md` has the
-by-hand route: the same prompt, pasted into Claude, and the same three files.
+by-hand route: the same prompt, pasted into Claude, and the same two files.
 
 ## Other guides
 

@@ -9,8 +9,8 @@ author:
       family: Sane
 date: 2026-09-04
 description: "Indian regulators, like the Securities and Exchange Board of India (SEBI) and the Reserve Bank of India (RBI), routinely wield quasi-legislative powers."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Legal Framework, Financial Sector Regulation, Review of Regulations, Regulatory Governance]
 aliases:
   - /2026/09/regulating-regulators-assessing.html

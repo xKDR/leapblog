@@ -9,8 +9,8 @@ author:
       family: Shah
 date: 2026-03-27
 description: "Regulatory architecture is the design of regulatory agencies as a block diagram with a box for each agency, a clear problem statement for each agency, and a set of definitions about how the agencies interact."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Regulation, Democracy]
 aliases:
   - /2026/03/gains-from-messy-regulatory-footprints.html

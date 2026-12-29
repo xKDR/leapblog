@@ -12,8 +12,8 @@ author:
       family: Thomas
 date: 2026-10-21
 description: "Information technologies (IT) are now ubiquitous in government."
-image: thumbnail.png              # 16:9 — listings, cards, link previews
-image-square: thumbnail-square.png  # 1:1 — the open article's header
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Information Technology, Public Administration, Legal Framework, State Capacity]
 aliases:
   - /2026/10/better-public-procurement-for-it-in.html
