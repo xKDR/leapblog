@@ -99,7 +99,16 @@ def byline(post_html):
     """(names, html without the byline). names is [] when the post has no
     'by A, B and C.' line, or the line does not read as a list of names."""
     m = _BYLINE.match(post_html)
+    lead = ""
     if not m:
+        # a short line above the byline (a subtitle: "X by Y: A Review")
+        first = re.match(r"(?is)\s*<p\b[^>]*>.*?</p>\s*", post_html)
+        if first and len(strip_tags(first.group(0))) <= 200:
+            m2 = _BYLINE.match(post_html[first.end():])
+            if m2 and not strip_tags(first.group(0)).lower().startswith("by "):
+                names, rest = byline(post_html[first.end():])
+                if names:
+                    return names, first.group(0) + rest
         return [], post_html
     text = strip_tags(m.group("names")).rstrip(". ")
     names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*", text) if n.strip()]

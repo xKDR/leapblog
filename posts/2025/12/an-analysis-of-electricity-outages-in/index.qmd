@@ -1,0 +1,202 @@
+---
+title: "An Analysis of Electricity Outages in Delhi: 2024-25"
+author:
+  - name:
+      given: Upasa
+      family: Borah
+  - name:
+      given: Renuka
+      family: Sane
+date: 2025-12-06
+description: "In a previous article, A Review of Outage Reporting by Indian DISCOMs, we examined the state of outage data reporting across India."
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Electricity, Energy, Data Release]
+aliases:
+  - /2025/12/an-analysis-of-electricity-outages-in.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## Introduction
+
+In a previous article, *[A Review of Outage Reporting by Indian DISCOMs](https://blog.theleapjournal.org/2025/09/a-review-of-outage-reporting-by-indian.html#gsc.tab=0)*, we examined the state of outage data reporting across India. We studied which distribution companies (DISCOMs) report such data and the variations in the way they do so. A natural next step is to thus look more closely at the available data to understand the kinds of analyses they enable.
+
+This article focuses on the three privately owned DISCOMs operating in Delhi. Delhi's DISCOMs rank below the top 20 in the Ministry of Power's annual ranking of DISCOMs, all three graded B minus in the [13th Ranking exercise in 2025](https://jmkresearch.com/wp-content/uploads/2025/02/13th-Annual-Integrated-Rating-and-Ranking-of-Power-Distribution-Utilities-1.pdf). They are similarly situated in terms of their billing and collection efficiency, power procurement portfolios and costs. There are, however, notable differences in the availability, structure and clarity of their reported outage data.
+
+It is important to note that not all outages at a feeder level translate into outages for consumers due to the presence of redundancy in power systems. Most modern systems can re-route electricity through alternate feeders in case of faults. Understanding whether and how redundancy is accounted for is thus crucial to interpreting outage data. For instance, one of Delhi's DISCOMs, BSES Rajdhani Power Ltd., reports outages at the feeder level, but there is no information on which feeders have redundancy systems or how many outages were rerouted and thus did not cause interruptions for end consumers. On the other hand, Tata Power Delhi Distribution Ltd. reports outage data by zones and the number of consumers affected, allowing us to infer the extent of consumer impact. BSES Yamuna Power Ltd., however, reports outages by division and subdivisions and does not note the feeders or consumers impacted.
+
+Given these data limitations, our analysis does not directly compare performance between DISCOMs. Instead, we study the available data to demonstrate the kinds of insights that can be drawn about the frequency, duration and spatial patterns of outages in Delhi. Specifically, we ask:
+
+1.  What is the pattern of outages on the following parameters:
+    a.  Duration and frequency,
+    b.  Intensity,
+    c.  Geography,
+    d.  Reasons for outages
+2.  What is the relationship between outages and electricity demand?
+
+## Methodology
+
+There are four distribution companies operating in Delhi: i) BSES Rajdhani (BRPL) covering the southern and western areas, ii) BSES Yamuna (BYPL) covering the southeast and northeastern regions, iii) Tata Power (TPDDL) in the north and northwest areas, and iv) New Delhi Municipal Corporation (NDMC), which supplies to government buildings in central Delhi. Excluding NDMC, the first three DISCOMs are privately owned and supply to 93% of consumers in Delhi; BRPL supplies to 31 lakh consumers covering an area of approximately 700 sq km, TPDDL supplies to 20 lakh consumers in 510 sq km, and BYPL supplies to 19 lakh consumers in an area of around 200 sq km (Chitnis et al., 2025). In [2024-25](https://iced.niti.gov.in/), Delhi's electricity requirement stood at 38,287 MU, with peak demand hitting 8,685 MW.
+
+We collected outage data from each DISCOM's website (see [Data appendix](#data)). Lack of data for NDMC limited our analysis to the remaining three DISCOMs. The reported data includes date and time of outages, durations, areas affected, reasons for outages and measures taken to rectify the issue. However, there are inconsistencies in the data reported by the three. Table 1 summarises the variations in the availability of outage data for the three DISCOMs under study.
+
+  ----------------------------------------------------------------------------------------------------------------------
+  DISCOM         Days of data availability          Spatial unit of reporting data   Number of spatial units
+  -------------- ---------------------------------- -------------------------------- -----------------------------------
+  TPDDL          April, May, July and August 2024   Zones                            12 zones
+
+  BRPL           April 2024 to March 2025           Grid and feeder                  428 grids, 2,951 feeders
+
+  BYPL           April 2024 to March 2025           Division and sub-division        28 divisions and 108 subdivisions
+  ----------------------------------------------------------------------------------------------------------------------
+
+  : Table 1: Availability of data on power outages
+
+TPDDL data is available only for April, May, July and August 2024. It reports data on zone-wise outages and the number of consumers impacted. BRPL, on the other hand, provides data on grid and feeder levels, without noting how many consumers were affected. Since outages at the feeder level may not always indicate consumer-level interruptions, understanding redundancy systems is important, but data on these was not available. There is also no data on how many consumers are serviced by a grid or feeder. Finally, BYPL reports outage data at the division and sub-division level without specifying feeder details or the number of consumers affected.
+
+Aside from these differences, we also noticed inconsistencies in the way data is recorded, in terms of structure, format and number formatting. We extracted outage data from PDFs, conducted thorough cleaning and reorganisation. Although the datasets included reported outage durations, we recalculated the duration of each outage for all three DISCOMs based on recorded start and end dates and times. In terms of reasons for outages, TPDDL lists six broad reasons, which we retained. In contrast, BRPL and BYPL record a wider and more open-ended set of reasons, which we analysed and classified into six broad categories using text search.
+
+## TPDDL: consumer-facing outages
+
+Between April and August 2024 (excluding June), the parts of Delhi serviced by TPDDL recorded an average of around 87 outages per day. Across all zones and feeders, these outages cumulatively amounted to roughly 159 hours of interruptions per day, and affected around 46,000 consumers. Figure 1 shows the daily frequency and total cumulative hours of outages across all TPDDL zones. On most days, outages occurred in 11 of the 12 reported zones.
+
+![Aggregate frequency and duration of outages for TPDDL](01-aggregate-frequency-and-duration-of-outages-for.png){#fig-1}
+
+Over the four months for which data is available, we analysed outage days and duration for each TDPPL zone, and then averaged the results across zones. The median and mean values are presented in Table 2.
+
++-----------------------+---------------------------+-----------------------+-----------------------------+
+| Total number of zones | Number of consumers\      | Days of outages       | Intensity of outages\       |
+|                       | facing outages (lakhs)    |                       | per outage day\* (hours)    |
+|                       +-------------+-------------+-----------+-----------+--------------+--------------+
+|                       | Median      | Mean        | Median    | Mean      | Median       | Mean         |
++:=====================:+:===========:+:===========:+:=========:+:=========:+:============:+:============:+
+| 12                    | 4.17        | 4.75        | 121       | 116       | 8.39         | 13.59        |
++-----------------------+-------------+-------------+-----------+-----------+--------------+--------------+
+
+: Table 2: Average days of outages, intensity and number of consumers impacted in the four reported months
+
+*\* cumulative value across all feeders*
+
+On average, a TPDDL zone experienced outages on 116 days, affecting around 4.7 lakh consumers. It is important to note that these are aggregate zone-level values, i.e. they do not represent outages faced by an average consumer but rather the cumulative outages across all feeders within a zone, covering multiple subdivisions and localities. For instance, Narela, Badli, and Bawala zones have the highest number of outage days, with Narela having the highest intensity (40 hours cumulatively per outage day) across the various areas in the zone, affecting 9.15 lakh consumers. The total duration exceeds 24 hours because a single zone has several feeders whose outages are aggregated when they occur simultaneously.
+
+Around 16% of all outages reported by TPDDL are due to planned events. Figure 2 shows the share of outages by reason. 71% of outages, accounting for 60% of total outage hours, are due to external factors where the specific cause is not reported. A more detailed classification of these categories would help identify the underlying causes of outages more accurately. It also remains unclear what is included under "EODB compliance" outages, which account for 12% of all outage hours, and "Industrial weekly off" that accounts for 3% of outage hours.
+
+![Reasons for outages for TPDDL](02-reasons-for-outages-for-tpddl.png){#fig-2}
+
+## BRPL: Feeder-level outages
+
+On an average day, around 48 feeders under BRPL experience outages, amounting to a cumulative total of 50 outages and 119 total hours of interruptions across all feeders. Figure 3 shows the daily frequency and duration of these outages. The highest number of outages occurred on 7 January 2025, when 104 feeders were affected, resulting in a combined total of 386 cumulative outage-hours.
+
+![Aggregate frequency and duration of outages for BRPL](03-aggregate-frequency-and-duration-of-outages-for.png){#fig-3}
+
+Of the 428 BRPL grids, an average grid had around 8 feeders under outages, with a mean of 28 days of outages in a year. Cumulatively, this results in approximately 1.8 hours of interruption per outage day across its multiple feeders. Table 3 presents the median and mean values of feeders under outage, days of outages and intensity of outages across the grids. The median values are lower than the means, indicating that while most grids experience relatively fewer and shorter outages, a few grids have significantly higher levels of outages. For instance, in 2024-25, the most outages occurred in Jaffarpur grid (187 days of outages with a cumulative intensity of 9.9 hours per outage day), followed by Nilothi grid (247 days, 4.6 hours), Mitraon grid (182 days, 6 hours), Hastal grid (236 days, 4.4 hours) and C-Dot grid (185 days, 5.39 hours).
+
++-----------------------+-------------------------------------+-----------------------+-----------------------------+
+| Total number of grids | Number of feeders under outages     | Days of outages       | Intensity of outages\       |
+|                       |                                     |                       | per outage day\* (hours)    |
+|                       +------------------+------------------+-----------+-----------+--------------+--------------+
+|                       | Median           | Mean             | Median    | Mean      | Median       | Mean         |
++:=====================:+:================:+:================:+:=========:+:=========:+:============:+:============:+
+| 428                   | 2                | 8                | 2         | 28        | 0.75         | 1.80         |
++-----------------------+------------------+------------------+-----------+-----------+--------------+--------------+
+
+: Table 3:Average days of outages, intensity and number of feeders impacted 2024-25
+
+*\* cumulative value across all feeders*
+
+Figure 4 shows the share of outages by reason. Planned events account for 54% of all outages and 82% of total outage hours. Fault-related outages follow, making up 31% of outages and 9% of total outage hours. Most outages of BRPL are thus planned rather than caused by unforeseen circumstances.
+
+![Reasons for outages for BRPL](04-reasons-for-outages-for-brpl.png){#fig-4}
+
+## BYPL: Area-wise outages
+
+On an average day, BYPL areas recorded 16 outages, with a cumulative duration of 12.5 hours across all affected feeders. Figure 5 shows the daily frequency and duration of these outages. The highest number of outages occurred on 28 June 2024, when 98 outages were recorded, lasting a combined total of about 100 hours.
+
+![Aggregate frequency and duration of outages for BYPL](05-aggregate-frequency-and-duration-of-outages-for.png){#fig-5}
+
+For an average subdivision serviced by BYPL, outages occurred on about 22 days in a year, with a cumulative average of 58 minutes per outage day. The median values are lower at just three days of outages (Table 4), indicating that most subdivisions experienced fewer days of outages, while a few faced disproportionately higher outages. Sonia Vihar recorded the most outages (201 days with a cumulative intensity of 1.86 hours per outage day), followed by Nand Nagri (196 days, 1.84 hours) and Karawal Nagar (179 days, 1.62 hours).
+
++------------------------------+-------------------------------+-------------------------------+
+| Total number of subdivisions | Days of outages               | Intensity of outages\         |
+|                              |                               | per outage day\* (hours)      |
+|                              +---------------+---------------+---------------+---------------+
+|                              | Median        | Mean          | Median        | Mean          |
++:============================:+:=============:+:=============:+:=============:+:=============:+
+| 108                          | 3             | 22            | 0.92          | 0.96          |
++------------------------------+---------------+---------------+---------------+---------------+
+
+: Table 4: Days of outages, intensity per outage day during the year 2024-25
+
+*\* cumulative value across all feeders*
+
+Figure 6 shows the share of outages by reason. BYPL has zero outages explicitly listed as "planned". 51% of outages accounting for 47% of outage duration were due to faults, followed by maintenance outages and outages due to infrastructure damage.
+
+![Reasons for outages for BYPL](06-reasons-for-outages-for-bypl.png){#fig-6}
+
+## Electricity demand and outages
+
+The lack of consistent and comparable data makes it difficult to analyse the yearly correlation between Delhi's electricity demand and outages. However, looking at BRPL and BYPL's outage data reveals contrasting results. BRPL's daily outage hours show no correlation with Delhi's electricity demand (Figure 7), while BYPL outages are positively correlated, significant at the 1% level (Figure 8).
+
+![BRPL outages and Delhi's total electricity demand](07-brpl-outages-and-delhi-s-total-electricity.png){#fig-7}
+
+![BYPL outages and Delhi's total electricity demand](08-bypl-outages-and-delhi-s-total-electricity.png){#fig-8}
+
+Moreover, when we look at the time when most outages occur, we find similar divergence. Most of the outages of TPDDL and BRPL were recorded to have occurred between 6am to 12pm, which is different from [Delhi's peak demand hours](https://www.bsesdelhi.com/documents/55701/92678/Tariff_Schedule_for_FY_2021_22.pdf) which are generally from 2 pm to 5 pm, and 11 pm to 1 am. BYPL's outages, on the other hand, seem to mostly occur around 12pm to 6pm. A detailed share of total outages by time of day is given in Table 5.
+
++-------------+---------------------------------------+---------------------------------------+---------------------------------+
+| Time of day | Share of TPDDL's total outages (%)    | Share of BRPL's total outages (%)     | Share of BYPL's outages (%)     |
+|             +-------------------+-------------------+-------------------+-------------------+----------------+----------------+
+|             | By frequency      | By duration       | By frequency      | By duration       | By frequency   | By duration    |
++=============+===================+===================+===================+===================+================+================+
+| 12am - 6am  | 8.4               | 6.4               | 7.2               | 2.3               | 21.1           | 22.3           |
++-------------+-------------------+-------------------+-------------------+-------------------+----------------+----------------+
+| 6am - 12pm  | 38.7              | 51.5              | 53.1              | 73.2              | 22.0           | 21.9           |
++-------------+-------------------+-------------------+-------------------+-------------------+----------------+----------------+
+| 12pm - 6pm  | 37.3              | 28.6              | 31.3              | 21.8              | 32.5           | 31.3           |
++-------------+-------------------+-------------------+-------------------+-------------------+----------------+----------------+
+| 6pm - 12am  | 15.5              | 13.4              | 8.4               | 2.6               | 24.4           | 24.6           |
++-------------+-------------------+-------------------+-------------------+-------------------+----------------+----------------+
+
+: Table 5: Proportion of total outages and duration by time of day {style="font-size: 90%"}
+
+\
+
+## Conclusion
+
+Our analysis finds that the lack of a common standard and clarity in reporting makes it difficult to draw definitive conclusions about the frequency, duration, and causes of outages in Delhi. There seems to be a substantial number and hours of outages, but in the case of BRPL and BYPL, we do not know how many of those lead to consumer-facing outages, and thereby cannot assess the reliability of supply.
+
+Several other issues also stand out. For example, TPDDL's outage reasons are not clearly defined: what exactly counts as EODB and Industrial weekly off outages? Meanwhile, most of BRPL's outages are marked as "planned". It is unclear if they translate to interruptions for consumers, but it is worth asking why such a large share is planned. On the other hand, BYPL does not report a single planned outage, which seems equally puzzling.
+
+There are also differences in the spatial units used for reporting. That TPDDL reports 12 zones, BRPL 428 grids and BYPL 108 subdivisions implies that TPDDL's higher outages could be due to its larger geographical units. Even between BSES's two DISCOMs, outage data are reported differently, with no information on how many consumers are connected to a feeder or fall under a subdivision, making it difficult to assess the real impact of outages.
+
+While much attention is paid to the financial performance of DISCOMs, it is also important to study the reliability of the electricity they supply. Internationally, countries like the United States and the United Kingdom publish country-wide, disaggregated outage data that enable detailed analyses of reliability, causes and impacts. For instance, studies using US Department of Energy data examine reliability and causes across states [(Ankit et al., 2022)](https://doi.org/10.1016/j.jnlssr.2022.02.002) and counties [(Richards et al., 2024)](https://doi.org/10.1371/journal.pone.0307742), while data from the UK's National Fault Interruption Reporting Scheme has been used to analyse trends in outages and weather data [(Shouto et al., 2024)](https://doi.org/10.1038/s43247-024-01217-w). These highlight the potential of regular, consistent and transparent reporting, which is missing in India.
+
+As we discussed in [our previous article](https://blog.theleapjournal.org/2025/09/a-review-of-outage-reporting-by-indian.html#gsc.tab=0), several independent studies in India have tried to estimate outage data, largely through household surveys ([Agrawal et al., 2020](https://www.ceew.in/sites/default/files/ceew-research-on-state-of-electricty-access-and-coverage-in-india.pdf); [Bigerna et al., 2024](https://doi.org/10.1016/j.enpol.2023.113883); [Khanna & Rowe, 2024](https://doi.org/10.1016/j.reseneeco.2024.101425)). However, DISCOMs are better positioned to provide granular, feeder-level data in an accessible and comparable form, but as of the writing of this article, they are not mandated to make this information public. There is also no command standard of reporting, which make it impossible to make meaningful assessments. While DISCOMs are investing in redundancy systems and infrastructure, they must also clarify which recorded outages translate into consumer-facing interruptions. Doing so would, in fact, allow for a more accurate evaluation of the measures undertaken to improve reliability.
+
+Aklin et al. (2016) had conducted a household survey in six Indian states and found that not only are outages very frequent, but that increasing the reliability of supply has effects comparable to electrifying an unelectrified household. Improving reliability of supply, however, first requires an understanding of where, when and why outages occur, which in turn requires better data. We recommend adopting a common standard of reporting outage data that includes daily, consumer-facing feeder-level outages, with information on the outage start and end times, durations, reasons, the number of consumers and the localities impacted. A first-level reason can broadly indicate whether an outage is planned or unplanned, and then provide a detailed description of the underlying cause. The data should be updated regularly and historical archives should be publicly available. This would enable more accurate and regular analyses of outage patterns, across DISCOMs and states.
+
+## References
+
+[Factors affecting household satisfaction with electricity supply in rural India](https://doi.org/10.1038/nenergy.2016.170) by Aklin, M., Cheng, C. Y., Urpelainen, J., Ganesan, K., & Jain, A., 2016, Nature Energy, 1(11), 1-6.
+
+[Stalemate - How Consumers are Losing in the Fight Between the Regulator and Discoms in Delhi](https://csep.org/blog/stalemate-how-consumers-are-losing-in-the-fight-between-the-regulator-and-discoms-in-delhi/) by Chitnis, A., Dmonty, A. N., & Singh, D., 2025, CSEP.
+
+## Data appendix
+
+The data on outages was extarcted from:
+
+- [BRPL](https://www.bsesdelhi.com/web/brpl/outage-report), accessed on 2 June, 2025
+- [BYPL](https://www.bsesdelhi.com/web/bypl/outage-report) accessed 7 June, 2025
+- [TPDDL](https://tatapower-ddl.com/regulations-and-compliances/outage-data) accessed on 7 July, 2025
+
+Delhi's daily electricity demamd was accessed from [Grid-India](https://grid-india.in/en/reports/daily-psp-report) on 7 July, 2025
+
+The cleaned datasets and code used in this analysis are available on our [GitHub repository](https://github.com/TrustBridge-Foundation/AnalysingPowerOutage_Delhi_2024-25).
+
+::: {.leap-author-note}
+
+The authors are researchers at TrustBridge Rule of Law Foundation. They thank an anonymous referee for useful comments.
+
+:::
