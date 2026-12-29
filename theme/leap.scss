@@ -2262,42 +2262,28 @@ main.content a { overflow-wrap: anywhere; }
 }
 
 // =====================================================================
-// 14. Thumbnails in three shapes
+// 14. Thumbnails: one shape
 // =====================================================================
-// scripts/optimize-site.py wraps each article thumbnail in a .leap-thumb box
-// holding its square, wide and tall versions. The box takes the size the
-// layout gives it; the picture closest to that shape is shown, whole. Paper
-// colour fills whatever is left over, so nothing is ever cut off.
-// (!important: the older rules above size a lone <img> in these places.)
+// An article's picture is square wherever the site shows it: the home hero
+// and cards, every list, and the top of the article, at every width.
+// scripts/optimize-site.py puts the square drawing in a .leap-thumb box; the
+// box is square by its own rule, so the layout only ever gives it a width.
+// (!important: the layers above size these slots seven different ways:
+//  16/9, 4/3, 476/436, 1114/1020, 240/225, 416/225 and "whatever the text
+//  beside it makes". This is the one rule that replaces them.)
 .leap-thumb {
-  display: block; position: relative; width: 100%; height: 100%; overflow: hidden;
-  background: var(--paper); container: leap-thumb / size;
-  img { display: none !important; position: absolute !important; inset: 0 !important; margin: 0 !important;
+  display: block; position: relative; width: 100%; height: auto !important;
+  aspect-ratio: 1 / 1 !important; overflow: hidden; background: var(--paper);
+  img { display: block !important; position: absolute !important; inset: 0 !important; margin: 0 !important;
     width: 100% !important; height: 100% !important; max-width: none !important;
-    aspect-ratio: auto !important; object-fit: contain !important; }
-  .leap-thumb-square { display: block !important; }
-  &[data-fit="ground"] img { object-position: bottom; }
-  &[data-fit="fill"] img { object-fit: cover !important; }
+    aspect-ratio: auto !important; object-fit: cover !important; }
 }
-@container leap-thumb (min-aspect-ratio: 135/100) {
-  .leap-thumb[data-has~="wide"] img { display: none !important; }
-  .leap-thumb[data-has~="wide"] .leap-thumb-wide { display: block !important; }
-}
-@container leap-thumb (max-aspect-ratio: 87/100) {
-  .leap-thumb[data-has~="tall"] img { display: none !important; }
-  .leap-thumb[data-has~="tall"] .leap-thumb-tall { display: block !important; }
-}
-// where the layout sized the image itself, size the box the same way
-.leap-hero-slide > .leap-thumb, .leap-article-header-media > .leap-thumb {
-  height: auto; max-width: 476px; aspect-ratio: 1114 / 1020; }
-@media (max-width: 767px) {
-  .leap-hero-slide > .leap-thumb, .leap-article-header-media > .leap-thumb { max-width: none; } }
-@media (min-width: 992px) {
-  .leap-hero-slide > .leap-thumb { position: absolute; left: 0; top: 0; width: 50%; height: 100%;
-    max-width: none; aspect-ratio: auto; }
-  .leap-article-header-media > .leap-thumb { position: absolute; inset: 0; width: 100%; height: 100%;
-    max-width: none; aspect-ratio: auto; }
-}
+// the slots that hold it take its shape
+.leap-card .leap-card-image, .leap-row-card .leap-row-image {
+  aspect-ratio: 1 / 1 !important; height: auto !important; }
+// an article with no square drawn yet: what it has is cropped to the square
+.leap-card-image > img, .leap-row-image > img, .leap-hero-slide > img, img.leap-article-image {
+  aspect-ratio: 1 / 1 !important; object-fit: cover !important; }
 
 // =====================================================================
 // 15. Identity pass (branch `identity-pass`, 2026-12-29)
@@ -2782,3 +2768,317 @@ main.content .leap-row-card .leap-row-match { font-family: $font-body; font-weig
   }
   .leap-pager { font-size: 14px; .leap-pager-page { min-width: 30px; padding: 8px 6px; } }
 }
+
+// =====================================================================
+// 16. One frame, one scale (2026-12-30)
+// =====================================================================
+// Not from Figma. The web view was drawn at 1440px and stayed at those sizes
+// on every larger screen: a 125px bar with a 61px logo, 64px titles, a 680px
+// hero, 24/36 text, 48px between everything. And it sat on three grids: the
+// bar and footer on 122px margins, lists and page heads on a centred 952px
+// column, articles on 1196px. This section replaces both.
+//
+//   Frame   One centred frame, $frame wide. The logo, a page's title, the
+//           first line of a list or a text page, the article's picture and
+//           the footer all start on its left edge; the bar's last item, the
+//           lists and the article text all end on its right edge.
+//   Scale   Display type a step down ($d-*), text 22/34 on a $measure column
+//           (about 75 characters a line).
+//   Space   Figma's rhythm, kept whole: $s1 inside a group, $s2 between
+//           groups and as the padding of a box, $s3 between sections.
+//           (The first cut of this section used 10, 14, 16, 18, 20, 28, 32,
+//           40, 44 and 56 as it went; that is what made it look uneven.)
+//   Heads   The page head is the title and its one line of description on
+//           one baseline, over the ink rule. The burst is gone from it: the
+//           logo in the bar is the only Leap mark at the top of a page.
+//   Bar     64px. It slides away as you read down and returns the moment you
+//           scroll up (Quarto's headroom); the page you are on is underlined.
+//
+// Phones keep the Figma mobile design (section 11). Everything here is for
+// 992px and wider unless it says otherwise. To change the scale, change the
+// tokens; nothing below repeats a number they hold.
+$frame:      1120px;                       // the frame
+$frame-pad:  clamp(24px, 4vw, 48px);       // least margin beside it
+$frame-edge: unquote("max(#{$frame-pad}, calc((100% - #{$frame}) / 2))");   // screen edge to frame, as a padding
+$side:       360px;                        // article pages: the picture, and the contents under it
+$side-gap:   56px;
+$rail:       300px;                        // the card and contents that follow you down: narrower than the picture
+$measure:    704px;                        // the text column ($frame - $side - $side-gap)
+
+$d-title:    clamp(34px, 3.6vw, 44px);     // page and article titles (was 64)
+$d-section:  28px;                         // "Latest Articles", headings in a band (was 36)
+$d-h2:       30px;                         // headings in an article (was 36)
+$d-h3:       22px;                         // (was 24)
+$d-text:     22px;  $d-text-lh: 34px;      // article text (was 24/36)
+$d-card:     20px;                         // a title in a card or a list (was 24)
+$d-ui:       15px;                         // the bar, buttons, tools (was 18)
+$d-small:    13px;                         // dates, labels (was 14-16)
+
+$s1: 12px;   $s2: 24px;   $s3: 48px;       // the spacing rhythm (Figma: 12 / 24 / 48)
+
+// ---- 16a. Thumbnails in lists: the square beside the title ------------
+// The picture is the entry's face, not a bullet: a quarter of the row
+// ($row-thumb at most), with the text beside it kept to a short measure.
+$row-thumb: 200px;
+@media (min-width: 576px) {
+  .leap-row-card .leap-row-image { flex: 0 0 clamp(140px, 24vw, #{$row-thumb}); width: auto; align-self: flex-start; margin: 0; }
+}
+// a line or two of what the article says: computers only (hidden where a search match is shown instead)
+.leap-row-desc { display: none; }
+// on a phone the home page lists four articles, not six
+@media (max-width: 575.98px) { #listing-latest-articles .leap-card:nth-child(n + 5) { display: none; } }
+
+// ---- 16b. Page heads (768px and wider; phones keep section 15a) ------
+.leap-masthead-burst { display: none; }
+@media (min-width: 768px) {
+  .leap-page-banner.leap-masthead,
+  header#title-block-header.leap-page-banner.leap-masthead {
+    .leap-masthead-inner { max-width: $frame; padding: $s3 $frame-pad 0 $frame-pad; gap: $s3; align-items: flex-end; }
+    .leap-masthead-text { flex: 1 1 auto; min-width: 0; padding-bottom: $s2; }
+    // title left, description right, on one baseline; a long description
+    // drops under the title instead of squeezing it
+    .leap-masthead-text:not(:has(.leap-masthead-kicker)) {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: $s1 $s3; }
+    .leap-masthead-kicker { font-size: 12px; margin: 0 0 $s1 0; }
+    .leap-masthead-title { font-size: $d-title; line-height: 1.15; max-width: 20em; }
+    .leap-masthead-dek { font-size: 18px; line-height: 1.4; margin: 0; max-width: 30em; }
+    .leap-masthead-kicker ~ .leap-masthead-dek { margin-top: $s1; }
+    .leap-masthead-role { font-size: $d-ui; margin: $s1 0 0 0; }
+    img.leap-masthead-photo { width: 120px; margin-bottom: $s2; align-self: flex-end; }
+    .leap-masthead-bar-inner { max-width: $frame; padding: 0 $frame-pad; min-height: 60px; font-size: $d-ui; gap: $s1 $s2; }
+    .leap-masthead-state { max-width: $frame; padding: 0 $frame-pad $s1 $frame-pad; font-size: $d-small; }
+    .leap-masthead-tools { gap: $s2;
+      select, input[type="search"], .leap-select-btn { font-size: $d-ui; padding: 6px 0; }
+      select, .leap-select-btn { padding-right: 22px; }
+      .bi { font-size: 16px; } }
+    .leap-masthead-find { input { font-size: $d-ui; padding: 6px 0; } .bi { font-size: 16px; } }
+    .leap-masthead-nav { gap: 0 36px; }
+  }
+  header#title-block-header.leap-page-banner.leap-masthead { margin-bottom: $s3; }
+  // (768-991px sits on the phone layout's 24px margins)
+  @media (max-width: 991.98px) {
+    .leap-page-banner.leap-masthead, header#title-block-header.leap-page-banner.leap-masthead {
+      .leap-masthead-inner, .leap-masthead-bar-inner, .leap-masthead-state { padding-left: 24px; padding-right: 24px; } }
+  }
+  // lists start a section's distance under the bar (Figma 2035:152)
+  .leap-masthead ~ * .leap-row-list, .leap-masthead ~ .leap-author-grid,
+  #listing-all-articles .leap-row-list, #listing-author-articles .leap-row-list,
+  #listing-all-announcements .leap-row-list { margin-top: $s3; }
+}
+
+@media (min-width: 992px) {
+  // ---- 16c. The bar ---------------------------------------------------
+  #quarto-header > nav.navbar { height: 64px; padding: 0 $frame-pad; }
+  #quarto-header > nav.navbar .navbar-container { max-width: $frame; margin: 0 auto; }
+  #quarto-header > nav.navbar img.navbar-logo { height: 30px; }
+  #quarto-header .navbar .navbar-nav { gap: 36px; }
+  #quarto-header .navbar .navbar-nav .nav-link { font-size: $d-ui; line-height: 18px;
+    padding: 5px 0 3px 0; border-bottom: 2px solid transparent; }
+  // where you are, and what the pointer is on: the yellow underline
+  #quarto-header .navbar .navbar-nav .nav-link.active,
+  #quarto-header .navbar .navbar-nav .nav-link:hover,
+  #quarto-header .navbar .navbar-nav .nav-link:focus-visible { border-bottom-color: $leap-yellow; }
+  #quarto-header .navbar .navbar-nav .nav-item:has(> a[href$="subscribe.html"]) { margin-left: -$s1; }
+  #quarto-header .navbar .nav-item a.nav-link[href$="subscribe.html"] { padding: 9px $s1; border: 0; line-height: 18px; }
+  #quarto-header .navbar .dropdown-toggle::after { width: 16px; height: 16px; margin-left: 4px; background-size: 16px 16px; }
+  #quarto-header .navbar .navbar-nav .dropdown-menu { margin-top: 21px; min-width: 232px; }
+  #quarto-header .navbar .navbar-nav .dropdown-menu .dropdown-item { font-size: $d-ui; padding: $s1 $s2 $s1 $s1; }
+  .navbar .quarto-navbar-tools { margin-left: $s2; }
+  .navbar .quarto-color-scheme-toggle { width: 20px; height: 20px; }
+
+  // ---- 16d. Home --------------------------------------------------------
+  // The title article: its square picture and an ink panel, on the frame.
+  #quarto-content .leap-hero { max-width: $frame; box-sizing: content-box; margin: 0 auto; padding: $s3 $frame-pad 0 $frame-pad;
+    .leap-hero-media { background: $ink; }
+    .leap-hero-media .leap-hero-slide, .leap-hero-media .leap-hero-slide.is-on {
+      grid-template-columns: 40% minmax(0, 1fr); align-items: stretch; min-height: 0; }
+    .leap-hero-media .leap-hero-slide > .leap-thumb { grid-column: 1; align-self: start; }
+    .leap-hero-media .leap-hero-slide > img { position: static; grid-column: 1; align-self: start; width: 100%; height: auto; }
+    .leap-hero-text { grid-column: 2; padding: $s3 $s3 96px $s3; gap: $s1; }
+    .leap-hero-media .leap-hero-caption { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; }
+    .leap-hero-authors { font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+    .leap-hero-media .leap-hero-dashes { left: calc(40% + #{$s3}); bottom: $s3; width: 220px; max-width: none; gap: 8px; }
+  }
+  #quarto-content > .leap-section { max-width: $frame; box-sizing: content-box; padding: $s3 $frame-pad 0 $frame-pad; }
+  #quarto-content > .leap-section-tight { padding-top: 0; }
+  .leap-section-head { padding: 0 0 $s1 0; h2 { font-size: $d-section; line-height: 1.2; } }
+  .leap-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: $s2; padding-top: $s2; }
+  .leap-card { padding: $s2;
+    .leap-card-image { margin-bottom: $s2; }
+    .leap-card-title { font-size: $d-card; line-height: 1.25; margin: 0 0 $s1 0; }
+    .leap-card-authors { font-size: $d-ui; line-height: 1.3; letter-spacing: 0; margin: 0 0 $s2 0; }
+    .leap-card-date { font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+  }
+  #quarto-content > .leap-button-row { max-width: $frame; box-sizing: content-box; padding: $s2 $frame-pad $s3 $frame-pad; gap: $s2; }
+  .btn-leap { font-size: $d-ui; line-height: 18px; padding: $s1 18px; gap: $s1; }
+  .btn-leap .leap-arrow { width: 18px; height: 18px; }
+  .btn-leap-outline { padding: 11px 17px; }
+  .leap-announcement-band {
+    .leap-announcement-inner { max-width: $frame; box-sizing: content-box; margin: 0 auto; padding: $s3 $frame-pad; gap: $s3; }
+    .leap-kicker { font-size: $d-small; line-height: 1.2; letter-spacing: 0.06em; margin-bottom: $s1; }
+    h2 { margin: 0 0 $s1 0; }
+    h2 a { font-size: $d-section; line-height: 1.2; }
+    .leap-announcement-body { font-size: 17px; line-height: 1.45; letter-spacing: 0; max-width: 40em; }
+    .leap-announcement-meta { .leap-kicker { font-size: 12px; margin-bottom: 4px; letter-spacing: 0.06em; }
+      p { font-size: $d-ui; margin: 0 0 $s1 0; letter-spacing: 0; } }
+  }
+
+  // ---- 16e. Lists (Articles, Announcements, an author's articles) -------
+  // the page column gives way to the frame
+  #quarto-content > main.content.column-page { grid-column: screen-start / screen-end;
+    padding-left: $frame-pad; padding-right: $frame-pad; }
+  .leap-sort-row, .leap-row-list, .leap-search-row, .leap-author-grid, .leap-pager, .leap-empty { max-width: $frame; }
+  .leap-row-list { gap: $s2; }
+  // a row is three things on one line: the picture, what the article is, and when
+  .leap-row-card {
+    .leap-row-link { position: relative; gap: $s2; padding: $s2; align-items: flex-start; }
+    // the text keeps a reading measure: it does not run the width of the row
+    .leap-row-body { flex: 0 1 600px; padding: 0;
+      .leap-card-title { font-size: clamp(22px, 2.2vw, 26px); line-height: 1.2; margin: 0 0 $s1 0; padding-right: 0; }
+      .leap-card-authors { font-size: 16px; line-height: 1.3; letter-spacing: 0; }
+      .leap-card-date { position: absolute; top: $s2; right: $s2; margin: 0; padding: 0;
+        font-size: 12px; line-height: 31px; letter-spacing: 0.04em; }      // 31: the title's first line
+    }
+  }
+  main.content .leap-row-card .leap-row-match { font-size: 17px; line-height: 1.45; margin-top: $s1; max-width: none; }
+  main.content .leap-row-card .leap-row-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    font-family: $font-body; font-weight: 300; font-size: 17px; line-height: 1.45; color: $ink-soft; margin: $s1 0 0 0; max-width: none; }
+  main.content .leap-row-card .leap-row-match ~ .leap-row-desc { display: none; }
+  .leap-author-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: $s2;
+    .leap-author-card { padding: $s2;
+      img { height: auto; aspect-ratio: 1 / 1; margin-bottom: $s2; }
+      h3 { font-size: $d-card; margin: 0 0 $s1 0; }
+      p { font-size: 12px; line-height: 17px; } }
+  }
+  .leap-pager { font-size: $d-ui; margin-top: $s3; padding-top: $s1; }
+
+  // ---- 16f. Text pages (About, the pages for authors, Subscribe) --------
+  // the text starts under the title, on the frame's left edge
+  #quarto-content > main.content:has(> header.leap-masthead) { grid-column: screen-start / screen-end;
+    padding-left: $frame-edge; padding-right: $frame-edge;
+    > :not(header) { max-width: $measure; margin-left: 0; margin-right: auto; }
+  }
+
+  // ---- 16g. Article -----------------------------------------------------
+  // Left column: the square picture, and under it the contents. Right
+  // column: date, title, authors, abstract, then the text, all on one edge.
+  #quarto-content > main.content:has(> header.leap-article-header) {
+    display: block; padding-left: $frame-edge; padding-right: $frame-edge;
+    > :not(header):not(.leap-toc) { max-width: $measure; margin-left: auto; margin-right: auto; }
+    &::after { display: none; }                       // the rule beside the old contents column
+    .leap-figure { margin-left: 0; margin-right: 0; max-width: none; }
+  }
+  #quarto-content main.content > header#title-block-header.leap-article-header {
+    display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: $s3; align-items: start;
+    margin: 0 0 $s3 0; padding: $s3 0; border-bottom: $rule; background: transparent; box-shadow: none;
+    &::after { display: none; }
+    .leap-article-header-media { position: static; display: block; padding: 0; border: 0; overflow: visible; }
+    .leap-article-header-media img.leap-article-image { position: static; width: 100%; height: auto; max-width: none; }
+    .leap-article-header-text { display: flex; flex-direction: column; justify-content: flex-start; gap: $s2; padding: 0;
+      .leap-article-titles { gap: $s1; padding: 0 0 $s2 0;
+        .leap-kicker { font-size: $d-small; letter-spacing: 0.04em; }
+        h1.title { font-size: $d-title; line-height: 1.15; }
+        .leap-subtitle { font-size: 18px; }
+        .leap-authors { font-size: 19px; line-height: 1.3; } }
+      .leap-article-extras { gap: $s2; padding-left: 0; }
+      .leap-gist .leap-kicker { font-size: 12px; letter-spacing: 0.06em; margin-bottom: $s1; }
+      .leap-gist .leap-gist-body { font-size: 16px; line-height: 1.5; }
+      .btn-leap-outline { margin: 0; }
+      .leap-chips { gap: $s1; }
+      .leap-chip { font-size: $d-small; padding: 6px $s1; }
+    }
+  }
+  // the text (Figma 2095:133: 48 between blocks, 12 under a heading, 20 between paragraphs)
+  main.content { font-size: $d-text; line-height: $d-text-lh;
+    p { margin: 0 0 20px 0; }
+    ul, ol { margin: 0 0 20px 0; padding-left: 36px; line-height: $d-text-lh; }
+    h2 { font-size: $d-h2; line-height: 1.2; margin: $s3 auto $s1 auto; }
+    h3 { font-size: $d-h3; line-height: 1.25; margin: 36px auto $s1 auto; }
+    section > h2:first-child, section > h3:first-child { margin-top: $s3; }
+    blockquote, blockquote.blockquote { margin-top: $s3; margin-bottom: $s3; padding: $s2 0 20px 28px;
+      p { font-size: 22px; line-height: 28px; } }
+    .leap-figure, div.sourceCode, .quarto-figure { margin-top: $s3; margin-bottom: $s3; }
+    figcaption, .footnotes, .csl-entry, table { font-size: 15px; }
+    .footnotes li, .csl-entry { font-size: 15px; }
+    // the chart card: Figma's 48 / 24 / 14, three quarters size with the column it sits in
+    .leap-figure {
+      .leap-figure-head { padding: 36px; gap: $s1;
+        h4, .leap-figure-title { font-size: 26px; }
+        p { font-size: 16px; line-height: 24px; } }
+      .leap-figure-body { padding: $s2 36px $s1 36px; }
+      .leap-figure-notes { padding: 18px 36px; font-size: 14px; line-height: 19px; }
+      .leap-figure-foot { padding: 18px 36px; align-items: center; }
+      .leap-figure-logo { width: 112px; }
+    }
+  }
+  // the folded contents box (992-1279px, where there is no room beside the text): the bar's type
+  main.content .leap-toc-mobile { font-size: $d-ui;
+    .leap-toc-title { font-size: 12px; letter-spacing: 0.06em; padding: $s1 $s2; }
+    .leap-toc-link { padding: $s1 $s2; } }
+  // the first heading of an article stands where the text would
+  main.content:has(> header.leap-article-header) > section:first-of-type > h2:first-child { margin-top: 0; }
+
+  // ---- 16h. Footer ------------------------------------------------------
+  // brand left, links right, the credit under both
+  .leap-footer { margin-top: $s3; }
+  .leap-footer .leap-footer-inner { max-width: $frame; box-sizing: content-box; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(0, 400px) auto; justify-content: space-between; align-items: start;
+    padding: $s3 $frame-pad; column-gap: $s3; row-gap: $s2; }
+  .leap-footer .leap-footer-brand img { width: 200px; margin-bottom: $s2; }
+  .leap-footer .leap-footer-brand p { max-width: 400px; }
+  .leap-footer .leap-footer-brand p:not(.leap-footer-credit) { font-size: 17px; line-height: 1.45; letter-spacing: 0; }
+  .leap-footer .leap-footer-links { width: auto; grid-template-columns: repeat(4, auto);
+    column-gap: clamp(#{$s2}, 2.6vw, 36px); row-gap: $s2; justify-content: end; padding-top: 6px;
+    a { font-size: $d-ui; line-height: 20px; white-space: nowrap; } }
+  .leap-footer .leap-footer-credit { grid-column: 1 / -1; font-size: 12px; }
+}
+
+// ---- 16i. Article, wide enough for the contents beside it ------------
+@media (min-width: 1280px) {
+  #quarto-content > main.content:has(> header.leap-article-header) {
+    padding-left: calc(#{$frame-edge} + #{$side + $side-gap});
+    > :not(header):not(.leap-toc) { max-width: none; margin-left: 0; margin-right: 0; }
+  }
+  #quarto-content main.content > header#title-block-header.leap-article-header {
+    grid-template-columns: $side minmax(0, 1fr); column-gap: $side-gap;
+    margin-left: -($side + $side-gap); margin-right: 0;
+  }
+  // The rail (js/article-toc.js): the left column once you are reading. A
+  // card with the article's picture and title stands over the contents box,
+  // a small gap apart. Both are $rail wide: a list of short lines does not
+  // need the picture's full width, and the space beside it lets the text breathe.
+  .leap-rail { display: flex; flex-direction: column; gap: $s1; position: fixed; z-index: 5; left: $frame-edge; width: $rail; }
+  .leap-rail .leap-toc { display: block; position: static; left: auto; top: auto; width: auto; flex: 0 1 auto; min-height: 0;
+    font-size: $d-ui;
+    .leap-toc-title { font-size: 12px; letter-spacing: 0.06em; padding: $s1 $s2; }
+    .leap-toc-link { padding: $s1 $s2; }
+    .leap-toc-sub { padding: 0 $s2 $s1 $s3; font-size: 14px;
+      li + li { margin-top: $s1; }
+      &::before { left: 32px; top: 0; bottom: $s1; }
+      &::after { left: 30.5px; } }
+    .leap-toc-item.is-open.has-sub > .leap-toc-link { padding-bottom: $s1; }
+  }
+  // the card: there from the start, seen only once the header has scrolled away
+  .leap-rail-card { flex: none; display: flex; align-items: stretch; gap: $s1; padding: $s1;
+    border: 0.5px solid rgba($leap-grey, 0.5); background: $leap-white;
+    color: $leap-black; text-decoration: none;
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    &.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    &:hover .leap-rail-up, &:focus-visible .leap-rail-up { color: $leap-black;
+      text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+  }
+  .leap-rail-thumb { flex: none; display: block; width: 72px; height: 72px; overflow: hidden; background: $leap-panel;
+    img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; } }
+  .leap-rail-words { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  .leap-rail-title { font-family: $font-heading; font-weight: 500; font-size: 16px; line-height: 20px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .leap-rail-up { font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0.04em;
+    text-transform: uppercase; color: $ink-soft; }
+}
+// below 1280px there is no rail; the old fixed box is not used at any width
+.leap-rail { display: none; }
+@media (min-width: 1280px) { .leap-rail { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .leap-rail-card { transition: none; transform: none; } }
+@media print { .leap-rail { display: none !important; } }

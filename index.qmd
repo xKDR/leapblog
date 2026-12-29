@@ -14,7 +14,7 @@ listing:
     sort: "date desc"
     type: custom
     template: ejs/article-cards.ejs
-    max-items: 4
+    max-items: 6      # two rows of three on a computer
     feed: true
   - id: announcement-band
     contents: announcements/*/*/*/index.qmd

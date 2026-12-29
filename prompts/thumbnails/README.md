@@ -33,9 +33,9 @@ bands, each ending in one square pixel.
 
 | File | Size | Mostly seen |
 |---|---|---|
-| `thumbnail.png` | 1600 x 900 | cards on computers, link previews, very wide screens |
-| `thumbnail-square.png` | 1600 x 1600 | home page hero, the Articles list, everything on phones |
-| `thumbnail-tall.png` | 1200 x 1600 | the top of an article with a long title or abstract, small laptops |
+| `thumbnail.png` | 1600 x 900 | link previews (social cards, the feed). Not shown on the site's own pages |
+| `thumbnail-square.png` | 1600 x 1600 | everywhere on the site: home hero and cards, every list, the top of the article, at every screen size |
+| `thumbnail-tall.png` | 1200 x 1600 | not used by the site since 2026-12-30 (kept so the set is complete) |
 
 - The three names are the same in every article folder. The folder says which
   article it is, so a file name never carries the slug, a date, a version

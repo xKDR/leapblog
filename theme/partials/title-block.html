@@ -1,9 +1,9 @@
 <!-- Custom Quarto title-block partial.
      Articles (posts/ sets `leap-article: true` in _metadata.yml) get the
      Figma split header: image left, date/title/authors/abstract/PDF/chips right.
-     Pages that set `leap-banner: true` get the section masthead: an ink
-     band with the title (optional `banner-kicker` above, `banner-dek`
-     below) and the burst, and, with `banner-authoring: true`, a bar
+     Pages that set `leap-banner: true` get the page head: the title
+     (optional `banner-kicker` above it, `banner-dek` beside it) over an ink
+     rule, and, with `banner-authoring: true`, a bar
      linking the four pages written for authors.
      Every other page gets a plain title. -->
 $if(leap-article)$
@@ -67,7 +67,6 @@ $if(event-date)$
         <div class="leap-masthead-dek">$event-date$$if(venue)$ · $venue$$endif$$if(mode)$ · $mode$$endif$</div>
 $endif$
       </div>
-      <span class="leap-masthead-burst" aria-hidden="true"></span>
     </div>
   </div>
 $if(banner-authoring)$

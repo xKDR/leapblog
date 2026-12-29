@@ -8,10 +8,15 @@
 // It is our own component because Quarto's margin TOC collapses whenever a
 // full-bleed element (our split article header) occupies the margin column.
 //
-// Wide screens (>= 1280px, see .leap-toc in theme/leap.scss): the box sits
-// beside the body, starts level with it, follows the reader down the page
-// and stops at the end of the article.
-// Narrower screens: the same box, collapsed into a disclosure above the body.
+// Wide screens (>= 1280px, see .leap-rail in theme/leap.scss): a rail in the
+// left column. It holds a small card (the article's picture and title, a
+// link back to the top) over the contents box. The contents starts level
+// with the text, follows the reader down the page, comes to rest a fixed
+// distance below the top of the window, and stops at the end of the
+// article. The card appears once the article's own header has scrolled
+// away, so the picture stays with the reader. An article with no sections
+// has the card alone.
+// Narrower screens: the contents box, collapsed into a disclosure above the body.
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   var header = document.querySelector(".leap-article-header");
@@ -29,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (h.tagName === "H2") sections.push(entry);
     else if (sections.length) sections[sections.length - 1].subs.push(entry);
   });
-  if (sections.length < 2) return;
+  var hasToc = sections.length >= 2;
 
   // Text before the first heading gets the design's "Introduction" row
   var lead = null;
@@ -37,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (n.tagName === "SECTION" || /^H[23]$/.test(n.tagName)) break;
     if (n.tagName === "P" && n.textContent.trim()) { lead = n; break; }
   }
-  if (lead) {
+  if (lead && hasToc) {
     if (!lead.id) lead.id = "introduction";
     sections.unshift({ id: lead.id, text: "Introduction", el: lead, subs: [] });
   }
@@ -76,42 +81,83 @@ document.addEventListener("DOMContentLoaded", function () {
     return ul;
   }
 
-  // Wide screens: the box beside the body
-  var rail = document.createElement("nav");
-  rail.className = "leap-toc";
-  rail.setAttribute("aria-label", "On this page");
-  rail.innerHTML = '<p class="leap-toc-title">On this page</p>';
-  rail.appendChild(buildList());
-  document.body.appendChild(rail);
-  document.body.classList.add("leap-has-toc");
+  // Wide screens: the rail beside the body
+  var rail = document.createElement("aside");
+  rail.className = "leap-rail";
 
-  // Narrower screens: the same box as a disclosure above the body, behind
-  // a CONTENTS button (Figma mobile 2096:748)
-  var disc = document.createElement("details");
-  disc.className = "leap-toc-mobile";
-  disc.innerHTML = '<summary class="leap-toc-title">Contents</summary>';
-  disc.appendChild(buildList());
-  header.insertAdjacentElement("afterend", disc);
-  disc.addEventListener("click", function (e) {
-    if (e.target.closest("a")) disc.open = false;   // jump, then fold away
+  // the card: picture and title, a link back to the top of the article
+  var card = document.createElement("a");
+  card.className = "leap-rail-card";
+  card.href = "#title-block-header";
+  var pic = header.querySelector(".leap-article-header-media img");
+  var box = header.querySelector(".leap-thumb");
+  var title = header.querySelector("h1.title");
+  var name = title ? title.textContent.trim() : document.title;
+  card.setAttribute("aria-label", "Back to the top of: " + name);
+  var thumb = document.createElement("span");
+  thumb.className = "leap-rail-thumb";
+  if (box && box.style.getPropertyValue("--paper")) thumb.style.background = box.style.getPropertyValue("--paper");
+  if (pic) {
+    var im = document.createElement("img");
+    im.alt = ""; im.decoding = "async";
+    var use = function () { im.src = pic.currentSrc || pic.src; };
+    if (pic.complete) use(); else pic.addEventListener("load", use);
+    thumb.appendChild(im);
+  }
+  var words = document.createElement("span");
+  words.className = "leap-rail-words";
+  var t = document.createElement("span"); t.className = "leap-rail-title"; t.textContent = name;
+  var up = document.createElement("span"); up.className = "leap-rail-up"; up.textContent = "Back to top";
+  words.appendChild(t); words.appendChild(up);
+  card.appendChild(thumb); card.appendChild(words);
+  card.addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  rail.appendChild(card);
 
-  // ---- place the box (wide screens) ---------------------------------------
+  var toc = null, disc = null;
+  if (hasToc) {
+    toc = document.createElement("nav");
+    toc.className = "leap-toc";
+    toc.setAttribute("aria-label", "On this page");
+    toc.innerHTML = '<p class="leap-toc-title">On this page</p>';
+    toc.appendChild(buildList());
+    rail.appendChild(toc);
+    document.body.classList.add("leap-has-toc");
+
+    // Narrower screens: the same box as a disclosure above the body, behind
+    // a CONTENTS button (Figma mobile 2096:748)
+    disc = document.createElement("details");
+    disc.className = "leap-toc-mobile";
+    disc.innerHTML = '<summary class="leap-toc-title">Contents</summary>';
+    disc.appendChild(buildList());
+    header.insertAdjacentElement("afterend", disc);
+    disc.addEventListener("click", function (e) {
+      if (e.target.closest("a")) disc.open = false;   // jump, then fold away
+    });
+  }
+  document.body.appendChild(rail);
+
+  // ---- place the rail (wide screens) --------------------------------------
   // It is position:fixed and steered from here, which behaves like `sticky`
-  // without needing a wrapper element inside Quarto's page grid: level with
-  // the body while the header is on screen, then pinned under the navbar,
-  // and never running past the end of the article.
-  var navbar = document.querySelector("#quarto-header") || document.querySelector(".navbar");
-  var GAP = 24;
+  // without needing a wrapper element inside Quarto's page grid.
+  //   PIN   where the rail rests: clear of the top bar when it slides back
+  //         in (64px), so the rail never moves when the bar comes and goes
+  //   LEAD  the contents starts this far under the header, level with the text
+  var PIN = 96, LEAD = 48, GAP = 24;
   function place() {
     if (getComputedStyle(rail).display === "none") return;
-    var navH = navbar ? navbar.getBoundingClientRect().bottom : 0;
-    var pinned = navH + GAP;
-    var top = Math.max(pinned, header.getBoundingClientRect().bottom + 48);   // Figma 2206:2157: 48px under the header
-    rail.style.maxHeight = Math.max(160, window.innerHeight - pinned - GAP) + "px";
+    var headBottom = header.getBoundingClientRect().bottom;
+    // the card's place is above the contents; until the header has gone it
+    // is empty, and lies over the foot of the header
+    var top = toc ? Math.max(PIN, headBottom + LEAD - toc.offsetTop) : PIN;
+    rail.style.maxHeight = Math.max(200, window.innerHeight - PIN - GAP) + "px";
     var end = content.getBoundingClientRect().bottom - GAP;
     top = Math.min(top, end - rail.offsetHeight);
     rail.style.top = Math.round(top) + "px";
+    // the card shows once the header is above it, and goes when the article ends
+    card.classList.toggle("is-on", headBottom < top && end - top > card.offsetHeight + GAP);
   }
 
   // ---- highlight where the reader is --------------------------------------
@@ -119,6 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var lastKey = null;
   function spy() {
     place();
+    if (!toc) return;
     var sec = sections[0], sub = null;
     sections.forEach(function (s) {
       if (s.el.getBoundingClientRect().top < LINE) sec = s;
@@ -129,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var key = sec.id + "|" + (sub ? sub.id : "");
     if (key === lastKey) return;
     lastKey = key;
-    [rail, disc].forEach(function (root) {
+    [toc, disc].forEach(function (root) {
       Array.prototype.forEach.call(root.querySelectorAll(".leap-toc-item"), function (li) {
         var on = li.dataset.target === sec.id;
         li.classList.toggle("is-open", on);

@@ -32,16 +32,13 @@ partial `quarto render some/page.qmd` is safe.
    only encodes images that changed.
 
 4. Article thumbnails
-   Each article has three: thumbnail.png (wide), thumbnail-square.png and
-   thumbnail-tall.png. Wherever a page shows one, all that exist are put in a
-   .leap-thumb box, and the stylesheet shows the one closest in shape to the
-   box (the others are never downloaded). So nothing is cropped, the box also
-   gets data-fit:
-     - "whole"   the picture sits on plain paper: show all of it, and let the
-                 paper colour (--paper, read from the file) fill the rest
-     - "ground"  the same, but it stands on the bottom edge
-     - "fill"    the picture runs off its edges (a map, a city): fill the box
-   Nothing to set in the article: the three files only have to be there.
+   The site shows an article's picture in one shape only: square. Wherever a
+   page names thumbnail.png or thumbnail-square.png, the square is put in a
+   .leap-thumb box, which the stylesheet keeps square at every width, so the
+   picture is the same drawing, whole, in the hero, the lists, the cards and
+   the article's own header. --paper (the picture's corner colour) fills the
+   box until the file arrives. thumbnail.png (wide) is for link previews and
+   the feed; thumbnail-tall.png is not used by the site.
 
 5. Render-blocking
    - Quarto's head scripts (search, Bootstrap, tippy, clipboard, nav) get
@@ -75,23 +72,16 @@ GIF2WEBP = shutil.which("gif2webp")
 # 4. article thumbnails
 # ---------------------------------------------------------------------------
 THUMB = re.compile(r'<img\b[^>]*\ssrc="([^"]*/|)thumbnail(?:-square)?\.png"[^>]*>')
-SHAPES = (("square", "thumbnail-square.png"), ("wide", "thumbnail.png"), ("tall", "thumbnail-tall.png"))
-_fit = {}
+SQUARE = "thumbnail-square.png"
+_paper = {}
 
 
-def fit(path):
-    """How a picture meets its edges, and the colour of its paper."""
-    if path not in _fit:
+def paper(path):
+    """The colour of a picture's paper: its top-left corner."""
+    if path not in _paper:
         with Image.open(path) as im:
-            im = im.convert("RGB")
-            w, h = im.size
-            paper = im.getpixel((0, 0))
-            same = lambda box: all(abs(a - p) < 6 and abs(b - p) < 6
-                                   for (a, b), p in zip(im.crop(box).getextrema(), paper))
-            sides = same((0, 0, w, 4)) and same((0, 0, 4, h - 4)) and same((w - 4, 0, w, h - 4))
-            _fit[path] = ("fill" if not sides else "whole" if same((0, h - 4, w, h)) else "ground",
-                          "#%02x%02x%02x" % paper)
-    return _fit[path]
+            _paper[path] = "#%02x%02x%02x" % im.convert("RGB").getpixel((0, 0))
+    return _paper[path]
 
 
 def thumbnails(html, page):
@@ -106,26 +96,17 @@ def thumbnails(html, page):
         first = resolve(attr(tag, "src"), page)
         if not first:
             return tag
-        # Quarto copies only the files a page names: bring the others along
+        # Quarto copies only the files a page names: bring the square along
         source = ROOT / first.parent.relative_to(OUT)
-        found = []
-        for shape, name in SHAPES:
-            built = first.with_name(name)
-            if (source / name).is_file() and not built.is_file():
-                shutil.copyfile(source / name, built)
-            if built.is_file():
-                found.append((shape, name, *fit(built)))
-        if len(found) < 2:
-            return tag
+        built = first.with_name(SQUARE)
+        if (source / SQUARE).is_file() and not built.is_file():
+            shutil.copyfile(source / SQUARE, built)
+        if not built.is_file():
+            return tag                      # no square drawn: the stylesheet crops what there is
         slot = next((s for s in ("leap-article-image", "leap-hero", "leap-card", "leap-row")
                      if s in before + tag), "leap-card")
-        kinds = {f[2] for f in found}
-        how = "fill" if "fill" in kinds else "ground" if "ground" in kinds else "whole"
-        imgs = "".join(f'<img class="leap-thumb-{shape} {slot}-shape" src="{folder}{name}" alt="">'
-                       for shape, name, *_ in found)
-        has = " ".join(f[0] for f in found)
-        return (f'<span class="leap-thumb" data-fit="{how}" data-has="{has}" '
-                f'style="--paper: {found[0][3]}">{imgs}</span>')
+        return (f'<span class="leap-thumb" style="--paper: {paper(built)}">'
+                f'<img class="leap-thumb-square {slot}-shape" src="{folder}{SQUARE}" alt=""></span>')
     return THUMB.sub(box, html)
 
 
@@ -199,11 +180,12 @@ IMG = re.compile(r"<img\b[^>]*>")
 WIDTHS = (480, 800, 1200, 1600, 2400)
 QUALITY = 82
 SIZES = [   # (class or marker in the tag, sizes) — first match wins
-    ("leap-article-image", "(max-width: 991px) 476px, 802px"),
+    # thumbnails are square; these are the widths theme/leap.scss section 16 gives them
+    ("leap-article-image", "(max-width: 991px) min(100vw, 476px), 360px"),
     ("hx-slide", "(max-width: 767px) 100vw, 560px"),       # carousel: height-capped
-    ("leap-hero", "(max-width: 991px) 476px, max(50vw, 680px)"),
-    ("leap-card", "(max-width: 767px) 100vw, 400px"),
-    ("leap-row", "(max-width: 767px) 100vw, 320px"),
+    ("leap-hero", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 450px"),
+    ("leap-card", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 340px"),
+    ("leap-row", "(max-width: 575px) 100vw, 200px"),
 ]
 DEFAULT_SIZES = "(max-width: 767px) 100vw, 760px"
 _info = {}
@@ -306,8 +288,7 @@ def images(html, page):
         tag = set_attr(tag, "height", str(h))
         first_hero = "leap-hero" in html[max(0, m.start() - 200):m.start()] and "is-on" in html[max(0, m.start() - 200):m.start()]
         lead = "leap-article-image" in tag or first_hero
-        # a thumbnail in three shapes stays lazy, or all three would download
-        eager = lead and "leap-thumb-" not in tag
+        eager = lead
         if eager:
             # the lead image is painted with the page, never after it
             tag = set_attr(tag, "decoding", "sync")

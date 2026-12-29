@@ -62,6 +62,9 @@ $deep: #0E0E0D;
 .leap-figure .js-plotly-plot, .leap-figure .plot-container, .leap-figure .leap-figure-plot,
 .cell-output-display .js-plotly-plot { background: $paper; }
 main.content figure img { background: $paper; }
+// (not the strip under a chart: its logo is the white wordmark and its buttons
+//  are line drawings, and a paper rectangle behind either hides or boxes them)
+main.content figure .leap-figure-foot img { background: transparent; }
 
 // ---- Author tiles ------------------------------------------------------
 // The initials tiles are pictures (ink on the light panel tint). Until
@@ -78,3 +81,6 @@ img.leap-initials { filter: invert(1) hue-rotate(180deg) brightness(1.7); }
 .leap-fig-btn img { filter: invert(1) hue-rotate(180deg); }
 // the copy icon is light on the dark page, and ink again on the yellow hover
 .leap-copy-btn:hover img, .leap-copy-btn:focus-visible img { filter: none; }
+
+// ---- Code named in a sentence: a dark chip, not Bootstrap's pale one
+main.content :not(pre) > code { background: rgba($paper, 0.1); color: $leap-black; }
