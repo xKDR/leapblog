@@ -6,16 +6,26 @@ hide-title: true
 ---
 
 ```{=html}
-<div class="leap-page-banner">
-  <div class="leap-page-banner-inner">
-    <span class="leap-banner-title" role="heading" aria-level="1">Authors</span>
-    <img src="/assets/icons/banner-authors.svg" alt="" />
+<div class="leap-page-banner leap-masthead">
+  <div class="leap-masthead-band">
+    <div class="leap-masthead-inner">
+      <div class="leap-masthead-text">
+        <span class="leap-masthead-title" role="heading" aria-level="1">Authors</span>
+        <div class="leap-masthead-dek">The researchers and practitioners who write for the journal.</div>
+      </div>
+      <span class="leap-masthead-burst" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="leap-masthead-bar">
+    <div class="leap-masthead-bar-inner">
+      <div class="leap-masthead-count" data-leap-count="author|authors"></div>
+      <div class="leap-masthead-tools">
+        <label class="leap-masthead-search"><i class="bi bi-search" aria-hidden="true"></i>
+          <input id="leap-author-search" type="search" placeholder="Search by name or affiliation" aria-label="Search authors" autocomplete="off" /></label>
+      </div>
+    </div>
   </div>
 </div>
-<label class="leap-search-row">
-  <input id="leap-author-search" type="search" placeholder="Search" aria-label="Search authors" autocomplete="off" />
-  <i class="bi bi-search" aria-hidden="true"></i>
-</label>
 <p class="leap-search-empty" hidden>No authors match that search.</p>
 <div class="leap-author-grid">
   <a class="leap-author-card" href="/authors/ajay-shah.html">

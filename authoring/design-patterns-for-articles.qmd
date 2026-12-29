@@ -1,8 +1,9 @@
 ---
 title: "Design patterns for articles here"
 toc: false
-leap-banner: true   # Figma beige title band
-banner-icon: /assets/icons/banner-info.svg
+leap-banner: true   # section masthead (theme/partials/title-block.html)
+banner-kicker: "For authors"
+banner-authoring: true
 aliases:
   - /p/design-patterns-for-articles-here.html
 ---

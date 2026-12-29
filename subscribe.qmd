@@ -2,8 +2,7 @@
 title: "Subscribe to the Leap Journal"
 pagetitle: "Subscribe"
 toc: false
-leap-banner: true   # Figma beige title band
-banner-icon: /assets/icons/banner-subscribe.svg
+leap-banner: true   # section masthead (theme/partials/title-block.html)
 ---
 
 Get original writing on law, economics, and policy in your inbox, as it's

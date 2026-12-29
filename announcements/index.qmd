@@ -12,10 +12,20 @@ listing:
 ---
 
 ```{=html}
-<div class="leap-page-banner">
-  <div class="leap-page-banner-inner">
-    <span class="leap-banner-title" role="heading" aria-level="1">Announcements</span>
-    <img src="/assets/icons/banner-announcements.svg" alt="" />
+<div class="leap-page-banner leap-masthead">
+  <div class="leap-masthead-band">
+    <div class="leap-masthead-inner">
+      <div class="leap-masthead-text">
+        <span class="leap-masthead-title" role="heading" aria-level="1">Announcements</span>
+        <div class="leap-masthead-dek">Conferences, calls for papers and events.</div>
+      </div>
+      <span class="leap-masthead-burst" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="leap-masthead-bar">
+    <div class="leap-masthead-bar-inner">
+      <div class="leap-masthead-count" data-leap-count="announcement|announcements"></div>
+    </div>
   </div>
 </div>
 ```

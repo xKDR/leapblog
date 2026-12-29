@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
     sorted.forEach(function (c) { list.appendChild(c); });
+    leapCount();
   }
   sortSel.addEventListener("change", apply);
   tagSel.addEventListener("change", apply);
@@ -53,5 +54,28 @@ document.addEventListener("DOMContentLoaded", function () {
       if (hit) shown++;
     });
     if (empty) empty.hidden = shown > 0;
+    leapCount();
+  });
+});
+
+// Section masthead (theme/partials/title-block.html and the section pages).
+// The bar under the band says how many things the page lists: "11 articles",
+// or "3 of 11 articles" while a topic filter or a search is narrowing it.
+function leapCount() {
+  var el = document.querySelector("[data-leap-count]");
+  if (!el) return;
+  var words = el.getAttribute("data-leap-count").split("|");
+  var cards = document.querySelectorAll(".leap-row-card, .leap-author-card");
+  var total = cards.length, shown = 0;
+  Array.prototype.forEach.call(cards, function (c) { if (c.style.display !== "none") shown++; });
+  var noun = total === 1 ? words[0] : words[1];
+  el.textContent = (shown === total ? total : shown + " of " + total) + " " + noun;
+}
+document.addEventListener("DOMContentLoaded", function () {
+  leapCount();
+  // the bar that links the pages written for authors marks the one you are on
+  var here = location.pathname.replace(/index\.html$/, "");
+  Array.prototype.forEach.call(document.querySelectorAll(".leap-masthead-nav a"), function (a) {
+    if (a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
   });
 });

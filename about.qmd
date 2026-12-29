@@ -1,5 +1,8 @@
 ---
 title: "About"
+toc: false
+leap-banner: true   # section masthead (theme/partials/title-block.html)
+banner-dek: "A place for original work in law, economics and policy."
 aliases:
   - /p/the-leap-blog.html
 ---

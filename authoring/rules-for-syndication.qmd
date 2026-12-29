@@ -1,8 +1,9 @@
 ---
 title: "Rules for Syndication"
 toc: false
-leap-banner: true   # Figma beige title band
-banner-icon: /assets/icons/banner-info.svg
+leap-banner: true   # section masthead (theme/partials/title-block.html)
+banner-kicker: "For authors"
+banner-authoring: true
 ---
 
 <!-- The text is the "Rules of syndication" section of The Leap Blog's About page (Blogger export of 2026-12-21), converted mechanically. -->

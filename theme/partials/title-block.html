@@ -1,8 +1,10 @@
 <!-- Custom Quarto title-block partial.
      Articles (posts/ sets `leap-article: true` in _metadata.yml) get the
      Figma split header: image left, date/title/authors/abstract/PDF/chips right.
-     Pages that set `leap-banner: true` get the Figma beige title band
-     (optional `banner-icon: /assets/icons/x.svg` sits on the right).
+     Pages that set `leap-banner: true` get the section masthead: an ink
+     band with the title (optional `banner-kicker` above, `banner-dek`
+     below) and the burst, and, with `banner-authoring: true`, a bar
+     linking the four pages written for authors.
      Every other page gets a plain title. -->
 $if(leap-article)$
 <header id="title-block-header" class="quarto-title-block leap-article-header column-screen">
@@ -50,13 +52,31 @@ $else$
 $if(hide-title)$
 $else$
 $if(leap-banner)$
-<header id="title-block-header" class="quarto-title-block leap-page-banner">
-  <div class="leap-page-banner-inner">
-    <h1 class="title leap-banner-title">$title$</h1>
-$if(banner-icon)$
-    <img src="$banner-icon$" alt="" />
+<header id="title-block-header" class="quarto-title-block leap-page-banner leap-masthead">
+  <div class="leap-masthead-band">
+    <div class="leap-masthead-inner">
+      <div class="leap-masthead-text">
+$if(banner-kicker)$
+        <div class="leap-masthead-kicker">$banner-kicker$</div>
 $endif$
+        <h1 class="title leap-masthead-title">$title$</h1>
+$if(banner-dek)$
+        <div class="leap-masthead-dek">$banner-dek$</div>
+$endif$
+      </div>
+      <span class="leap-masthead-burst" aria-hidden="true"></span>
+    </div>
   </div>
+$if(banner-authoring)$
+  <nav class="leap-masthead-bar" aria-label="For authors">
+    <div class="leap-masthead-bar-inner leap-masthead-nav">
+      <a href="/authoring/instructions-for-authors.html">Instructions for authors</a>
+      <a href="/authoring/design-patterns-for-articles.html">Design patterns</a>
+      <a href="/authoring/submit-a-manuscript.html">Submit a manuscript</a>
+      <a href="/authoring/rules-for-syndication.html">Rules for syndication</a>
+    </div>
+  </nav>
+$endif$
 </header>
 $else$
 $if(title)$

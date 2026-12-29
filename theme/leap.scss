@@ -11,7 +11,7 @@
 $leap-white:    #FFFEFA;  // Neutral/White — warm page ground
 $leap-black:    #161615;  // Neutral/Black — warm text black
 $leap-grey:     #8E8E88;  // Neutral/Grey — secondary text, hairlines
-$leap-beige:    #F0EDE0;  // Neutral/Beige — panels
+$leap-beige:    #F2F1EC;  // was #F0EDE0; identity pass: one panel tint, same as $leap-panel
 $leap-panel:    #F2F1EC;  // Figma figure + code card fill
 $leap-yellow:   #FFCE00;  // Primary/Bright Yellow — the brand accent (LEAP)
 $leap-cream:    #FFF9E0;  // Supplementary/Cream — announcement band
@@ -35,6 +35,8 @@ $font-mono:    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;  //
 // now come from _brand.yml — only layout-level type choices live here.
 $leap-hairline: #E8E6DF;              // official rule/border token
 $link-decoration: underline;
+$link-color: $leap-black;          // identity pass: links are ink, underlined in yellow (section 12)
+$link-hover-color: $leap-black;
 $font-size-root: 16px;            // Quarto defaults to 17px; Figma is built on 16
 $font-size-base: 1rem;
 $enable-rounded: false;               // square corners everywhere — design law
@@ -387,12 +389,12 @@ main.content {
   .leap-figure {
     max-width: 60rem;
     margin: 3rem auto;
-    border: 0.5px solid $leap-grey;
+    border: 0.5px solid rgba($leap-grey, 0.5);
     position: relative;
     // Title band — 2095:151: panel fill, 48px padding, 14px between the two
     .leap-figure-head {
       background: $leap-panel;
-      border-bottom: 0.5px solid $leap-grey;
+      border-bottom: 0.5px solid rgba($leap-grey, 0.5);
       padding: 48px;
       display: flex; flex-direction: column; gap: 14px;
       // 2187:376: Loretta Regular 36 / 120%. The licence covers Light, Medium
@@ -419,7 +421,7 @@ main.content {
     .leap-figure-notes {
       display: block;
       background: $leap-panel;
-      border-top: 0.5px solid $leap-grey;
+      border-top: 0.5px solid rgba($leap-grey, 0.5);
       padding: 24px 48px;
       font-family: $font-ui; font-weight: 300; font-size: 16px;
       line-height: 19px; letter-spacing: 0; color: $leap-black;
@@ -430,7 +432,7 @@ main.content {
     .leap-figure-foot {
       display: flex; justify-content: space-between; align-items: flex-start;
       background: $leap-panel;
-      border-top: 0.5px solid $leap-grey;
+      border-top: 0.5px solid rgba($leap-grey, 0.5);
       padding: 24px 48px;
     }
     .leap-figure-logo { display: block; width: 150px; height: auto; margin: 0; }  // 2187:617: 150 x 31.22
@@ -440,7 +442,7 @@ main.content {
   // Code blocks per the design: beige card, caps language label, mono body
   div.sourceCode {
     background: $leap-panel;
-    border: 0.5px solid $leap-grey; border-radius: 0;
+    border: 0.5px solid rgba($leap-grey, 0.5); border-radius: 0;
     margin: 2.5rem auto; max-width: 60rem;
     position: relative;
     padding: 3rem 2rem 1.5rem 2rem;
@@ -597,7 +599,7 @@ main.content .leap-cite {
   display: flex; flex-direction: column; gap: 24px;
   max-width: 54rem; margin: 48px auto;
   .leap-cite-box, .leap-bibtex {
-    background: $leap-panel; border: 0.5px solid $leap-grey; margin: 0; padding: 24px;
+    background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5); margin: 0; padding: 24px;
     display: flex; flex-direction: column; gap: 14px; min-width: 0;
   }
   // 2187:312: grey caps label left, 32px copy icon right
@@ -642,7 +644,7 @@ main.content .leap-refs {
   &[open] summary::after { transform: rotate(180deg); }
   .leap-refs-list {
     padding-top: 24px;
-    p, li { font-weight: 200; font-size: 16px; line-height: 22px; }
+    p, li { font-weight: 300; font-size: 16px; line-height: 22px; }
     p { margin: 0 0 12px 0; max-width: none; }
   }
 }
@@ -662,7 +664,7 @@ main.content a.uri, main.content .csl-entry a { overflow-wrap: anywhere; }
   display: inline-flex; align-items: center; justify-content: center;
   appearance: none; border-radius: 0;
   background: rgba($leap-white, 0.92); color: $leap-black;
-  border: 0.5px solid rgba($leap-grey, 0.6);
+  border: 0.5px solid rgba($leap-grey, 0.5);
   font-size: 15px; line-height: 1; cursor: pointer;
   opacity: 0.8; transition: opacity 0.15s ease, background 0.15s ease;
   &:hover, &:focus-visible { opacity: 1; background: $leap-yellow; border-color: $leap-black; }
@@ -785,7 +787,7 @@ html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
 .leap-viewer-bar {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
   padding: 14px 16px 14px 24px;
-  border-bottom: 0.5px solid rgba($leap-grey, 0.6);
+  border-bottom: 0.5px solid rgba($leap-grey, 0.5);
 }
 .leap-viewer-heading {
   min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 4px;
@@ -816,10 +818,10 @@ html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
   }
   .leap-viewer-zoom {
     min-width: 64px; font-size: 13px; font-variant-numeric: tabular-nums;
-    border-color: rgba($leap-grey, 0.6);
+    border-color: rgba($leap-grey, 0.5);
   }
 }
-.leap-viewer-sep { width: 0.5px; height: 24px; background: rgba($leap-grey, 0.6); margin: 0 6px; }
+.leap-viewer-sep { width: 0.5px; height: 24px; background: rgba($leap-grey, 0.5); margin: 0 6px; }
 
 .leap-viewer-stage {
   position: relative; flex: 1; min-height: 0;
@@ -856,7 +858,7 @@ html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
   width: 40px; height: 56px; margin: 0 8px;
   display: inline-flex; align-items: center; justify-content: center;
   background: rgba($leap-white, 0.92); color: $leap-black;
-  border: 0.5px solid rgba($leap-grey, 0.6); font-size: 18px;
+  border: 0.5px solid rgba($leap-grey, 0.5); font-size: 18px;
   &:hover, &:focus-visible { background: $leap-yellow; border-color: $leap-black; }
   &:focus-visible { outline: 2px solid $leap-black; outline-offset: 1px; }
 }
@@ -870,7 +872,7 @@ html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
 }
 .leap-viewer-notes {
   padding: 14px 24px 16px; max-height: 22vh; overflow: auto;
-  border-top: 0.5px solid rgba($leap-grey, 0.6);
+  border-top: 0.5px solid rgba($leap-grey, 0.5);
   font-family: $font-ui; font-size: 14px; line-height: 1.5;
 }
 
@@ -911,7 +913,7 @@ main.content .leap-table-card {
   .leap-table-head {
     display: flex; flex-direction: column; gap: 14px;
     margin: 0; padding: 23.5px 47.5px; text-align: left;
-    background: $leap-panel; border: 0.5px solid $leap-grey; color: $leap-black;
+    background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5); color: $leap-black;
   }
   .leap-table-label {                             // 2184:278: Public Sans Light 14/17
     font-family: $font-ui; font-weight: 300; font-size: 14px; line-height: 17px;
@@ -926,9 +928,9 @@ main.content .leap-table-card {
   // and is 718.1px wide, so the padding is the full 48px beside the border.
   .leap-table-body {
     padding: 24px 48px; overflow-x: auto;
-    border-left: 0.45px solid $leap-grey; border-right: 0.45px solid $leap-grey;
+    border-left: 0.5px solid rgba($leap-grey, 0.5); border-right: 0.5px solid rgba($leap-grey, 0.5);
   }
-  &:not(.has-notes) .leap-table-body { border-bottom: 0.5px solid $leap-grey; }
+  &:not(.has-notes) .leap-table-body { border-bottom: 0.5px solid rgba($leap-grey, 0.5); }
   // The table — 2187:115: fills the band; cells 8/10 padding, Public Sans
   // 16/19 (header Bold, body Regular); 1px grey-at-50% rules above every
   // body row (2187:83) and to the right of every column but the last (2187:91)
@@ -947,7 +949,7 @@ main.content .leap-table-card {
       font-variant-numeric: normal; font-feature-settings: normal;
       letter-spacing: 0; word-spacing: 0;
     }
-    thead th { font-weight: 700; }
+    thead th { font-weight: 600; }
     // the rules are drawn inside the cells (as Figma strokes are), so a row
     // stays 35px: 8 + 19 + 8
     $rule: rgba($leap-grey, 0.5);
@@ -971,7 +973,7 @@ main.content .leap-table-card {
   // Sources band — 2184:341: panel fill, 0.5px grey stroke, 24/48 padding,
   // Public Sans Light 16/19, links underlined in ink (2184:342)
   .leap-table-notes {
-    padding: 23.5px 47.5px; background: $leap-panel; border: 0.5px solid $leap-grey;
+    padding: 23.5px 47.5px; background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5);
     text-align: left;
     font-family: $font-ui; font-weight: 300; font-size: 16px; line-height: 19px;
     letter-spacing: 0; color: $leap-black;
@@ -1815,7 +1817,7 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
 
   // ---- Announcement band: Figma 179:4227 ------------------------------
   .leap-announcement-band {
-    margin: 0; border-top: 0.5px solid $leap-grey; border-bottom: 0.5px solid $leap-grey;
+    margin: 0; border-top: 0.5px solid rgba($leap-grey, 0.5); border-bottom: 0.5px solid rgba($leap-grey, 0.5);
     .leap-announcement-inner { grid-template-columns: 1fr; gap: 24px; padding: 36px $m-pad; }
     .leap-kicker { font-weight: 500; font-size: 16px; line-height: 24px; margin: 0 0 12px 0; }
     h2 { margin: 0 0 24px 0; line-height: 1.2; }
@@ -1962,7 +1964,7 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
   main.content .leap-figure {
     margin-left: (10px - $m-pad); margin-right: (10px - $m-pad); max-width: none;
     width: auto;
-    border: 0.5px solid $leap-grey;
+    border: 0.5px solid rgba($leap-grey, 0.5);
     .leap-figure-head { padding: 24px; gap: 14px;
       .leap-figure-title, h4 { font-size: 20px; line-height: 1.2; }
       p { font-size: 12px; line-height: 18px; letter-spacing: 0; }
@@ -2242,7 +2244,7 @@ main.content a { overflow-wrap: anywhere; }
   }
 }
 
-// =====================================================================
+// ==============================================================
 // 14. Thumbnails in three shapes
 // =====================================================================
 // scripts/optimize-site.py wraps each article thumbnail in a .leap-thumb box
@@ -2279,3 +2281,144 @@ main.content a { overflow-wrap: anywhere; }
   .leap-article-header-media > .leap-thumb { position: absolute; inset: 0; width: 100%; height: 100%;
     max-width: none; aspect-ratio: auto; }
 }
+=======
+
+// =====================================================================
+// 12. Identity pass (branch `identity-pass`, 2026-12-29)
+// =====================================================================
+// Not from Figma. A first pass at making the site read as one thing:
+// ink, paper and Leap yellow do all the work; yellow is the mark of a link;
+// the burst from the logo is the one recurring graphic. Everything here
+// overrides the layers above, so dropping this section restores them.
+
+$burst-on-ink:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.83 53.53'%3E%3Cpath fill='%23FFCE00' d='M4.88335 4.8672H0V53.5224H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFCE00' d='M4.88335 48.6552H0V53.5224H4.88335V48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L4.88335 53.5224L34.1708 4.8672L29.2917 0L0 48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M7.32081 21.894L12.2042 26.7612L4.88335 53.5224L0 48.6552L7.32081 21.894Z'/%3E%3Cpath fill='%23FFCE00' d='M29.2917 38.925L34.1708 43.7922L4.88335 53.5224L0 48.6552L29.2917 38.925Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L34.1708 19.4646L39.0542 24.3276L4.88335 53.5224L0 48.6552Z'/%3E%3Cpath fill='%23FFFEFA' d='M4.88335 4.8672H0V9.7344H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFFEFA' d='M34.175 0H29.2917V4.8672H34.175V0Z'/%3E%3Cpath fill='%23FFFEFA' d='M12.2042 21.894H7.3208V26.7612H12.2042V21.894Z'/%3E%3Cpath fill='%23FFFEFA' d='M34.175 38.925H29.2917V43.7922H34.175V38.925Z'/%3E%3Cpath fill='%23FFFEFA' d='M39.0542 19.4646H34.1708V24.3318H39.0542V19.4646Z'/%3E%3Cpath fill='%23FFCE00' d='M48.8293 48.6552H0V53.5224H48.8293V48.6552Z'/%3E%3Cpath fill='%23FFFEFA' d='M43.946 48.6552V53.5224H48.8293V48.6552H43.946Z'/%3E%3C/svg%3E");
+$burst-on-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.83 53.53'%3E%3Cpath fill='%23FFCE00' d='M4.88335 4.8672H0V53.5224H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFCE00' d='M4.88335 48.6552H0V53.5224H4.88335V48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L4.88335 53.5224L34.1708 4.8672L29.2917 0L0 48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M7.32081 21.894L12.2042 26.7612L4.88335 53.5224L0 48.6552L7.32081 21.894Z'/%3E%3Cpath fill='%23FFCE00' d='M29.2917 38.925L34.1708 43.7922L4.88335 53.5224L0 48.6552L29.2917 38.925Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L34.1708 19.4646L39.0542 24.3276L4.88335 53.5224L0 48.6552Z'/%3E%3Cpath fill='%23161615' d='M4.88335 4.8672H0V9.7344H4.88335V4.8672Z'/%3E%3Cpath fill='%23161615' d='M34.175 0H29.2917V4.8672H34.175V0Z'/%3E%3Cpath fill='%23161615' d='M12.2042 21.894H7.3208V26.7612H12.2042V21.894Z'/%3E%3Cpath fill='%23161615' d='M34.175 38.925H29.2917V43.7922H34.175V38.925Z'/%3E%3Cpath fill='%23161615' d='M39.0542 19.4646H34.1708V24.3318H39.0542V19.4646Z'/%3E%3Cpath fill='%23FFCE00' d='M48.8293 48.6552H0V53.5224H48.8293V48.6552Z'/%3E%3Cpath fill='%23161615' d='M43.946 48.6552V53.5224H48.8293V48.6552H43.946Z'/%3E%3C/svg%3E");
+$ink-soft: rgba($leap-black, 0.64);   // secondary text that still passes contrast on paper
+
+// ---- 12a. Section masthead ------------------------------------------
+// Replaces the beige band + illustration on Articles, Authors,
+// Announcements, the author pages and the text pages. Two parts:
+//   band  ink, full bleed: (kicker) title (line of description), burst right
+//   bar   paper: what the page holds and the tools to work it
+// Both sit on the 952px content column, so the title, the count, the
+// controls and the list below share one left edge.
+.leap-page-banner.leap-masthead {
+  background: transparent; border: 0;
+  .leap-masthead-band { background: $leap-black; color: $leap-white; }
+  .leap-masthead-inner {
+    max-width: $col; margin: 0 auto; box-sizing: content-box;
+    padding: clamp(36px, 7.20vw, 72px) 24px 0 24px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+  }
+  .leap-masthead-text { min-width: 0; padding-bottom: clamp(32px, 6.40vw, 64px); }
+  .leap-masthead-kicker { font-family: $font-ui; font-weight: 500; font-size: 14px; line-height: 1.2;
+    letter-spacing: 0.08em; text-transform: uppercase; color: $leap-yellow; margin: 0 0 16px 0; }
+  .leap-masthead-title { display: block; font-family: $font-heading; font-weight: 500;
+    font-size: clamp(34px, 6.40vw, 64px); line-height: 1.1; color: $leap-white;
+    margin: 0; max-width: 14em; }
+  .leap-masthead-role { font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 1.4;
+    color: rgba($leap-white, 0.72); margin: 16px 0 0 0; max-width: 36em; }
+  .leap-masthead-dek { font-family: $font-body; font-weight: 300;
+    font-size: clamp(17px, 2.20vw, 22px); line-height: 1.4; color: rgba($leap-white, 0.82);
+    margin: 16px 0 0 0; max-width: 30em; }
+  // the burst stands on the band's lower edge, as it stands on its own base line in the logo
+  .leap-masthead-burst { flex: none; align-self: flex-end;
+    width: clamp(84px, 18.00vw, 180px); aspect-ratio: 48.83 / 53.53;
+    background: $burst-on-ink no-repeat left bottom / contain; }
+  img.leap-masthead-photo { flex: none; align-self: center; width: clamp(96px, 20.00vw, 200px);
+    height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: clamp(32px, 6.40vw, 64px); }
+
+  .leap-masthead-bar { background: $leap-white; border-bottom: $rule; }
+  .leap-masthead-bar-inner {
+    max-width: $col; margin: 0 auto; box-sizing: content-box; padding: 0 24px; min-height: 68px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap;
+    font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 1.2; color: $leap-black;
+  }
+  .leap-masthead-count { font-weight: 500; }
+  .leap-masthead-tools { display: flex; align-items: center; gap: 32px; margin-left: auto;
+    label { display: flex; align-items: center; gap: 10px; margin: 0; color: $ink-soft; }
+    select, input[type="search"] {
+      appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; outline: 0;
+      border-bottom: 2px solid $leap-yellow; background-color: transparent;
+      font-family: $font-ui; font-weight: 500; font-size: 16px; line-height: 1.2; color: $leap-black;
+      padding: 8px 0; }
+    select { cursor: pointer; padding-right: 22px; max-width: 220px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23161615' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right center; }
+    input[type="search"] { width: 280px; font-weight: 400;
+      &::placeholder { color: $ink-soft; opacity: 1; }
+      &::-webkit-search-cancel-button { display: none; } }
+    select:focus-visible, input:focus-visible { border-bottom-color: $leap-black; }
+    .bi { font-size: 18px; color: $leap-black; }
+  }
+  // the pages written for authors: one bar, the current page underlined in yellow
+  .leap-masthead-nav { justify-content: flex-start; gap: 0 36px; align-items: stretch;
+    a { display: flex; align-items: center; padding: 3px 0 0 0; border-bottom: 3px solid transparent;
+        color: $ink-soft; text-decoration: none; }
+    a:hover { color: $leap-black; border-bottom-color: rgba($leap-yellow, 0.5); }
+    a[aria-current] { color: $leap-black; font-weight: 500; border-bottom-color: $leap-yellow; }
+  }
+}
+// the masthead as a page's own title block (the text pages): Quarto's
+// title-block margins off, and the band and bar narrow to the 802px text
+// column so the title stands directly over the first line of text
+header#title-block-header.leap-page-banner.leap-masthead { margin-top: 0; margin-bottom: 48px;
+  .leap-masthead-inner, .leap-masthead-bar-inner { max-width: 802px; } }
+// lists start 48px under the bar (they followed a sort row before)
+.leap-masthead ~ * .leap-row-list, .leap-masthead ~ .leap-author-grid,
+#listing-all-articles .leap-row-list, #listing-author-articles .leap-row-list {
+  margin-top: clamp(24px, 4.80vw, 48px); }
+
+@media (max-width: 767.98px) {
+  .leap-page-banner.leap-masthead {
+    .leap-masthead-inner { padding: 32px 24px 0 24px; gap: 16px; }
+    .leap-masthead-text { padding-bottom: 28px; }
+    .leap-masthead-kicker { font-size: 11px; margin-bottom: 10px; }
+    .leap-masthead-title { font-size: 28px; line-height: 36px; }
+    .leap-masthead-dek { font-size: 15px; line-height: 21px; margin-top: 10px; }
+    .leap-masthead-role { font-size: 12px; margin-top: 10px; }
+    .leap-masthead-burst { width: 64px; }
+    img.leap-masthead-photo { width: 84px; margin-bottom: 28px; align-self: flex-end; }
+    .leap-masthead-bar-inner { min-height: 48px; padding: 8px 24px; font-size: 13px; gap: 8px 16px; }
+    .leap-masthead-tools { gap: 16px; margin-left: 0;
+      select, input[type="search"] { font-size: 13px; padding: 6px 0; }
+      select { padding-right: 18px; max-width: 132px; }
+      input[type="search"] { width: 190px; } }
+    .leap-masthead-nav { gap: 0 20px; a { padding: 8px 0 5px 0; } }
+  }
+  header#title-block-header.leap-page-banner.leap-masthead { margin-bottom: 24px; }
+}
+
+// ---- 12b. Links: ink, with the yellow underline --------------------
+// Yellow is what a link looks like, everywhere a reader meets one in text.
+main.content a { text-decoration-color: $leap-yellow; text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.16em; text-decoration-skip-ink: none; }
+main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hover {
+  background: $leap-yellow; color: $leap-black; text-decoration-color: $leap-yellow; }
+
+// ---- 12c. Contents box: yellow marks the place, not peach ----------
+.leap-toc, .leap-toc-mobile {
+  a:hover, a:focus-visible { color: $leap-black; background: transparent;
+    text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px;
+    text-underline-offset: 3px; }
+  .leap-toc-item.is-active > .leap-toc-link { color: $leap-black; font-weight: 500;
+    box-shadow: inset 4px 0 0 $leap-yellow; }
+  .leap-toc-sublink.is-active { color: $leap-black; font-weight: 500; }
+  .leap-toc-sub::after { background: $leap-yellow; width: 3px; left: 46.5px; }
+}
+.navbar .dropdown-menu .dropdown-item:hover, .navbar .dropdown-menu .dropdown-item:focus {
+  color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow;
+  text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+// ---- 12d. Buttons: yellow is the main action, ink outline the other -
+.btn-leap-grey { background: transparent; color: $leap-black; box-shadow: inset 0 0 0 1px $leap-black;
+  &:hover { background: $leap-black; color: $leap-white; filter: none; } }
+
+// ---- 12e. Type: mono is for code; one bold ---------------------------
+.leap-author-grid .leap-author-card p { font-family: $font-ui; font-weight: 400; font-size: 13px;
+  line-height: 20px; letter-spacing: 0.04em; }
+main.content strong, main.content b { font-weight: 600; }
+
+// ---- 12f. The end of an article: the burst -------------------------
+main.content .leap-cite::before { content: ""; display: block; width: 26px; height: 28.5px;
+  background: $burst-on-paper no-repeat center / contain; margin-bottom: 8px; }
