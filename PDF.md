@@ -128,10 +128,11 @@ the web page is read.
   `::: {.content-visible when-format="html"}` and a still picture or a
   sentence in `::: {.content-visible unless-format="html"}`.
 - **No letters the fonts lack.** Spectral and Public Sans cover Latin
-  scripts and the rupee sign, not Devanagari or other Indian scripts. A
-  character the fonts do not have stops the build and is named in the
-  error, rather than vanishing from the page. A word in another script
-  needs a font added to `preamble.tex` first.
+  scripts and the rupee sign. Arrows, ticks, Greek letters and common signs
+  they lack are taken from the code font. Devanagari and other Indian
+  scripts are in none of them: a character no font has stops the build and
+  is named in the error, rather than vanishing from the page. A word in
+  another script needs a font added to `preamble.tex` first.
 
 ## What a machine needs
 

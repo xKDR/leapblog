@@ -406,7 +406,8 @@ def check_symbols(pieces, pdf_text):
                 want[ch] = want.get(ch, 0) + 1
     out = []
     for ch, n in sorted(want.items()):
-        got = pdf_text.count(ch)
+        # the heavy tick and cross are printed as the plain ones (preamble.tex)
+        got = pdf_text.count(ch) + pdf_text.count({"✔": "✓", "✖": "✗", "✘": "✗"}.get(ch, "\0"))
         if got < n:
             out.append(f"the sign {ch} (U+{ord(ch):04X}) is in the article {n} time(s) and in the PDF {got}")
     return out

@@ -51,18 +51,23 @@
 % Loretta loads. assets/fonts/pdf/README.txt lists every file and its licence.
 \defaultfontfeatures{}
 \defaultfontfeatures[\rmfamily,\sffamily]{Ligatures=TeX}
+% A sign the text fonts lack (an arrow, a tick, a Greek letter) is taken from
+% JetBrains Mono, then from Latin Modern Math, before the build gives up.
+\directlua{luaotfload.add_fallback("leapfallback", {
+  "[\leap@fonts pdf/JetBrainsMono-Regular.otf]:mode=node;",
+  "[latinmodern-math.otf]:mode=node;"})}
 \setmainfont{Spectral}[
   Path=\leap@fonts, Extension=.ttf,
   UprightFont=*-Regular, ItalicFont=pdf/*-Italic,
   BoldFont=pdf/*-SemiBold, BoldItalicFont=pdf/*-SemiBoldItalic,
-  Numbers={Proportional,Lining}]
+  Numbers={Proportional,Lining}, RawFeature={fallback=leapfallback}]
 \setsansfont{PublicSans}[
   Path=\leap@fonts, Extension=.ttf,
   UprightFont=pdf/*-Regular, BoldFont=*-SemiBold,
   % Public Sans italic is not in the repository: the upright is slanted.
   ItalicFont=pdf/*-Regular, ItalicFeatures={FakeSlant=0.16},
   BoldItalicFont=*-SemiBold, BoldItalicFeatures={FakeSlant=0.16},
-  Numbers={Proportional,Lining}]
+  Numbers={Proportional,Lining}, RawFeature={fallback=leapfallback}]
 \IfFileExists{\leap@fonts GeistMono-Regular.ttf}{%
   \setmonofont{GeistMono}[Path=\leap@fonts, Extension=.ttf,
     UprightFont=*-Regular, BoldFont=*-Medium, ItalicFont=*-Regular,
@@ -87,7 +92,7 @@
     Path=\leap@fonts, Extension=.ttf,
     UprightFont=*-Medium, ItalicFont=pdf/*-MediumItalic,
     BoldFont=pdf/*-SemiBold, BoldItalicFont=pdf/*-SemiBoldItalic,
-    Ligatures=TeX, Numbers={Proportional,Lining}]
+    Ligatures=TeX, Numbers={Proportional,Lining}, RawFeature={fallback=leapfallback}]
 \fi
 % Small labels: Public Sans SemiBold capitals, letterspaced.
 \newfontfamily\leaplabelfont{PublicSans}[
@@ -99,7 +104,7 @@
   UprightFont=pdf/*-Regular, BoldFont=*-SemiBold,
   ItalicFont=pdf/*-Regular, ItalicFeatures={FakeSlant=0.16},
   BoldItalicFont=*-SemiBold, BoldItalicFeatures={FakeSlant=0.16},
-  Ligatures=TeX, Numbers={Tabular,Lining}]
+  Ligatures=TeX, Numbers={Tabular,Lining}, RawFeature={fallback=leapfallback}]
 % Mathematics: Latin Modern Math for symbols, sized to Spectral; the letters
 % and figures of a formula are Spectral's, so $D_r$ matches the D beside it.
 \setmathfont{latinmodern-math.otf}[Scale=MatchLowercase]
@@ -138,6 +143,10 @@
 \catcode"200B=9 \catcode"200C=9 \catcode"200D=9 \catcode"2060=9 \catcode"FEFF=9
 \catcode"200E=9 \catcode"200F=9 \catcode"FE0F=9
 \catcode"00AD=\active \protected\def^^^^00ad{\-}
+% The heavy tick and cross are in none of the fonts: the plain ones are printed.
+\catcode"2714=\active \protected\def^^^^2714{\char"2713 }
+\catcode"2716=\active \protected\def^^^^2716{\char"2717 }
+\catcode"2718=\active \protected\def^^^^2718{\char"2717 }
 % (microtype is loaded by the template; its options are in posts/_metadata.yml)
 
 % ---- running head and foot --------------------------------------------------

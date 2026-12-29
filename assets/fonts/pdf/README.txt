@@ -26,6 +26,8 @@ JetBrainsMono-Regular.otf, JetBrainsMono-Italic.otf, JetBrainsMono-Bold.otf
     `jetbrainsmono-otf` package). It stands in for Geist Mono, the web
     page's code font, which is not in the repository. Put GeistMono-Regular.ttf
     and GeistMono-Medium.ttf in the folder above and the PDF uses them.
+    The Regular is also where the PDF finds a sign that Spectral or Public
+    Sans lacks: an arrow, a tick, a Greek letter.
 
 Loretta (title and headings) is licensed, and the licence held is for the
 web only: WOFF2 files, which LaTeX cannot read and which the licence does not

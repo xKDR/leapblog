@@ -45,7 +45,7 @@ def sources(folder):
     yield ROOT / "_quarto.yml"
     for base in (ROOT / "theme" / "pdf", ROOT / "assets" / "fonts"):
         for p in base.rglob("*"):
-            if p.is_file():
+            if p.is_file() and p.suffix != ".txt":
                 yield p
 
 
