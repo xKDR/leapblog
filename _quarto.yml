@@ -21,7 +21,7 @@ website:
     logo-alt: "The Leap Journal"
     title: false
     background: "#FFFEFA"
-    search: true
+    search: false          # no site-wide search: articles are searched from the Articles page
     right:
       - text: About
         href: about.qmd

@@ -27,18 +27,21 @@ listing:
   </div>
   <div class="leap-masthead-bar">
     <div class="leap-masthead-bar-inner">
-      <div class="leap-masthead-count" data-leap-count="article|articles"></div>
+      <label class="leap-masthead-find"><i class="bi bi-search" aria-hidden="true"></i>
+        <input id="leap-q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" /></label>
       <div class="leap-masthead-tools">
+        <div class="leap-topics" data-leap-topics></div>
+        <label>Year <select id="leap-year" aria-label="Filter by year">
+          <option value="">All years</option>
+        </select></label>
         <label>Sort <select id="leap-sort" aria-label="Sort articles">
           <option value="latest">Latest first</option>
           <option value="oldest">Oldest first</option>
           <option value="title">Title A&ndash;Z</option>
         </select></label>
-        <label>Topic <select id="leap-tags" aria-label="Filter by topic">
-          <option value="">All topics</option>
-        </select></label>
       </div>
     </div>
+    <div class="leap-masthead-state" data-leap-state="article|articles" hidden></div>
   </div>
 </div>
 ```

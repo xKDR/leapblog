@@ -2686,3 +2686,99 @@ main.content .leap-plate .leap-fig-expand { top: auto; bottom: 16px; right: 102p
   &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
 @media (max-width: 991.98px) {
   main.content .leap-plate .leap-fig-expand { top: auto; bottom: 10px; right: 90px; } }
+
+// ---- 15m. Articles: search, topics, year, pages (js/listing-controls.js)
+// The search field sits where the count used to, with the yellow line of the
+// Authors search. Nothing is said about how many articles there are until the
+// list is narrowed; then a second line shows what is narrowing it.
+.leap-page-banner.leap-masthead {
+  .leap-masthead-find { flex: 1 1 280px; max-width: 400px; display: flex; align-items: center; gap: 10px; margin: 0;
+    .bi { font-size: 18px; color: $leap-black; }
+    input { flex: 1; min-width: 0; appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; outline: 0;
+      border-bottom: 2px solid $leap-yellow; background: transparent; padding: 8px 0;
+      font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 1.2; color: $leap-black;
+      &::placeholder { color: $ink-soft; opacity: 1; }
+      &::-webkit-search-cancel-button { display: none; }
+      &:focus-visible { border-bottom-color: $leap-black; } }
+  }
+  .leap-topics { position: relative; }
+  .leap-masthead-tools .leap-topics-btn { min-width: 0; }
+  .leap-masthead-state { max-width: $col; margin: 0 auto; box-sizing: content-box; padding: 0 24px 16px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+    font-family: $font-ui; font-size: 14px; line-height: 1.2; color: $leap-black;
+    &[hidden] { display: none; } }
+  .leap-state-count { font-weight: 600; margin-right: 6px; }
+  .leap-pick { appearance: none; border: 0; border-radius: 0; cursor: pointer; background: $leap-panel; color: $leap-black;
+    font: inherit; padding: 7px 8px 7px 10px; display: inline-flex; align-items: center; gap: 8px;
+    span { font-size: 16px; line-height: 1; }
+    &:hover, &:focus-visible { background: $leap-yellow; color: $ink; outline: 0; } }
+  .leap-state-clear { appearance: none; border: 0; background: transparent; cursor: pointer; padding: 7px 2px; color: $leap-black;
+    font: inherit; text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    &:hover, &:focus-visible { background: $leap-yellow; color: $ink; outline: 0; } }
+}
+header#title-block-header.leap-page-banner.leap-masthead .leap-masthead-state { max-width: 802px; }
+
+// the topic picker: a "find" field over the list; the number each topic would leave
+.leap-topics-panel, main.content .leap-topics-panel {
+  position: absolute; z-index: 1035; top: calc(100% + 6px); right: 0; left: auto; padding: 0;
+  width: 320px; max-width: calc(100vw - 48px);
+  &.is-left { left: 0; right: auto; }
+  &[hidden] { display: none; }
+  // (the long selector out-ranks the bar's own rule for search fields)
+  .leap-topics-find, .leap-page-banner.leap-masthead .leap-masthead-tools & .leap-topics-find { display: block; width: 100%; appearance: none; -webkit-appearance: none; border: 0; border-radius: 0;
+    outline: 0; border-bottom: 1px solid $leap-black; background: transparent; padding: 13px 18px;
+    font-family: $font-ui; font-weight: 400; font-size: 15px; line-height: 1.2; color: $leap-black;
+    &::placeholder { color: $ink-soft; opacity: 1; }
+    &::-webkit-search-cancel-button { display: none; } }
+  .leap-topics-list { list-style: none; margin: 0; padding: 6px 0; max-width: none;
+    max-height: min(52vh, 336px); overflow-y: auto; overscroll-behavior: contain; }
+  .leap-menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; white-space: normal; }
+  .leap-menu-item:hover { background: $leap-yellow; color: $ink; }
+  .leap-topics-n { flex: none; font-size: 13px; color: $ink-soft; }
+  .leap-menu-item:hover .leap-topics-n, .leap-menu-item.is-hot .leap-topics-n { color: $ink; }
+  .leap-topics-none { padding: 12px 18px; margin: 0; font-family: $font-ui; font-size: 14px; color: $ink-soft; }
+}
+
+// where the words matched
+mark.leap-hit { background: $leap-yellow; color: $ink; padding: 0 1px; }
+main.content .leap-row-card .leap-row-match { font-family: $font-body; font-weight: 300; font-size: 16px; line-height: 1.35;
+  color: $ink-soft; margin: 10px 0 0 0; max-width: none;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+// nothing found
+.leap-empty { max-width: $col; margin: clamp(32px, 6.40vw, 64px) auto 0 auto;
+  &[hidden] { display: none; }
+  .leap-empty-say { font-family: $font-heading; font-weight: 500; font-size: clamp(22px, 2.80vw, 28px); line-height: 1.2;
+    margin: 0 0 20px 0; max-width: 28em; }
+  .leap-empty-ways { display: flex; flex-wrap: wrap; gap: 10px; }
+  .leap-empty-way { appearance: none; border: 1px solid $leap-black; border-radius: 0; background: transparent; cursor: pointer;
+    font-family: $font-ui; font-weight: 400; font-size: 15px; line-height: 1.2; color: $leap-black; padding: 12px 14px;
+    &:hover, &:focus-visible { background: $leap-yellow; color: $ink; outline: 0; } }
+}
+
+// the pager under a list
+.leap-pager { max-width: $col; margin: clamp(32px, 4.80vw, 48px) auto 0 auto; padding-top: 18px; border-top: $rule;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-family: $font-ui; font-size: 16px; line-height: 1.2;
+  &[hidden] { display: none; }
+  button { appearance: none; border: 0; border-radius: 0; background: transparent; cursor: pointer; color: $leap-black;
+    font: inherit; padding: 9px 10px; border-bottom: 3px solid transparent;
+    &:hover:not(:disabled), &:focus-visible { background: $leap-yellow; color: $ink; outline: 0; }
+    &:disabled { color: $leap-grey; cursor: default; } }
+  .leap-pager-pages { display: flex; align-items: center; gap: 2px; }
+  .leap-pager-page { min-width: 38px; text-align: center; }
+  .leap-pager-page[aria-current] { font-weight: 600; border-bottom-color: $leap-yellow; }
+  .leap-pager-gap { padding: 0 6px; color: $leap-grey; }
+  .leap-pager-step:first-child { padding-left: 0; }
+  .leap-pager-step:last-child { padding-right: 0; }
+}
+
+@media (max-width: 767.98px) {
+  .leap-page-banner.leap-masthead {
+    .leap-masthead-find { flex-basis: 100%; max-width: none; input { font-size: 14px; padding: 6px 0; } }
+    .leap-masthead-tools { flex-wrap: wrap; gap: 6px 16px; }
+    .leap-masthead-state { padding: 0 24px 12px 24px; font-size: 13px; }
+  }
+  .leap-pager { font-size: 14px; .leap-pager-page { min-width: 30px; padding: 8px 6px; } }
+}

@@ -22,11 +22,6 @@ listing:
       <span class="leap-masthead-burst" aria-hidden="true"></span>
     </div>
   </div>
-  <div class="leap-masthead-bar">
-    <div class="leap-masthead-bar-inner">
-      <div class="leap-masthead-count" data-leap-count="announcement|announcements"></div>
-    </div>
-  </div>
 </div>
 ```
 
