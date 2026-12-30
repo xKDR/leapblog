@@ -59,10 +59,10 @@ The process is in `MIGRATION.md`; the state of every post is in
       `scripts/build-pdfs.py` and checked by `scripts/check-pdfs.py`
       (see `PDF.md`).
 - [ ] PDF decisions made without the user, to confirm: sections are numbered;
-      "Cite as" is a note at the foot of the first page; the topics are
-      printed as "Keywords"; the rupee sign comes from Spectral; a table of
-      contents is printed from three sections up. (The small logo above the
-      title is settled: the user chose to keep it, 2026-12-30.)
+      "Cite as" is a note at the foot of the first page; the rupee sign comes
+      from Spectral; a table of contents is printed from three sections up.
+      (Settled by the user, 2026-12-30: the small logo above the title stays;
+      no "Keywords" line is printed, the topics stay in the metadata.)
 - [ ] PDFs and search: (1) the journal has no stated licence or copyright
       line, so none is written into the PDFs; (2) when the host is chosen,
       send a `Link: <article address>; rel="canonical"` header with each

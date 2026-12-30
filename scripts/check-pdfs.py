@@ -31,7 +31,8 @@ was made. Exit status 1 if any article fails. What is checked:
               character: the one scripts/check-citations.py composes, and the
               one on the built web page when the site has been built
   abstract    an article with an abstract (the authors' own or the journal's)
-              has it on the first page, under "Abstract"
+              has it on the first page, under "Abstract"; no "Keywords" line
+              is printed (the topics are in the metadata only)
   contents    where there is a table of contents, each page number in it is
               the page its heading is on
   references  the reference list, when the article has one, is headed
@@ -678,6 +679,8 @@ def check(folder, reg):
     bad += check_citation(first, meta, people, url, rel)
     if (meta.get("abstract") or meta.get("editors-abstract")) and not re.search(r"(?m)^Abstract\s*$", first):
         bad.append("the article has an abstract and the first page has no “Abstract”")
+    if re.search(r"(?m)^Keywords:", first):
+        bad.append("the first page prints a “Keywords” line: the topics belong in the metadata only")
 
     # the whole text
     _, raw, _ = run([tool("pdftotext"), "-raw", "-enc", "UTF-8", str(pdf), "-"])

@@ -16,14 +16,15 @@ running head.
   justified, with no space between them. The page number is at the foot, in
   the middle.
 - **First page.** Centred, as `\maketitle` sets it: the title, the authors
-  side by side, the date. Then the abstract under the word "Abstract", and
-  the article's topics as "Keywords". How to cite the article is a note at
-  the foot of the first page, with no number, beginning "Cite as:".
+  side by side, the date. Then the abstract under the word "Abstract". How
+  to cite the article is a note at the foot of the first page, with no
+  number, beginning "Cite as:". No keywords are printed (the user's choice,
+  2026-12-30): the article's topics are in the file's metadata only.
 - **Abstract.** Every article with an abstract prints it: the authors' own
   (`abstract:`), or failing that the journal's (`editors-abstract:`), the
   same choice the web page makes.
 - **Contents.** An article with three sections or more has a table of
-  contents after the keywords, listing sections and subsections with their
+  contents after the abstract, listing sections and subsections with their
   page numbers. A shorter article has none.
 - **The journal's logo** is above the title, 6 mm high. It is the only
   branding, and the user chose to keep it (2026-12-30). To print none, empty
@@ -46,7 +47,7 @@ The `pdf` part points at these files in `theme/pdf/`:
 | File | What it does |
 |---|---|
 | `preamble.tex` | The whole layout: page, fonts, figures, tables, notes, references. |
-| `before-body.tex` | The first page: logo, title, authors, date, "Cite as" note, abstract, keywords, contents. |
+| `before-body.tex` | The first page: logo, title, authors, date, "Cite as" note, abstract, contents. |
 | `leap-logo.pdf` | The logo, as a drawing LaTeX can place (made once from `assets/logo/leap-logo.svg`). |
 | `title.tex` | What the file says about itself: title, authors, subject, keywords, language, address. |
 | `leap-pdf.lua` | Reads the article and does what a stylesheet cannot (the list below). |
@@ -110,7 +111,7 @@ header; nothing is typed twice):
 | Title | the article's title | Google Search shows it as the title of the result; it is the name of the browser tab |
 | Author | every author, in order | reference managers (Zotero, Mendeley) |
 | Subject / description | the abstract printed on the first page; the one-line description where there is none | search engines, AI assistants |
-| Keywords | the article's topics | search engines, reference managers |
+| Keywords | the article's topics (in the metadata only; not printed on the page) | search engines, reference managers |
 | Date | the date of publication | reference managers |
 | Publication and publisher | The Leap Journal, a journal | reference managers |
 | Address | the article's web address, as identifier and as URL | anything that wants the source |
@@ -192,7 +193,8 @@ python scripts/build-pdfs.py --check                  # build, then check
 - "Cite as", the note at the foot of the first page, is the exact Chicago
   citation: the one `check-citations.py` composes, and the one on the built
   web page;
-- an article with an abstract has it on the first page;
+- an article with an abstract has it on the first page, and no "Keywords"
+  line is printed;
 - each page number in the table of contents is the page its heading is on;
 - the reference list is headed "References";
 - **no words are lost**: every paragraph, heading, caption, table cell, list

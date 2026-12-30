@@ -5,7 +5,7 @@ theme/pdf/preamble.tex says how a PDF looks. This filter does what a
 stylesheet cannot, and never touches an article's words:
 
   first page   title, authors, date, "Cite as" (Chicago author-date, composed
-               by the same citation engine and style as the web page), topics
+               by the same citation engine and style as the web page)
   metadata     Title, Author, Subject, Keywords, the article's address
   web-only     raw HTML is turned into something paper can carry: the figure
                card keeps its title and notes, an HTML table becomes a table,
@@ -218,13 +218,6 @@ local function meta_values(meta)
       if s then keywords[#keywords + 1] = s end
     end
   end
-  local topics = {}
-  if fm.categories ~= nil and pandoc.utils.type(fm.categories) == "List" then
-    for _, k in ipairs(fm.categories) do
-      local s = text_of(k)
-      if s then topics[#topics + 1] = s end
-    end
-  end
 
   local function str(s) return pandoc.MetaInlines({ pandoc.Str(s) }) end
   -- for the PDF's own metadata: pandoc would write a quotation mark as ``
@@ -270,15 +263,7 @@ local function meta_values(meta)
   local subject = text_of(fm.abstract) or text_of(fm["editors-abstract"]) or text_of(fm.description)
   if subject then v.subject = raw((subject:gsub("%s+", " "))) end
   if #keywords > 0 then v.keywords = raw(table.concat(keywords, ", ")) end
-  if #topics > 0 then
-    -- "Keywords: a, b, c": a line may end after a comma, never inside a topic
-    local t = pandoc.Inlines({})
-    for i, topic in ipairs(topics) do
-      t:insert(pandoc.Str((topic:gsub(" ", "\u{A0}")) .. (i < #topics and "," or "")))
-      if i < #topics then t:insert(pandoc.Space()) end
-    end
-    v.topics = pandoc.MetaInlines(t)
-  end
+  -- the topics are not printed on the page: they are the file's Keywords
   if WANT_CONTENTS then v.toc = true end
   local c = cite_as(fm, people, iso, url)
   if c then v["cite-as"] = pandoc.MetaInlines(c) end

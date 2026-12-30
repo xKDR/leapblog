@@ -218,8 +218,9 @@
 
 % ---- the first page ---------------------------------------------------------
 % As \maketitle sets it: the title, the authors and the date, centred; then
-% the abstract, the keywords and, for an article of three sections or more,
-% a table of contents. (The order is also a rule of Google Scholar:
+% the abstract and, for an article of three sections or more, a table of
+% contents. No keywords are printed (the user's choice): the topics are in
+% the file's metadata only. (The order is also a rule of Google Scholar:
 % the title first and largest, the authors directly beneath.) How to cite the
 % article is a note at the foot of the first page.
 %
@@ -234,8 +235,6 @@
   {\centering\large\hyphenpenalty=10000 \lineskip 0.5em #1\par}}
 \newcommand\leapdateline[1]{\vskip 1em{\centering\large #1\par}}
 \newenvironment{leapabstract}{\vskip 1em\begin{abstract}\noindent\ignorespaces}{\end{abstract}}
-\newcommand\leaptopics[1]{\begin{quotation}\small\noindent
-  \rightskip=0pt plus 4em \hyphenpenalty=10000 \textbf{Keywords:} #1\end{quotation}}
 % The table of contents: sections and subsections, as `article` sets it.
 \newcommand\leapcontents{\setcounter{tocdepth}{2}%
   \renewcommand\contentsname{Contents}\tableofcontents}

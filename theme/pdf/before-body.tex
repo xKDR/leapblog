@@ -1,8 +1,9 @@
 $-- The Leap Journal: the first page of an article's PDF.
 $-- Set as \maketitle sets a paper: logo, title, authors, date, all centred;
 $-- then the abstract (the authors' own, or failing that the journal's, as on
-$-- the web page), the keywords, and a table of contents where the article
-$-- has three sections or more. How to cite the article is an unnumbered note
+$-- the web page) and a table of contents where the article has three
+$-- sections or more. The topics are not printed: they are in the file's
+$-- metadata only (title.tex). How to cite the article is an unnumbered note
 $-- at the foot of the page. The order is also a rule of Google Scholar:
 $-- the title first and largest, the authors directly beneath it.
 $-- The commands are defined at the end of preamble.tex.
@@ -29,9 +30,6 @@ $elseif(editors-abstract)$
 \begin{leapabstract}
 $editors-abstract$
 \end{leapabstract}
-$endif$
-$if(leap-pdf.topics)$
-\leaptopics{$leap-pdf.topics$}
 $endif$
 $if(leap-pdf.toc)$
 \leapcontents
