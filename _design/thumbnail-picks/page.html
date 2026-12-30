@@ -59,6 +59,8 @@ h1 { font: 500 40px/1.1 var(--display); margin: 0 0 12px; text-wrap: balance; }
 .art textarea:focus { border-color: var(--ink); outline: none; box-shadow: inset 0 -3px 0 var(--yellow); }
 
 .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.opts[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 .opt { display: grid; gap: 8px; min-width: 0; }
 .opt .head { display: flex; align-items: center; gap: 8px; font: 600 11.5px var(--ui); letter-spacing: .06em; text-transform: uppercase; min-height: 24px; }
 .opt .letter { background: var(--ink); color: var(--paper); padding: 2px 7px; font-size: 13px; letter-spacing: 0; }
@@ -95,7 +97,7 @@ dialog .chip { background: var(--paper); }
 
 @media (max-width: 1000px) {
   .art { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opts, .opts[data-n="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   h1 { font-size: 30px; }
   .wrap { padding: 0 16px; }
   .save { text-align: left; }
@@ -204,7 +206,7 @@ function build(data) {
     const note = el("textarea"); note.id = "n-" + a.slug;
     note.addEventListener("change", () => { picks[a.slug] = Object.assign({}, picks[a.slug], { note: note.value.trim() }); store(a.slug); if (window.claude && claude.hot) claude.hot.snapshot(() => picks); });
     left.append(lab, note);
-    const opts = el("div", "opts");
+    const opts = el("div", "opts"); opts.dataset.n = String(a.options.length);
     for (const o of a.options) {
       const box = el("div", "opt"); box.dataset.key = o.key;
       const head = el("div", "head");
