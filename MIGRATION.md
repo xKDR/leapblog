@@ -14,6 +14,8 @@ every check below and somebody has read it on the page.
 The text is the published post. It is converted by machine and never
 retyped, summarised or corrected. If a post has a mistake, the mistake comes
 too; corrections are an editorial decision, made afterwards and on purpose.
+The journal's abstract (step 7) is the one thing written fresh. It sits in
+the article's header, in its own field, and is no part of the text.
 
 ## One batch
 
@@ -34,15 +36,22 @@ Run everything from the repository folder, with `.venv/bin/python`.
    the closing author note in italics, references folded under "References".
 6. **Thumbnails.** `scripts/new-thumbnail.sh posts/YYYY/MM/slug` for each
    (see `prompts/thumbnails/README.md`).
-7. **Authors.** `scripts/make-authors.py` writes pages for any new authors.
-8. **Build and check.** `quarto render`, then
-   `scripts/check-citations.py` (every citation exact) and
-   `scripts/check-names.py` (every file named by the rules).
-9. **PDFs.** `scripts/build-pdfs.py --batch N --check` builds each article's
+7. **Abstracts.** An article whose authors wrote no abstract gets one from
+   the journal: under 100 words, written with the prompt in
+   `prompts/abstracts/`, and put in `editors-abstract:` (never in
+   `abstract:`, which is the authors' text and is checked in step 4). See
+   `prompts/abstracts/README.md`.
+8. **Authors.** `scripts/make-authors.py` writes pages for any new authors.
+9. **Build and check.** `quarto render`, then
+   `scripts/check-citations.py` (every citation exact),
+   `scripts/check-names.py` (every file named by the rules) and
+   `scripts/check-abstracts.py` (every article has an abstract, and each of
+   the journal's is in length, in voice and true to the article's numbers).
+10. **PDFs.** `scripts/build-pdfs.py --batch N --check` builds each article's
    PDF and checks it (no words lost, nothing in the margins, the citation
    exact, the labels Google Scholar reads). Then look through each PDF once:
    the check cannot see an awkward table or a half-empty page. See `PDF.md`.
-10. **Tick the sheet.** The scripts fill `converted`, `text_checked`,
+11. **Tick the sheet.** The scripts fill `converted`, `text_checked`,
    `images_done`, `citation_checked` and `pdf_checked`. A person fills
    `thumbnails` and `reviewed`.
 
@@ -55,8 +64,9 @@ Run everything from the repository folder, with `.venv/bin/python`.
 - The old labels become topics (`categories`), in Title Case, without the
   `author: …` labels.
 - A post that opens with an "Abstract" heading has that text as its
-  abstract. Otherwise no abstract is written, and `description` is the
-  article's own first sentence.
+  abstract. Otherwise the converter writes none (the journal's own is added
+  in step 7, in a field of its own), and `description` is the article's own
+  first sentence.
 - The lowest heading level in the post becomes a section heading.
 - Pictures are fetched at full size into the article's folder, numbered in
   order. A line "Figure N: …" beside a picture becomes its caption, and the
