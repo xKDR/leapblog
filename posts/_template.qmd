@@ -26,6 +26,9 @@ description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
 # Make them with scripts/new-thumbnail.sh.
 image: thumbnail.png
 image-square: thumbnail-square.png
+# Only when the thumbnail starts from someone else's picture (a satellite view,
+# a map, an old chart): its credit, on one line. scripts/new-thumbnail.sh adds it.
+# thumbnail-credit: "Contains modified Copernicus Sentinel data 2026."
 # The article's topics. They are also the keywords inside the PDF and on the
 # web page (not printed on the PDF's first page).
 categories: [TOPIC ONE, TOPIC TWO]

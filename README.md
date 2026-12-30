@@ -25,7 +25,7 @@ python3 scripts/new-post.py "Title of the article" --author "Your Name"
 #  citation and every label for Google Scholar and search are made from it)
 #  a new author goes into authors/_authors.yml first (CITATIONS.md)
 scripts/new-thumbnail.sh posts/2026/12/title-of-article
-#  → Claude draws four options; pick one; it saves the two thumbnails
+#  → Claude makes three options on one sheet; the author picks one; it saves the two thumbnails
 #  set draft: false
 scripts/check-article.sh posts/2026/12/title-of-article
 #  → checks names, citation and abstract; builds the PDF and checks it;
