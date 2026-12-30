@@ -64,6 +64,12 @@ $footer-bg: $leap-black;
 
 /*-- scss:rules --*/
 
+// Text is drawn as Figma draws it. On a Mac, browsers thicken every letter a
+// little by default, so Spectral Light and Loretta Medium came out heavier on
+// the site than in the design though the weights were the same (the user saw
+// it, 2026-12-30). This turns the thickening off. Other systems ignore it.
+html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
 // =====================================================================
 // 0. Primitives
 // =====================================================================
