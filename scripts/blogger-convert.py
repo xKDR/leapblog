@@ -216,6 +216,14 @@ def captions(md, folder):
     return "\n\n".join(blocks) + "\n", notes
 
 
+def caption_attrs(md):
+    """pandoc writes what a <table> tag carried (style="font-size: 90%") after
+    the table's caption, in braces. Neither pandoc nor Quarto reads it back
+    there: it would be printed as words that were never in the article. The
+    styling is the old blog's, not the article's, and is dropped."""
+    return re.sub(r'(?m)^(\s*: .*?)[ \t]*\{(?:[\w-]+="[^"\n]*"[ \t]*)+\}[ \t]*$', r"\1", md)
+
+
 def tables(html_):
     """Two repairs before pandoc reads a table. A paragraph written straight
     inside <table> (browsers show it above the table) is moved above it. A
@@ -298,7 +306,7 @@ def convert(post, row, reg, name=None):
     body = lift_headings(B.references_heading(body))
     body, promoted = tables(body)
     abstract, body = abstract_of(body)
-    md, notes = captions(pandoc(body), folder)
+    md, notes = captions(caption_attrs(pandoc(body)), folder)
     md, noted = end_note(md)
     if promoted:
         notes.append(f"first row of {promoted} table(s) taken as the header: check")

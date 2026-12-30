@@ -38,9 +38,13 @@ Run everything from the repository folder, with `.venv/bin/python`.
 8. **Build and check.** `quarto render`, then
    `scripts/check-citations.py` (every citation exact) and
    `scripts/check-names.py` (every file named by the rules).
-9. **Tick the sheet.** The scripts fill `converted`, `text_checked`,
-   `images_done` and `citation_checked`. A person fills `thumbnails` and
-   `reviewed`.
+9. **PDFs.** `scripts/build-pdfs.py --batch N --check` builds each article's
+   PDF and checks it (no words lost, nothing in the margins, the citation
+   exact, the labels Google Scholar reads). Then look through each PDF once:
+   the check cannot see an awkward table or a half-empty page. See `PDF.md`.
+10. **Tick the sheet.** The scripts fill `converted`, `text_checked`,
+   `images_done`, `citation_checked` and `pdf_checked`. A person fills
+   `thumbnails` and `reviewed`.
 
 ## What the converter does, and only this
 
@@ -76,7 +80,7 @@ Run everything from the repository folder, with `.venv/bin/python`.
 | `authors`, `author_source` | Who wrote it, and how we know: `byline`, `label` (an `author:` label), `account (unconfirmed)` (no byline: the Blogger account that posted it) or `none`. |
 | `needs_care` | Things the converter does not handle by itself: footnotes, maths, embeds, code, styled text. |
 | `batch`, `new_path` | The batch and the article's folder here. Batch 0 was done by hand before this process existed. |
-| `converted` … `citation_checked` | yes, no or n-a, set by the scripts. |
+| `converted` … `pdf_checked` | yes, no or n-a, set by the scripts. |
 | `thumbnails`, `reviewed` | Set by a person. `reviewed` means somebody read the article on the page. |
 
 ## Not moved

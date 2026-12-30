@@ -109,6 +109,12 @@ def check(post, folder):
     if "\\" in str(meta.get("description", "")).replace("\\$", ""):
         problems.append("words  a backslash shows in the description")
 
+    # ---- leftover styling in a caption: pandoc writes a <table>'s style after
+    # its caption in braces and reads it back in silence, but the site prints
+    # it as words ("Table 5: ... {style="font-size: 90%"}")
+    for line in re.findall(r'(?m)^\s*: .*\{[^}#]*=[^}]*\}[ \t]*$', body):
+        problems.append("words  a caption ends in styling the site will print: " + line.strip()[-60:])
+
     # ---- links
     src_no_img = re.sub(r'<a\b[^>]*>\s*<img\b[^>]*>\s*</a>', "", src, flags=re.I | re.S)
     want, have = hrefs(src_no_img), hrefs(target_html)
