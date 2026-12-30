@@ -75,6 +75,15 @@ The full naming rules for the repository are in `NAMING.md`.
 
 The site shows the square, and only the square: in the home page hero and cards, in every list and at the top of the article, at every screen size. The wide file is named in the article's header (`image: thumbnail.png`) because that is where link-preview cards and the feed take their picture from.
 
+## The linen
+
+On the site every thumbnail has a fine cloth texture. It is not in the picture. The two files stay flat, and the browser lays one small repeating tile over each thumbnail at the screen's own resolution (`theme/leap.scss`, section 14). That keeps the weave equally sharp on a small card and at the top of an article, and it costs about 40 KB once for the whole site.
+
+- Draw thumbnails flat, as the prompt says. Never draw or bake a texture into `thumbnail-square.png` or `thumbnail.png`: a texture inside the picture is blurred whenever the page shows it at another size.
+- The tile is `assets/images/linen-1x.png` and `linen-2x.png`. `scripts/make-linen-tile.py` draws them; run it only to change the cloth.
+- The wide file, which chat and social apps show, has no linen.
+- On a black paper the weave hardly shows, because it works by darkening.
+
 ## Redrawing the ones kept in code
 
 ```

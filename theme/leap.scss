@@ -2277,6 +2277,17 @@ main.content a { overflow-wrap: anywhere; }
   img { display: block !important; position: absolute !important; inset: 0 !important; margin: 0 !important;
     width: 100% !important; height: 100% !important; max-width: none !important;
     aspect-ratio: auto !important; object-fit: cover !important; }
+  // Linen. The drawing is a flat picture; its cloth texture is this small
+  // repeating tile, laid over it by the browser at the screen's own
+  // resolution. So the weave is equally sharp at every size and is never an
+  // enlarged or reduced picture (a texture drawn into the picture would be
+  // resampled every time the page shows it at another size). One thread
+  // every 4 CSS pixels. scripts/make-linen-tile.py draws the two files.
+  // Multiplying only ever darkens, so on a black paper the weave hardly shows.
+  &::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image: url("/assets/images/linen-1x.png");
+    background-image: image-set(url("/assets/images/linen-1x.png") 1x, url("/assets/images/linen-2x.png") 2x);
+    background-size: 128px 128px; mix-blend-mode: multiply; }
 }
 // the slots that hold it take its shape
 .leap-card .leap-card-image, .leap-row-card .leap-row-image {
