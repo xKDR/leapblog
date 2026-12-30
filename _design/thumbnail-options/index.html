@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnail options: found images and fuller drawings</title>
+<meta name="claude:search" content="Design options for article thumbnails of a research journal. It compares three routes for the same articles: the current one-object drawings, fuller drawn scenes, and open-licence maps, satellite pictures and archive charts with a drawn layer on top. A reader looks through the examples, switches the linen texture on and off, sees them mixed in one grid, and reads the licence rules. A mood board or style comparison page in black, pale papers and yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a contents rail on the left, one reading column, and wide galleries that break out of it. */
+:root {
+  --paper: #FFFEFA;
+  --ink: #161615;
+  --ink-soft: #5c5b57;
+  --rule: #d9d5ca;
+  --yellow: #FFCE00;
+  --sand: #F1E9D6;
+  --sage: #CFDDD0;
+  --blush: #F3D6CC;
+  --display: "Spectral", Georgia, serif;
+  --body: "Spectral", Georgia, serif;
+  --ui: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.55; }
+img { max-width: 100%; display: block; }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--sand); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.shell { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; }
+nav.rail { position: sticky; top: 0; align-self: start; padding-top: 40px; font-family: var(--ui); font-size: 13.5px; line-height: 1.35; }
+nav.rail .brand { font-weight: 700; letter-spacing: .02em; margin: 0 0 18px; }
+nav.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; border-left: 2px solid var(--rule); }
+nav.rail a { display: block; padding: 6px 0 6px 14px; margin-left: -2px; border-left: 2px solid transparent; text-decoration: none; color: var(--ink-soft); }
+nav.rail a:hover { color: var(--ink); background: none; border-left-color: var(--yellow); }
+.linen-switch { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.linen-switch span { color: var(--ink-soft); }
+button.sw { font: 600 13px var(--ui); color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); padding: 7px 12px; cursor: pointer; text-align: left; }
+button.sw[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+button.sw:hover { box-shadow: inset 0 -3px 0 var(--yellow); }
+
+main { min-width: 0; }
+header.top { padding: 56px 0 28px; border-bottom: 2px solid var(--ink); }
+.eyebrow { font: 600 13px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px; }
+h1 { font: 500 46px/1.08 var(--display); letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; max-width: 18em; }
+h2 { font: 500 31px/1.15 var(--display); margin: 0 0 10px; text-wrap: balance; }
+h3 { font: 600 20px/1.25 var(--display); margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0 0 14px; }
+.lede { font-size: 21px; line-height: 1.5; max-width: 34em; margin: 0; }
+.col { max-width: 36em; }
+section { padding: 52px 0 8px; border-top: 1px solid var(--rule); margin-top: 44px; }
+section:first-of-type { border-top: 0; margin-top: 0; }
+.num { font: 600 13px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+.num b { background: var(--yellow); color: var(--ink); padding: 2px 7px; margin-right: 8px; font-weight: 700; }
+
+/* the thumbnail box, with the site's linen laid over it */
+.thumb { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--sand); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: url("img/linen-1x.png"); background-image: image-set(url("img/linen-1x.png") 1x, url("img/linen-2x.png") 2x); background-size: 128px 128px; mix-blend-mode: multiply; }
+body.no-linen .thumb::after { display: none; }
+.thumb.plain::after { display: none; }
+
+.answer { background: var(--sand); padding: 26px 28px; margin-top: 28px; display: grid; gap: 10px; max-width: 46em; }
+.answer p { margin: 0; }
+.answer strong { box-shadow: inset 0 -0.5em 0 var(--yellow); }
+
+/* same article, three ways */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 26px 0 8px; }
+.three figure, .gallery figure, .ladder figure { margin: 0; }
+.tag { font: 600 12.5px var(--ui); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+.tag i { width: 10px; height: 10px; background: var(--ink); display: inline-block; }
+.tag.now i { background: var(--rule); }
+.tag.mix i { background: var(--yellow); }
+figcaption { font: 400 14.5px/1.45 var(--ui); color: var(--ink-soft); padding-top: 10px; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.rowtitle { font: 600 20px/1.25 var(--display); margin: 38px 0 0; }
+
+/* example cards */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; margin-top: 30px; }
+.ex .kind { font: 600 12.5px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 14px 0 6px; }
+.ex dl { margin: 10px 0 0; display: grid; grid-template-columns: 5.2em 1fr; gap: 5px 12px; font: 400 15px/1.45 var(--ui); }
+.ex dt { font-weight: 600; }
+.ex dd { margin: 0; color: var(--ink-soft); }
+.ex dt.y { background: var(--yellow); padding: 0 6px; margin-left: -6px; justify-self: start; align-self: start; }
+.from { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13.5px/1.4 var(--ui); color: var(--ink-soft); }
+.from img { width: 84px; height: 84px; object-fit: cover; }
+.from b { color: var(--ink); font-weight: 600; }
+.verdict { font: 400 15px/1.45 var(--ui); margin: 12px 0 0; padding-left: 12px; border-left: 3px solid var(--ink); }
+.verdict.good { border-left-color: var(--yellow); }
+.verdict b { font-weight: 700; }
+
+.steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 12px; font: 400 15.5px/1.45 var(--ui); }
+.steps li::before { content: counter(s); font: 700 13px var(--ui); background: var(--ink); color: var(--paper); padding: 2px 8px; margin-right: 8px; }
+.steps b { font-weight: 600; }
+
+.ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.ladder .pick .thumb { outline: 4px solid var(--yellow); }
+
+/* the mixed grid */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+.wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.wall .thumb { transition: opacity .2s; }
+.wall[data-show="now"] .thumb:not([data-kind="now"]),
+.wall[data-show="drawn"] .thumb:not([data-kind="drawn"]),
+.wall[data-show="mix"] .thumb:not([data-kind="mix"]) { opacity: .12; }
+@media (prefers-reduced-motion: reduce) { .wall .thumb { transition: none; } html { scroll-behavior: auto; } }
+
+.tablewrap { overflow-x: auto; margin-top: 22px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font: 400 15px/1.4 var(--ui); }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+td.ok b, td.no b, td.care b { font-weight: 700; padding: 1px 7px; }
+td.ok b { background: var(--yellow); }
+td.care b { background: var(--sand); }
+td.no b { background: var(--ink); color: var(--paper); }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 26px; }
+.notes div { border-top: 2px solid var(--ink); padding-top: 12px; font: 400 15.5px/1.5 var(--ui); }
+.notes h3 { font: 600 16px var(--ui); margin: 0 0 6px; }
+.ask { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; max-width: 44em; }
+.ask li { background: var(--sand); padding: 16px 20px; font: 400 16px/1.5 var(--ui); }
+.ask b { font-weight: 700; }
+footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--ink); font: 400 13.5px/1.5 var(--ui); color: var(--ink-soft); max-width: 60em; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 16px 64px; }
+  nav.rail { position: static; padding-top: 20px; }
+  nav.rail ol { display: none; }
+  .linen-switch { margin-top: 0; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 26px; }
+  .gallery, .notes { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .three { grid-template-columns: minmax(0, 1fr); }
+  body { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="rail" aria-label="Contents">
+  <p class="brand">The Leap Journal · thumbnails</p>
+  <ol>
+    <li><a href="#answer">The short answer</a></li>
+    <li><a href="#three-ways">Same article, three ways</a></li>
+    <li><a href="#found">Found image plus drawing</a></li>
+    <li><a href="#toning">How a photo is toned</a></li>
+    <li><a href="#fuller">Drawn, but fuller</a></li>
+    <li><a href="#together">Do they sit together?</a></li>
+    <li><a href="#rules">Licences and cautions</a></li>
+    <li><a href="#decide">What to decide</a></li>
+  </ol>
+  <div class="linen-switch">
+    <span>Linen texture</span>
+    <button class="sw" id="linen-toggle" aria-pressed="true">On, as on the site</button>
+  </div>
+</nav>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Design options · 30 December 2026 · mock-ups only, nothing on the site has changed</p>
+  <h1>Thumbnails with real pictures in them, and drawings that tell more</h1>
+  <p class="lede">You asked two things. Can a thumbnail start from a real picture, such as a map of Kerala or a view of Hansalpur, with our drawing on top? And can the purely drawn ones be less minimal? This page tries both on real articles, thirteen new thumbnails in all, so you can judge with your eyes.</p>
+</header>
+
+<section id="answer">
+  <p class="num"><b>1</b>The short answer</p>
+  <h2>Yes, for some articles. And the mix can stay in one family.</h2>
+  <div class="col">
+    <p>A real picture makes a thumbnail more interesting when the article is about <em>a place</em> or <em>something you can see from above</em>. It does not help when the article is about an idea, such as a tax rule. So this is not a new style for everything. It is one more kind of picture, next to pixel and clean.</p>
+  </div>
+  <div class="answer">
+    <p><strong>What worked:</strong> maps and terrain, satellite pictures, night lights, and old printed charts. These are already flat and graphic, so they take our colours well.</p>
+    <p><strong>What did not:</strong> ordinary photographs taken on a street. They bring their own light, trees and clutter, and turn heavy. One example below shows this honestly.</p>
+    <p><strong>What holds it together:</strong> three fixed rules. The real picture is always recoloured into one paper's four tones. The drawn layer is always our pixels and dots. Yellow is still only the finding.</p>
+    <p><strong>For the rest:</strong> the fuller drawn scenes in part 5 are the better answer to "too minimal". My suggestion is to use both: fuller drawings as the normal case, a found image when the article has a real place.</p>
+  </div>
+</section>
+
+<section id="three-ways">
+  <p class="num"><b>2</b>Same article, three ways</p>
+  <h2>The fairest test: one article, drawn three times</h2>
+  <div class="col"><p>Left is what the site has now. Middle is a fuller drawing, still made only by us. Right starts from a real, open-licence picture. The linen you approved is laid over all of them, as on the site. The switch in the side rail turns it off.</p></div>
+
+  <p class="rowtitle">Is Kerala really credit-deficient?</p>
+  <div class="three">
+    <figure><p class="tag now"><i></i>Now</p><div class="thumb"><img src="img/now-kerala.webp" alt="Current thumbnail: two stacks of coins on sage paper"></div><figcaption>Two coin stacks. Correct, but it could be about any state.</figcaption></figure>
+    <figure><p class="tag"><i></i>Drawn, fuller</p><div class="thumb"><img src="img/drawn-kerala.webp" alt="Drawn scene: a Kerala waterfront with a bank, coin stacks, a palm, boats and an aeroplane"></div><figcaption>A Kerala waterfront. The same coins, now in a place, with the aeroplane bringing three of them in.</figcaption></figure>
+    <figure><p class="tag mix"><i></i>Found image plus drawing</p><div class="thumb"><img src="img/mixed-kerala.webp" alt="Map of Kerala with its real hills, ten squares down its length, three yellow with dotted arcs arriving from the sea"></div><figcaption>The real shape and hills of Kerala. Ten squares for every ten rupees deposited. <b>Three are yellow and fly in from abroad.</b></figcaption></figure>
+  </div>
+
+  <p class="rowtitle">The local economic effects of the Maruti Suzuki plant at Hansalpur</p>
+  <div class="three">
+    <figure><p class="tag now"><i></i>Now</p><div class="thumb"><img src="img/now-hansalpur.webp" alt="Current thumbnail: rings of dots, yellow in the middle, on black"></div><figcaption>Rings of light. Striking, but abstract: no factory, no land.</figcaption></figure>
+    <figure><p class="tag"><i></i>Drawn, fuller</p><div class="thumb"><img src="img/drawn-hansalpur.webp" alt="Drawn scene: the plant from above at night among fields, roads and a railway, with rings of dots fading outward"></div><figcaption>The plant from above at night: four halls, fields, two highways, the rail siding, villages. The rings fade at the rate the article measures.</figcaption></figure>
+    <figure><p class="tag mix"><i></i>Found image plus drawing</p><div class="thumb"><img src="img/mixed-hansalpur.webp" alt="Satellite picture of the Hansalpur plant toned to night, roofs in yellow, dotted rings around it"></div><figcaption>The actual plant and the actual fields, from a satellite picture taken on 27 December 2026. <b>Roofs in yellow</b>, rings drawn at 1 to 4 km.</figcaption></figure>
+  </div>
+
+  <p class="rowtitle">Cross-border frictions in India and the impact on growth</p>
+  <div class="three">
+    <figure><p class="tag now"><i></i>Now</p><div class="thumb"><img src="img/now-port.webp" alt="Current thumbnail: a container ship with five boxes, three yellow"></div><figcaption>One ship, five boxes, three yellow.</figcaption></figure>
+    <figure><p class="tag"><i></i>Drawn, fuller</p><div class="thumb"><img src="img/drawn-port.webp" alt="Drawn scene: a port gate with five lanes, lorries waiting at three yellow barriers, cranes and a ship behind"></div><figcaption>A port gate with five lanes. Three barriers are down with lorries waiting: capital, data and finance.</figcaption></figure>
+    <figure><p class="tag mix"><i></i>Found image plus drawing</p><div class="thumb"><img src="img/mixed-port.webp" alt="A 1914 chart of the Port of Bombay printed in ink on blush paper, with five drawn ships, three yellow and held outside"></div><figcaption>The 1914 chart of the Port of Bombay. Five ships; <b>three are held outside</b>.</figcaption></figure>
+  </div>
+</section>
+
+<section id="found">
+  <p class="num"><b>3</b>Found image plus drawing</p>
+  <h2>Seven examples, from five kinds of open picture</h2>
+  <div class="col"><p>Every one follows the same recipe, which is what keeps them related to each other and to the drawings we already have.</p></div>
+  <ol class="steps">
+    <li><b>Find a real picture that anyone may reuse.</b> A map, a satellite view, an old chart. The small square under each example shows what it looked like before.</li>
+    <li><b>Recolour it into one paper.</b> Its tones become that paper's ground, pale shade, middle shade and black. No other colours survive.</li>
+    <li><b>Draw the finding on top.</b> Square pixels and dots, as in the logo. Yellow marks the one thing the article found.</li>
+  </ol>
+
+  <div class="gallery">
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-kerala.webp" alt="Map of Kerala with ten squares, three yellow"></div>
+      <p class="kind">Map: real terrain and a real outline</p>
+      <h3>Is Kerala really credit-deficient?</h3>
+      <dl><dt>Real</dt><dd>The coast, the Western Ghats and the state's outline.</dd><dt>Drawn</dt><dd>Ten squares along the state, and three dotted arcs from the sea.</dd><dt class="y">Yellow</dt><dd>Three squares in ten: deposits from non-residents (30.9% in June 2026).</dd></dl>
+      <div class="from"><img src="img/src-kerala.webp" alt="Source: grey elevation data"><p><b>From:</b> height data (NASA SRTM, through Terrain Tiles on AWS) and the Kerala outline from Natural Earth. Both free to use; Natural Earth is public domain.</p></div>
+      <p class="verdict good"><b>Works best of all.</b> The shape is the place, so no caption is needed. This is the idea you described.</p>
+    </article>
+
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-hansalpur.webp" alt="Hansalpur plant from a satellite, toned to night, with rings"></div>
+      <p class="kind">Satellite picture</p>
+      <h3>The Maruti Suzuki plant at Hansalpur</h3>
+      <dl><dt>Real</dt><dd>The plant, the fields and the villages, 10 km across.</dd><dt>Drawn</dt><dd>Dotted rings, one per kilometre out to 4 km, yellow fading to cream.</dd><dt class="y">Yellow</dt><dd>The factory roofs, and the light nearest to them.</dd></dl>
+      <div class="from"><img src="img/src-hansalpur.webp" alt="Source: colour satellite picture of farmland and a factory"><p><b>From:</b> the European Sentinel-2 satellite, 27 December 2026. Free to reuse and change, with the credit "Contains modified Copernicus Sentinel data 2026".</p></div>
+      <p class="verdict good"><b>Works.</b> It is the exact thing the article studies. The article's own pictures are from Google Earth, which is not open, so this uses the free satellite instead. See part 7.</p>
+    </article>
+
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-himalaya.webp" alt="Terrain of the Himalaya with a yellow stepped path through the mountains"></div>
+      <p class="kind">Map: real terrain, no borders</p>
+      <h3>A narrow path for India and China</h3>
+      <dl><dt>Real</dt><dd>The plains, the Tibetan plateau, and the mountain wall between them. The black is wherever the ground is steepest.</dd><dt>Drawn</dt><dd>Three dotted routes that stop at the wall, and one stepped path through it.</dd><dt class="y">Yellow</dt><dd>The one narrow path the article proposes.</dd></dl>
+      <div class="from"><img src="img/src-himalaya.webp" alt="Source: grey elevation data of the Himalaya"><p><b>From:</b> height data (NASA SRTM, through Terrain Tiles on AWS). No border is drawn anywhere, on purpose.</p></div>
+      <p class="verdict good"><b>Works.</b> The article's own metaphor turns out to be real ground. The path's exact route is illustrative.</p>
+    </article>
+
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-bhadla.webp" alt="Satellite picture of a solar park, panels in black on beige, with a drawn sun and yellow batteries"></div>
+      <p class="kind">Satellite picture</p>
+      <h3>Solar and batteries have beaten coal</h3>
+      <dl><dt>Real</dt><dd>The Bhadla solar park in Rajasthan, 12 km across. Every black block is a field of panels.</dd><dt>Drawn</dt><dd>The sun, and five batteries joined to the park by a dotted line.</dd><dt class="y">Yellow</dt><dd>The batteries: what lets solar deliver in the evening peak.</dd></dl>
+      <div class="from"><img src="img/src-bhadla.webp" alt="Source: colour satellite picture of desert and solar panels"><p><b>From:</b> Sentinel-2, 27 December 2026. Same free licence and credit as Hansalpur.</p></div>
+      <p class="verdict good"><b>Works, with one caution.</b> The panels look like our own pixels, which is a gift. But Bhadla is not the project in the tender. A found image must be the thing itself or be labelled as an example.</p>
+    </article>
+
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-delhi.webp" alt="Delhi at night from space with three square zones and dark blocks"></div>
+      <p class="kind">Astronaut photograph</p>
+      <h3>An analysis of electricity outages in Delhi</h3>
+      <dl><dt>Real</dt><dd>Delhi's street lights at night, photographed from the Space Station.</dd><dt>Drawn</dt><dd>Three zones for the three distribution companies, with blocks of the city switched off.</dd><dt class="y">Yellow</dt><dd>The one company that counts how many consumers each outage reached.</dd></dl>
+      <div class="from"><img src="img/src-delhi.webp" alt="Source: orange city lights on black"><p><b>From:</b> NASA, astronaut Tim Kopra, 16 March 2016. Public domain. Found on <a href="https://commons.wikimedia.org/wiki/File:ISS-47_Delhi,_India_at_night.jpg">Wikimedia Commons</a>.</p></div>
+      <p class="verdict"><b>Works, but busier.</b> The zones are illustrative: they are not the companies' real areas. It would be stronger with the real licence areas drawn.</p>
+    </article>
+
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-port.webp" alt="1914 chart of Bombay port with five drawn ships"></div>
+      <p class="kind">Archive: an old printed chart</p>
+      <h3>Cross-border frictions in India</h3>
+      <dl><dt>Real</dt><dd>The city, docks and depth soundings of Bombay, surveyed in 1914. The dots in the water are the chart's own.</dd><dt>Drawn</dt><dd>Five ships, one for each kind of flow, with their routes to the docks.</dd><dt class="y">Yellow</dt><dd>Three ships held outside: capital, data and finance.</dd></dl>
+      <div class="from"><img src="img/src-port.webp" alt="Source: black and white nautical chart"><p><b>From:</b> Admiralty chart "Port of Bombay", 1914. Public domain. Found on <a href="https://commons.wikimedia.org/wiki/File:Bombay_port_admiralty_chart_1914.png">Wikimedia Commons</a>.</p></div>
+      <p class="verdict"><b>Beautiful, loosely tied.</b> The article is not about Bombay or 1914, so the chart is mood more than evidence. Archive material suits history, land and law articles better.</p>
+    </article>
+
+    <article class="ex">
+      <div class="thumb"><img src="img/mixed-court.webp" alt="Posterised photograph of the Bombay High Court with a drawn bill of costs"></div>
+      <p class="kind">Street photograph</p>
+      <h3>Section 31A and the Bombay High Court's zero-cost culture</h3>
+      <dl><dt>Real</dt><dd>The Bombay High Court building, reduced to four flat tones.</dd><dt>Drawn</dt><dd>A bill of costs with one line for each of twenty-five decisions.</dd><dt class="y">Yellow</dt><dd>The one line in twenty-five where costs were ordered (4 of 102).</dd></dl>
+      <div class="from"><img src="img/src-court.webp" alt="Source: colour photograph of a gothic building behind palms"><p><b>From:</b> photograph by Radosław Botev, 2023, licence CC BY 3.0 PL, changed here. Found on <a href="https://commons.wikimedia.org/wiki/File:Bombay_High_Court_(1).jpg">Wikimedia Commons</a>.</p></div>
+      <p class="verdict"><b>The weakest.</b> Heavy and dark, and the trees fight the drawing. I include it to show the limit. My advice: no street photographs.</p>
+    </article>
+  </div>
+</section>
+
+<section id="toning">
+  <p class="num"><b>4</b>How a photo is toned</p>
+  <h2>One photograph, four treatments</h2>
+  <div class="col"><p>This step decides whether a found image looks like it belongs to the journal. You told me earlier that grain and halftone read as low quality, so none of these use noise. The texture comes only from the linen, on top.</p></div>
+  <div class="ladder">
+    <figure><div class="thumb plain"><img src="img/ladder-1-photo.webp" alt="The original colour photograph"></div><figcaption><b>The photograph.</b> Its own colours. Clearly a different world from our drawings.</figcaption></figure>
+    <figure><div class="thumb"><img src="img/ladder-2-duotone.webp" alt="The photograph in smooth beige to black tones"></div><figcaption><b>Smooth two-colour.</b> Our colours, but still soft like a photo. Good only for night lights and printed charts.</figcaption></figure>
+    <figure class="pick"><div class="thumb"><img src="img/ladder-3-flat.webp" alt="The photograph in four flat tones"></div><figcaption><b>Four flat tones.</b> My pick. Every area is one of the paper's four tones, like a drawing.</figcaption></figure>
+    <figure><div class="thumb"><img src="img/ladder-4-pixel.webp" alt="The photograph as large square pixels in four tones"></div><figcaption><b>Square pixels.</b> Closest to the logo, but the subject gets hard to recognise. Possible for very simple shapes.</figcaption></figure>
+  </div>
+</section>
+
+<section id="fuller">
+  <p class="num"><b>5</b>Drawn, but fuller</p>
+  <h2>Six scenes drawn only by us, with more to look at</h2>
+  <div class="col"><p>Same papers, same pixels, same yellow. The change is that each is now a place with a foreground, a middle and a background, instead of one object on empty paper. The setting is pale, supporting things are the middle shade, the subject is black, and the finding is yellow. No people, faces or animals.</p></div>
+  <div class="gallery">
+    <article class="ex">
+      <div class="thumb"><img src="img/drawn-kerala.webp" alt="A Kerala waterfront with coin stacks, bank, palm, boats and aeroplane"></div>
+      <p class="kind">Beige · pixel</p>
+      <h3>Is Kerala really credit-deficient?</h3>
+      <dl><dt>Scene</dt><dd>A waterfront: a bank, a palm, a houseboat, a ship, the far shore. An aeroplane's dotted trail brings in three dotted coins.</dd><dt class="y">Yellow</dt><dd>The seven coins the banks lend, level with the seven that residents deposit.</dd></dl>
+      <p class="verdict"><b>My note:</b> richer, but the idea is still coin stacks. The fishing net in the background is faint.</p>
+    </article>
+    <article class="ex">
+      <div class="thumb"><img src="img/drawn-hansalpur.webp" alt="The plant from above at night with rings of dots"></div>
+      <p class="kind">Black, for night · clean with square lights</p>
+      <h3>The Maruti Suzuki plant at Hansalpur</h3>
+      <dl><dt>Scene</dt><dd>The plant from above in dark plots, with two highways, the railway and its siding, and village clusters.</dd><dt class="y">Yellow</dt><dd>Four halls and the nearest light. Dot size per ring follows the article's numbers (23.3 in the first kilometre, 2.3 in the fourth).</dd></dl>
+      <p class="verdict"><b>My note:</b> strong, but it has many dots. You found an earlier dotty round tiring, so look at this one small as well as large.</p>
+    </article>
+    <article class="ex">
+      <div class="thumb"><img src="img/drawn-port.webp" alt="A port gate with five lanes and three yellow barriers"></div>
+      <p class="kind">Blush · pixel</p>
+      <h3>Cross-border frictions in India</h3>
+      <dl><dt>Scene</dt><dd>A port gate seen head-on, five lanes, with a ship, two cranes and the container yard behind.</dd><dt class="y">Yellow</dt><dd>Three barriers down, with lorries waiting: capital, data and finance, rated "High".</dd></dl>
+      <p class="verdict good"><b>My note:</b> the clearest of the six. Five lanes, three shut, read at a glance.</p>
+    </article>
+    <article class="ex">
+      <div class="thumb"><img src="img/drawn-grids.webp" alt="Data halls fed by pylons and a buried fibre duct, with yellow breaks"></div>
+      <p class="kind">Beige · pixel</p>
+      <h3>Powering AI with reliable grids and networks</h3>
+      <dl><dt>Scene</dt><dd>Three data halls, fed by pylons from a far power station and by a fibre duct under the road, shown cut open.</dd><dt class="y">Yellow</dt><dd>The broken span between two pylons and the gap in the buried duct. Where each fails is illustrative.</dd></dl>
+      <p class="verdict good"><b>My note:</b> above ground and below ground in one picture is something only a drawing can do.</p>
+    </article>
+    <article class="ex">
+      <div class="thumb"><img src="img/drawn-parks.webp" alt="A city park with a yellow kiosk, bench and board"></div>
+      <p class="kind">Sage · pixel and clean</p>
+      <h3>Financing better public parks in Indian cities</h3>
+      <dl><dt>Scene</dt><dd>A park behind its railing: paths, pond, lamps, trees, and the city skyline behind.</dd><dt class="y">Yellow</dt><dd>The three sources of upkeep money: a licensed kiosk, a donor's bench, and the adoption board at the gate.</dd></dl>
+      <p class="verdict"><b>My note:</b> friendly and full. The round black trees are near the limit of "dotty".</p>
+    </article>
+    <article class="ex">
+      <div class="thumb"><img src="img/drawn-court.webp" alt="A court registry with a wall planner of month sheets, shelves of files and a desk with a cheque"></div>
+      <p class="kind">Blush · pixel</p>
+      <h3>Establishing the baseline for the Kollam district court reform</h3>
+      <dl><dt>Scene</dt><dd>A registry: a two-year wall planner over shelves of bundles, and a desk with the cheque, the bank's memo, a tied file and a stamp.</dd><dt class="y">Yellow</dt><dd>Twenty of twenty-four month sheets: the median case took 609 days. The black pin marks the first real hearing, after 240 days.</dd></dl>
+      <p class="verdict"><b>My note:</b> the number is exact, which I like. There is a lot of yellow, more than our rule usually allows.</p>
+    </article>
+  </div>
+</section>
+
+<section id="together">
+  <p class="num"><b>6</b>Do they sit together?</p>
+  <h2>All three kinds, mixed, at the size of the Articles list</h2>
+  <div class="col"><p>Your earliest worry was thumbnails that look scattered. So here are current, fuller and found-image thumbnails shuffled into one grid. Use the buttons to light up one kind at a time.</p></div>
+  <div class="filters" role="group" aria-label="Show one kind">
+    <button class="sw" data-show="all" aria-pressed="true">All together</button>
+    <button class="sw" data-show="now" aria-pressed="false">Current only</button>
+    <button class="sw" data-show="drawn" aria-pressed="false">Drawn, fuller only</button>
+    <button class="sw" data-show="mix" aria-pressed="false">Found image only</button>
+  </div>
+  <div class="wall" id="wall" data-show="all">
+    <div class="thumb" data-kind="now"><img src="img/now-frontier.webp" alt="Current: a chip"></div>
+    <div class="thumb" data-kind="mix"><img src="img/mixed-kerala.webp" alt="Found image: Kerala map"></div>
+    <div class="thumb" data-kind="drawn"><img src="img/drawn-port.webp" alt="Drawn, fuller: port gate"></div>
+    <div class="thumb" data-kind="now"><img src="img/now-renewables.webp" alt="Current: sun, turbines and panel"></div>
+    <div class="thumb" data-kind="mix"><img src="img/mixed-hansalpur.webp" alt="Found image: Hansalpur"></div>
+    <div class="thumb" data-kind="drawn"><img src="img/drawn-grids.webp" alt="Drawn, fuller: data halls"></div>
+    <div class="thumb" data-kind="mix"><img src="img/mixed-himalaya.webp" alt="Found image: Himalaya"></div>
+    <div class="thumb" data-kind="now"><img src="img/now-drugs.webp" alt="Current: pill packs"></div>
+    <div class="thumb" data-kind="drawn"><img src="img/drawn-parks.webp" alt="Drawn, fuller: park"></div>
+    <div class="thumb" data-kind="mix"><img src="img/mixed-bhadla.webp" alt="Found image: solar park"></div>
+    <div class="thumb" data-kind="now"><img src="img/now-arbitrators.webp" alt="Current: courthouse"></div>
+    <div class="thumb" data-kind="drawn"><img src="img/drawn-kerala.webp" alt="Drawn, fuller: Kerala waterfront"></div>
+    <div class="thumb" data-kind="drawn"><img src="img/drawn-court.webp" alt="Drawn, fuller: court registry"></div>
+    <div class="thumb" data-kind="mix"><img src="img/mixed-delhi.webp" alt="Found image: Delhi at night"></div>
+    <div class="thumb" data-kind="now"><img src="img/now-gst.webp" alt="Current: pipe"></div>
+    <div class="thumb" data-kind="mix"><img src="img/mixed-port.webp" alt="Found image: port chart"></div>
+    <div class="thumb" data-kind="drawn"><img src="img/drawn-hansalpur.webp" alt="Drawn, fuller: Hansalpur at night"></div>
+    <div class="thumb" data-kind="now"><img src="img/now-procurement.webp" alt="Current: cable to a monitor"></div>
+  </div>
+  <div class="col" style="margin-top:22px">
+    <p><strong>What I see.</strong> The papers and the yellow do most of the work: all three kinds read as one family. The found-image ones are a little quieter, because a map has softer edges than a pixel drawing. The current one-object thumbnails now look the emptiest of the three, which supports what you felt.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <p class="num"><b>7</b>Licences and cautions</p>
+  <h2>Which pictures we may use, and what each one asks for</h2>
+  <div class="col"><p>"Open source" for pictures means the owner has said in writing that anyone may reuse them. Some owners ask for a credit line. Some forbid changes, and recolouring is a change. This table is the practical version.</p></div>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it gives us</th><th>What it asks</th><th>Use it?</th></tr></thead>
+    <tbody>
+      <tr><td>Natural Earth</td><td>Outlines of countries and states</td><td>Nothing. Public domain.</td><td class="ok"><b>Yes</b></td></tr>
+      <tr><td>Terrain height data (NASA SRTM)</td><td>Hills, coasts, river plains, anywhere</td><td>A short credit</td><td class="ok"><b>Yes</b></td></tr>
+      <tr><td>Sentinel-2 satellite (Copernicus)</td><td>A fresh picture of any place on Earth, every few days, 10 m detail</td><td>The credit "Contains modified Copernicus Sentinel data" and the year</td><td class="ok"><b>Yes</b></td></tr>
+      <tr><td>NASA pictures: astronaut photos, Landsat, night lights</td><td>Cities at night, large landscapes</td><td>Nothing required. A courtesy credit to NASA.</td><td class="ok"><b>Yes</b></td></tr>
+      <tr><td>Wikimedia Commons, marked public domain or CC0</td><td>Old maps, charts, engravings</td><td>Nothing required. We name the source anyway.</td><td class="ok"><b>Yes</b></td></tr>
+      <tr><td>Wikimedia Commons, marked CC BY</td><td>Modern photographs</td><td>The author's name, the licence, and a note that we changed it</td><td class="care"><b>With credit</b></td></tr>
+      <tr><td>Marked CC BY-SA ("share alike")</td><td>Many modern photographs</td><td>Our thumbnail would have to carry the same licence</td><td class="care"><b>Avoid</b></td></tr>
+      <tr><td>Marked NC or ND</td><td></td><td>ND forbids any change. NC forbids commercial use.</td><td class="no"><b>No</b></td></tr>
+      <tr><td>Google Earth and Google Maps</td><td>The pictures inside the Hansalpur article</td><td>Not open. As I read Google's guidelines, showing them with credit is allowed, but changing how they look is not. Worth checking before relying on this.</td><td class="no"><b>No</b></td></tr>
+      <tr><td>News, stock and agency photographs</td><td></td><td>Paid, and not ours to change</td><td class="no"><b>No</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">
+    <div><h3>Where the credit goes</h3>A found image needs a home for its credit line. I suggest one new line in the article's header, for example <code>thumbnail-credit</code>, printed small with the end matter. Not built yet.</div>
+    <div><h3>India's outer boundary</h3>Indian law is strict about how the country's outer boundary is drawn, and open world datasets often draw it differently. None of these examples draws it. Keep to states, districts, terrain and satellite pictures, or use a file that matches the Survey of India.</div>
+    <div><h3>The picture must be the thing</h3>A real picture looks like evidence. So it must show the actual place, or the caption must say it is an example. The Bhadla and Bombay examples above are on the wrong side of this line as they stand.</div>
+    <div><h3>File size</h3>Flat drawings are about 50 KB. Photo-based ones here are 0.4 to 5.5 MB as PNG, and 30 to 400 KB as WebP. A found-image set would need the site to serve WebP.</div>
+    <div><h3>How often it will apply</h3>My estimate, not a count: about one article in four has a real place or an object seen from above. The rest stay drawn.</div>
+    <div><h3>It is repeatable</h3>Every example was made by a script: fetch, recolour, draw. So this can become option E in the thumbnail prompt, offered only when the article names a place.</div>
+  </div>
+</section>
+
+<section id="decide">
+  <p class="num"><b>8</b>What to decide</p>
+  <h2>Three questions for you</h2>
+  <ul class="ask">
+    <li><b>Found images:</b> yes as one more kind of picture, for articles about a real place? If yes, I would keep it to maps, terrain, satellite, night lights and old charts, with no street photographs.</li>
+    <li><b>Fuller drawings:</b> should new thumbnails be drawn at this fuller level from now on? And should the existing sixty-one be redrawn, or only the weakest?</li>
+    <li><b>Which to finish first:</b> tell me which examples here you would publish as they are, which need changes, and which to drop. Kerala and Hansalpur are ready to become real files in either route.</li>
+  </ul>
+  <footer>
+    Credits for this page. Terrain: Terrain Tiles on AWS, built mostly from NASA SRTM. Outline of Kerala: Natural Earth. Hansalpur and Bhadla: contains modified Copernicus Sentinel data 2026. Delhi: NASA, ISS Expedition 47. Port of Bombay chart, 1914: C. F. Oldham R.N., public domain, via Wikimedia Commons. Bombay High Court: Radosław Botev, CC BY 3.0 PL, via Wikimedia Commons, recoloured and cropped. All drawings and the current thumbnails: The Leap Journal.
+  </footer>
+</section>
+</main>
+</div>
+
+<script>
+const linen = document.getElementById('linen-toggle');
+linen.addEventListener('click', () => {
+  const off = document.body.classList.toggle('no-linen');
+  linen.setAttribute('aria-pressed', String(!off));
+  linen.textContent = off ? 'Off, flat files' : 'On, as on the site';
+});
+const wall = document.getElementById('wall');
+document.querySelectorAll('.filters .sw').forEach(b => b.addEventListener('click', () => {
+  wall.dataset.show = b.dataset.show;
+  document.querySelectorAll('.filters .sw').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+}));
+</script>
+</body>
+</html>
