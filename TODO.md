@@ -54,5 +54,17 @@ The process is in `MIGRATION.md`; the state of every post is in
 - [ ] Phones have no light/dark switch.
 - [ ] The demonstration article is still published; remove it or mark it a
       draft before launch.
-- [ ] PDFs of articles have not been checked since the redesign.
+- [x] PDFs of articles: every article has one in the journal's own design,
+      built by `scripts/build-pdfs.py` and checked by `scripts/check-pdfs.py`
+      (see `PDF.md`).
+- [ ] PDF titles and headings are in Spectral, not Loretta: the licence held
+      is for web files only, which LaTeX cannot read and which may not be
+      converted. With a desktop licence, put `Loretta-Medium.otf`,
+      `-MediumItalic`, `-Bold` and `-BoldItalic` in `assets/fonts/loretta/`
+      and the PDFs use them.
+- [ ] A picture with no caption stays where it is written in the PDF, so the
+      page before a large one can end early. Giving the picture a caption and
+      a `{#fig-N}` label lets it move and the text run on.
+- [ ] "Why and when governments should lease land" heads its list "Sources",
+      not "References"; Google Scholar looks for a references heading.
 - [ ] In the Leap frame around a captioned picture, the enlarge button sits at the top right of the picture, not in the strip with download and share.

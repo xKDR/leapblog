@@ -22,6 +22,7 @@ rebuilds index.qmd and the numbered pictures and leaves the thumbnails. Never
 use --redo on an article somebody has since edited by hand. After converting, run
 scripts/blogger-verify.py: nothing counts as migrated until that passes.
 """
+import json
 import re
 import subprocess
 import sys
@@ -216,6 +217,45 @@ def captions(md, folder):
     return "\n\n".join(blocks) + "\n", notes
 
 
+REPAIRS = B.ROOT / "migration" / "repairs"
+
+
+def repaired(html_, old_url):
+    """A post whose HTML is broken in a way no rule here mends (a list never
+    closed, italics opened outside a list and closed inside it) has a file in
+    migration/repairs/: pieces of the post's HTML and what each should have
+    been, tags only, so that pandoc sees what a browser shows. Each piece
+    must be found exactly once, or the conversion stops. The words are still
+    checked against the untouched post by blogger-verify.py."""
+    for f in sorted(REPAIRS.glob("*.json")):
+        fix = json.loads(f.read_text(encoding="utf-8"))
+        if fix["old_url"] != old_url:
+            continue
+        for old, new in fix["replace"]:
+            if html_.count(old) != 1:
+                raise SystemExit(f"{f.name}: a piece to repair is in the post {html_.count(old)} times, not once")
+            html_ = html_.replace(old, new)
+    return html_
+
+
+def lists(html_):
+    """Some posts wrap each list item in a paragraph from the outside:
+    <ol><p><li>...</p></li>. A browser throws the stray <p> away and numbers
+    the items 1, 2, 3; pandoc makes the first stray <p> an empty item 1 and
+    every real item comes out one number too high. The stray tags are dropped,
+    as the browser drops them."""
+    html_ = re.sub(r"(?i)<p>\s*(?=<li\b)", "", html_)
+    return re.sub(r"(?i)(<li\b[^>]*>(?:(?!<p\b|</li>).)*?)</p>(\s*</li>)", r"\1\2", html_, flags=re.S)
+
+
+def caption_attrs(md):
+    """pandoc writes what a <table> tag carried (style="font-size: 90%") after
+    the table's caption, in braces. Neither pandoc nor Quarto reads it back
+    there: it would be printed as words that were never in the article. The
+    styling is the old blog's, not the article's, and is dropped."""
+    return re.sub(r'(?m)^(\s*: .*?)[ \t]*\{(?:[\w-]+="[^"\n]*"[ \t]*)+\}[ \t]*$', r"\1", md)
+
+
 def tables(html_):
     """Two repairs before pandoc reads a table. A paragraph written straight
     inside <table> (browsers show it above the table) is moved above it. A
@@ -247,6 +287,15 @@ def end_note(md):
             and len(blocks[-1]) <= 900:
         return "\n\n".join(blocks[:-1] + ["::: {.leap-author-note}", blocks[-1], ":::"]) + "\n", True
     if cut < 0 or not 1 <= len(tail) <= 2 or sum(len(b) for b in tail) > 900 or any(b.lstrip().startswith(("#", "|", "!", "-", "[^")) for b in tail):
+        # set off by line breaks alone, just above the references: a block of
+        # empty lines around one sentence about the authors
+        for i, b in enumerate(blocks):
+            lines = [l.rstrip("\\").strip() for l in b.split("\n")]
+            said = [l for l in lines if l]
+            if len(said) == 1 and len(lines) > 1 and len(said[0]) <= 900 \
+                    and re.match(r"The authors? (is|are|thanks?|would)\b", said[0]) \
+                    and (i == len(blocks) - 1 or re.match(r"#+ (Selected )?(References|Bibliography)\s*$", blocks[i + 1])):
+                return "\n\n".join(blocks[:i] + ["::: {.leap-author-note}", said[0], ":::"] + blocks[i + 1:]) + "\n", True
         return md, False
     return "\n\n".join(blocks[:cut] + ["::: {.leap-author-note}"] + tail + [":::"]) + "\n", True
 
@@ -271,7 +320,8 @@ def front_matter(meta, cats, url):
 
 
 def convert(post, row, reg, name=None):
-    folder_name = name or Path(post["url"]).stem
+    # Blogger marks a repeated address with _2, _8 ...; folder names here use hyphens only (NAMING.md)
+    folder_name = name or Path(post["url"]).stem.replace("_", "-")
     folder = B.ROOT / "posts" / post["when"].strftime("%Y/%m") / folder_name
     if (folder / "index.qmd").exists() and "--redo" not in sys.argv:
         raise SystemExit(f"{folder.relative_to(B.ROOT)} exists: not overwriting")
@@ -280,6 +330,7 @@ def convert(post, row, reg, name=None):
             if f.name == "index.qmd" or re.match(r"\d\d-", f.name):
                 f.unlink()
     names, body = B.byline(post["html"])
+    body = repaired(body, row["old_url"])
     if not names:
         names = [n for n in row["authors"].split("; ") if n]
     if not names:
@@ -297,8 +348,9 @@ def convert(post, row, reg, name=None):
     body, n_img = pictures(body, folder)
     body = lift_headings(B.references_heading(body))
     body, promoted = tables(body)
+    body = lists(body)
     abstract, body = abstract_of(body)
-    md, notes = captions(pandoc(body), folder)
+    md, notes = captions(caption_attrs(pandoc(body)), folder)
     md, noted = end_note(md)
     if promoted:
         notes.append(f"first row of {promoted} table(s) taken as the header: check")

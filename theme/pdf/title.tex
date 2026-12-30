@@ -1,0 +1,36 @@
+$-- The Leap Journal: what the PDF says about itself.
+$-- The Info dictionary (what `pdfinfo` prints) and the XMP packet are written
+$-- from the same values, which theme/pdf/leap-pdf.lua takes from the
+$-- article's front matter.
+\usepackage{hyperxmp}
+\hypersetup{
+  pdftitle={$leap-pdf.title$},
+$if(leap-pdf.authors-meta)$
+  pdfauthor={$leap-pdf.authors-meta$},
+$endif$
+$if(leap-pdf.subject)$
+  pdfsubject={$leap-pdf.subject$},
+$endif$
+$if(leap-pdf.keywords)$
+  pdfkeywords={$leap-pdf.keywords$},
+$endif$
+  pdflang={en-IN},
+  pdfcreator={The Leap Journal (https://blog.theleapjournal.org)},
+  pdfpublication={The Leap Journal},
+  pdfpubtype={journal},
+$if(leap-pdf.date-iso)$
+  pdfdate={$leap-pdf.date-iso$},
+$endif$
+$if(leap-pdf.url)$
+  pdfurl={$leap-pdf.url-meta$},
+  pdfidentifier={$leap-pdf.url-meta$},
+$endif$
+  pdfsource={},
+  keeppdfinfo,
+  pdfdisplaydoctitle=true,
+  pdfstartview={}}
+\renewcommand\leaprunningauthors{$leap-pdf.running$}
+\renewcommand\leaparticleurl{$leap-pdf.url$}
+\title{$title$}
+\author{$leap-pdf.authors$}
+\date{$leap-pdf.date$}

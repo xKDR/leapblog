@@ -138,6 +138,17 @@ def use_plotly():
         )
     )
     pio.templates.default = "leap"
+    # A PDF cannot hold an interactive chart. When Quarto is executing the
+    # article for its PDF (matplotlib figures are then shown as PDF), a
+    # plotly figure is drawn as a vector picture too. Needs kaleido.
+    try:
+        from IPython import get_ipython
+        from matplotlib.figure import Figure
+        formatters = get_ipython().display_formatter.formatters
+        if Figure in formatters["application/pdf"].type_printers:
+            pio.renderers.default = "pdf"
+    except Exception:
+        pass
 
 
 def use_matplotlib():

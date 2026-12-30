@@ -33,7 +33,7 @@ NS = {"a": "http://www.w3.org/2005/Atom", "b": "http://schemas.google.com/blogge
 COLUMNS = ["n", "blogger_id", "date", "old_url", "title", "kind", "authors",
            "author_source", "labels", "words", "images", "tables", "needs_care",
            "batch", "new_path", "converted", "text_checked", "images_done",
-           "citation_checked", "thumbnails", "reviewed", "notes"]
+           "citation_checked", "pdf_checked", "thumbnails", "reviewed", "notes"]
 STATUS = COLUMNS[COLUMNS.index("batch"):]
 
 
