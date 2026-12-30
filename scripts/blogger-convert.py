@@ -320,7 +320,8 @@ def front_matter(meta, cats, url):
 
 
 def convert(post, row, reg, name=None):
-    folder_name = name or Path(post["url"]).stem
+    # Blogger marks a repeated address with _2, _8 ...; folder names here use hyphens only (NAMING.md)
+    folder_name = name or Path(post["url"]).stem.replace("_", "-")
     folder = B.ROOT / "posts" / post["when"].strftime("%Y/%m") / folder_name
     if (folder / "index.qmd").exists() and "--redo" not in sys.argv:
         raise SystemExit(f"{folder.relative_to(B.ROOT)} exists: not overwriting")

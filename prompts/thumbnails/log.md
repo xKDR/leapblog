@@ -526,3 +526,133 @@ Beyond Pendency: Counting Cases Correctly
 - Idea: Official figures count every interim application as a case. On the Original Side of the Bombay High Court 40% of filings are such sub-cases (95,435 of 2,36,953), so the caseload is overcounted by 66%.
 - Shows: Six folders, one for each case, and four slips sticking out of them: the sub-cases, which belong to a main case and are heard with it. Counted the official way there are ten. Most folders have none and one has three, as a suit does.
 - Yellow: the four slips, counted as cases when they are not.
+
+## 2025-10-02 · return-to-sender-misuse-of-remand
+
+Return to sender: The misuse of remand orders by appellate tribunals
+
+- Folder: `posts/2025/10/return-to-sender-misuse-of-remand/`
+- Paper: blush. Drawn: pixel. In code: `remand()`.
+- Idea: Tribunals were set up to decide appeals quickly, and send many back to the regulator instead: one in five at the Appellate Tribunal for Electricity (200 of 919, 2013 to 2022) and one in ten at the Securities Appellate Tribunal (76 of 764). In 2024 the electricity tribunal remanded 37 of 63 appeals for reasons the law on remand does not recognise.
+- Shows: Five appeals, each an envelope at the end of its dotted way to the tribunal. Four are decided there. The fifth has gone all the way and come back to where it started. Which of the five is illustrative. In the square the appeals travel across; in the wide one they travel down.
+- Yellow: the envelope that came back, and its way back.
+- Considered: (A) one large envelope with a second postmark and a turn-back mark on it; (B) five envelopes on their way, one of them returned; (C) a track from a regulator's building to a tribunal and round again, seen from above; (D) a clean pillar box with a letter coming back out of its slot.
+- Chosen: B. It is the article's number, one in five, and the title made literal; A needed a mark that reads only as a symbol, C is a diagram of boxes, D is a joke.
+- Drawn: 2026-12-30.
+
+## 2025-09-25 · a-review-of-outage-reporting-by-indian
+
+A Review of Outage Reporting by Indian DISCOMs
+
+- Folder: `posts/2025/09/a-review-of-outage-reporting-by-indian/`
+- Paper: sage. Drawn: pixel. In code: `lamps()`.
+- Idea: Of India's 72 electricity distribution companies, 36 publish nothing about outages on their websites. Of the 36 that publish something, only 8 have data going back five years; 23 have scattered years and 5 only the current day.
+- Shows: A control-room panel with a lamp for each of the 72 companies. Thirty-six never come on and are single loose pixels. Twenty-eight are dark: some data, in patches. Eight are lit. Which lamp is which is illustrative. The panel is nine lamps by eight in the square and twelve by six in the wide one.
+- Yellow: the eight companies with five years of outage data.
+- Considered: (A) a control panel of 72 indicator lamps, half of them never lit; (B) a substation with eight feeders going out, four of them only dotted, one in nine drawn in full; (C) a wall calendar with most of its days missing, for the patchy years; (D) a clean pole-mounted transformer with half its lines left as dots.
+- Chosen: A. It holds the whole count, 72, 36 and 8, in one object. B is too close to the street with a line down drawn for the Delhi outages article, C shows only the years, and D shows no number.
+- Drawn: 2026-12-30.
+
+## 2025-09-23 · reinforcing-anchor-next-five-years-of
+
+Reinforcing the Anchor: The Next Five Years of Inflation Targeting in India
+
+- Folder: `posts/2025/09/reinforcing-anchor-next-five-years-of/`
+- Paper: beige. Drawn: pixel. In code: `target()`.
+- Idea: At the 2026 review, keep the target at 4% headline inflation and narrow the tolerance band from 2 to 6% to 3 to 5%.
+- Shows: A target. The bull is 4%. The solid ring round it is one percentage point either side, the band the article asks for. The ring beyond it, out to the dotted edge, is the rest of today's band, coming apart into loose pixels. The radii are to scale. In the wide picture the loose pixels drift off to the sides.
+- Yellow: the ring from 3 to 5%, the narrower band.
+- Considered: (A) a target whose outer ring is coming apart; (B) a ruler marked from 0 to 8 with two clips moved in from 2 and 6 to 3 and 5; (C) a thermometer lying on its side with the same two marks; (D) a clean ship's anchor with a shorter chain.
+- Chosen: A. An inflation target is called a target, so nothing has to be explained, and the rings can be drawn to scale. B and C are thin objects that leave a square empty, and D is the title's figure of speech, not the proposal.
+- Drawn: 2026-12-30.
+
+## 2025-09-23 · a-score-card-for-pre-legislative
+
+A Score Card for Pre-Legislative Consultation
+
+- Folder: `posts/2025/09/a-score-card-for-pre-legislative/`
+- Paper: blush. Drawn: pixel. In code: `abacus()`.
+- Idea: Civis scores a public consultation on ten tests in four groups, five points each. Kerala's draft IT policy of 2023 scored 37 out of 50: full marks for its justification and for staying open 96 days, 2 for how feedback was collected, and 1 for transparency, because nothing received was ever published.
+- Shows: A counting frame with ten rods, one for each test, and five beads on each. The dark beads are the 37 points scored: 5, 5, 4, 4, then 5, 4, then 2, 3, then 1, 4. The beads pushed to the far end are the 13 lost. The rods sit in the score card's four groups. They run across in the square and down in the wide one.
+- Yellow: the thirteen points lost.
+- Considered: (A) the score card itself, ten rows of five boxes; (B) a counting frame, ten rods of five beads; (C) a comment box with slips going in at the slot and nothing coming out; (D) a clean megaphone, its sound in dots, for outreach.
+- Chosen: B. It carries all ten scores exactly. A would repeat the tally sheet drawn for the regulators article, C shows one test of the ten, and D shows another.
+- Drawn: 2026-12-30.
+
+## 2025-09-08 · a-narrow-path-for-india-and-china-de-8
+
+A narrow path for India and China: de-risking engagement for a cautious peace
+
+- Folder: `posts/2025/09/a-narrow-path-for-india-and-china-de-8/`
+- Paper: sage. Drawn: pixel. In code: `barrage()`.
+- Idea: India need not choose between taking Chinese capital freely and shutting it out. It can let it into plain infrastructure through a narrow, controlled channel with three locks: no say in running the asset, no Chinese technology in it, and a start with roads, bridges and canals only.
+- Shows: A barrage across a river, seen from downstream: four piers built of blocks, a deck with a hoist over each bay, and three gates let down almost to the sill. What comes through under them is a thin stream of loose pixels. How far the gates are open is illustrative.
+- Yellow: the three gates, the three locks.
+- Considered: (A) a barrage with three gates and a thin stream under each; (B) a stone bridge of three arches, each held by its keystone; (C) a mountain road in hairpins with three barriers on it, seen from above; (D) a clean mountain pass with a dotted track through it.
+- Chosen: A. It shows a large pressure held back and a measured amount let through, which is the proposal, and irrigation works are among the assets the article names. B would be the third bridge in the set, C repeats the barrier at a checkpoint, and D shows the border, not the argument.
+- Drawn: 2026-12-30.
+
+## 2025-09-01 · powering-ai-with-reliable-grids-and
+
+Powering AI with Reliable Grids and Networks
+
+- Folder: `posts/2025/09/powering-ai-with-reliable-grids-and/`
+- Paper: beige. Drawn: pixel. In code: `racks()`.
+- Idea: A data centre needs two things without a break, electricity and connectivity, and India is unreliable on both: grid outages force costly diesel backup, and India ordered 28% of the world's government internet shutdowns in 2024.
+- Shows: Three racks of servers, every unit a band ending in its light. Two feeds come out of the floor: the power supply, which ends in a plug, and the network, which ends in a router. Both break up into loose pixels before they get there. The number of units, and where each feed fails, are illustrative.
+- Yellow: the two feeds where they fail.
+- Considered: (A) server racks with their power and network feeds both broken; (B) a rack of a hundred lights, 28 of them yellow, for India's share of shutdowns; (C) a line from a pylon to a data hall to a telecom mast, broken twice; (D) a clean data hall beside its diesel generator, the exhaust in dots.
+- Chosen: A. It puts both of the article's prerequisites in one object. B counts shutdowns but says nothing of power, C needs three objects and repeats the pylons, and D shows a cost the article mentions only in passing.
+- Drawn: 2026-12-30.
+
+## 2025-08-28 · book-review-of-resilience-decoded-by
+
+Resilience Decoded by Sujata Kelkar Shetty: A review
+
+- Folder: `posts/2025/08/book-review-of-resilience-decoded-by/`
+- Paper: blush. Drawn: pixel. In code: `controls()`.
+- Idea: The book likens a teenager's brain to a fast, untested car: the part that drives impulse and reward, its accelerator, is fully there, and the part that plans and holds back, its brake, is still being built. Resilience is what parents help build in the meantime, by steady daily presence and not by prohibition.
+- Shows: The controls of a car: a steering wheel and two pedals. The accelerator is solid. The brake is the same pedal drawn only in loose pixels.
+- Yellow: the brake that is not yet there.
+- Considered: (A) a car's wheel and pedals, the brake only loose pixels; (B) the book with its four chapters as four tabs; (C) a road seen from above with a tyre track that swerves at each stone and comes back to its lane; (D) a clean coil spring pressed down and springing back.
+- Chosen: A. It is the book's own image, and the one the reviewer calls sharp. B would repeat the book with flags drawn for another review, C is nearer to resilience itself but repeats the winding route, and D is a figure of speech.
+- Drawn: 2026-12-30.
+
+## 2025-08-22 · indian-economic-strategy-in-new
+
+Indian economic strategy in the new globalisation
+
+- Folder: `posts/2025/08/indian-economic-strategy-in-new/`
+- Paper: sage. Drawn: pixel. In code: `table()`.
+- Idea: The open order that India grew under from 1991 to 2011 is over, with the United States and China both turned against it. India should help found a new, deep trade arrangement with the advanced economies other than the United States, reform at home to be able to compete in it, and deal with the two giants later, from strength.
+- Shows: A negotiating table seen from above, a draft agreement on it, and eight chairs drawn up to it. Seven are the other advanced economies; the article names the UK, the EU, Japan, Canada, Australia and South Korea, and others. Two large chairs stand apart, drawn only in loose pixels: the United States and China. Seven chairs, and the sizes, are illustrative.
+- Yellow: India's chair, among the founders.
+- Considered: (A) a negotiating table with India's chair at it and two chairs standing apart; (B) a chain of eight links, one for each domestic reform, each link opened; (C) a railway junction where the old main line breaks up and the points are set for another; (D) a clean compass with its needle swung away from two large marks.
+- Chosen: A. It shows who is in the new arrangement and who is not, which is the article's main proposal. B shows only the domestic half, C says no more than that there is a turning point, and D is a figure of speech.
+- Drawn: 2026-12-30.
+
+## 2025-08-18 · the-economies-of-russia-and-ukraine-in
+
+The economies of Russia and Ukraine in the war
+
+- Folder: `posts/2025/08/the-economies-of-russia-and-ukraine-in/`
+- Paper: black. Drawn: pixel. In code: `frontlights()`.
+- Idea: Night lights show both economies moving away from the war. Radiance in the Russian regions near Ukraine fell by 10 to 58.8% while the eastern regions grew by 8 to 18.56%, and the centre of the Russian economy moved 245 km east between January 2019 and January 2025. Ukraine's moved west.
+- Shows: Night, seen by a satellite: the lights of two economies either side of a front, which is the dark band with nothing in it. Lights are few and dim near the front and brighter far from it. For each economy a ring marks where its centre of gravity was, a dotted track where it went, and a square where it is now. The lights, the scale and the size of Ukraine's move are illustrative, and this is not a map.
+- Yellow: the two centres of gravity, moving apart.
+- Considered: (A) a satellite over two fields of lights and the dark band between them; (B) seven marks in a row, one for each January from 2019 to 2025, drifting east; (C) a single strip of lights from the front to the far east, dim to bright; (D) a clean curve of the earth at night with lights on its rim and the satellite above.
+- Chosen: A. It holds both findings, the lights going out near the front and the centres moving apart, and names how they were measured. B is a chart, C leaves out Ukraine, and D shows the instrument without the result. Black paper because the data is the night.
+- Drawn: 2026-12-30.
+
+## 2025-08-16 · registration-of-security-interest
+
+Registration of security interest: A peculiar Indian problem
+
+- Folder: `posts/2025/08/registration-of-security-interest/`
+- Paper: beige. Drawn: pixel. In code: `crate()`.
+- Idea: When a bank lends to a company against its assets, the same security has to be registered three times under three laws: with the Registrar of Companies, with the central registry CERSAI, and with an information utility. Once should be enough, and the overlap has already produced a dispute over which registration counts.
+- Shows: A crate on a pallet: a company's goods, given as security. Three tags hang on it by their strings. The dark tag is the one registration that should be enough.
+- Yellow: the two extra tags.
+- Considered: (A) a crate of pledged goods carrying three tags; (B) three registers open at the same entry; (C) one charge document on its way to three counters; (D) a clean document closed with three wax seals.
+- Chosen: A. It shows the asset, which is what a security interest is over, and the count of three on it. B would be a fourth picture of books and files, C is a diagram of boxes and arrows, and D repeats the deed.
+- Drawn: 2026-12-30.

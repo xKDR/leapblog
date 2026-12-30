@@ -1910,6 +1910,396 @@ def families(a):
             a.box(x + w - slip[0] - j * (slip[0] + 1), y - slip[1], *slip, "y")
 
 
+def envelope(a, x, y, w, h, k="m", fill="g"):
+    """An envelope w by h, w odd, its flap a V from the two top corners."""
+    a.box(x, y, w, h, k); a.box(x + 1, y + 1, w - 2, h - 2, fill)
+    deep = (h - 1) // 2
+    for i in range(1, w // 2 + 1):
+        j = (2 * i * deep + w // 2) // (w - 1)
+        a.box(x + i, y + j, 1, 1, k); a.box(x + w - 1 - i, y + j, 1, 1, k)
+
+
+def remand(a):
+    """Five appeals against a regulator's order, each an envelope at the end
+    of its dotted way to the tribunal. Four are decided there. The fifth, in
+    yellow, has gone all the way and come back to where it started: the
+    Appellate Tribunal for Electricity remanded one case in five (200 of 919,
+    2013 to 2022), and in 2024 more often than not for reasons the law on
+    remand does not recognise. Which of the five is illustrative. In the
+    square the appeals travel across; in the wide one they travel down."""
+    back = 3
+    if a.wide:
+        a.shift = (1, 0)
+        w, h = 9, 7
+        for n, c in enumerate((7, 19, 31, 43, 55)):
+            if n != back:
+                for y in range(3, 24, 2):
+                    a.box(c, y)
+                envelope(a, c - w // 2, 26, w, h)
+                continue
+            envelope(a, c - w // 2, 3, w, h, "m", "y")
+            for y in range(12, 32, 2):                    # the way out
+                a.box(c - 3, y)
+            for u in (-3, -1, 1):
+                a.box(c + u, 33)
+            for y in range(30, 17, -4):                   # and the way back
+                a.box(c + 2, y, 2, 2, "y")
+            a.box(c + 2, 12, 2, 1, "y"); a.box(c + 1, 13, 4, 2, "y"); a.box(c, 15, 6, 1, "y")
+        return
+    w, h = 17, 9
+    for n in range(5):
+        y = 6 + n * 11
+        if n != back:
+            for x in range(5, 40, 2):
+                a.box(x, y + 4)
+            envelope(a, 42, y, w, h)
+            continue
+        envelope(a, 5, y, w, h, "m", "y")
+        for x in range(25, 58, 2):                        # the way out
+            a.box(x, y + 1)
+        for v in (1, 3, 5):
+            a.box(59, y + v)
+        for x in range(54, 29, -4):                       # and the way back
+            a.box(x, y + 5, 2, 2, "y")
+        a.box(24, y + 5, 1, 2, "y"); a.box(25, y + 4, 2, 4, "y"); a.box(27, y + 3, 1, 6, "y")
+
+
+def lamps(a):
+    """A control-room panel with a lamp for each of India's 72 electricity
+    distribution companies. Thirty-six never come on, and are single loose
+    pixels: those companies publish nothing about outages. Twenty-eight are
+    dark squares: some outage data, for scattered years or for today only.
+    The eight yellow ones are the companies whose data goes back at least
+    five years. Which lamp is which is illustrative. The panel is nine
+    lamps by eight in the square and twelve by six in the wide one."""
+    rng = np.random.default_rng(5)
+    kinds = rng.permutation(["off"] * 36 + ["some"] * 28 + ["long"] * 8)
+    if a.wide:
+        fx, fy, fw, fh, t, cols, x0, y0, pitch = 3, 3, 58, 30, 1, 12, 6, 7, 4
+    else:
+        a.shift = (1, 0)
+        fx, fy, fw, fh, t, cols, x0, y0, pitch = 3, 3, 57, 58, 2, 9, 10, 9, 5
+    a.box(fx, fy, fw, fh); a.box(fx + t, fy + t, fw - 2 * t, fh - 2 * t, "g")
+    for n, kind in enumerate(kinds):
+        x, y = x0 + n % cols * pitch, y0 + n // cols * pitch
+        if kind == "off":
+            a.box(x + 1, y + 1)
+        else:
+            a.box(x, y, 3, 3, "y" if kind == "long" else "m")
+    if a.wide:                                            # the controls: two knobs and three switches
+        a.box(54, 6, 1, 24, "s")
+        for y in (7, 12):
+            a.box(56, y, 3, 3); a.box(57, y + 1, 1, 1, "g")
+        for y in (19, 23, 27):
+            a.box(56, y, 3, 2, "s")
+    else:
+        a.box(8, 49, 47, 1, "s")
+        for x in (10, 19, 28):
+            disc(a, x, 51, 6); a.box(x + 2, 53, 2, 2, "g")
+        for x in (40, 45, 50):
+            a.box(x, 51, 2, 6, "s"); a.box(x, 51, 2, 2)
+
+
+def target(a):
+    """A target. The bull is the 4% inflation target. The yellow ring round
+    it is one percentage point either side, the 3 to 5% band the article
+    asks for. The ring beyond it, out to the dotted edge, is the rest of
+    today's 2 to 6% band, and is coming apart into loose pixels: the part
+    to give up. Radii are to scale, one point of inflation to the width of
+    the yellow ring. In the wide picture the loose pixels drift off to the sides."""
+    rng = np.random.default_rng(4)
+    cx, cy, U, bull = a.cols / 2, a.rows / 2, (8 if a.wide else 14), (2 if a.wide else 3)
+    far = lambda x, y: math.hypot(x + .5 - cx, y + .5 - cy)
+    loose = []
+    for y in range(a.rows):
+        for x in range(a.cols):
+            r = far(x, y)
+            if r <= bull:
+                a.box(x, y)
+            elif r <= U - 1:
+                a.box(x, y, 1, 1, "y")
+            elif r <= U + .6:
+                a.box(x, y)
+            elif r >= U + 2.5:
+                loose.append((x, y))
+    n = round(TAU * 2 * U / 3)                            # the old edge of the band, dotted
+    edge = {(int(cx + 2 * U * math.cos(TAU * i / n)), int(cy + 2 * U * math.sin(TAU * i / n))) for i in range(n)}
+    for x, y in edge:
+        a.box(x, y, 1, 1, "s")
+    near = lambda x, y: any(abs(x - p) <= 1 and abs(y - q) <= 1 for p, q in edge)
+    if a.wide:
+        inner = [c for c in loose if far(*c) <= 2 * U - 2 and not near(*c)]
+        outer = [(x, y) for x, y in loose if far(x, y) > 2 * U + 1.5 and 2 < y < a.rows - 3 and 3 <= x <= 60]
+        big = scatter(rng, [c for c in inner if far(*c) <= 1.5 * U and far(c[0] + 1, c[1] + 1) <= 2 * U - 2], 16, 2)
+        for x, y in big:
+            a.box(x, y, 2, 2)
+        free = lambda c: all(not (p - 1 <= c[0] <= p + 2 and q - 1 <= c[1] <= q + 2) for p, q in big)
+        drift = scatter(rng, [c for c in outer if abs(c[0] + .5 - cx) <= 24], 26, 2)
+        drift += scatter(rng, [c for c in outer if abs(c[0] + .5 - cx) > 24], 7, 2)
+        for x, y in scatter(rng, [c for c in inner if free(c)], 30, 1) + drift:
+            a.box(x, y)
+        return
+    inner = [c for c in loose if far(*c) <= 2 * U - 2]
+    big = scatter(rng, [c for c in inner if far(*c) <= 1.55 * U and far(c[0] + 1, c[1] + 1) <= 1.6 * U], 44, 2)
+    for x, y in big:
+        a.box(x, y, 2, 2)
+    free = lambda c: all(not (p - 1 <= c[0] <= p + 2 and q - 1 <= c[1] <= q + 2) for p, q in big)
+    for x, y in scatter(rng, [c for c in inner if free(c) and far(*c) > 1.45 * U], 70, 1):
+        a.box(x, y)
+
+
+def abacus(a):
+    """A counting frame with ten rods, one for each test in the score card
+    for public consultations, and five beads on each, one for each point.
+    The dark beads are the 37 points out of 50 that the consultation on
+    Kerala's draft IT policy scored: 5, 5, 4, 4, then 5, 4, then 2, 3, then
+    1, 4. The yellow beads, pushed to the far end, are the 13 it lost, most
+    of them on how feedback was collected and whether what came in was ever
+    published. The rods sit in the score card's four groups. They run
+    across in the square and down in the wide one."""
+    got, group = (5, 5, 4, 4, 5, 4, 2, 3, 1, 4), (0, 0, 0, 0, 1, 1, 2, 2, 3, 3)
+    assert sum(got) == 37
+    lo, long = (2, 33) if a.wide else (3, 58)             # where the frame starts along the rods, and its length
+    a.box(3, lo, 58, long) if a.wide else a.box(lo, 3, long, 58)
+    a.box(5, lo + 2, 54, long - 4, "g") if a.wide else a.box(lo + 2, 5, long - 4, 54, "g")
+    for i, n in enumerate(got):
+        c = 6 + i * 5 + group[i]
+        a.box(c + 1, lo + 2, 2, long - 4, "q") if a.wide else a.box(lo + 2, c + 1, long - 4, 2, "q")
+        for j in range(5):
+            if a.wide:                                    # scored beads sit at the bottom
+                disc(a, c, lo + long - 7 - j * 5 if j < n else lo + 3 + (4 - j) * 5, 4, "m" if j < n else "y")
+            else:                                         # and at the left
+                disc(a, lo + 4 + j * 5 if j < n else lo + long - 8 - (4 - j) * 5, c, 4, "m" if j < n else "y")
+
+
+def barrage(a):
+    """A barrage across a river, seen from downstream: four piers built of
+    blocks, a deck with a hoist over each bay, and three gates. The gates
+    are the article's three locks on Chinese capital in Indian
+    infrastructure: no say in running the asset, no Chinese technology in
+    it, and a start with plain roads, bridges and canals only. Each is let
+    down almost to the sill, and what comes through under it is a thin
+    stream of loose pixels. How far the gates are open is illustrative."""
+    rng = np.random.default_rng(3)
+    a.shift = (1, 0)
+    if a.wide:
+        hoist, deck, gate, sill, end, river = (2, 2), (4, 2), (11, 10), 23, 30, (32, 34)
+    else:
+        hoist, deck, gate, sill, end, river = (4, 4), (9, 3), (19, 20), 42, 54, (57, 59, 61)
+    top = deck[0] + deck[1]
+    a.box(3, deck[0], 57, deck[1])
+    for x in range(4, 59, 2):                             # the railing
+        a.box(x, deck[0] - 2)
+    for x in (4, 21, 38, 55):                             # piers, block on block
+        for y in range(top, sill):
+            if (y - top) % 4 != 3:
+                a.box(x, y, 4, 1, "s")
+    a.box(3, sill, 57, 2)
+    for n, x in enumerate((8, 25, 42)):
+        a.box(x + 4, hoist[0], 5, hoist[1] + 1, "g"); a.box(x + 4, hoist[0], 5, hoist[1])
+        a.box(x + 6, top, 1, gate[0] - top)
+        a.box(x, gate[0], 13, gate[1], "y")
+        for y in range(gate[0] + 3, gate[0] + gate[1] - 2, 5 if a.wide else 6):      # its stiffening ribs
+            a.box(x + 1, y, 11, 1, "g")
+        for u in (1, 4, 8, 11):                           # what gets under the gate
+            a.box(x + u, sill - 2)
+        rows = list(range(sill + 3, end + 1, 2))
+        for i, y in enumerate(rows):                      # and falls away below the sill
+            cells = [(x + 1 + u, y) for u in range(i % 2, 11, 2)]
+            for cx, cy in scatter(rng, cells, max(1, round(5 - 3.5 * i / max(1, len(rows) - 1))), 1):
+                a.box(cx, cy)
+    for i, y in enumerate(river):
+        for x in range(4 + 3 * (i % 2), 58, 6):
+            a.box(x, y, 3, 1, "s")
+
+
+def racks(a):
+    """Three racks of servers in a data centre, every unit a band ending in
+    its light. Two feeds come out of the floor: the power supply, which
+    ends in a plug, and the network, which ends in a router. Both break up
+    into loose yellow pixels before they get there. The article's point is
+    that India's AI plans rest on those two things, and that grid outages
+    and internet shutdowns (India ordered 28% of the world's in 2024) make
+    both unreliable. The number of units, and where each feed fails, are
+    illustrative."""
+    if a.wide:
+        xs, w, top, units, band, down, mast = (9, 25, 41), 14, 2, 4, 5, 5, 2
+    else:
+        xs, w, top, units, band, down, mast = (5, 24, 43), 16, 4, 8, 7, 10, 5
+    tall = 4 * units + 5
+    floor = top + tall + 1
+    for x in xs:
+        a.box(x, top, w, tall); a.box(x + 1, top + 2, w - 2, tall - 3, "g")
+        for j in range(units):
+            y = top + 4 + j * 4
+            a.box(x + 3, y, band, 2); a.box(x + 4 + band, y, 2, 2)
+        a.box(x + 1, floor - 1, 3, 1); a.box(x + w - 4, floor - 1, 3, 1)
+    a.box(3, floor, 58, 1, "s")
+    y = floor + down
+    a.box(30, floor + 1, 2, down + 1); a.box(27, y, 3, 2)                      # the power cable, as far as it holds
+    a.box(33, floor + 1, 2, down + 1); a.box(35, y, 3, 2)                      # and the network cable
+    for x in (23, 19, 15, 40, 44, 48):                    # where each fails
+        a.box(x, y, 2, 2, "y")
+    a.box(8, y - 1, 5, 4); a.box(6, y - 1, 2, 1); a.box(6, y + 2, 2, 1)       # a plug
+    a.box(52, y - 1, 8, 4)                                # a router
+    for x in (54, 56):
+        a.box(x, y, 1, 1, "g")
+    for x in (53, 58):
+        a.box(x, y - 1 - mast, 1, mast)
+
+
+def controls(a):
+    """The controls of a car: a steering wheel and two pedals. The book
+    under review likens a teenager's brain to a fast, untested car. The
+    part that drives impulse and reward, its accelerator, is fully there:
+    the solid pedal. The part that plans and holds back, its brake, is
+    still being built: the pedal drawn only in loose yellow pixels.
+    Resilience, the book says, is what parents help build in the
+    meantime."""
+    if a.wide:
+        wx, wy, d, rim, hub, brake, gas, arm, floor = 5, 3, 30, 4, 8, (38, 14, 14, 14), (56, 12, 6, 18), 9, (36, 32, 26)
+    else:
+        wx, wy, d, rim, hub, brake, gas, arm, floor = 15, 3, 34, 4, 10, (13, 46, 17, 14), (43, 44, 8, 16), 6, (8, 61, 48)
+    mid = d // 2
+    disc(a, wx, wy, d); disc(a, wx + rim, wy + rim, d - 2 * rim, "g")
+    a.box(wx + rim, wy + mid - 2, d - 2 * rim, 4)
+    a.box(wx + mid - 2, wy + mid, 4, mid - rim)
+    disc(a, wx + mid - hub // 2, wy + mid - hub // 2, hub)
+    a.box(wx + mid - 1, wy + mid - 1, 2, 2, "g")
+    gx, gy, gw, gh = gas
+    a.box(gx, gy, gw, gh); a.box(gx + gw // 2 - 1, brake[1] - arm, 2, gy - brake[1] + arm)
+    for y in range(gy + 2, gy + gh - 1, 3):               # its tread
+        a.box(gx + 1, y, gw - 2, 1, "g")
+    bx, by, bw, bh = brake                                # the brake: the same pedal, not yet there
+    a.path([(bx, by), (bx + bw - 2, by), (bx + bw - 2, by + bh - 2), (bx, by + bh - 2), (bx, by)], "y", 2, 3)
+    a.path([(bx + bw // 2 - 1, by - 3), (bx + bw // 2 - 1, by - arm)], "y", 2, 3)
+    a.box(*floor, 1, "s")
+
+
+def seat(a, x, y, n, back, k="m", loose=False):
+    """A chair seen from above: a seat n across, its back on the N, S, E or W side."""
+    bx, by, bw, bh = {"N": (x, y - 3, n, 2), "S": (x, y + n + 1, n, 2), "W": (x - 3, y, 2, n), "E": (x + n + 1, y, 2, n)}[back]
+    if not loose:
+        a.box(x, y, n, n, k); a.box(bx, by, bw, bh, k)
+        return
+    for i in range(0, n, 2):
+        for u, v in ((x + i, y), (x + i, y + n - 1), (x, y + i), (x + n - 1, y + i)):
+            a.box(u, v, 1, 1, k)
+    for i in range(0, max(bw, bh), 2):
+        a.box(bx + (i if bw > bh else 0), by + (0 if bw > bh else i), 1, 1, k)
+
+
+def table(a):
+    """A negotiating table seen from above, a draft agreement on it, and
+    eight chairs drawn up to it. Seven are the advanced economies other
+    than the United States that still want open trade: the article names
+    the UK, the EU, Japan, Canada, Australia and South Korea, and others.
+    The yellow chair is India's: a place among the founders of a new, deep
+    trade arrangement. The two large chairs standing apart, drawn only in
+    loose pixels, are the United States and China, to be dealt with later
+    and from strength. Seven chairs, and the sizes, are illustrative."""
+    if a.wide:
+        n, big, tx, ty, tw, th = 5, 7, 14, 12, 36, 12
+        seats = [(18, 6, "N"), (30, 6, "N"), (42, 6, "N"), (18, 25, "S"), (30, 25, "S"), (42, 25, "S"),
+                 (8, 16, "W"), (51, 16, "E")]
+        away, mine, sheet = [(53, 5, "N"), (4, 24, "S")], 4, (27, 15, 10, 6)
+    else:
+        n, big, tx, ty, tw, th = 6, 9, 20, 20, 24, 24
+        seats = [(22, 12, "N"), (36, 12, "N"), (22, 46, "S"), (36, 46, "S"), (12, 22, "W"), (12, 36, "W"),
+                 (46, 22, "E"), (46, 36, "E")]
+        away, mine, sheet = [(50, 6, "N"), (5, 49, "S")], 3, (27, 25, 10, 14)
+    a.box(tx, ty, tw, th); a.box(tx + 2, ty + 2, tw - 4, th - 4, "g")
+    sx, sy, sw, sh = sheet
+    a.box(sx, sy, sw, sh, "q")
+    for i, y in enumerate(range(sy + 2, sy + sh - 1, 2)):
+        a.box(sx + 2, y, (6, 5, 6, 3, 6, 4)[i % 6], 1)
+    for i, (x, y, back) in enumerate(seats):
+        seat(a, x, y, n, back, "y" if i == mine else "m")
+    for x, y, back in away:
+        seat(a, x, y, big, back, "m", True)
+
+
+def frontlights(a):
+    """Night, seen by a satellite: the lights of two economies either side
+    of a front, which is the dark band with nothing in it. Lights are few
+    and dim near the front and brighter far from it: radiance in the
+    Russian regions near Ukraine fell by 10 to 58.8% while the eastern
+    regions grew by 8 to 18.56%. The yellow marks are each economy's
+    centre of gravity: a ring where it was, a dotted track, and a square
+    where it is now. Russia's moved 245 km east between January 2019 and
+    January 2025; Ukraine's moved west. The lights, the scale and the size
+    of Ukraine's move are illustrative, and this is not a map."""
+    rng = np.random.default_rng(2022)
+    if a.wide:
+        top, end, front, row = 11, 34, 21, 22
+        body, cells, dish = (44, 3, 4, 4), ((35, 38, 41, 49, 52, 55), 4, 2), (45, 7, 2, 1)
+    else:
+        top, end, front, row = 17, 61, 21, 39
+        body, cells, dish = (40, 4, 6, 6), ((30, 33, 36, 47, 50, 53), 5, 4), (42, 10, 2, 2)
+    a.box(*body)
+    xs, cy, ch = cells
+    for x in xs:
+        a.box(x, cy, 2, ch, "s")
+    a.box(xs[2] + 2, cy + ch // 2 - (ch > 2), xs[3] - xs[2] - 2, 1 + (ch > 2), "s"); a.box(*body)
+    a.box(*dish, "s")
+    marks = ((14, 8, 4), (33, 44, 5))                     # was, is, size
+    clear = lambda x, y: not any(min(p, q) - 3 <= x <= max(p, q) + s + 2 and row - 3 <= y <= row + s + 2 for p, q, s in marks)
+    field = [(x, y) for y in range(top, end) for x in range(3, 61) if clear(x, y)]
+    away = lambda c: abs(c[0] + .5 - front)
+    faint = scatter(rng, [c for c in field if 3 <= away(c) < 9], 26, 1)
+    dim = scatter(rng, [c for c in field if 6 <= away(c) < 18], 60 if not a.wide else 34, 1)
+    lit = scatter(rng, [c for c in field if away(c) >= 14 and (c[0] > front or away(c) >= 16)], 110 if not a.wide else 60, 1)
+    for x, y in faint:
+        a.box(x, y, 1, 1, "q")
+    for x, y in dim:
+        a.box(x, y, 1, 1, "s")
+    for x, y in lit:
+        a.box(x, y)
+    big = scatter(rng, [c for c in field if c[0] - front >= 22 and clear(c[0] + 1, c[1] + 1) and c[0] < 59 and c[1] < end - 1],
+                  26 if not a.wide else 14, 3)
+    for x, y in big:
+        a.box(x - 1, y - 1, 4, 4, "g"); a.box(x, y, 2, 2)
+    for was, now, s in marks:
+        for u, v in ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)):
+            a.box(was + u, row + v, 1, 1, "y")
+        step = 1 if now > was else -1
+        for x in range(was + (4 if step > 0 else -2), now - 1 if step > 0 else now + s, 2 * step):
+            a.box(x, row + 1, 1, 1, "y")
+        a.box(now, row + 1 - s // 2, s, s, "y")
+
+
+def crate(a):
+    """A crate on a pallet: a company's goods, given to a lender as
+    security. It carries three tags, because the same charge has to be
+    registered three times under three laws: with the Registrar of
+    Companies, with the central registry CERSAI, and with an information
+    utility. The dark tag is the one registration that should be enough.
+    The two yellow ones are the extra two."""
+    a.shift = (1, 0)
+    if a.wide:
+        x, y, w, h, feet, tags, tw, th = 10, 3, 43, 26, 2, ((15, 9), (27, 13), (39, 8)), 9, 12
+    else:
+        x, y, w, h, feet, tags, tw, th = 7, 5, 49, 51, 3, ((12, 16), (26, 24), (40, 14)), 11, 17
+    a.box(x, y, w, h); a.box(x + 3, y + 3, w - 6, h - 6, "g")
+    for sx in range(x + 4, x + w - 4, 6):                 # the slats
+        a.box(sx, y + 3, 5, h - 6, "s")
+    for cx, cy in ((x + 1, y + 1), (x + w - 2, y + 1), (x + 1, y + h - 2), (x + w - 2, y + h - 2)):
+        a.box(cx, cy, 1, 1, "g")
+    for fx in (x + 2, x + w // 2 - 3, x + w - 9):
+        a.box(fx, y + h, 7, feet)
+    a.box(x - 1, y + h + feet, w + 2, 1)
+    for n, (tx, ty) in enumerate(tags):
+        k, ink = ("m", "g") if n == 0 else ("y", "m")
+        mid = tx + tw // 2
+        for sy in range(y + 3, ty + 1, 2):                # the string
+            a.box(mid, sy)
+        a.box(mid, y + 1, 1, 1, "g")
+        a.box(tx + 2, ty, tw - 4, 1, k); a.box(tx + 1, ty + 1, tw - 2, 1, k); a.box(tx, ty + 2, tw, th - 2, k)
+        a.box(mid, ty + 2, 1, 1, ink)
+        a.box(tx + 2, ty + th // 2, tw - 4, 1, ink); a.box(tx + 2, ty + th // 2 + 3, tw - 6, 1, ink)
+        a.box(tx + tw - 3, ty + th // 2 + 3, 1, 1, ink)
+
+
 ARTICLES = [
     ("2026/12/why-and-when-governments-should-lease-land", "sage", Pixel, lease),
     ("2026/12/platform-capabilities-demonstration", "beige", Pixel, platform),
@@ -1962,6 +2352,16 @@ ARTICLES = [
     ("2025/10/how-indians-rank-their-rights-what-26", "beige", Pixel, rights),
     ("2025/10/a-frugal-diy-air-quality-monitor", "sage", Pixel, aqui),
     ("2025/10/beyond-pendency-counting-cases-correctly", "beige", Pixel, families),
+    ("2025/10/return-to-sender-misuse-of-remand", "blush", Pixel, remand),
+    ("2025/09/a-review-of-outage-reporting-by-indian", "sage", Pixel, lamps),
+    ("2025/09/reinforcing-anchor-next-five-years-of", "beige", Pixel, target),
+    ("2025/09/a-score-card-for-pre-legislative", "blush", Pixel, abacus),
+    ("2025/09/a-narrow-path-for-india-and-china-de-8", "sage", Pixel, barrage),
+    ("2025/09/powering-ai-with-reliable-grids-and", "beige", Pixel, racks),
+    ("2025/08/book-review-of-resilience-decoded-by", "blush", Pixel, controls),
+    ("2025/08/indian-economic-strategy-in-new", "sage", Pixel, table),
+    ("2025/08/the-economies-of-russia-and-ukraine-in", "black", Pixel, frontlights),
+    ("2025/08/registration-of-security-interest", "beige", Pixel, crate),
     ("announcements/2026/07/cross-border-flows-conference", "blush", Pixel, conference),
 ]
 
