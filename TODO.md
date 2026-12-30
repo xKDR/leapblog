@@ -60,9 +60,9 @@ The process is in `MIGRATION.md`; the state of every post is in
       (see `PDF.md`).
 - [ ] PDF decisions made without the user, to confirm: sections are numbered;
       "Cite as" is a note at the foot of the first page; the topics are
-      printed as "Keywords"; the logo is above the title (one line in
-      `theme/pdf/preamble.tex` removes it); the rupee sign comes from
-      Spectral; a table of contents is printed from three sections up.
+      printed as "Keywords"; the rupee sign comes from Spectral; a table of
+      contents is printed from three sections up. (The small logo above the
+      title is settled: the user chose to keep it, 2026-12-30.)
 - [ ] A picture with no caption stays where it is written in the PDF, so the
       page before a large one can end early. Giving the picture a caption and
       a `{#fig-N}` label lets it move and the text run on.

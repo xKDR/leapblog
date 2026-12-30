@@ -26,7 +26,8 @@ running head.
   contents after the keywords, listing sections and subsections with their
   page numbers. A shorter article has none.
 - **The journal's logo** is above the title, 6 mm high. It is the only
-  branding. To print none, empty the `\leaplogo` command in `preamble.tex`.
+  branding, and the user chose to keep it (2026-12-30). To print none, empty
+  the `\leaplogo` command in `preamble.tex`.
 - **Sections are numbered**: 1, 1.1, 1.1.1. The exceptions are in "How a PDF
   is made" below.
 - **Figures** are centred with "Figure 1: ..." beneath. **Tables** are in
