@@ -11,11 +11,19 @@ was made. Exit status 1 if any article fails. What is checked:
 
   there       _site/posts/YYYY/MM/slug/index.pdf exists and opens
   size        5 MB or less (Google Scholar indexes nothing larger)
-  fonts       every font is embedded (pdffonts)
-  metadata    Title, Author, Subject and Keywords are the article's title,
-              authors (all, in order), description (or abstract) and keywords
-              (or topics); the Creator names The Leap Journal; the XMP packet
-              carries the article's address
+  fonts       every font is embedded, and none is of the kind called Type 3,
+              which Google Scholar asks publishers to avoid (pdffonts)
+  metadata    what the file says about itself, which search engines and
+              reference managers read. In the Info dictionary: Title, Author,
+              Subject and Keywords are the article's title, authors (all, in
+              order), abstract (the one on the first page; the description
+              where there is none) and keywords (or topics); the Creator
+              names The Leap Journal. In the XMP packet: the same title,
+              abstract and keywords, one entry for each author in order, the
+              date of publication, the journal as publication and publisher,
+              the language (en-IN) and the article's address
+  readable    the text a machine takes out of the file has no character that
+              stands for nothing (a letter the font could not name)
   first page  begins with the title (and subtitle, if there is one), then
               the authors, before anything else
   citation    "Cite as", the note at the foot of the first page, is the
@@ -564,6 +572,42 @@ def check_margins(pdf):
     return out, len(pages)
 
 
+# ---- the XMP packet ----------------------------------------------------------
+def check_xmp(xmp, title, names, subject, kw, date, url):
+    """The second place a PDF describes itself, and the one newer readers use."""
+    out = []
+
+    def entries(tag):
+        m = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", xmp, re.S)
+        if not m:
+            return None
+        items = re.findall(r"<rdf:li\b[^>]*>(.*?)</rdf:li>", m.group(1), re.S)
+        return [html.unescape(x) for x in (items or [m.group(1)])]
+
+    def want(tag, what, expected):
+        got = entries(tag)
+        if got is None:
+            out.append(f"the XMP metadata has no {what} ({tag})")
+        elif [fold(x) for x in got] != [fold(x) for x in expected]:
+            out.append(f"the XMP metadata's {what} ({tag}) differs\n      pdf:  {got}\n      want: {expected}")
+
+    want("dc:title", "title", [title])
+    want("dc:creator", "authors", names)
+    if subject:
+        want("dc:description", "abstract", [subject])
+    keys = [as_read(k) for k in (kw if isinstance(kw, list) else [kw])]
+    if keys:
+        want("dc:subject", "keywords", keys)
+    if re.fullmatch(r"\d{4}-\d\d-\d\d", date):
+        want("dc:date", "date of publication", [date])
+    want("dc:publisher", "publisher", [CC.JOURNAL])
+    want("prism:publicationName", "publication", [CC.JOURNAL])
+    want("dc:language", "language", ["en-IN"])
+    want("dc:identifier", "address", [url])
+    want("prism:url", "address", [url])
+    return out
+
+
 # ---- one article ------------------------------------------------------------
 def check(folder, reg):
     rel = folder.relative_to(ROOT).as_posix()
@@ -589,6 +633,9 @@ def check(folder, reg):
         f = line.split()
         if len(f) >= 6 and f[-5] != "yes":
             bad.append(f"font not embedded: {f[0]}")
+        if "Type 3" in line:
+            bad.append(f"a Type 3 font, which Google Scholar asks publishers to avoid: {f[0]} "
+                       "(a chart drawn by matplotlib needs pdf.fonttype 42: theme/charts/leaptheme.py sets it)")
 
     # the article
     text = (folder / "index.qmd").read_text(encoding="utf-8")
@@ -605,16 +652,15 @@ def check(folder, reg):
     title = as_read(meta.get("title", ""))
     same("Title", title)
     same("Author", ", ".join(names))
-    same("Subject", as_read(meta.get("description")) or as_read(meta.get("abstract")))
+    subject = (as_read(meta.get("abstract")) or as_read(meta.get("editors-abstract"))
+               or as_read(meta.get("description")))
+    same("Subject", subject)
     kw = meta.get("keywords") or meta.get("categories") or []
     same("Keywords", ", ".join(as_read(k) for k in (kw if isinstance(kw, list) else [kw])))
     if CC.JOURNAL not in info.get("Creator", ""):
         bad.append(f"Creator does not name {CC.JOURNAL}: {info.get('Creator', '')}")
     _, xmp, _ = run([tool("pdfinfo"), "-meta", str(pdf)])
-    if url not in xmp:
-        bad.append("the XMP metadata does not carry the article's address")
-    if "dc:language" not in xmp:
-        bad.append("the XMP metadata does not give the language")
+    bad += check_xmp(xmp, title, names, subject, kw, str(meta.get("date") or "")[:10], url)
 
     # first page: title, then authors, before anything else
     _, first, _ = run([tool("pdftotext"), "-f", "1", "-l", "1", "-raw", "-enc", "UTF-8", str(pdf), "-"])
@@ -639,6 +685,10 @@ def check(folder, reg):
         # (pdftotext ends a page with a form feed, not a new line)
         if not re.search(r"(?m)^\s*References\s*$", raw.replace("\f", "\n")):
             bad.append("the reference list is not headed “References”")
+    odd = sorted({c for c in raw if c == "\ufffd" or "\ue000" <= c <= "\uf8ff"})
+    if odd:
+        bad.append("the text taken out of the PDF has characters that stand for nothing: "
+                   + " ".join(f"U+{ord(c):04X}" for c in odd[:8]))
     pieces = article_pieces(text, meta)
     b, s = check_text(pieces, raw)
     bad += b

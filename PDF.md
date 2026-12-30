@@ -97,6 +97,58 @@ article's words.
 
 Type: Computer Modern throughout (see "Fonts").
 
+## What a PDF says about itself
+
+A search engine, Google Scholar, a reference manager and an AI assistant
+each read a PDF in their own way. The file answers all of them.
+
+**Inside the file** (written by `theme/pdf/title.tex` from the article's
+header; nothing is typed twice):
+
+| Field | Value | Read by |
+| --- | --- | --- |
+| Title | the article's title | Google Search shows it as the title of the result; it is the name of the browser tab |
+| Author | every author, in order | reference managers (Zotero, Mendeley) |
+| Subject / description | the abstract printed on the first page; the one-line description where there is none | search engines, AI assistants |
+| Keywords | the article's topics | search engines, reference managers |
+| Date | the date of publication | reference managers |
+| Publication and publisher | The Leap Journal, a journal | reference managers |
+| Address | the article's web address, as identifier and as URL | anything that wants the source |
+| Language | English, India (en-IN) | screen readers, search engines |
+| Creator | The Leap Journal and its address | anyone opening the file's properties |
+
+Each is written twice, in the two places a PDF keeps such facts: the Info
+dictionary (what `pdfinfo` prints) and the XMP packet (the newer form:
+Dublin Core and PRISM, the vocabularies libraries and publishers use).
+The file also has bookmarks for its sections, opens with its title in the
+window bar, and every link in it is live.
+
+**On the page**, because Google Scholar reads the page and says nothing of
+the fields above: the title first and largest, the authors on their own
+line under it, the full date on a line by itself, the abstract, a citation
+of the article at the foot of the first page, and a list headed
+"References". The text is real text (searchable, copyable), every font is
+embedded and none is a Type 3 font, and the file is under 5 MB. Those are
+the rules of Scholar's inclusion guidelines.
+
+**On the web page**, where Scholar looks first: `citation_pdf_url` in the
+head of the article's page points to the PDF in the same folder, beside
+`citation_title`, `citation_author` and the date. Scholar then takes the
+title, authors and date from those tags and uses the PDF for the full text
+and the references. The page's structured data (schema.org
+`ScholarlyArticle`) names the PDF too. `scripts/label-articles.py` writes
+both.
+
+Three things Scholar asks for that the PDFs do not do, and why:
+
+- A title of 24 pt and authors of 16 to 23 pt. Ours are 17 pt and 12 pt,
+  the sizes of a standard LaTeX paper. Scholar uses sizes only to guess a
+  title when a PDF has no tagged web page pointing to it; ours all have
+  one.
+- Numbered references ("1.", "[1]"). Ours are Chicago author-date, which is
+  the journal's citation style (`CITATIONS.md`).
+- Nothing else: the remaining rules are met and `check-pdfs.py` tests them.
+
 ## Building
 
 A plain `quarto render` builds every page and every PDF. That is what a
@@ -130,9 +182,12 @@ python scripts/build-pdfs.py --check                  # build, then check
 `check-pdfs.py` opens each PDF and fails (exit status 1) unless:
 
 - it exists, and is 5 MB or less;
-- every font is embedded;
-- its Title, Author, Subject and Keywords are the article's title, authors,
-  description and topics, and its metadata carries the article's address;
+- every font is embedded, and none is a Type 3 font;
+- what it says about itself is right, in both places (see "What a PDF says
+  about itself"): title, every author in order, abstract, keywords, date of
+  publication, journal, publisher, language and address;
+- the text a machine takes out of it has no character that stands for
+  nothing;
 - the first page begins with the title, then the authors;
 - "Cite as", the note at the foot of the first page, is the exact Chicago
   citation: the one `check-citations.py` composes, and the one on the built
@@ -240,5 +295,18 @@ Loretta, the web page's title font, is not used in the PDFs at all.
 - Charts keep the colours and type they have on the web page: only the
   page around them is the plain paper.
 - A table of long sentences in six columns is set in small type (7.2 pt).
+- **The PDFs are not "tagged".** A tagged PDF also marks, inside the file,
+  what is a heading, a paragraph, a list, a table, and gives pictures a
+  description; screen readers use this. LaTeX can now do it
+  (`\DocumentMetadata{tagging=on}`), and a trial on one article worked, but
+  it moved lines in lists, dropped two of the metadata fields above, and
+  is still called experimental by the LaTeX team. Not switched on.
+- **No licence or copyright line** is written into the files, because the
+  journal has not stated one. When it has, `pdfcopyright` and
+  `pdflicenseurl` in `theme/pdf/title.tex` carry it.
+- **A search engine may list the PDF as well as the web page.** To tell it
+  the web page is the one to show, the server must send a `Link:
+  <address>; rel="canonical"` header with each PDF. That is set where the
+  site is hosted, not in this repository.
 - The section numbers are the PDF's own: the web page does not number its
   headings, so "section 3" in a PDF has no counterpart on the web.
