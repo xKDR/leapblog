@@ -29,14 +29,18 @@ local SITE = "https://blog.theleapjournal.org"
 local JOURNAL = "The Leap Journal"
 local MONTHS = { "January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December" }
--- the column, in points and inches (theme/pdf/preamble.tex: textwidth=135mm)
-local TEXT_PT = 135 / 25.4 * 72.27
-local TEXT_IN = 135 / 25.4
-local TEXT_HEIGHT_PT = (297 - 30 - 31) / 25.4 * 72.27
+-- the text block, in points and inches (theme/pdf/preamble.tex: textwidth=140mm)
+local TEXT_PT = 140 / 25.4 * 72.27
+local TEXT_IN = 140 / 25.4
+local TEXT_HEIGHT_PT = (297 - 30 - 30) / 25.4 * 72.27
 
 if not quarto.doc.is_format("pdf") then
   return {}
 end
+
+-- An article of three sections or more gets a table of contents: found when
+-- the headings are read (headings(), near the end of this file).
+local WANT_CONTENTS = false
 
 local HERE = path.directory(quarto.utils.resolve_path("leap-pdf.lua"))
 local INPUT = quarto.doc.input_file
@@ -233,6 +237,14 @@ local function meta_values(meta)
   v.title = raw(text_of(fm.title) or "")
   if #names > 0 then
     v.authors = str(table.concat(names, ", "))
+    -- on the first page: the names side by side, a wide space between, a
+    -- line ending only between two names
+    local line = pandoc.Inlines({})
+    for i, name in ipairs(names) do
+      line:insert(pandoc.Str((name:gsub(" ", "\u{A0}"))))
+      if i < #names then line:insert(ilatex("\\hskip 2em plus 0.5em minus 0.5em ")) end
+    end
+    v["authors-line"] = pandoc.MetaInlines(line)
     -- hyperxmp reads a comma as the end of one author's name
     v["authors-meta"] = raw(table.concat(names, ", "))
     v.running = str(running_authors(people) .. (y and (" " .. y) or ""))
@@ -257,17 +269,15 @@ local function meta_values(meta)
   if subject then v.subject = raw(subject) end
   if #keywords > 0 then v.keywords = raw(table.concat(keywords, ", ")) end
   if #topics > 0 then
-    -- a line may end after a dot, never inside a topic or before a dot
+    -- "Keywords: a, b, c": a line may end after a comma, never inside a topic
     local t = pandoc.Inlines({})
     for i, topic in ipairs(topics) do
-      t:insert(pandoc.Str((topic:gsub(" ", "\u{A0}"))))
-      if i < #topics then
-        t:insert(pandoc.Str("\u{A0}\u{A0}·"))
-        t:insert(ilatex("\\hskip 0.5em plus 0.2em "))
-      end
+      t:insert(pandoc.Str((topic:gsub(" ", "\u{A0}")) .. (i < #topics and "," or "")))
+      if i < #topics then t:insert(pandoc.Space()) end
     end
     v.topics = pandoc.MetaInlines(t)
   end
+  if WANT_CONTENTS then v.toc = true end
   local c = cite_as(fm, people, iso, url)
   if c then v["cite-as"] = pandoc.MetaInlines(c) end
   meta["leap-pdf"] = v
@@ -317,9 +327,9 @@ end
 -- What stands in the PDF for something only a browser can show.
 local function web_only_note(what)
   local url = article_url()
-  return pandoc.Para({ ilatex("{\\sffamily\\fontsize{8.4pt}{11.4pt}\\selectfont "),
+  return pandoc.Para({ ilatex("\\leapwebonly{"),
     pandoc.Str(what .. " It is on the web page: "),
-    pandoc.Link({ pandoc.Str(url) }, url), pandoc.Str("."), ilatex("\\par}") })
+    pandoc.Link({ pandoc.Str(url) }, url), pandoc.Str("."), ilatex("}") })
 end
 
 -- One raw HTML block that stands by itself.
@@ -471,22 +481,25 @@ end
 -- ---------------------------------------------------------------------------
 -- Tables
 -- ---------------------------------------------------------------------------
--- Type sizes to try, largest first: { size, leading } in points.
-local SIZES = { { 8.6, 11.6 }, { 8.0, 10.8 }, { 7.4, 10.0 }, { 6.8, 9.2 } }
-local COLSEP = 4.5
+-- Type sizes to try, largest first: { size, leading } in points (\small,
+-- \footnotesize, \scriptsize and one between, at 11 pt).
+local SIZES = { { 10, 12 }, { 9, 11 }, { 8, 9.5 }, { 7.2, 8.6 } }
+local COLSEP = 5
 
--- The width of a piece of text in ems. The figures are Public Sans Regular's
--- own advance widths (tabular figures), printable ASCII from the space on.
-local ADVANCE = { 0.243, 0.251, 0.425, 0.603, 0.7, 0.904, 0.709, 0.248, 0.302, 0.309, 0.394, 0.554, 0.3,
-  0.378, 0.3, 0.35, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.226, 0.24, 0.545, 0.554, 0.545,
-  0.521, 0.831, 0.71, 0.67, 0.689, 0.694, 0.621, 0.594, 0.733, 0.766, 0.283, 0.389, 0.682, 0.578, 0.885,
-  0.754, 0.734, 0.636, 0.748, 0.676, 0.67, 0.594, 0.701, 0.672, 0.954, 0.688, 0.607, 0.637, 0.303, 0.35,
-  0.303, 0.473, 0.517, 0.218, 0.553, 0.597, 0.543, 0.597, 0.567, 0.396, 0.623, 0.577, 0.247, 0.263, 0.561,
-  0.303, 0.865, 0.577, 0.566, 0.596, 0.596, 0.391, 0.506, 0.389, 0.581, 0.504, 0.78, 0.565, 0.535, 0.48,
-  0.328, 0.263, 0.332, 0.568 }
-local OTHER = { [0xA0] = 0.243, [0x2013] = 0.555, [0x2014] = 1.117, [0x2018] = 0.24, [0x2019] = 0.232,
-  [0x201C] = 0.419, [0x201D] = 0.411, [0x20B9] = 0.7, [0x20AC] = 0.7, [0xA3] = 0.7, [0xD7] = 0.54,
-  [0x2026] = 0.768, [0x2022] = 0.317, [0xB7] = 0.23 }
+-- The width of a piece of text in ems. The figures are Latin Modern Roman's
+-- own advance widths (Computer Modern), printable ASCII from the space on.
+-- The cuts for small sizes run a little wider: WIDER allows for that.
+local WIDER = 1.04
+local ADVANCE = { 0.333, 0.278, 0.374, 0.833, 0.5, 0.833, 0.778, 0.278, 0.389, 0.389, 0.5, 0.778, 0.278,
+  0.333, 0.278, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.278, 0.278, 0.778, 0.778, 0.778,
+  0.472, 0.778, 0.75, 0.708, 0.722, 0.764, 0.681, 0.653, 0.785, 0.75, 0.361, 0.514, 0.778, 0.625, 0.917,
+  0.75, 0.778, 0.681, 0.778, 0.736, 0.556, 0.722, 0.75, 0.75, 1.028, 0.75, 0.75, 0.611, 0.278, 0.5, 0.278,
+  0.556, 0.75, 0.5, 0.5, 0.556, 0.444, 0.556, 0.444, 0.306, 0.5, 0.556, 0.278, 0.306, 0.528, 0.278, 0.833,
+  0.556, 0.5, 0.556, 0.528, 0.392, 0.394, 0.389, 0.556, 0.528, 0.722, 0.528, 0.528, 0.444, 0.5, 0.278,
+  0.5, 0.556 }
+local OTHER = { [0xA0] = 0.333, [0x2013] = 0.5, [0x2014] = 1.0, [0x2018] = 0.278, [0x2019] = 0.278,
+  [0x201C] = 0.472, [0x201D] = 0.472, [0x20B9] = 0.55, [0x20AC] = 0.627, [0xA3] = 0.75, [0xD7] = 0.778,
+  [0x2026] = 0.67, [0x2022] = 0.5, [0xB7] = 0.278 }
 
 local function em_width(s)
   local w = 0
@@ -494,7 +507,7 @@ local function em_width(s)
   for _, c in utf8.codes(s) do
     w = w + (ADVANCE[c - 31] or OTHER[c] or 0.62)
   end
-  return w
+  return w * WIDER
 end
 
 local function cell_lines(cell)
@@ -559,8 +572,8 @@ end
 local function fit_table(tbl)
   local n = #tbl.colspecs
   if n == 0 then return nil end
-  local nat, min, simple = {}, {}, true
-  for i = 1, n do nat[i], min[i] = 1, 1 end
+  local nat, natb, min, simple = {}, {}, {}, true
+  for i = 1, n do nat[i], natb[i], min[i] = 1, 1, 1 end
   local rows = placed_rows(tbl)
   for _, r in ipairs(rows) do
     for _, at in ipairs(r.cells) do
@@ -568,17 +581,26 @@ local function fit_table(tbl)
       local lines, s = cell_lines(cell)
       if not s then simple = false end
       if cell.col_span == 1 and col <= n then
-        local bold = r.head and 1.03 or 1
+        local bold = r.head and 1.15 or 1
         for _, line in ipairs(lines) do
           local w = em_width(line) * bold
           if w > nat[col] then nat[col] = w end
+          if not r.head and w > natb[col] then natb[col] = w end
           -- (not %S: in some locales it takes the second byte of a
           -- no-break space for a space and cuts the character in two)
           for word in line:gmatch("[^ \t\r\n]+") do
             local ww = em_width(word) * bold
-            -- a long word can be hyphenated, a figure cannot
-            if #word >= 10 and word:match("^%a[%a%-]+%p?$") then ww = ww * 0.62 end
+            -- a very long word can be hyphenated, a figure cannot; a word
+            -- of ordinary length is given its room, or a narrow column
+            -- fills with hyphens
+            if #word >= 14 and word:match("^%a[%a%-]+%p?$") then ww = ww * 0.65 end
             if ww > min[col] then min[col] = ww end
+          end
+          -- A cell that runs down several rows (a row heading beside a
+          -- two-line column heading) has those rows' height and no more:
+          -- wrapped into more lines than that, it prints over the row below.
+          if cell.row_span > 1 and w / cell.row_span * 1.2 > min[col] then
+            min[col] = w / cell.row_span * 1.2
           end
         end
       end
@@ -592,7 +614,7 @@ local function fit_table(tbl)
       local cell, col = at.cell, at.col
       local last = col + cell.col_span - 1
       if cell.col_span > 1 and last <= n then
-        local bold = r.head and 1.03 or 1
+        local bold = r.head and 1.15 or 1
         local line_w, word_w = 0, 0
         for _, line in ipairs((cell_lines(cell))) do
           line_w = math.max(line_w, em_width(line) * bold)
@@ -664,7 +686,7 @@ local function fit_table(tbl)
   -- again on a page turned sideways.
   local function choose(room)
     local function natural(k) return simple and sum(nat, SIZES[k][1]) <= room end
-    local function wrapped(k) return sum(min, SIZES[k][1]) * 1.05 <= room * 0.82 end
+    local function wrapped(k) return sum(min, SIZES[k][1]) * 1.05 <= room * 0.9 end
     if natural(1) then return 1, false end
     if natural(2) then return 2, false end
     for k = 1, #SIZES do
@@ -703,14 +725,39 @@ local function fit_table(tbl)
       based = based + base[i]
       wanted = wanted + want[i]
     end
+    -- The room left over is shared out in two rounds, each time to the
+    -- columns that need least of it first. Round one brings every column
+    -- up to the width of its entries (not its heading): a column of short
+    -- entries ("12am - 6am") stays on one line, and a heading may wrap.
+    -- Round two gives what is left towards the headings and the long cells.
     local spare = room - based
+    local extra = {}
+    for i = 1, n do extra[i] = 0 end
+    local function share(wants)
+      local order = {}
+      for i = 1, n do order[i] = i end
+      table.sort(order, function(a, b)
+        if wants[a] ~= wants[b] then return wants[a] < wants[b] end
+        return a < b
+      end)
+      for k, i in ipairs(order) do
+        if spare > 0 and wants[i] > 0 then
+          local give = math.min(wants[i], spare / (n - k + 1))
+          extra[i] = extra[i] + give
+          spare = spare - give
+        end
+      end
+    end
+    local first, rest = {}, {}
+    for i = 1, n do
+      first[i] = math.max(0, math.min(want[i], natb[i] * size - base[i]))
+    end
+    share(first)
+    for i = 1, n do rest[i] = math.max(0, want[i] - extra[i]) end
+    share(rest)
     local c, all = {}, 0
     for i = 1, n do
-      local extra = 0
-      if spare > 0 and wanted > 0 then
-        extra = math.min(want[i], spare * want[i] / wanted)
-      end
-      c[i] = base[i] + extra
+      c[i] = base[i] + extra[i]
       all = all + c[i]
     end
     local over = math.max(1, all / room)
@@ -904,7 +951,9 @@ local function end_matter(blocks, meta)
 
   if has_bib and not has_refs_div then
     -- formatted references (refs.bib): under "References", after anything typed
-    if not heading then heading = pandoc.Header(2, { pandoc.Str("References") }, pandoc.Attr("references")) end
+    if not heading then
+      heading = pandoc.Header(1, { pandoc.Str("References") }, pandoc.Attr("references", { "unnumbered" }))
+    end
     section:insert(pandoc.Div({}, pandoc.Attr("refs")))
   end
 
@@ -930,6 +979,65 @@ local function end_matter(blocks, meta)
     if is_author_note(b) then out:extend(note(b)) else out:insert(b) end
   end
   return out
+end
+
+-- ---------------------------------------------------------------------------
+-- Headings
+-- ---------------------------------------------------------------------------
+-- A paper's sections are numbered: 1, 1.1, 1.1.1. An article on the web
+-- starts its headings at any level and may skip one (a third-level heading
+-- with no second above it), so first each heading is given the level its
+-- place in the article implies: one below the nearest heading above it that
+-- is of a higher rank. Then the numbers are left to LaTeX, except:
+--   * where the author numbered the headings by hand ("1. ...", "II. ..."),
+--     no heading is numbered, or they would be numbered twice (two headings
+--     so numbered are the sign: one alone may be a name, "L. G. Balakrishnan");
+--   * where fewer than two headings would take a number, none does;
+--   * the headings of the end matter (References, Acknowledgements, an
+--     appendix, anything after the reference list) take none, as in any paper.
+local PLAIN_HEADINGS = { ["references"] = true, ["bibliography"] = true, ["selected references"] = true,
+  ["selected bibliography"] = true, ["acknowledgements"] = true, ["acknowledgments"] = true,
+  ["acknowledgement"] = true, ["acknowledgment"] = true, ["notes"] = true, ["endnotes"] = true,
+  ["sources"] = true, ["further reading"] = true }
+
+local function heading_text(h)
+  return (stringify(h.content):gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function plain_heading(h)
+  local t = heading_text(h):lower()
+  return PLAIN_HEADINGS[t] or t:match("appendix") ~= nil or t:match("^annex") ~= nil
+end
+
+local function headings(doc)
+  local typed, stack, top = 0, {}, 0
+  doc = doc:walk({
+    Header = function(h)
+      while #stack > 0 and stack[#stack] >= h.level do table.remove(stack) end
+      stack[#stack + 1] = h.level
+      h.level = #stack
+      local t = heading_text(h)
+      if t:match("^%(?%d+[%.%):]%s") or t:match("^%d+%.%d") or t:match("^%(?[IVX]+[%.%):]%s")
+        or t:match("^Section%s+%d") or t:match("^Part%s+[%dIVX]") then
+        typed = typed + 1
+      end
+      if h.level == 1 and not plain_heading(h) then top = top + 1 end
+      return h
+    end,
+  })
+  local number = typed < 2 and top >= 2
+  WANT_CONTENTS = top >= 3
+  local ended = false      -- past the reference list: what follows is end matter
+  return doc:walk({
+    Header = function(h)
+      if not number or ended or plain_heading(h) then
+        if h.level == 1 and is_references(h) then ended = true end
+        if not h.classes:includes("unnumbered") then h.classes:insert("unnumbered") end
+        return h
+      end
+      return nil
+    end,
+  })
 end
 
 -- ---------------------------------------------------------------------------
@@ -989,6 +1097,30 @@ return {
     end,
   },
   { FloatRefTarget = fit_float },
+  {
+    -- A figure of several pictures (panels one above the other, or in a
+    -- grid): together they must fit on one page with their titles and the
+    -- caption, so each row of panels may take its share of 70% of the
+    -- page's height. Said just before the figure and carried out as it
+    -- opens: a block put inside the figure would be taken for a panel.
+    FloatRefTarget = function(float, node)
+      local content = float.content
+      if pandoc.utils.type(content) == "Block" then content = pandoc.Blocks({ content }) end
+      local n = 0
+      pandoc.Blocks(content):walk({ Image = function() n = n + 1 end })
+      if n < 2 then return nil end
+      local cols = 1
+      local attr = float.attributes or {}
+      if attr["layout-ncol"] then
+        cols = tonumber(attr["layout-ncol"]) or 1
+      elseif attr["layout-nrow"] then
+        cols = math.ceil(n / (tonumber(attr["layout-nrow"]) or n))
+      end
+      local rows = math.ceil(n / math.max(1, cols))
+      if rows < 2 then return nil end
+      return { latex(string.format("\\leappanels{%.3f}", 0.70 / rows)), node }
+    end,
+  },
   { Table = fit_plain },
   { Figure = unnumbered_figure },
   {
@@ -996,10 +1128,20 @@ return {
     -- from the old blog) has no words: on paper it would only open a gap,
     -- and at the top of a page an odd one.
     Para = function(p)
+      local pictures, other = 0, false
       for _, il in ipairs(p.content) do
-        if il.t ~= "LineBreak" and il.t ~= "Space" and il.t ~= "SoftBreak" then return nil end
+        if il.t == "Image" then
+          pictures = pictures + 1
+        elseif il.t ~= "LineBreak" and il.t ~= "Space" and il.t ~= "SoftBreak" then
+          other = true
+        end
       end
-      return {}
+      if other then return nil end
+      if pictures == 0 then return {} end
+      -- A paragraph that is only a picture (one with no caption): centred,
+      -- and not indented as a paragraph of words is, or a picture as wide
+      -- as the text would stand that much into the margin.
+      return { latex("\\begin{center}"), pandoc.Plain(p.content), latex("\\end{center}") }
     end,
   },
   {
@@ -1011,6 +1153,7 @@ return {
   {
     Pandoc = function(doc)
       doc = pictures(doc)
+      doc = headings(doc)
       doc.meta = meta_values(doc.meta)
       doc.blocks = end_matter(doc.blocks, doc.meta)
       return doc

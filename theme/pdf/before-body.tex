@@ -1,27 +1,39 @@
 $-- The Leap Journal: the first page of an article's PDF.
-$-- The order is a rule of Google Scholar, not a preference: the title first
-$-- and largest, the authors directly beneath it, then the date, the journal,
-$-- the abstract. The commands are defined at the end of preamble.tex.
-\thispagestyle{leapfirst}
+$-- Set as \maketitle sets a paper: logo, title, authors, date, all centred;
+$-- then the abstract (the authors' own, or failing that the journal's, as on
+$-- the web page), the keywords, and a table of contents where the article
+$-- has three sections or more. How to cite the article is an unnumbered note
+$-- at the foot of the page. The order is also a rule of Google Scholar:
+$-- the title first and largest, the authors directly beneath it.
+$-- The commands are defined at the end of preamble.tex.
+\thispagestyle{plain}
+\leaplogo
 \leaptitle{$title$}
 $if(subtitle)$
 \leapsubtitle{$subtitle$}
 $endif$
 $if(leap-pdf.authors)$
-\leapauthors{$leap-pdf.authors$}
+\leapauthors{$leap-pdf.authors-line$}
 $endif$
-\leapdateline{$leap-pdf.dateline$}
+$if(leap-pdf.date)$
+\leapdateline{$leap-pdf.date$}
+$endif$
+$if(leap-pdf.cite-as)$
+\leapfirstnote{Cite as: $leap-pdf.cite-as$}
+$endif$
 $if(abstract)$
 \begin{leapabstract}
 $abstract$
 \end{leapabstract}
-$endif$
-$if(leap-pdf.cite-as)$
-\begin{leapciteas}
-$leap-pdf.cite-as$
-\end{leapciteas}
+$elseif(editors-abstract)$
+\begin{leapabstract}
+$editors-abstract$
+\end{leapabstract}
 $endif$
 $if(leap-pdf.topics)$
 \leaptopics{$leap-pdf.topics$}
+$endif$
+$if(leap-pdf.toc)$
+\leapcontents
 $endif$
 \leapfrontend

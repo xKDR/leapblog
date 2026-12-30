@@ -54,14 +54,15 @@ The process is in `MIGRATION.md`; the state of every post is in
 - [ ] Phones have no light/dark switch.
 - [ ] The demonstration article is still published; remove it or mark it a
       draft before launch.
-- [x] PDFs of articles: every article has one in the journal's own design,
-      built by `scripts/build-pdfs.py` and checked by `scripts/check-pdfs.py`
+- [x] PDFs of articles: every article has one, set as a plain academic
+      paper in Computer Modern (the user's instruction, 2026-12-30), built by
+      `scripts/build-pdfs.py` and checked by `scripts/check-pdfs.py`
       (see `PDF.md`).
-- [ ] PDF titles and headings are in Spectral, not Loretta: the licence held
-      is for web files only, which LaTeX cannot read and which may not be
-      converted. With a desktop licence, put `Loretta-Medium.otf`,
-      `-MediumItalic`, `-Bold` and `-BoldItalic` in `assets/fonts/loretta/`
-      and the PDFs use them.
+- [ ] PDF decisions made without the user, to confirm: sections are numbered;
+      "Cite as" is a note at the foot of the first page; the topics are
+      printed as "Keywords"; the logo is above the title (one line in
+      `theme/pdf/preamble.tex` removes it); the rupee sign comes from
+      Spectral; a table of contents is printed from three sections up.
 - [ ] A picture with no caption stays where it is written in the PDF, so the
       page before a large one can end early. Giving the picture a caption and
       a `{#fig-N}` label lets it move and the text run on.

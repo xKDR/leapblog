@@ -18,16 +18,21 @@ was made. Exit status 1 if any article fails. What is checked:
               carries the article's address
   first page  begins with the title (and subtitle, if there is one), then
               the authors, before anything else
-  citation    "Cite as" is the Chicago author-date citation, character for
+  citation    "Cite as", the note at the foot of the first page, is the
+              Chicago author-date citation, character for
               character: the one scripts/check-citations.py composes, and the
               one on the built web page when the site has been built
+  abstract    an article with an abstract (the authors' own or the journal's)
+              has it on the first page, under "Abstract"
+  contents    where there is a table of contents, each page number in it is
+              the page its heading is on
   references  the reference list, when the article has one, is headed
               "References"
   text        no words are lost: every paragraph, heading, caption, table
               cell, list item and footnote of the article is looked for in
               the text of the PDF (letters and digits only, so hyphenation,
-              ligatures, line and page breaks, running heads and where a
-              footnote lands do not matter), and each piece of the PDF's text
+              ligatures, line and page breaks, section and page numbers and
+              where a footnote lands do not matter), and each piece of the PDF's text
               can answer for one piece of the article only. A run of about
               three words or more that cannot be found is a failure; a
               shorter one is printed as "look" and does not fail the check.
@@ -35,8 +40,9 @@ was made. Exit status 1 if any article fails. What is checked:
               rupee sign, for one) appear in the PDF at least as often: a
               font without the glyph would drop them silently
   margins     nothing is printed outside the text block (a line, a table or
-              a picture running into the margin), on any page; and no page
-              before the last is left almost empty
+              a picture running into the margin, text running down into the
+              page number), on any page; and no page before the last is left
+              almost empty
   columns     two figures side by side in a table are two figures in the
               PDF, not run together into one (the columns of a table too wide
               for its page)
@@ -68,10 +74,13 @@ CC = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(CC)        # the reference composition of the citation
 
 MAX_BYTES = 5_000_000
-# the page of theme/pdf/preamble.tex, in millimetres (A4, a column of 135)
+# the page of theme/pdf/preamble.tex, in millimetres (A4, a text block of
+# 140 by 237, the page number 12 below it)
 PAGE_W, PAGE_H = 210.0, 297.0
-COLUMN_LEFT, COLUMN_RIGHT = 37.5, 172.5
-HEAD_TOP, FOOT_BOTTOM = 14.0, 283.0     # above the running head, below the folio
+COLUMN_LEFT, COLUMN_RIGHT = 35.0, 175.0
+TEXT_TOP, TEXT_BOTTOM = 30.0, 267.0
+HEAD_TOP, FOOT_BOTTOM = 27.0, 281.0     # above the first line, below the page number
+FOLIO_TOP = 275.5                       # where the page number begins
 SLACK = 1.0                             # mm: hanging punctuation, anti-aliasing
 MIN_RUN = 12        # letters and digits: about three words
 REFS = re.compile(r"(?im)^#{1,6}\s*(selected\s+)?(references|bibliography)\s*(\{[^}]*\})?\s*$")
@@ -284,8 +293,10 @@ def article_pieces(qmd_text, meta):
     body = CELL.sub(lambda m: m.group(1) + "{.leap-executed}", body)
     doc = json.loads(B.run_pandoc(body, ["-f", "markdown", "-t", "json"]))
     p = Pieces()
-    if meta.get("abstract"):
-        p.blocks(json.loads(B.run_pandoc(str(meta["abstract"]), ["-f", "markdown", "-t", "json"]))["blocks"])
+    # the abstract printed on the first page: the authors' own, or the journal's
+    abstract = meta.get("abstract") or meta.get("editors-abstract")
+    if abstract:
+        p.blocks(json.loads(B.run_pandoc(str(abstract), ["-f", "markdown", "-t", "json"]))["blocks"])
     p.blocks(doc["blocks"])
     return p
 
@@ -444,7 +455,7 @@ def unwrap(lines, stop):
             continue
         if not acc:
             acc = line
-        elif acc.endswith("-") or re.search(r"https?://\S*$", acc):
+        elif acc.endswith("-") or re.search(r"https?:(//\S*)?$", acc):
             acc += line
         else:
             acc += " " + line
@@ -455,7 +466,7 @@ def unwrap(lines, stop):
 
 def check_citation(first_page, meta, people, url, rel):
     want = CC.expected(meta, people, url)
-    m = re.search(r"CITE\s*AS\s*\n", first_page)
+    m = re.search(r"(?m)^Cite as:\s*", first_page)
     if not m:
         return ["no “Cite as” on the first page"]
     got = unicodedata.normalize("NFC", unwrap(first_page[m.end():].split("\n"), url + "."))
@@ -476,6 +487,37 @@ def check_citation(first_page, meta, people, url, rel):
             web = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()
             if unicodedata.normalize("NFC", web) != got:
                 out.append(f"citation is not the one on the web page\n      pdf:  {got}\n      web:  {web}")
+    return out
+
+
+# ---- the table of contents ---------------------------------------------------
+def check_contents(raw):
+    """Where the PDF has a table of contents, each entry's page number is the
+    page its heading is on. (LaTeX writes the numbers one run late: a build
+    that stopped a run short prints the numbers of a layout that has moved.)"""
+    pages = raw.split("\f")
+    at = next((i for i, p in enumerate(pages[:2]) if re.search(r"(?m)^Contents\s*$", p)), None)
+    if at is None:
+        return []
+    lines = pages[at].split("Contents", 1)[1].split("\n")
+    out, held = [], ""
+    for line in lines:
+        line = re.sub(r"(\.\s*){3,}", " ", line).strip()
+        if not line:
+            continue
+        m = re.match(r"^(?:\d+(?:\.\d+)*\s+)?(.+?)\s+(\d{1,3})$", (held + " " + line).strip())
+        if not m:
+            held = (held + " " + line).strip() if len(held) < 200 else ""
+            continue
+        held = ""
+        title, n = squeeze(m.group(1)), int(m.group(2))
+        if len(title) < 6 or n < 1 or n > len(pages):
+            continue
+        if title in squeeze(pages[n - 1]):
+            continue
+        elsewhere = [i + 1 for i, p in enumerate(pages) if i != at and title in squeeze(p)]
+        if elsewhere:
+            out.append(f"the contents put “{m.group(1)}” on page {n}; it is on page {elsewhere[0]}")
     return out
 
 
@@ -507,14 +549,17 @@ def check_margins(pdf):
                     "right margin": (int((COLUMN_RIGHT + SLACK) * px) + 1, 0, w, h),
                     "top margin": (0, 0, w, int(HEAD_TOP * px)),
                     "bottom margin": (0, int(FOOT_BOTTOM * px), w, h),
+                    # between the last line and the page number: text that
+                    # has run off the foot of the page lands here
+                    "space above the page number": (0, int((TEXT_BOTTOM + 2.5) * px) + 1, w, int(FOLIO_TOP * px)),
                 }
                 for name, box in bands.items():
                     hit = dark.crop(box).getbbox()
                     if hit:
                         out.append(f"page {n}: something is printed in the {name}")
                 # a page that is not the last and is all but empty: a page break gone wrong
-                body = dark.crop((0, int(30 * px), w, int(266 * px))).getbbox()
-                if n < len(pages) and (body is None or body[3] < 0.2 * (266 - 30) * px):
+                body = dark.crop((0, int(TEXT_TOP * px), w, int((TEXT_BOTTOM - 1) * px))).getbbox()
+                if n < len(pages) and (body is None or body[3] < 0.2 * (TEXT_BOTTOM - 1 - TEXT_TOP) * px):
                     out.append(f"page {n} is almost empty: a page break has gone wrong")
     return out, len(pages)
 
@@ -574,7 +619,7 @@ def check(folder, reg):
     # first page: title, then authors, before anything else
     _, first, _ = run([tool("pdftotext"), "-f", "1", "-l", "1", "-raw", "-enc", "UTF-8", str(pdf), "-"])
     head = nospace(first)
-    t, authors = nospace(title + as_read(meta.get("subtitle"))), nospace(", ".join(names))
+    t, authors = nospace(title + as_read(meta.get("subtitle"))), nospace(" ".join(names))
     if not head.startswith(t):
         bad.append(f"the first page does not begin with the title: it begins “{fold(first)[:80]}”")
     elif not head[len(t):].startswith(authors):
@@ -585,11 +630,14 @@ def check(folder, reg):
     if url not in nospace(first):
         bad.append("the first page does not give the article's address")
     bad += check_citation(first, meta, people, url, rel)
+    if (meta.get("abstract") or meta.get("editors-abstract")) and not re.search(r"(?m)^Abstract\s*$", first):
+        bad.append("the article has an abstract and the first page has no “Abstract”")
 
     # the whole text
     _, raw, _ = run([tool("pdftotext"), "-raw", "-enc", "UTF-8", str(pdf), "-"])
     if REFS.search(text) or meta.get("bibliography"):
-        if not re.search(r"(?m)^\s*References\s*$", raw):
+        # (pdftotext ends a page with a form feed, not a new line)
+        if not re.search(r"(?m)^\s*References\s*$", raw.replace("\f", "\n")):
             bad.append("the reference list is not headed “References”")
     pieces = article_pieces(text, meta)
     b, s = check_text(pieces, raw)
@@ -597,6 +645,7 @@ def check(folder, reg):
     small += s
     bad += check_symbols(pieces, raw)
     bad += check_columns(pieces, raw)
+    bad += check_contents(raw)
     m, _ = check_margins(pdf)
     bad += m
     note = f"{pieces.skipped_code} code chunk(s) not printed" if pieces.skipped_code else ""

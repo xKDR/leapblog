@@ -19,18 +19,26 @@ citation:
 google-scholar: true
 format:
   html: default
-  # The article's PDF: The Leap Journal's own LaTeX design (theme/pdf/).
-  # PDF.md explains how it is made, built and checked.
+  # The article's PDF: a plain academic paper in Computer Modern, the
+  # standard LaTeX `article` layout (theme/pdf/). PDF.md explains how it is
+  # made, built and checked.
   pdf:
     pdf-engine: lualatex
     documentclass: article
     papersize: a4
-    colorlinks: true         # live links in ink and dark blue, no boxes
-    linkcolor: leapink
+    fontsize: 11pt
+    indent: true             # paragraphs are indented, with no space between them
+    number-sections: true    # 1, 1.1, 1.1.1 (theme/pdf/leap-pdf.lua says where not)
+    number-depth: 3
+    # The filter gives every heading its level (the top one is \section).
+    # Without this line Quarto moves them all up one where an article has no
+    # first-level heading, and the top ones would stop being headings.
+    shift-heading-level-by: 0
+    colorlinks: true         # live links: black inside the paper, dark blue to the web; no boxes
+    linkcolor: black
     urlcolor: leaplink
     citecolor: leaplink
     filecolor: leaplink
-    microtypeoptions: ["stretch=12", "shrink=12"]   # how far a line's letters may be squeezed or stretched: 1.2%
     fig-pos: "!htbp"         # a picture that does not fit where it is written moves on, and the text runs on
     echo: false              # the code behind a chart is folded on the web; it is left out on paper
     csl: ../theme/pdf/chicago-author-date.csl   # formatted references: Chicago author-date

@@ -1,28 +1,32 @@
 % The Leap Journal: the article PDF.
 %
-% Everything about how an article looks on paper is in this file: page,
-% fonts, headings, figures, tables, notes, references. It is read into the
-% LaTeX preamble of every article (posts/_metadata.yml, `include-in-header`).
-% The first page (title, authors, abstract, how to cite) is laid out in
+% An article on paper is a plain academic paper: the standard LaTeX `article`
+% layout in Computer Modern, with a centred title, the authors, the date, an
+% abstract, numbered sections, footnotes and a reference list. Nothing of the
+% web site's look is carried over. The only mark of the journal is its logo,
+% small, above the title on the first page (see \leaplogo below to remove it).
+%
+% This file is read into the LaTeX preamble of every article
+% (posts/_metadata.yml, `include-in-header`). The first page is laid out in
 % before-body.tex with the commands defined at the end of this file.
 % PDF.md explains the whole system in plain language.
 %
-% Engine: LuaLaTeX. Fonts are loaded by file from the repository, so a
-% build never depends on what is installed on the machine.
+% Engine: LuaLaTeX.
 \makeatletter
 
 % ---- where the repository is ------------------------------------------------
 % An article is compiled inside its own folder (posts/YYYY/MM/slug/). Walk up
-% until assets/fonts/ is found, so the fonts load from any depth.
+% until theme/pdf/ is found, so the logo and the two stand-in fonts load from
+% any depth.
 \def\leap@root{}
 \newif\ifleap@rootfound
 \def\leap@try#1{\ifleap@rootfound\else
-  \IfFileExists{#1assets/fonts/Spectral-Regular.ttf}{\def\leap@root{#1}\leap@rootfoundtrue}{}\fi}
+  \IfFileExists{#1theme/pdf/preamble.tex}{\def\leap@root{#1}\leap@rootfoundtrue}{}\fi}
 \leap@try{./}\leap@try{../}\leap@try{../../}\leap@try{../../../}\leap@try{../../../../}
 \leap@try{../../../../../}\leap@try{../../../../../../}
 \ifleap@rootfound\else
-  \PackageError{leap}{assets/fonts/Spectral-Regular.ttf was not found above this folder}%
-    {The article PDF loads its fonts from the repository's assets/fonts folder.}
+  \PackageError{leap}{theme/pdf/preamble.tex was not found above this folder}%
+    {The article PDF loads its logo and stand-in fonts from the repository.}
 \fi
 \edef\leap@fonts{\leap@root assets/fonts/}
 
@@ -34,109 +38,44 @@
 \usepackage[british]{babel}
 
 % ---- colour -----------------------------------------------------------------
-\definecolor{leapink}{HTML}{161615}
-\definecolor{leappaper}{HTML}{FFFEFA}
-\definecolor{leapyellow}{HTML}{FFCE00}
-\definecolor{leapgrey}{HTML}{6F6F6A}      % labels and folios: the site's grey, darkened to read on paper
-\definecolor{leaprule}{HTML}{C9C7BF}      % hairlines
-\definecolor{leaplink}{HTML}{114B75}      % links: the darkest blue of the chart palette
-\definecolor{leapcodebg}{HTML}{F5F3EC}
-\color{leapink}
+% Black text. Links to the web and to references are a dark blue, as in most
+% papers read on a screen; they print as dark grey.
+\definecolor{leaplink}{rgb}{0,0,0.45}
 
 % ---- fonts ------------------------------------------------------------------
-% Reading text: Spectral. Tables, captions, labels: Public Sans. Code: Geist
-% Mono when its files are in assets/fonts/, otherwise JetBrains Mono.
-% Title and headings: Loretta when desktop (OTF or TTF) files are in
-% assets/fonts/loretta/, otherwise Spectral Medium, as on the web page before
-% Loretta loads. assets/fonts/pdf/README.txt lists every file and its licence.
+% Computer Modern, in its OpenType form (Latin Modern), which is part of every
+% TeX installation: roman for the text, the matching sans and typewriter, and
+% Latin Modern Math for formulas.
+%
+% A sign Computer Modern does not have is taken, in this order, from Latin
+% Modern Math (a tick, a Greek letter, less-than-or-equal), from Spectral (the
+% rupee sign) and from JetBrains Mono (a cross), before the build gives up.
+% Those two files are in assets/fonts/.
+\directlua{luaotfload.add_fallback("leapfallback", {
+  "[latinmodern-math.otf]:mode=node;",
+  "[\leap@fonts Spectral-Regular.ttf]:mode=node;",
+  "[\leap@fonts pdf/JetBrainsMono-Regular.otf]:mode=node;"})}
 \defaultfontfeatures{}
 \defaultfontfeatures[\rmfamily,\sffamily]{Ligatures=TeX}
-% A sign the text fonts lack (an arrow, a tick, a Greek letter) is taken from
-% JetBrains Mono, then from Latin Modern Math, before the build gives up.
-\directlua{luaotfload.add_fallback("leapfallback", {
-  "[\leap@fonts pdf/JetBrainsMono-Regular.otf]:mode=node;",
-  "[latinmodern-math.otf]:mode=node;"})}
-\setmainfont{Spectral}[
-  Path=\leap@fonts, Extension=.ttf,
-  UprightFont=*-Regular, ItalicFont=pdf/*-Italic,
-  BoldFont=pdf/*-SemiBold, BoldItalicFont=pdf/*-SemiBoldItalic,
-  Numbers={Proportional,Lining}, RawFeature={fallback=leapfallback}]
-\setsansfont{PublicSans}[
-  Path=\leap@fonts, Extension=.ttf,
-  UprightFont=pdf/*-Regular, BoldFont=*-SemiBold,
-  % Public Sans italic is not in the repository: the upright is slanted.
-  ItalicFont=pdf/*-Regular, ItalicFeatures={FakeSlant=0.16},
-  BoldItalicFont=*-SemiBold, BoldItalicFeatures={FakeSlant=0.16},
-  Numbers={Proportional,Lining}, RawFeature={fallback=leapfallback}]
-\IfFileExists{\leap@fonts GeistMono-Regular.ttf}{%
-  \setmonofont{GeistMono}[Path=\leap@fonts, Extension=.ttf,
-    UprightFont=*-Regular, BoldFont=*-Medium, ItalicFont=*-Regular,
-    ItalicFeatures={FakeSlant=0.16}, Scale=MatchLowercase, RawFeature={-calt,-liga}]%
-}{%
-  \setmonofont{JetBrainsMono}[Path=\leap@fonts pdf/, Extension=.otf,
-    UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic,
-    Scale=MatchLowercase, RawFeature={-calt,-liga}]%
-}
-\newif\ifleap@loretta
-\def\leap@lorettaext{}
-\IfFileExists{\leap@fonts loretta/Loretta-Medium.otf}{\leap@lorettatrue\def\leap@lorettaext{.otf}}{%
-  \IfFileExists{\leap@fonts loretta/Loretta-Medium.ttf}{\leap@lorettatrue\def\leap@lorettaext{.ttf}}{}}
-\ifleap@loretta
-  \newfontfamily\leapdisplay{Loretta}[
-    Path=\leap@fonts loretta/, Extension=\leap@lorettaext,
-    UprightFont=*-Medium, ItalicFont=*-MediumItalic,
-    BoldFont=*-Bold, BoldItalicFont=*-BoldItalic,
-    Ligatures=TeX, Numbers={Proportional,Lining}]
-\else
-  \newfontfamily\leapdisplay{Spectral}[
-    Path=\leap@fonts, Extension=.ttf,
-    UprightFont=*-Medium, ItalicFont=pdf/*-MediumItalic,
-    BoldFont=pdf/*-SemiBold, BoldItalicFont=pdf/*-SemiBoldItalic,
-    Ligatures=TeX, Numbers={Proportional,Lining}, RawFeature={fallback=leapfallback}]
-\fi
-% Small labels: Public Sans SemiBold capitals, letterspaced.
-\newfontfamily\leaplabelfont{PublicSans}[
-  Path=\leap@fonts, Extension=.ttf, UprightFont=*-SemiBold,
-  LetterSpace=7, Numbers={Proportional,Lining}]
-% Figures in tables line up in columns.
-\newfontfamily\leaptablefont{PublicSans}[
-  Path=\leap@fonts, Extension=.ttf,
-  UprightFont=pdf/*-Regular, BoldFont=*-SemiBold,
-  ItalicFont=pdf/*-Regular, ItalicFeatures={FakeSlant=0.16},
-  BoldItalicFont=*-SemiBold, BoldItalicFeatures={FakeSlant=0.16},
-  Ligatures=TeX, Numbers={Tabular,Lining}, RawFeature={fallback=leapfallback}]
-% Mathematics: Latin Modern Math for symbols, sized to Spectral; the letters
-% and figures of a formula are Spectral's, so $D_r$ matches the D beside it.
-\setmathfont{latinmodern-math.otf}[Scale=MatchLowercase]
-\setmathfont{Spectral-Italic.ttf}[Path=\leap@fonts pdf/, range=it/{latin,Latin}]
-\setmathfont{Spectral-Regular.ttf}[Path=\leap@fonts, range=up/{latin,Latin,num}, Numbers={Lining}]
-\setmathfont{latinmodern-math.otf}[Scale=MatchLowercase, range={}]
+\setmainfont{Latin Modern Roman}[
+  SlantedFont={Latin Modern Roman Slanted},
+  SmallCapsFont={Latin Modern Roman Caps}, SmallCapsFeatures={Letters=SmallCaps},
+  RawFeature={fallback=leapfallback}]
+\setsansfont{Latin Modern Sans}[RawFeature={fallback=leapfallback}]
+\setmonofont{Latin Modern Mono}[RawFeature={fallback=leapfallback}]
 
 % ---- page -------------------------------------------------------------------
-% A4. One column of 135 mm: about 72 characters of 10.5 pt Spectral, the
-% measure of a book page.
-\usepackage[a4paper, textwidth=135mm, top=30mm, bottom=31mm,
-  headheight=14pt, headsep=9mm, footskip=12mm]{geometry}
-\renewcommand\normalsize{\@setfontsize\normalsize{10.5pt}{15pt}%
-  \abovedisplayskip 9pt plus 2pt minus 4pt \belowdisplayskip\abovedisplayskip
-  \abovedisplayshortskip 3pt plus 2pt \belowdisplayshortskip 6pt plus 2pt minus 2pt
-  \let\@listi\@listI}
-\renewcommand\small{\@setfontsize\small{9.25pt}{13pt}}
-\renewcommand\footnotesize{\@setfontsize\footnotesize{8.5pt}{11.5pt}}
-\renewcommand\scriptsize{\@setfontsize\scriptsize{7.5pt}{10pt}}
-\normalsize
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{7.5pt plus 1.5pt minus 0.5pt}
+% A4, 11 pt (posts/_metadata.yml), a text block of 140 mm by 237 mm: about
+% eighty characters to the line. Paragraphs are indented and justified, with
+% no space between them. The page number is at the foot, in the middle.
+\usepackage[a4paper, textwidth=140mm, top=30mm, bottom=30mm, footskip=12mm]{geometry}
+\pagestyle{plain}
 \raggedbottom
-% No widows, no orphans, no hyphen across a page; a line may stretch a
-% little rather than stick out into the margin.
+% No widows, no orphans; a line may stretch a little rather than stick out
+% into the margin.
 \widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
-\brokenpenalty=10000 \interfootnotelinepenalty=10000
-\predisplaypenalty=10000
-\hyphenpenalty=60 \exhyphenpenalty=60
-\tolerance=1200 \setlength{\emergencystretch}{2.5em}
+\tolerance=1000 \setlength{\emergencystretch}{2.5em}
 \hbadness=3000 \vfuzz=1pt \hfuzz=0.3pt
-\frenchspacing
 % A character the fonts do not have stops the build, rather than vanishing
 % from the page without a word. Characters that print nothing are let through.
 \tracinglostchars=3
@@ -147,92 +86,34 @@
 \catcode"2714=\active \protected\def^^^^2714{\char"2713 }
 \catcode"2716=\active \protected\def^^^^2716{\char"2717 }
 \catcode"2718=\active \protected\def^^^^2718{\char"2717 }
-% (microtype is loaded by the template; its options are in posts/_metadata.yml)
+% (microtype is loaded by the template)
 
-% ---- running head and foot --------------------------------------------------
-\usepackage{fancyhdr}
-\newcommand\leaprunningauthors{}
-\newcommand\leaparticleurl{}
-\newcommand\leap@label[1]{{\leaplabelfont\fontsize{6.8pt}{9pt}\selectfont\MakeUppercase{#1}}}
-\fancypagestyle{leap}{%
-  \fancyhf{}%
-  \fancyhead[L]{\leap@label{The Leap Journal}}%
-  \fancyhead[R]{{\sffamily\fontsize{7.6pt}{9pt}\selectfont\color{leapgrey}\leaprunningauthors}}%
-  \fancyfoot[C]{{\sffamily\fontsize{8pt}{9pt}\selectfont\thepage}}%
-  \renewcommand\headrulewidth{0.3pt}\renewcommand\footrulewidth{0pt}%
-  \renewcommand\headrule{{\color{leaprule}\hrule width\headwidth height\headrulewidth}}}
-% First page: nothing above the title. The journal's name and the page
-% number are at the foot.
-\fancypagestyle{leapfirst}{%
-  \fancyhf{}%
-  \fancyfoot[L]{\leap@label{The Leap Journal}}%
-  \fancyfoot[R]{{\sffamily\fontsize{8pt}{9pt}\selectfont\thepage}}%
-  \renewcommand\headrulewidth{0pt}\renewcommand\footrulewidth{0pt}}
-\pagestyle{leap}
-
-% ---- headings ---------------------------------------------------------------
-% Unnumbered, flush left, never hyphenated, never left alone at the foot of a
-% page (\leapneed asks for the heading and three lines of text).
-\usepackage[explicit]{titlesec}
 % \leapneed{<height>}: start a new page here unless that much of this one is
-% left. (The needspace package does this with stretchable glue, which on a
-% ragged-bottom page with little stretch ends the page before every heading.)
-% The first penalty is a place where TeX may (but would rather not) break the
-% page, which makes it bring the page up to date. Without it \pagetotal can
-% be that of a page already too full, whose last two lines then start a new
-% page that is ended at once.
+% left. Used before a table, so that a short one is not split and a long one
+% starts with its header and a few rows. The first penalty is a place where
+% TeX may (but would rather not) break the page, which makes it bring the
+% page up to date before the room left is measured.
 \newcommand\leapneed[1]{\par\penalty9999 \begingroup
   \dimen@=\dimexpr#1\relax \dimen@ii=\pagegoal \advance\dimen@ii-\pagetotal
   \ifdim\pagetotal>\z@ \ifdim\dimen@ii<\dimen@ \penalty-10000 \fi\fi
   \endgroup}
-\newcommand\leap@heading{\leapdisplay\color{leapink}\raggedright\hyphenpenalty=10000 \exhyphenpenalty=10000 }
-\titleformat{\section}{\leap@heading\fontsize{15.5pt}{18.5pt}\selectfont}{}{0pt}{#1}
-\titleformat{\subsection}{\leap@heading\fontsize{12.5pt}{15.5pt}\selectfont}{}{0pt}{#1}
-\titleformat{\subsubsection}{\leap@heading\itshape\fontsize{11.25pt}{14.5pt}\selectfont}{}{0pt}{#1}
-\titleformat{\paragraph}{\leap@heading\bfseries\fontsize{10.5pt}{14.5pt}\selectfont}{}{0pt}{#1}
-\titleformat{\subparagraph}{\leap@heading\itshape\fontsize{10.5pt}{14.5pt}\selectfont}{}{0pt}{#1}
-\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{4.5pt}
-\titlespacing*{\subsection}{0pt}{13pt plus 3pt minus 1pt}{3pt}
-\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{2pt}
-\titlespacing*{\paragraph}{0pt}{8pt plus 2pt minus 1pt}{1.5pt}
-\titlespacing*{\subparagraph}{0pt}{8pt plus 2pt minus 1pt}{1.5pt}
-\let\leap@section\section \let\leap@subsection\subsection \let\leap@subsubsection\subsubsection
-% A heading directly under a heading sits close to it.
-\renewcommand\section{\leapneed{6\baselineskip}\leap@section}
-\renewcommand\subsection{\leapneed{5\baselineskip}\if@nobreak\vskip-9pt\fi\leap@subsection}
-\renewcommand\subsubsection{\leapneed{4.5\baselineskip}\if@nobreak\vskip-7pt\fi\leap@subsubsection}
 
-% ---- lists ------------------------------------------------------------------
-\usepackage{enumitem}
-\setlist{leftmargin=1.5em, topsep=0pt, partopsep=0pt, parsep=3pt, itemsep=1.5pt}
-\setlist[itemize,1]{label={\raisebox{0.15ex}{\footnotesize\textbullet}}}
-\setlist[itemize,2]{label={--}}
-\setlist[enumerate]{leftmargin=1.7em}
-\setlist[description]{leftmargin=1.5em, labelindent=0pt, style=nextline,
-  font=\normalfont\bfseries, itemsep=5pt}
+% ---- headings, lists, quotations, footnotes -----------------------------------
+% All as the `article` class sets them: bold headings, numbered where the
+% filter (leap-pdf.lua) finds the author has not numbered them by hand;
+% quotations indented on both sides; footnotes at the foot under a short rule.
 \providecommand{\tightlist}{}
-\renewcommand{\tightlist}{\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
-
-% ---- quotations -------------------------------------------------------------
-% The house yellow rule, as on the web page.
-\usepackage[most]{tcolorbox}
-\newtcolorbox{leapquote}{blanker, breakable, left=11pt, top=1pt, bottom=1pt,
-  before skip=9pt, after skip=9pt,
-  borderline west={2.2pt}{0pt}{leapyellow}, parbox=false}
-\renewenvironment{quote}{\begin{leapquote}\itshape}{\end{leapquote}}
-\renewenvironment{quotation}{\begin{leapquote}\itshape}{\end{leapquote}}
+\renewcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\interfootnotelinepenalty=10000
 
 % ---- figures ----------------------------------------------------------------
-% A picture is never wider than the column nor taller than 62% of the page,
-% which leaves room for its caption. Caption beneath: "Figure 1: ...".
+% A picture is never wider than the text nor taller than 62% of the page,
+% which leaves room for its caption. Centred, caption beneath: "Figure 1: ...".
 \def\fps@figure{!htbp}
 \def\fps@table{!htbp}
 \renewcommand\topfraction{0.92}\renewcommand\bottomfraction{0.85}
 \renewcommand\textfraction{0.06}\renewcommand\floatpagefraction{0.75}
 \setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{4}
-\setlength{\textfloatsep}{16pt plus 4pt minus 2pt}
-\setlength{\intextsep}{14pt plus 4pt minus 2pt}
-\setlength{\floatsep}{14pt plus 4pt minus 2pt}
 \newlength\leapmaxfigheight
 \AtBeginDocument{\setlength\leapmaxfigheight{0.62\textheight}}
 \@ifundefined{pandocbounded}{}{%
@@ -246,117 +127,126 @@
     \fi}}
 % Pictures side by side (`layout-ncol=2`): their tops level, a gutter between.
 \newcommand\leap@figminipage[2][t]{\leap@minipage[#1]{\dimexpr#2-6pt\relax}}
+% \leappanels{<share>}: the next figure has several rows of pictures, and
+% each picture may be that share of the page high, so that the rows, their
+% titles and the caption fit on one page (leap-pdf.lua works out the share).
+\newcommand\leappanels[1]{\AddToHookNext{env/figure/begin}{%
+  \setlength\leapmaxfigheight{#1\textheight}}}
 \newcommand\leap@figendminipage{\leap@endminipage\hspace{6pt}}
 \AtBeginEnvironment{figure}{%
   \let\leap@minipage\minipage \let\leap@endminipage\endminipage
   \let\minipage\leap@figminipage \let\endminipage\leap@figendminipage}
 \usepackage{pdflscape}   % a table too wide for the page is set on one turned sideways
 \usepackage{caption}
-\DeclareCaptionFont{leapcap}{\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\color{leapink}}
-\DeclareCaptionFont{leapcaplabel}{\sffamily\bfseries\fontsize{8.4pt}{11.4pt}\selectfont\color{leapink}}
-\captionsetup{font=leapcap, labelfont=leapcaplabel, labelsep=colon,
-  justification=raggedright, singlelinecheck=false, skip=7pt}
-\captionsetup[table]{position=top, skip=5pt}
-\captionsetup[longtable]{position=top, skip=5pt}
-\captionsetup[sub]{font=leapcap, labelfont=leapcaplabel, justification=raggedright,
-  singlelinecheck=false, skip=4pt}
+\captionsetup{font=small, labelfont=bf, labelsep=colon, skip=8pt}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[longtable]{position=top, skip=6pt}
+\captionsetup[sub]{font=small, labelfont=bf, skip=4pt}
 
 % ---- tables -----------------------------------------------------------------
-% Public Sans, rules above and below and under the header, flush left. The
-% filter (leap-pdf.lua) picks the type size and the column widths of each
-% table so that it fits the column; a long table breaks across pages and
-% repeats its header.
-\newcommand\leaptablesize{\fontsize{8.6pt}{11.6pt}\selectfont}
+% The paper's own roman type, a size smaller than the text; rules above and
+% below and under the header (booktabs), no vertical rules; centred. The
+% filter picks the type size and the column widths of each table so that it
+% fits the text block; a long table breaks across pages and repeats its header.
+\newcommand\leaptablesize{\small}
 \newcommand\leap@nexttablesize{}
 % \leapnexttable{<size commands>}: the size of the next table only.
 \newcommand\leapnexttable[1]{\gdef\leap@nexttablesize{#1}}
 \AtBeginDocument{%
-  \setlength\LTleft{0pt}\setlength\LTright{0pt plus 1fill}%
-  \setlength\LTpre{7pt plus 2pt minus 1pt}\setlength\LTpost{3pt plus 2pt}%
-  \setlength\LTcapwidth{\linewidth}%
-  \setlength\heavyrulewidth{0.7pt}\setlength\lightrulewidth{0.35pt}%
-  \setlength\aboverulesep{2.6pt}\setlength\belowrulesep{3.4pt}}
+  \setlength\LTpre{8pt plus 2pt minus 1pt}\setlength\LTpost{6pt plus 2pt}%
+  \setlength\LTcapwidth{\linewidth}}
+% A fault in longtable: where a table starts on a page that already has a
+% figure floated to its top, longtable forgets the room the figure takes
+% (it sets \@colroom back to the whole page), and the text after the table
+% runs off the foot of the page by the figure's height. LaTeX keeps that
+% count itself, at the top of every page, so the line is taken out.
+\usepackage{etoolbox}
+% (longtable is written in LaTeX3 syntax, where a space counts for nothing:
+% the line is found only when read the same way)
+\@ifundefined{LT@start}{}{%
+  \ExplSyntaxOn
+  \patchcmd{\LT@start}{\global\@colroom\@colht}{}{}%
+    {\PackageWarning{leap}{longtable has changed: the page-height repair in
+      theme/pdf/preamble.tex was not applied}}%
+  \ExplSyntaxOff}
 \AtBeginEnvironment{longtable}{%
-  \leaptablefont\leaptablesize\leap@nexttablesize\gdef\leap@nexttablesize{}%
-  \setlength\tabcolsep{4.5pt}\renewcommand\arraystretch{1.12}%
-  \setlength\parskip{0pt}\hyphenpenalty=200 }
-\AtBeginEnvironment{tabular}{\leaptablefont\leaptablesize\setlength\tabcolsep{4.5pt}}
-% A table caption the author numbered by hand, set as typed (leap-pdf.lua).
+  \leaptablesize\leap@nexttablesize\gdef\leap@nexttablesize{}%
+  \setlength\tabcolsep{5pt}\setlength\parskip{0pt}\setlength\parindent{0pt}}
+\AtBeginEnvironment{tabular}{\leaptablesize\setlength\tabcolsep{5pt}}
 % \leapplainfigure: the next figure has no label of its own on the web page
 % (no {#fig-} in the article), so its caption is printed as it was written,
 % with no "Figure N:" put before it, and it takes no number.
 \newcommand\leapplainfigure{\AddToHookNext{env/figure/begin}{%
   \captionsetup{labelformat=empty,labelsep=none}\addtocounter{figure}{-1}}}
-\newcommand\leaptypedcaption[1]{{\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\raggedright
-  #1\par}\nobreak\vskip-4pt}
+% A table caption the author numbered by hand, set as typed (leap-pdf.lua).
+\newcommand\leaptypedcaption[1]{\par\addvspace{\medskipamount}%
+  {\small\centering #1\par}\nobreak\vskip-4pt}
 % A note under a table or figure ("Source: ...").
-\newenvironment{leapnote}{\par\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\raggedright}{\par}
+\newenvironment{leapnote}{\par\footnotesize\noindent\ignorespaces}{\par}
 
 % ---- the figure card --------------------------------------------------------
-% On the web a chart sits in a card: a title band, the chart, a strip of
-% notes. In the PDF the same three parts, kept on one page.
-\newcommand\leapcardtitle[1]{{\leapdisplay\fontsize{12pt}{14.5pt}\selectfont\raggedright #1\par}}
-\newcommand\leapcardsubtitle[1]{{\vskip 2pt\sffamily\fontsize{8.6pt}{11.6pt}\selectfont\raggedright #1\par}}
-\newcommand\leapcardnotes[1]{{\vskip 5pt\sffamily\fontsize{7.8pt}{10.4pt}\selectfont\color{leapgrey}\raggedright #1\par}}
-\newenvironment{leapcard}{\par\addvspace{12pt}\leapneed{0.3\textheight}%
-  \begin{minipage}{\linewidth}\setlength\parskip{0pt}%
-  {\color{leapink}\hrule height 0.7pt}\vskip 7pt}%
-  {\vskip 7pt{\color{leaprule}\hrule height 0.35pt}\end{minipage}\par\addvspace{12pt}}
+% On the web a chart sits in a card: a title, the chart, a strip of notes.
+% In the PDF the same three parts, plainly set and kept on one page.
+\newcommand\leapcardtitle[1]{{\centering\bfseries #1\par}}
+\newcommand\leapcardsubtitle[1]{{\vskip 2pt\centering\small #1\par}}
+\newcommand\leapcardnotes[1]{{\vskip 4pt\footnotesize\noindent #1\par}}
+\newenvironment{leapcard}{\par\addvspace{\bigskipamount}\leapneed{0.3\textheight}%
+  \noindent\begin{minipage}{\linewidth}\setlength\parskip{0pt}\setlength\parindent{0pt}}%
+  {\end{minipage}\par\addvspace{\bigskipamount}}
+% Something only a browser can show, said in a line (leap-pdf.lua).
+\newcommand\leapwebonly[1]{{\par\small\noindent #1\par}}
 
 % ---- code -------------------------------------------------------------------
-\@ifundefined{Shaded}{}{%
-  \renewenvironment{Shaded}{\begin{tcolorbox}[blanker, breakable, colback=leapcodebg,
-    interior style={fill=leapcodebg}, left=6pt, right=6pt, top=4pt, bottom=4pt,
-    before skip=8pt, after skip=8pt]}{\end{tcolorbox}}}
+\usepackage{fvextra}
 \AtBeginDocument{%
   \@ifundefined{Highlighting}{}{%
     \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},
-      fontsize=\fontsize{7.8pt}{10.6pt}\selectfont, breaklines, breakanywhere}}}
-\usepackage{fvextra}
-
-% ---- notes ------------------------------------------------------------------
-% Footnotes stay at the foot of the page; the number hangs outside the text.
-\usepackage[bottom, hang, flushmargin]{footmisc}
-\setlength{\footnotemargin}{0.9em}
-\setlength{\footnotesep}{10pt}
-\setlength{\skip\footins}{16pt plus 6pt minus 2pt}
-\renewcommand\footnoterule{\kern-3pt{\color{leaprule}\hrule width 30mm height 0.35pt}\kern 2.65pt}
+      fontsize=\footnotesize, breaklines, breakanywhere}}}
 
 % ---- the end of an article --------------------------------------------------
 % The author note, in italics, as on the web page. Emphasis inside it stays
 % italic (the browser does the same). It is never left alone at the top of a
-% page: it holds on to the lines before it, so when it does not fit, the last
-% two lines of the article go over with it.
-\newenvironment{leapauthornote}{\par\nobreak\vskip 16pt
-  {\color{leaprule}\hrule width 30mm height 0.35pt}\nobreak\vskip 7pt
-  \begingroup\itshape\renewcommand\emph[1]{##1}}{\par\endgroup}
+% page: it holds on to the lines before it.
+\newenvironment{leapauthornote}{\par\nobreak\vskip\bigskipamount
+  \begingroup\itshape\renewcommand\emph[1]{##1}\noindent\ignorespaces}{\par\endgroup}
 % The reference list: a size smaller, each entry hanging.
 \newenvironment{leaprefs}{\par\begingroup\small
-  \setlength\parskip{4pt plus 1pt}\raggedright\hyphenpenalty=10000
+  \setlength\parindent{0pt}\setlength\parskip{3pt plus 1pt}%
+  \rightskip=0pt plus 2em \hyphenpenalty=1000
   \everypar{\hangindent=1.5em \hangafter=1 }%
   \@ifundefined{cslhangindent}{}{\setlength{\cslhangindent}{1.5em}}}{\par\endgroup}
 
 % ---- the first page ---------------------------------------------------------
-% Order (a rule of Google Scholar, not a preference): the title, largest and
-% first; the authors directly beneath; then date, journal, abstract.
+% As \maketitle sets it: the title, the authors and the date, centred; then
+% the abstract, the keywords and, for an article of three sections or more,
+% a table of contents. (The order is also a rule of Google Scholar:
+% the title first and largest, the authors directly beneath.) How to cite the
+% article is a note at the foot of the first page.
+%
+% The logo. To print no logo at all, empty this command: \newcommand\leaplogo{}
+\newcommand\leaplogo{\IfFileExists{\leap@root theme/pdf/leap-logo.pdf}{%
+  {\centering\includegraphics[height=6mm]{\leap@root theme/pdf/leap-logo.pdf}\par}\vskip 2.4em}{}}
 \newcommand\leaptitle[1]{%
-  {\color{leapyellow}\hrule width 22mm height 3.2pt}\vskip 13pt
-  {\leapdisplay\fontsize{25pt}{28.5pt}\selectfont\color{leapink}\raggedright
-   \hyphenpenalty=10000 \exhyphenpenalty=10000 #1\par}}
-\newcommand\leapsubtitle[1]{\vskip 5pt
-  {\leapdisplay\fontsize{15pt}{18.5pt}\selectfont\color{leapink}\raggedright
-   \hyphenpenalty=10000 \exhyphenpenalty=10000 #1\par}}
-\newcommand\leapauthors[1]{\vskip 11pt
-  {\fontsize{13pt}{17pt}\selectfont\raggedright\hyphenpenalty=10000 #1\par}}
-\newcommand\leapdateline[1]{\vskip 9pt
-  {\sffamily\fontsize{8.6pt}{12pt}\selectfont\color{leapink}\raggedright #1\par}}
-\newcommand\leapfrontlabel[1]{{\leap@label{#1}\par}\nobreak\vskip 2.5pt}
-\newenvironment{leapabstract}{\vskip 15pt\leapfrontlabel{Abstract}%
-  \begingroup\fontsize{10pt}{14.2pt}\selectfont\setlength\parskip{5pt}}{\par\endgroup}
-\newenvironment{leapciteas}{\vskip 11pt\leapfrontlabel{Cite as}%
-  \begingroup\fontsize{8.8pt}{12.2pt}\selectfont\raggedright\hyphenpenalty=10000 }{\par\endgroup}
-\newcommand\leaptopics[1]{\vskip 9pt\leapfrontlabel{Topics}%
-  {\sffamily\fontsize{8.6pt}{12pt}\selectfont\raggedright #1\par}}
-\newcommand\leapfrontend{\vskip 13pt{\color{leaprule}\hrule height 0.35pt}\vskip 13pt}
+  {\centering\LARGE\hyphenpenalty=10000 \exhyphenpenalty=10000 #1\par}}
+\newcommand\leapsubtitle[1]{\vskip 0.6em
+  {\centering\Large\hyphenpenalty=10000 \exhyphenpenalty=10000 #1\par}}
+\newcommand\leapauthors[1]{\vskip 1.5em
+  {\centering\large\hyphenpenalty=10000 \lineskip 0.5em #1\par}}
+\newcommand\leapdateline[1]{\vskip 1em{\centering\large #1\par}}
+\newenvironment{leapabstract}{\vskip 1em\begin{abstract}\noindent\ignorespaces}{\end{abstract}}
+\newcommand\leaptopics[1]{\begin{quotation}\small\noindent
+  \rightskip=0pt plus 4em \hyphenpenalty=10000 \textbf{Keywords:} #1\end{quotation}}
+% The table of contents: sections and subsections, as `article` sets it.
+\newcommand\leapcontents{\setcounter{tocdepth}{2}%
+  \renewcommand\contentsname{Contents}\tableofcontents}
+% A note at the foot of the first page with no number or mark.
+\newcommand\leapfirstnote[1]{\begingroup
+  \long\def\@makefntext##1{\parindent\z@\rightskip=0pt plus 2em \hyphenpenalty=1000 \noindent ##1}%
+  \footnotetext{#1}\endgroup}
+% The end of the front matter. The article's first paragraph is not indented.
+\newcommand\leapfrontend{\par\vskip 1.5em\@afterindentfalse\@afterheading}
+% (kept so that title.tex need not change when the layout does)
+\newcommand\leaprunningauthors{}
+\newcommand\leaparticleurl{}
 
 \makeatother
