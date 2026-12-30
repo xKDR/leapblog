@@ -71,7 +71,8 @@ def main():
     (OUT / "data.json").write_text(json.dumps({"articles": rows, "waiting": len(waiting)}, ensure_ascii=False, indent=1).replace("<", "\\u003c"))
     shutil.copy(HERE / "page.html", OUT / "index.html")
     for f in ("linen-1x.png", "linen-2x.png"):
-        shutil.copy(ROOT / "assets" / "images" / f, OUT / "img" / f)
+        if not (OUT / "img" / f).exists():
+            shutil.copy(ROOT / "assets" / "images" / f, OUT / "img" / f)
     print(f"{len(rows)} articles on the page, {len(waiting)} still without options, {sum(len(r['options']) for r in rows)} pictures")
     for p in problems:
         print("  problem:", p)
