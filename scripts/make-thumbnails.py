@@ -2423,17 +2423,40 @@ ARTICLES = [
 ]
 
 
+# Drawings kept one to a file, in scripts/thumbnail-drawings/SLUG.py (since the thumbnails were
+# redone on 2026-12-30). Each file says where its article is (FOLDER, as in ARTICLES), its PAPER, and
+# has draw(shape), which returns the finished picture for "square" or "wide". A file here takes
+# the place of the article's line in ARTICLES.
+DRAWINGS = ROOT / "scripts" / "thumbnail-drawings"
+
+
+def drawing_files():
+    import importlib.util
+    found = {}
+    for f in sorted(DRAWINGS.glob("*.py")):
+        spec = importlib.util.spec_from_file_location("drawing_" + f.stem.replace("-", "_"), f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        found[mod.FOLDER] = mod
+    return found
+
+
 def make(job):
     folder, out = job
-    paper, way, fn = next(a[1:] for a in ARTICLES if a[0] == folder)
+    files = drawing_files()
+    if folder not in files:
+        paper, way, fn = next(a[1:] for a in ARTICLES if a[0] == folder)
     sizes = []
     for shape in WRITTEN:
         name, size = SHAPES[shape]
-        a = way(shape, paper)
-        if way is Found:
-            a.work = thumblib.CACHE / folder.rsplit("/", 1)[-1]
-        fn(a)
-        im = a.image()
+        if folder in files:
+            way, im = Found, files[folder].draw(shape)
+        else:
+            a = way(shape, paper)
+            if way is Found:
+                a.work = thumblib.CACHE / folder.rsplit("/", 1)[-1]
+            fn(a)
+            im = a.image()
         assert im.size == size
         if out:
             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
@@ -2453,7 +2476,8 @@ def main():
     ap.add_argument("--only", help="draw only the articles whose folder contains this text")
     ap.add_argument("--out", help="write previews to this directory instead of the article folders")
     args = ap.parse_args()
-    todo = [(f, args.out) for f, *_ in ARTICLES if not args.only or args.only in f]
+    names = list(dict.fromkeys([*drawing_files(), *(f for f, *_ in ARTICLES)]))
+    todo = [(f, args.out) for f in names if not args.only or args.only in f]
     with ProcessPoolExecutor(max_workers=4) as pool:
         for line in pool.map(make, todo):
             print(line, flush=True)
