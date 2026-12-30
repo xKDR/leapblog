@@ -48,7 +48,12 @@ commit; it reads and never renames.
 - Thumbnails sent outside the repository travel in a folder or zip named with
   the slug. Their own names do not change.
 - Working files (thumbnail options, drawing scripts, drafts) live in
-  `_cache/`, which git ignores, never in the article folder.
+  `_cache/`, which git ignores, never in the article folder. A thumbnail's
+  are in `_cache/thumbnails/slug/`: `option-a.png`, `option-b.png`,
+  `option-c.png`, `options.json`, `options.png` (the sheet a person chooses
+  from), and, for a real picture, `sources/` and `sources.json`.
+- A thumbnail that starts from someone else's picture has its credit in the
+  front matter, on one line: `thumbnail-credit: "..."`.
 
 **Slug rules:** 3 to 8 words from the title; drop stopwords (the, a, of, and);
 no dates (the folder carries the date); no abbreviations that will not be
@@ -74,10 +79,11 @@ and, if it has a picture, both thumbnails.
 | Stylesheet | `theme/leap-part.scss` | `theme/leap.scss`, `theme/leap-dark.scss` |
 | Page script | `js/what-it-does.js` | `js/highlight-share.js` |
 | Listing template | `ejs/what-it-lists.ejs` | `ejs/article-rows.ejs` |
-| Repo script | `scripts/verb-noun.py` or `.sh` | `scripts/new-post.py`, `scripts/check-names.py` |
+| Repo script | `scripts/verb-noun.py` or `.sh`; a library other scripts import is `scripts/namelib.py` | `scripts/new-post.py`, `scripts/fetch-picture.py`, `scripts/thumblib.py` |
+| Page filter | `theme/what-it-does.lua` | `theme/thumbnail-credit.lua` |
 | Prompt | `prompts/topic/what-it-does.md` | `prompts/thumbnails/article-to-thumbnail.md` |
 | CSS class | `leap-` then kebab-case | `leap-masthead-title` |
-| Front-matter key | kebab-case | `image-square`, `event-date`, `banner-kicker` |
+| Front-matter key | kebab-case | `image-square`, `thumbnail-credit`, `event-date`, `banner-kicker` |
 | Topic (`categories`) | Title Case, the same spelling every time | `Public Finance` |
 | Date | ISO, `YYYY-MM-DD` | `2026-11-23` |
 
@@ -106,7 +112,7 @@ ejs/            listing templates (cards, rows, bands)
 js/             page scripts; vendor/ for third-party ones
 includes/       HTML fragments injected into every page (fonts, footer)
 assets/         logo/ icons/ images/ fonts/: site-wide static assets
-scripts/        repo tooling: new-post, new-thumbnail, make-thumbnails, check-names, optimize-site
+scripts/        repo tooling: new-post, new-thumbnail, fetch-picture, make-options-sheet, make-thumbnails, check-names, optimize-site
 prompts/        prompts we reuse, one folder per job (thumbnails/)
 _design/        design references and mockups; not part of the site
 _cache/         working files and encoded images; ignored by git

@@ -14,6 +14,10 @@
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   if (!content || !document.querySelector(".leap-article-header")) return;
+  // the thumbnail's credit (theme/thumbnail-credit.lua prints it last on the
+  // page): taken out before the references fold, put back under the boxes
+  var thumbCredit = content.querySelector(".leap-thumb-credit");
+  if (thumbCredit) thumbCredit.remove();
   var refs = foldReferences();
   var block = document.getElementById("quarto-citation");
   if (!block) return;
@@ -72,6 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var end = refs || document.getElementById("quarto-appendix");
     if (end) end.insertAdjacentElement("beforebegin", cite);
     else content.appendChild(cite);
+    if (thumbCredit) cite.insertAdjacentElement("afterend", thumbCredit);
     // nothing else in the appendix (no footnotes): drop the empty block
     var appendix = document.getElementById("quarto-appendix");
     if (appendix && !appendix.children.length) appendix.remove();
@@ -143,7 +148,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---- the BibTeX entry ----------------------------------------------------
   var pre = block.querySelector("pre.quarto-appendix-bibtex");
-  if (!pre) { if (cite.firstChild) place(); return; }
+  if (!pre) {
+    if (cite.firstChild) place();
+    else if (thumbCredit) {                      // no citation on this page: the credit still shows
+      if (refs) refs.insertAdjacentElement("beforebegin", thumbCredit);
+      else content.appendChild(thumbCredit);
+    }
+    return;
+  }
   var code = pre.querySelector("code") || pre;
   // Tidy the entry: the abstract makes it unwieldy, and classic BibTeX
   // styles read `year`, not biblatex's `date`

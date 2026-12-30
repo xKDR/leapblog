@@ -12,7 +12,8 @@ error, so it can sit in front of a commit or a deploy. What it checks:
   articles     posts/YYYY/MM/slug/ and announcements/YYYY/MM/slug/, each
                with index.qmd
   thumbnails   thumbnail-square.png 1600x1600 (the one the site shows) and
-               thumbnail.png 1600x900 (link previews), and `image: thumbnail.png`
+               thumbnail.png 1600x900 (link previews), and `image: thumbnail.png`;
+               each under 2 MB; `thumbnail-credit`, if there, one plain line
   figures      NN-short-description.ext, beside index.qmd
   authors      authors/first-last.qmd with authors/img/first-last.png
 
@@ -36,6 +37,7 @@ FIGURE = re.compile(r"^\d\d-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|jpe?g|gif|svg|webp|
 # Two shapes since 2026-12-30: the site shows the square everywhere; the wide
 # one is for link-preview cards. The tall shape was dropped.
 THUMBS = {"thumbnail.png": (1600, 900), "thumbnail-square.png": (1600, 1600)}
+THUMB_KB = 2000        # a drawn thumbnail is about 50 KB; one that starts from a real picture is far larger
 ARTICLE_FILES = {"index.qmd", "refs.bib", *THUMBS}
 # what a render leaves beside an article; never content, never checked
 BUILT = {"index.html", "index.pdf", "index.tex", "index.aux", "index.log", "index_files", "index-listing.json",
@@ -115,8 +117,19 @@ def check_article(folder):
                         err(f"{r}/{name}", f"must be a PNG, is {im.format}")
                     if im.size != size:
                         err(f"{r}/{name}", f"must be {size[0]} x {size[1]}, is {im.size[0]} x {im.size[1]}")
+                if f.stat().st_size > THUMB_KB * 1024:
+                    err(f"{r}/{name}", f"is {f.stat().st_size // 1024} KB; a thumbnail stays under {THUMB_KB} KB "
+                                       "(thumblib.write() cuts a picture with smooth tones to 256 colours)")
         if not re.search(r"^image:\s*thumbnail\.png\b", fm, re.M):
             err(f"{r}/index.qmd", "front matter needs `image: thumbnail.png`")
+    # the credit for a thumbnail that starts from someone else's picture: one plain line
+    credit = re.search(r"^thumbnail-credit:[ \t]*(.*)$", fm, re.M)
+    if credit:
+        text = credit.group(1).strip().strip("\"'")
+        if not text or text in (">", "|", ">-", "|-"):
+            err(f"{r}/index.qmd", "`thumbnail-credit` must be one line of text in quotes, or be left out")
+        elif "\u2014" in text or "\u2013" in text:
+            err(f"{r}/index.qmd", "`thumbnail-credit` has a dash; use a comma or a full stop")
     for stray in sorted(folder.glob("thumbnail*")):
         if stray.name not in THUMBS:
             err(rel(stray), "not one of the two thumbnail names (" + ", ".join(THUMBS) + ")")

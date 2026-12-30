@@ -2289,6 +2289,13 @@ main.content a { overflow-wrap: anywhere; }
     background-image: image-set(url("/assets/images/linen-1x.png") 1x, url("/assets/images/linen-2x.png") 2x);
     background-size: 128px 128px; mix-blend-mode: multiply; }
 }
+// The credit for a thumbnail that starts from someone else's picture
+// (`thumbnail-credit` in the article's header; theme/thumbnail-credit.lua):
+// one small line with the end matter, under the citation box.
+main.content .leap-thumb-credit { margin: 16px 0 0; max-width: none;
+  p { margin: 0; max-width: none; font-family: $font-ui; font-size: 13px; line-height: 1.45; opacity: 0.72; }
+  .leap-thumb-credit-label { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11.5px; margin-right: 6px; }
+}
 // the slots that hold it take its shape
 .leap-card .leap-card-image, .leap-row-card .leap-row-image {
   aspect-ratio: 1 / 1 !important; height: auto !important; }

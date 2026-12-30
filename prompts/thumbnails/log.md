@@ -4,8 +4,11 @@ Every published picture, newest first: the idea behind it, what it shows and
 what is yellow. All follow `article-to-thumbnail.md`. Those marked "In code"
 are drawn by `scripts/make-thumbnails.py` and can be redrawn from it.
 
-Add an entry at the top for each new picture. Write "In code: no" if the three
-files were made by hand and only the PNGs are kept.
+Add an entry at the top for each new picture. Write "In code: no" if the two
+files were made by hand and only the PNGs are kept. Since 2026-12-30 an entry
+also says which option was chosen (A the place, B the real picture, C the
+number), and one that starts from a real picture has a line "Picture from:"
+with the source, its licence and its address.
 
 ## 2026-12-24 · why-and-when-governments-should-lease-land
 

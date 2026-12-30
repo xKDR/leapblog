@@ -8,6 +8,13 @@ the prompt that applies them to a new article, are in
 prompts/thumbnails/. Each function's docstring says what its picture
 shows. For a new article, scripts/new-thumbnail.sh starts Claude Code on it.
 
+Two more ways of drawing came with the three-option prompt of 2026-12-30:
+Scene, for a fuller picture that needs chunky pixels and clean shapes on one
+canvas, and Found, for a picture that starts from a real, open-licence map,
+satellite view or old chart (scripts/thumblib.py fetches and recolours it; the
+fetched files are cached in _cache/thumbnails/, so a redraw needs the network
+only the first time).
+
 Each article gets two files, each composed for its own shape:
 
   thumbnail-square.png   1600 x 1600, square: the one the site shows,
@@ -29,10 +36,14 @@ Run with the project's virtualenv:
 import argparse
 import math
 import pathlib
+import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import thumblib  # noqa: E402  (found pictures: fetch, recolour, draw)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
@@ -113,6 +124,52 @@ class Pixel(Clean):
         big = self.im.resize(((self.cols + 1) * self.U, (self.rows + 1) * self.U), Image.NEAREST)
         x, y = (12 * s for s in self.shift)
         return big.crop((x, y, x + self.w, y + self.h))
+
+
+class Fine(Pixel):
+    """The same pixel board with 20-unit pixels: 80 x 80 square, 80 x 45 wide.
+    For a full scene that needs the extra cells; the pixels still read as
+    pixels on a card."""
+    U = 20
+
+
+class Scene(Clean):
+    """One canvas for both ways of drawing, for a fuller picture: clean shapes
+    in units (1600 wide), and chunky pixels in cells of 25 units (64 x 64
+    square, 64 x 36 wide), in any order."""
+    U = 25
+
+    def box(self, x, y, w=1, h=1, k="m"):
+        u = self.U * SS
+        self.d.rectangle([x * u, y * u, (x + w) * u - 1, (y + h) * u - 1], fill=self.col(k))
+
+    def path(self, pts, k="m", t=1, step=1):
+        done = 0
+        for (a, b), (c, d) in zip(pts, pts[1:]):
+            n = max(abs(c - a), abs(d - b), 1)
+            for i in range(n + 1):
+                if (done + i) % step == 0:
+                    self.box(round(a + (c - a) * i / n + 1e-6), round(b + (d - b) * i / n + 1e-6), t, t, k)
+            done += n
+
+    def sprite(self, x, y, rows):
+        """rows of characters: m main, s middle, q pale, y yellow, g ground; others skip."""
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch in "msqyg":
+                    self.box(x + i, y + j, 1, 1, ch)
+
+    def oval(self, cx, cy, rx, ry, k="m"):
+        self.d.ellipse([(cx - rx) * SS, (cy - ry) * SS, (cx + rx) * SS, (cy + ry) * SS], fill=self.col(k))
+
+
+class Found(thumblib.Board):
+    """A picture that starts from a real one: thumblib's Board, with the same
+    colour letters as Pixel and Clean. A drawing function fetches the picture
+    into self.work (the article's folder under _cache/thumbnails/), recolours
+    it into the paper, lays it with ground(), and draws on top. Rules and
+    recipe: the top of scripts/thumblib.py."""
+    work = None                           # set by make()
 
 
 # ---- geometry ---------------------------------------------------------------
@@ -2373,6 +2430,8 @@ def make(job):
     for shape in WRITTEN:
         name, size = SHAPES[shape]
         a = way(shape, paper)
+        if way is Found:
+            a.work = thumblib.CACHE / folder.rsplit("/", 1)[-1]
         fn(a)
         im = a.image()
         assert im.size == size
@@ -2381,7 +2440,10 @@ def make(job):
             dst = pathlib.Path(out) / f"{folder.rsplit('/', 1)[-1]}{name[9:]}"
         else:
             dst = (ROOT if folder.startswith("announcements/") else POSTS) / folder / name
-        im.save(dst, optimize=True)
+        if way is Found:
+            thumblib.write(im, dst)       # smooth tones: cut to 256 colours if the file would be large
+        else:
+            im.save(dst, optimize=True)
         sizes.append(f"{dst.name} {dst.stat().st_size // 1024} KB")
     return f"{folder}  ->  {', '.join(sizes)}"
 
