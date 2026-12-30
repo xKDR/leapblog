@@ -13,11 +13,11 @@ author:
 date: 2026-12-01
 abstract: >
   Official statistics, satellite detection and project-level databases give
-  materially different answers to a basic question — how much solar and wind
+  materially different answers to a basic question: how much solar and wind
   capacity India actually has. We compare the three sources, reconcile what
   can be reconciled, and argue that a public plant-level dataset would put
   the energy transition on firmer ground.
-description: "CEA, satellite and project databases disagree on India's solar and wind capacity — here is how much, and why it matters."
+description: "CEA, satellite and project databases disagree on India's solar and wind capacity. Here is how much, and why it matters."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Energy]
