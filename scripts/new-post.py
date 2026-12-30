@@ -53,8 +53,10 @@ def main() -> int:
     print("next: 1. write the article; name its figures 01-short-description.png, 02-... (NAMING.md)")
     print(f"      2. make the two thumbnails:  scripts/new-thumbnail.sh {rel}")
     print("         (or by hand: prompts/thumbnails/README.md)")
-    print(f"      3. check:  .venv/bin/python scripts/check-names.py {rel}")
-    print("      4. set draft: false, `quarto preview`, then commit and push.")
+    print("      3. fill in the header (authors, abstract, description, topics); a new author")
+    print("         goes into authors/_authors.yml first (CITATIONS.md)")
+    print(f"      4. set draft: false, then check everything and build the PDF:  scripts/check-article.sh {rel}")
+    print(f"      5. read _site/{rel}/index.pdf once, `quarto preview`, then commit and push.")
     return 0
 
 

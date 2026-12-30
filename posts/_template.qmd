@@ -2,12 +2,23 @@
 # COPY of this file is created by scripts/new-post.py — do not publish as-is.
 # Files starting with "_" are ignored by Quarto's render.
 title: "TITLE HERE"
+# Everything a reader's software sees is made from this header: the PDF's
+# first page and the labels inside it, the citation, and the tags Google
+# Scholar and search engines read on the web page. Fill in every field, then
+# run scripts/check-article.sh on the folder: it builds the PDF and checks
+# all of it (README.md, PDF.md).
+# Every author, in order. A new author goes into authors/_authors.yml first,
+# so the citation splits the name correctly (CITATIONS.md).
 author:
   - name: "AUTHOR NAME"
 date: 9999-01-01
+# The authors' own abstract, 100 words or less: the research problem and the
+# main idea, in the authors' voice ("we" or "I"). It is printed on the web
+# page and on the first page of the PDF, and given to Google Scholar. If the
+# authors wrote none, delete this field: the journal writes
+# `editors-abstract:` in its place (prompts/abstracts/README.md).
 abstract: >
-  TWO TO FOUR SENTENCES. This is the abstract shown in the article header
-  and, later, in the citable PDF. Keep it self-contained.
+  THE ABSTRACT.
 description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
 # Two thumbnails sit beside this file, always under these names (NAMING.md):
 #   thumbnail-square.png 1600x1600 (the site shows this one, everywhere)
@@ -15,6 +26,8 @@ description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
 # Make them with scripts/new-thumbnail.sh.
 image: thumbnail.png
 image-square: thumbnail-square.png
+# The article's topics. They are also the keywords inside the PDF and on the
+# web page (not printed on the PDF's first page).
 categories: [TOPIC ONE, TOPIC TWO]
 draft: true                   # flip to false when ready to publish
 ---
@@ -24,14 +37,16 @@ readers both quote the first paragraph.
 
 ## A section heading
 
-Body text. Cite with links for now; the `refs.bib` citation machinery
-arrives with the ingestion pipeline.
+Body text. Give every figure and table a caption (PDF.md, "What an author
+supplies").
 
 > A pull quote gets the yellow treatment automatically.
 
 <!-- END OF THE ARTICLE, always in this order:
      1. the author note below (who the authors are, and any thanks): it is set in italics
-     2. "## References", if there are any: the site folds the list under its heading
+     2. "## References", if there are any: the site folds the list under its heading.
+        The heading must be that word: Google Scholar looks for it in the PDF.
+        Type the list, or keep it in refs.bib (PDF.md).
      Footnotes go anywhere in the text; the site collects them at the very end. -->
 
 ::: {.leap-author-note}

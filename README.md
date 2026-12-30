@@ -21,14 +21,23 @@ git pull
 python3 scripts/new-post.py "Title of the article" --author "Your Name"
 #  → posts/2026/12/title-of-article/index.qmd
 #  write the article; figures are 01-short-description.png, 02-… beside it
+#  fill in the header: authors, abstract, description, topics (the PDF, the
+#  citation and every label for Google Scholar and search are made from it)
+#  a new author goes into authors/_authors.yml first (CITATIONS.md)
 scripts/new-thumbnail.sh posts/2026/12/title-of-article
 #  → Claude draws four options; pick one; it saves the two thumbnails
-.venv/bin/python scripts/check-names.py posts/2026/12/title-of-article
-#  → names and sizes are right
 #  set draft: false
+scripts/check-article.sh posts/2026/12/title-of-article
+#  → checks names, citation and abstract; builds the PDF and checks it;
+#    builds the page and checks its labels. It ends READY or NOT READY.
+#  open _site/posts/2026/12/title-of-article/index.pdf and read it once
 quarto preview       # look at the home page, Articles and the article
 git add -A && git commit -m "New post: title" && git push
 ```
+
+`check-article.sh` is the whole standard in one command: given the
+article's file, it makes the PDF and proves that the PDF and the web page
+carry the right labels. `PDF.md` says what those labels are.
 
 No Claude Code on your machine? `prompts/thumbnails/README.md` has the
 by-hand route: the same prompt, pasted into Claude, and the same two files.
