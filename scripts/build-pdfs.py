@@ -89,8 +89,14 @@ def build(folder):
     start = time.time()
     # --no-execute-daemon: a fresh Python for an article that runs code, never
     # one kept alive from an earlier build with yesterday's modules in it
-    r = subprocess.run(["quarto", "render", f"{rel}/index.qmd", "--to", "pdf", "--no-execute-daemon"],
-                       cwd=ROOT, capture_output=True, text=True)
+    command = ["quarto", "render", f"{rel}/index.qmd", "--to", "pdf", "--no-execute-daemon"]
+    keep_tex = os.environ.get("LEAP_KEEP_TEX")      # LEAP_KEEP_TEX=1: the LaTeX is kept, in _cache/pdf-logs/
+    if keep_tex:
+        command += ["-M", "keep-tex:true"]
+    r = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    if keep_tex and (folder / "index.tex").is_file():
+        LOGS.mkdir(parents=True, exist_ok=True)
+        shutil.move(folder / "index.tex", LOGS / (rel.replace("/", "-") + ".tex"))
     out = r.stdout + r.stderr
     took = time.time() - start
     for p, (data, st) in kept.items():

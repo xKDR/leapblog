@@ -525,14 +525,38 @@ local function table_rows(tbl)
   return rows
 end
 
+-- Every row with each cell's own column. A cell that runs down several rows
+-- (a row heading beside a two-line column heading) holds its column in the
+-- rows under it, so the cells of those rows start one column further on.
+local function placed_rows(tbl)
+  local n, held, out = #tbl.colspecs, {}, {}
+  for _, r in ipairs(table_rows(tbl)) do
+    local cells, col = {}, 1
+    for _, cell in ipairs(r.row.cells) do
+      while col <= n and (held[col] or 0) > 0 do col = col + 1 end
+      cells[#cells + 1] = { cell = cell, col = col }
+      if cell.row_span > 1 then
+        for c = col, math.min(n, col + cell.col_span - 1) do held[c] = cell.row_span end
+      end
+      col = col + cell.col_span
+    end
+    for c = 1, n do
+      if (held[c] or 0) > 0 then held[c] = held[c] - 1 end
+    end
+    out[#out + 1] = { cells = cells, head = r.head }
+  end
+  return out
+end
+
 local function fit_table(tbl)
   local n = #tbl.colspecs
   if n == 0 then return nil end
   local nat, min, simple = {}, {}, true
   for i = 1, n do nat[i], min[i] = 1, 1 end
-  for _, r in ipairs(table_rows(tbl)) do
-    local col = 1
-    for _, cell in ipairs(r.row.cells) do
+  local rows = placed_rows(tbl)
+  for _, r in ipairs(rows) do
+    for _, at in ipairs(r.cells) do
+      local cell, col = at.cell, at.col
       local lines, s = cell_lines(cell)
       if not s then simple = false end
       if cell.col_span == 1 and col <= n then
@@ -550,21 +574,47 @@ local function fit_table(tbl)
           end
         end
       end
-      col = col + cell.col_span
+    end
+  end
+  -- A cell across several columns (a heading over a group of columns): the
+  -- columns under it must be, together, as wide as it is. Left out, a table
+  -- with long group headings is taken for a narrow one and runs off the page.
+  for _, r in ipairs(rows) do
+    for _, at in ipairs(r.cells) do
+      local cell, col = at.cell, at.col
+      local last = col + cell.col_span - 1
+      if cell.col_span > 1 and last <= n then
+        local bold = r.head and 1.03 or 1
+        local line_w, word_w = 0, 0
+        for _, line in ipairs((cell_lines(cell))) do
+          line_w = math.max(line_w, em_width(line) * bold)
+          for word in line:gmatch("[^ \t\r\n]+") do
+            word_w = math.max(word_w, em_width(word) * bold)
+          end
+        end
+        local function widen(t, need)
+          local have = 0
+          for i = col, last do have = have + t[i] end
+          if need > have then
+            for i = col, last do t[i] = t[i] * need / have end
+          end
+        end
+        widen(nat, line_w)
+        widen(min, word_w)
+      end
     end
   end
   -- A table that came from HTML carries its alignment on each cell
   -- (style="text-align: right"), and LaTeX wants it on the column: where the
   -- cells of a column agree, the column takes their alignment.
   local seen = {}
-  for _, r in ipairs(table_rows(tbl)) do
-    local col = 1
-    for _, cell in ipairs(r.row.cells) do
+  for _, r in ipairs(rows) do
+    for _, at in ipairs(r.cells) do
+      local cell, col = at.cell, at.col
       if cell.col_span == 1 and col <= n and not r.head then
         local a = cell.alignment
         if seen[col] == nil then seen[col] = a elseif seen[col] ~= a then seen[col] = false end
       end
-      col = col + cell.col_span
     end
   end
   local changed = false
@@ -662,15 +712,15 @@ local function fit_table(tbl)
   -- header and a few rows.
   local lines = 3
   if #tbl.caption.long > 0 then lines = lines + 2 end
-  for _, r in ipairs(table_rows(tbl)) do
-    local most, col = 1, 1
-    for _, cell in ipairs(r.row.cells) do
+  for _, r in ipairs(rows) do
+    local most = 1
+    for _, at in ipairs(r.cells) do
+      local cell, col = at.cell, at.col
       if wrap and cell.col_span == 1 and col <= n and tbl.colspecs[col][2] then
         local w = 0
         for _, line in ipairs((cell_lines(cell))) do w = w + em_width(line) * size end
         most = math.max(most, math.ceil(w / math.max(1, tbl.colspecs[col][2] * room)))
       end
-      col = col + cell.col_span
     end
     lines = lines + most
   end
@@ -741,6 +791,55 @@ local function fit_plain(tbl)
   if caption then out:insert(caption) end
   out:insert(tbl)
   out:extend(after)
+  return out
+end
+
+-- ---------------------------------------------------------------------------
+-- Captions and long addresses
+-- ---------------------------------------------------------------------------
+-- The PDF numbers the figures the web page numbers, and no others. A picture
+-- with a caption but no {#fig-} label has no number on the web page: its
+-- caption is printed as it was written. If the author numbered it by hand
+-- ("Figure 1: ..."), numbering it again would print "Figure 1: Figure 1: ...";
+-- the typed label is set in the weight of a label instead.
+local function unnumbered_figure(fig)
+  if fig.identifier:match("^fig%-") then return nil end
+  local long = fig.caption.long
+  if #long == 0 then return nil end
+  local first = long[1]
+  if first.t == "Plain" or first.t == "Para" then
+    local il = first.content
+    if #il >= 3 and il[1].t == "Str" and (il[1].text == "Figure" or il[1].text == "Fig.")
+      and il[2].t == "Space" and il[3].t == "Str" and il[3].text:match("^%d+%a?[:.]$") then
+      local out = pandoc.Inlines({ pandoc.Strong({ il[1], il[2], il[3] }) })
+      for i = 4, #il do out:insert(il[i]) end
+      first.content = out
+    end
+  end
+  -- Said just before the figure and carried out as it opens, so it holds for
+  -- this figure alone (Quarto writes the figure itself and keeps nothing put
+  -- inside it). The counter is put back, so the numbered figures count as
+  -- they do on the web page.
+  return { latex("\\leapplainfigure"), fig }
+end
+
+-- A web address typed as plain words (in a reference list, say) is one long
+-- word to LaTeX, which cannot break it and lets it run into the margin. It
+-- may break after a slash, a dot, a hyphen, an underscore and the like. An
+-- address that is a link is left to LaTeX, which breaks those itself.
+local function breakable(str)
+  local t = str.text
+  if #t < 30 or not (t:match("://") or t:match("^www%.") or #t >= 45) then return nil end
+  local out, last = pandoc.Inlines({}), 1
+  for stop in t:gmatch("[^/_%.%-?&=+#~%%]*[/_%.%-?&=+#~%%]+()") do
+    if stop <= #t then
+      out:insert(pandoc.Str(t:sub(last, stop - 1)))
+      out:insert(ilatex("\\allowbreak{}"))
+      last = stop
+    end
+  end
+  if last == 1 then return nil end
+  out:insert(pandoc.Str(t:sub(last)))
   return out
 end
 
@@ -883,6 +982,24 @@ return {
   },
   { FloatRefTarget = fit_float },
   { Table = fit_plain },
+  { Figure = unnumbered_figure },
+  {
+    -- A paragraph that is nothing but a line break (a spacer carried over
+    -- from the old blog) has no words: on paper it would only open a gap,
+    -- and at the top of a page an odd one.
+    Para = function(p)
+      for _, il in ipairs(p.content) do
+        if il.t ~= "LineBreak" and il.t ~= "Space" and il.t ~= "SoftBreak" then return nil end
+      end
+      return {}
+    end,
+  },
+  {
+    traverse = "topdown",
+    Link = function(l) return l, false end,       -- not inside a link
+    Code = function(c) return c, false end,
+    Str = breakable,
+  },
   {
     Pandoc = function(doc)
       doc = pictures(doc)

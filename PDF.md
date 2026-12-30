@@ -30,19 +30,23 @@ article's words.
 - **Things only a browser can show.** A GIF is replaced by the PNG of the
   same name beside it. A figure card keeps its title and notes. An HTML
   table becomes a table. Scripts and styles are dropped. An interactive
-  chart is replaced by one line giving the article's address (see "Known
-  limits").
+  (Plotly) chart is drawn as a still picture: `theme/charts/leaptheme.py`
+  does this while the article's code runs for the PDF (see "Known limits").
 - **Pictures.** Each is resampled for print into `_cache/pdf-images/`:
   photographs and satellite pictures as JPEG at about 150 dots to the inch,
   charts as PNG at about 220. The pictures in the article's folder are not
   touched. This is what keeps a PDF under 5 MB, the largest file Google
   Scholar will index.
 - **Tables.** Each table gets the type size and column widths at which it
-  fits the column. A short table stays on one page; a long one breaks and
-  repeats its header. A table too wide for the page at the smallest size
+  fits the column, counting a heading that runs across several columns. A
+  short table stays on one page; a long one breaks and repeats its header. A table too wide for the page at the smallest size
   (about thirteen columns of figures) is set on a page turned sideways.
 - **The end.** The author note is set in italics before the references,
-  wherever it is in the source. The reference list is headed "References".
+  wherever it is in the source, and is never left alone at the top of a
+  page. The reference list is headed "References".
+- **Long addresses.** A web address typed as plain words (in a reference
+  list, say) may break after a slash, a dot, a hyphen or an underscore, so
+  it does not run into the margin.
 - **Code.** The code of an executed chunk is folded on the web page and left
   out of the PDF (`echo: false` in `posts/_metadata.yml`). Code written to
   be read (a fenced block that is not executed) is printed.
@@ -66,6 +70,7 @@ python scripts/build-pdfs.py posts/2026/11/my-slug    # one article (or several)
 python scripts/build-pdfs.py                          # every article whose PDF is out of date
 python scripts/build-pdfs.py --batch 2                # a migration batch
 python scripts/build-pdfs.py --force                  # all of them again
+LEAP_KEEP_TEX=1 python scripts/build-pdfs.py posts/2026/11/my-slug   # keep the LaTeX, in _cache/pdf-logs/
 ```
 
 The PDF goes to `_site/posts/YYYY/MM/slug/index.pdf`, where the full build
@@ -114,8 +119,13 @@ the web page is read.
   and `03-buildout.png`. Without it the PDF shows the first frame of the
   GIF, which is rarely the frame worth printing.
 - **A caption on every figure and table**, written as the template shows:
-  `![Caption](01-name.png){#fig-1}` and `: Caption {#tbl-1}`. The PDF
-  numbers them, so the caption itself does not begin "Figure 1:".
+  `![Caption](01-name.png){#fig-1}` and `: Caption {#tbl-1}`. The site
+  and the PDF number them, so the caption itself does not begin "Figure 1:".
+  The PDF numbers what the web page numbers and nothing else: a picture
+  with a caption but no `{#fig-N}` keeps its caption exactly as written
+  (an old article's typed "Figure 1: ..." is printed once, not twice).
+  A picture with no caption at all stays where it is written, so the page
+  before a large one can end early.
 - **`description:` in the header.** It becomes the PDF's Subject.
   `categories:` become its Keywords, unless the header has `keywords:`.
 - **References, one of two ways.** Typed under `## References`: they are
@@ -168,14 +178,14 @@ changes.
 
 ## Known limits
 
-- **Interactive (Plotly) charts are not drawn in the PDF.** Quarto records
-  such a chart as HTML only, and the PDF prints one line in its place, with
-  the article's address. The chart can only be turned into a picture while
-  the article's code is running, which is the chart style's job
-  (`theme/charts/leaptheme.py`, in `use_plotly()`): when Quarto is
-  executing an article for its PDF, set plotly's renderer to `"pdf"`.
-  Tried and working, with `kaleido` installed; it is not in the repository
-  yet. A matplotlib chart is printed as it is.
+- **Interactive (Plotly) charts are still pictures in the PDF**, drawn by
+  `use_plotly()` in `theme/charts/leaptheme.py` when Quarto runs the
+  article for its PDF. This needs the `kaleido` package and a Chrome on the
+  machine. The words in such a chart are set in the machine's sans-serif,
+  not Public Sans, because Chrome only knows installed fonts. An article
+  that draws a Plotly chart without `leaptheme.use_plotly()` gets one line
+  in its place, with the article's address. A matplotlib chart is printed
+  as it is.
 - A table is never moved away from where it is written, so a short table
   that does not fit at the foot of a page leaves white space above it.
 - A very long abstract can push "Topics", or in the extreme "Cite as", from

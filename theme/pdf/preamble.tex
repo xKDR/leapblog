@@ -282,6 +282,11 @@
   \setlength\parskip{0pt}\hyphenpenalty=200 }
 \AtBeginEnvironment{tabular}{\leaptablefont\leaptablesize\setlength\tabcolsep{4.5pt}}
 % A table caption the author numbered by hand, set as typed (leap-pdf.lua).
+% \leapplainfigure: the next figure has no label of its own on the web page
+% (no {#fig-} in the article), so its caption is printed as it was written,
+% with no "Figure N:" put before it, and it takes no number.
+\newcommand\leapplainfigure{\AddToHookNext{env/figure/begin}{%
+  \captionsetup{labelformat=empty,labelsep=none}\addtocounter{figure}{-1}}}
 \newcommand\leaptypedcaption[1]{{\sffamily\fontsize{8.4pt}{11.4pt}\selectfont\raggedright
   #1\par}\nobreak\vskip-4pt}
 % A note under a table or figure ("Source: ...").
@@ -319,9 +324,11 @@
 
 % ---- the end of an article --------------------------------------------------
 % The author note, in italics, as on the web page. Emphasis inside it stays
-% italic (the browser does the same).
-\newenvironment{leapauthornote}{\par\addvspace{16pt}\leapneed{4\baselineskip}%
-  {\color{leaprule}\hrule width 30mm height 0.35pt}\vskip 7pt
+% italic (the browser does the same). It is never left alone at the top of a
+% page: it holds on to the lines before it, so when it does not fit, the last
+% two lines of the article go over with it.
+\newenvironment{leapauthornote}{\par\nobreak\vskip 16pt
+  {\color{leaprule}\hrule width 30mm height 0.35pt}\nobreak\vskip 7pt
   \begingroup\itshape\renewcommand\emph[1]{##1}}{\par\endgroup}
 % The reference list: a size smaller, each entry hanging.
 \newenvironment{leaprefs}{\par\begingroup\small

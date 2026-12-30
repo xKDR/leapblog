@@ -299,12 +299,14 @@ class Hay:
     def __init__(self, text):
         self.s = squeeze(text)
 
-    def take(self, piece):
-        i = self.s.find(piece)
+    def take(self, piece, after=0):
+        """Cross out `piece` where it first stands at or after `after`.
+        Returns the place just past it, or 0 when it is not there."""
+        i = self.s.find(piece, after)
         if i < 0:
-            return False
+            return 0
         self.s = self.s[:i] + "\0" * len(piece) + self.s[i + len(piece):]
-        return True
+        return i + len(piece)
 
     def uncovered(self, s):
         """The runs of `s` (squeezed) that are not in the PDF: [(start, end)].
@@ -369,11 +371,28 @@ def check_text(pieces, pdf_text):
             (bad if b - a >= MIN_RUN else small).append(line)
 
     # tables first: a row is looked for whole, cells in order, and must not be
-    # robbed of a figure by a sentence that happens to quote it
+    # robbed of a figure by a sentence that happens to quote it. Nor may a
+    # row rob a sentence: a short row ("UK", a tick, a cross) is looked for
+    # after the row above it, where the table is, before anywhere else, or
+    # it would cross out the same word in a paragraph earlier in the article.
+    at = 0
     for cells in pieces.rows:
         row = squeeze(" ".join(cells))
-        if row and not hay.take(row):
-            for cell in cells:                        # cells wrapped over lines: one at a time
+        if not row:
+            continue
+        found = hay.take(row, at) or hay.take(row)
+        if found:
+            at = found
+            continue
+        for cell in cells:                            # cells wrapped over lines: one at a time
+            s = squeeze(cell)
+            if s and len(s) < MIN_RUN:
+                found = hay.take(s, at) or hay.take(s)
+                if found:
+                    at = found
+                else:
+                    bad.append(f"table cell, missing: “{cell.strip()}”")
+            else:
                 look(cell, "table cell, ")
     for seg in pieces.text:
         look(seg)
@@ -601,6 +620,8 @@ def main():
         folders = [q.parent for q in (ROOT / "posts").glob("*/*/*/index.qmd")]
     reg = yaml.safe_load(B.REGISTRY.read_text())["authors"]
     failed = 0
+    rows = B.read_tracker()                           # the sheet: its pdf_checked column is ticked here
+    by_path = {r["new_path"]: r for r in rows.values() if r.get("new_path")}
     for folder in sorted(folders):
         if not (folder / "index.qmd").is_file():
             print(f"FAIL  {folder}: no index.qmd")
@@ -614,6 +635,10 @@ def main():
         for x in small:
             print("      look: " + x)
         failed += bool(bad)
+        if rel in by_path:
+            by_path[rel]["pdf_checked"] = "no" if bad else "yes"
+    if rows:
+        B.write_tracker(sorted(rows.values(), key=lambda r: int(r["n"])))
     print(f"\n{len(folders) - failed} of {len(folders)} PDFs pass" + (f"; {failed} fail" if failed else ""))
     sys.exit(1 if failed else 0)
 
