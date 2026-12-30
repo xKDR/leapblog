@@ -9,6 +9,9 @@ The PDFs are the ones in _site/ (build them with `quarto render` or
 scripts/build-pdfs.py). Each is judged by what is in the file, not by how it
 was made. Exit status 1 if any article fails. What is checked:
 
+  header      the article's header has what every label is made from: a
+              title, an author, a date (YYYY-MM-DD) and an abstract (the
+              authors' own or the journal's). No topics is printed as "look"
   there       _site/posts/YYYY/MM/slug/index.pdf exists and opens
   size        5 MB or less (Google Scholar indexes nothing larger)
   fonts       every font is embedded, and none is of the kind called Type 3,
@@ -643,6 +646,24 @@ def check(folder, reg):
     meta = yaml.safe_load(text.split("---\n", 2)[1])
     names = [CC.name_of(a) for a in meta.get("author") or []]
     people = [CC.entry_for(n, reg) or ({"literal": n}) for n in names]
+
+    # the header: every label in the PDF and on the web page is made from it,
+    # so a field missing here is a label missing everywhere
+    gone = []
+    if not as_read(meta.get("title")):
+        gone.append("the header has no title")
+    if not names:
+        gone.append("the header has no author")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(meta.get("date") or "")[:10]):
+        gone.append("the header has no date written as YYYY-MM-DD")
+    if gone:     # without these there is no citation to compose and nothing to compare
+        return rel, bad + gone + ["the rest of the check needs the title, an author and the date: "
+                                  "fill them in, build the PDF again, check again"], [], "", ""
+    if not (meta.get("abstract") or meta.get("editors-abstract")):
+        bad.append("the header has no abstract: the authors' own (abstract:) or the journal's "
+                   "(editors-abstract:, prompts/abstracts/README.md)")
+    if not (meta.get("keywords") or meta.get("categories")):
+        small.append("the header has no topics (categories:), so the PDF carries no keywords")
     url = f"{CC.SITE}/{rel}/"
 
     # metadata
@@ -731,7 +752,7 @@ def main():
             continue
         rel, bad, small, facts, note = check(folder, reg)
         print(f"{'FAIL' if bad else 'ok  '}  {rel}  {facts}" + (f"  ({note})" if note else "")
-              + (f"  [{len(small)} short stretch(es) not found: look]" if small else ""))
+              + (f"  [{len(small)} to look at]" if small else ""))
         for x in bad:
             print("      " + x)
         for x in small:

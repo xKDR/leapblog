@@ -150,6 +150,22 @@ Three things Scholar asks for that the PDFs do not do, and why:
   the journal's citation style (`CITATIONS.md`).
 - Nothing else: the remaining rules are met and `check-pdfs.py` tests them.
 
+## A new article: one command
+
+```sh
+scripts/check-article.sh posts/2026/11/my-slug
+```
+
+Given the article's folder, this checks its file names, citation and
+abstract, builds the PDF and checks it, builds the web page and checks the
+labels on it, and ends with READY or NOT READY. Nothing about the PDF or
+its labels is typed by hand: all of it is made from the header of
+`index.qmd` (title, authors, date, abstract, description, topics), and the
+checks fail if a field the labels need is missing. Then read the PDF once.
+
+The sections below are the parts of that command, for working on many
+articles or on the layout itself.
+
 ## Building
 
 A plain `quarto render` builds every page and every PDF. That is what a
@@ -182,6 +198,8 @@ python scripts/build-pdfs.py --check                  # build, then check
 
 `check-pdfs.py` opens each PDF and fails (exit status 1) unless:
 
+- the article's header has a title, an author, a date and an abstract (the
+  labels are made from these);
 - it exists, and is 5 MB or less;
 - every font is embedded, and none is a Type 3 font;
 - what it says about itself is right, in both places (see "What a PDF says
@@ -206,7 +224,8 @@ python scripts/build-pdfs.py --check                  # build, then check
   number, and no page before the last is left almost empty.
 
 A stretch shorter than about three words that cannot be found is printed as
-a line beginning `look:` and does not fail the check. There are none today;
+a line beginning `look:` and does not fail the check; so is an article with
+no topics, whose PDF then carries no keywords (two today). Otherwise there are none today;
 if one appears, find the place in the PDF.
 
 It cannot judge how a page looks: an awkward page break, a picture too small
