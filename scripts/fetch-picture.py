@@ -103,7 +103,10 @@ def main():
         rings = tl.outline(" ".join(a.args), work)
         print(f"{len(rings)} ring(s), {sum(map(len, rings))} points; use thumblib.outline() and Terrain.mask() in the drawing")
     elif a.what == "search":
-        for r in tl.commons_search(" ".join(a.args)):
+        found = tl.commons_search(" ".join(a.args))
+        if not found:
+            print("nothing found: try fewer, plainer words (two or three)")
+        for r in found:
             print(f'{"use  " if r["usable"] else "no   "}{r["title"]}  |  {r["size"]}  |  {r["licence"] or "no licence given"}  |  {r["author"]}  |  {r["date"]}')
     elif a.what == "commons":
         tl.commons(" ".join(a.args), work)

@@ -86,15 +86,47 @@ def mix(a, b, t):
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
 
-def _get(url, data=None, headers=None, timeout=120, tries=4):
+# Hosts that refuse callers who ask too fast. Every process that uses this file (several people or
+# agents may be fetching at once) takes its turn through one lock file per host, so requests to a
+# host are spaced at least this many seconds apart across all of them.
+SPACING = {"commons.wikimedia.org": 3.0, "upload.wikimedia.org": 1.5, "nominatim.openstreetmap.org": 2.5,
+           "overpass-api.de": 4.0, "photon.komoot.io": 1.0, "earth-search.aws.element84.com": 0.5}
+
+
+def _turn(url):
+    """Wait for this process's turn to call the host of `url`."""
+    host = urllib.parse.urlsplit(url).netloc
+    gap = SPACING.get(host)
+    if not gap:
+        return
+    import fcntl
+    (SHARED / "turns").mkdir(parents=True, exist_ok=True)
+    with open(SHARED / "turns" / host, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        try:
+            last = float(f.read().strip() or 0)
+        except ValueError:
+            last = 0.0
+        wait = last + gap - time.time()
+        if wait > 0:
+            time.sleep(min(wait, 60))
+        f.seek(0); f.truncate(); f.write(str(time.time())); f.flush()
+
+
+def _get(url, data=None, headers=None, timeout=120, tries=5):
     for i in range(tries):
+        _turn(url)
         try:
             req = urllib.request.Request(url, data, {**AGENT, **(headers or {})})
             return urllib.request.urlopen(req, timeout=timeout).read()
-        except Exception as e:                                  # 429 and network hiccups: wait and retry
+        except Exception as e:                                  # refused for asking too fast, or a network hiccup
             if i == tries - 1:
-                raise
-            time.sleep(3 * (i + 1))
+                host = urllib.parse.urlsplit(url).netloc
+                raise SystemExit(f"fetch: {host} did not answer after {tries} tries ({e}). Wait a minute and try again, "
+                                 "or use another kind of picture.")
+            busy = getattr(e, "code", 0) in (429, 503, 509, 629)
+            time.sleep((20 if busy else 4) * (i + 1))
 
 
 def note(work, record):
@@ -408,10 +440,20 @@ def _plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 
+def _commons(params, tries=5):
+    """One question to the Wikimedia Commons API. Its search often answers "too busy": wait and ask again."""
+    url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", **params})
+    for i in range(tries):
+        d = json.loads(_get(url))
+        if "error" not in d:
+            return d
+        time.sleep(8 * (i + 1))
+    raise SystemExit(f"commons: Wikimedia is too busy ({d['error'].get('code')}). Wait a minute and try again.")
+
+
 def commons_info(title, width=2400):
-    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
-                                "iiprop": "url|size|extmetadata", "iiurlwidth": width})
-    page = next(iter(json.loads(_get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values()))
+    page = next(iter(_commons({"titles": title, "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+                               "iiurlwidth": width})["query"]["pages"].values()))
     if "imageinfo" not in page:
         raise SystemExit(f"commons: no file called {title!r}")
     ii = page["imageinfo"][0]
@@ -423,10 +465,9 @@ def commons_info(title, width=2400):
 
 def commons_search(words, limit=12):
     """Files on Wikimedia Commons matching `words`, each with its licence and whether we may use it."""
-    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": words, "gsrnamespace": 6,
-                                "gsrlimit": limit, "prop": "imageinfo", "iiprop": "size|extmetadata",
-                                "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal"})
-    pages = json.loads(_get("https://commons.wikimedia.org/w/api.php?" + q)).get("query", {}).get("pages", {})
+    pages = _commons({"generator": "search", "gsrsearch": words + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": limit,
+                      "prop": "imageinfo", "iiprop": "size|extmetadata",
+                      "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal"}).get("query", {}).get("pages", {})
     out = []
     for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
         ii = p["imageinfo"][0]
@@ -460,9 +501,22 @@ def commons(title, work, width=2400):
 
 
 def place(name):
-    """Where a named place is: (lon, lat, display name), from OpenStreetMap's Nominatim."""
+    """Where a named place is: a list of (lon, lat, display name), from OpenStreetMap data.
+
+    Asks Photon first (it tolerates many callers), then Nominatim."""
+    q = urllib.parse.urlencode({"q": name, "limit": 3})
+    try:
+        out = []
+        for ft in json.loads(_get("https://photon.komoot.io/api/?" + q, tries=2))["features"]:
+            p = ft["properties"]
+            label = ", ".join(str(p[k]) for k in ("name", "street", "district", "city", "state", "country") if p.get(k))
+            out.append((float(ft["geometry"]["coordinates"][0]), float(ft["geometry"]["coordinates"][1]), label))
+        if out:
+            return out
+    except (SystemExit, KeyError, ValueError):
+        pass
     q = urllib.parse.urlencode({"q": name, "format": "json", "limit": 3})
-    return [(float(r["lon"]), float(r["lat"]), r["display_name"]) for r in json.loads(_get("https://nominatim.openstreetmap.org/search?" + q))]
+    return [(float(r["lon"]), float(r["lat"]), r["display_name"]) for r in json.loads(_get("https://nominatim.openstreetmap.org/search?" + q, tries=2))]
 
 
 # ---- 2. recolour -------------------------------------------------------------
@@ -494,7 +548,7 @@ def poster(g, cuts, cols):
 
 def clean(arr, size=7):
     """Take the specks out of a flat-tone picture."""
-    return np.asarray(Image.fromarray(arr).quantize(16, dither=Image.NONE).filter(ImageFilter.ModeFilter(size)).convert("RGB"))
+    return np.array(Image.fromarray(arr).quantize(16, dither=Image.NONE).filter(ImageFilter.ModeFilter(size)).convert("RGB"))
 
 
 def mosaic(g, cuts, cols, shape="square"):
