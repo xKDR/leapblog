@@ -17,6 +17,7 @@ editors-abstract: >
   investment creates, and pass it to the body that provides the services.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Main road grid of Amaravati, Andhra Pradesh, traced from a satellite picture. Contains modified Copernicus Sentinel data 2026."
 categories: [Legal System, Public Administration, Land, Urban Reforms, Public Finance]
 aliases:
   - /2026/08/using-land-for-economic-development.html

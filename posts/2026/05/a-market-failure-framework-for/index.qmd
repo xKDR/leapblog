@@ -16,6 +16,7 @@ editors-abstract: >
   enterprises would fail the test and some that make losses would pass.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Winstanley's Eddystone lighthouse, England, as finished in 1699. Engraved by Henry Roberts, 1762, from John Smeaton's book on the lighthouse, 1813 edition. Public domain, via Wikimedia Commons, changed."
 categories: [Market Failure, Privatisation, Incentives]
 aliases:
   - /2026/05/a-market-failure-framework-for.html

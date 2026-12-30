@@ -21,6 +21,7 @@ editors-abstract: >
   announce new capacity but to complete projects on time.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Khavda Renewable Energy Park, Kutch, Gujarat, India. Contains modified Copernicus Sentinel data 2026."
 categories: [Electricity, Energy, Infrastructure]
 aliases:
   - /2026/04/evaluating-indias-energy-ambitions.html

@@ -24,6 +24,7 @@ editors-abstract: >
   checked.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Pavagada solar park, Karnataka, India. Contains modified Copernicus Sentinel data 2026."
 categories: [Energy]
 aliases:
   - /2026/12/how-much-renewable-energy-capacity-does.html

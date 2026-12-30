@@ -17,6 +17,7 @@ abstract: >
 description: "Satellite imagery, nighttime lights and project data tell the story of how a million-car factory grew out of empty Gujarat farmland."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Maruti Suzuki plant, Hansalpur, Gujarat, India. Contains modified Copernicus Sentinel data 2026."
 categories: [Manufacturing]
 aliases:
   - /2026/12/the-local-economic-effects-of-maruti.html

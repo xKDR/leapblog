@@ -2357,54 +2357,21 @@ def crate(a):
         a.box(tx + tw - 3, ty + th // 2 + 3, 1, 1, ink)
 
 
+# Forty articles were redrawn on 2026-12-30 and now live in scripts/thumbnail-drawings/, one file each.
+# Their old drawing functions are still above, unused, until the rest of that round is settled.
 ARTICLES = [
-    ("2026/12/why-and-when-governments-should-lease-land", "sage", Pixel, lease),
-    ("2026/12/platform-capabilities-demonstration", "beige", Pixel, platform),
-    ("2026/12/renewable-energy-capacity-india", "sage", Clean, renewable),
-    ("2026/11/let-there-be-light-hansalpur", "black", Clean, hansalpur),
-    ("2026/11/who-owns-frontier-technologies", "blush", Pixel, frontier),
     ("2026/11/concentration-in-market-liquidity-of", "beige", Clean, liquidity),
-    ("2026/11/financing-public-parks-indian-cities", "sage", Clean, parks),
-    ("2026/11/saul-kriger-wilson-origins-of-land", "beige", Clean, land),
-    ("2026/11/how-courts-choose-arbitrators", "blush", Pixel, arbitrators),
     ("2026/10/a-district-level-dataset-of-building", "black", Clean, districts),
-    ("2026/10/better-public-procurement-for-it-in", "sage", Pixel, procurement),
     ("2026/10/spending-as-planned-efficiency-of-drug", "beige", Pixel, drugs),
     ("2026/10/supply-stress-and-shortfalls-how-india", "blush", Clean, shortfall),
-    ("2026/10/solar-and-batteries-have-beaten-coal", "sage", Pixel, coal),
-    ("2026/10/cross-border-frictions-in-india-and", "beige", Pixel, frictions),
-    ("2026/10/deposit-surplus-credit-deficient-non", "sage", Clean, kerala),
     ("2026/10/fairy-tales-of-western-development-by", "blush", Pixel, fairytales),
-    ("2026/09/renewable-energy-with-storage-can-match", "black", Pixel, storage),
-    ("2026/09/regulating-regulators-assessing", "sage", Pixel, regulators),
-    ("2026/09/envisioning-inr-as-floating-exchange", "blush", Clean, rupee),
     ("2026/09/the-curious-case-of-definition-and", "beige", Pixel, frontrunning),
-    ("2026/08/reassessment-after-finance-act-2021", "blush", Pixel, reassessment),
     ("2026/08/foreign-equity-investment-in-india", "sage", Pixel, fpi),
-    ("2026/08/what-happens-when-cci-decides-not-to", "beige", Pixel, cci),
-    ("2026/08/using-land-for-economic-development", "blush", Pixel, viaduct),
-    ("2026/08/what-do-we-observe-about-gst-at-firm", "sage", Pixel, gst),
-    ("2026/07/supervising-what-you-cannot-inspect", "beige", Pixel, blackbox),
     ("2026/06/when-remedies-become-regulation", "blush", Pixel, vendors),
-    ("2026/06/trust-in-era-of-ai-informed-customer", "sage", Clean, fineprint),
     ("2026/06/information-distortion-and-price", "beige", Clean, melody),
-    ("2026/05/a-market-failure-framework-for", "sage", Pixel, psu),
-    ("2026/05/words-and-deeds-in-indian-exchange-rate", "beige", Pixel, regimes),
-    ("2026/05/market-reaction-to-insider-trading", "blush", Pixel, stamp),
     ("2026/04/what-happens-when-arbitration-deadlines", "sage", Clean, hourglass),
-    ("2026/04/evaluating-indias-energy-ambitions", "beige", Pixel, unbuilt),
-    ("2026/04/comments-on-securities-market-code-bill", "blush", Pixel, doors),
-    ("2026/03/gains-from-messy-regulatory-footprints", "sage", Pixel, footprints),
-    ("2026/02/lrs-tcs-and-overseas-travel-policy", "beige", Pixel, ticket),
-    ("2026/02/the-mact-litigation-overload-how-indias", "blush", Pixel, crossroads),
     ("2026/02/beyond-syndication-unlocking-power-of", "sage", Clean, bridge),
-    ("2026/02/are-all-regulators-equal-supreme-court", "beige", Pixel, stairs),
     ("2026/01/cholesterol-in-indian-gst", "blush", Pixel, credit),
-    ("2025/12/high-voltage-treatment-for-comatose", "beige", Pixel, review),
-    ("2025/12/an-analysis-of-electricity-outages-in", "sage", Pixel, outage),
-    ("2025/11/establishing-baseline-for-kollam", "blush", Pixel, baseline),
-    ("2025/11/from-statute-to-zero-cost-section-31a", "beige", Pixel, costs),
-    ("2025/11/anchor-pension-policy-to-its-core", "sage", Pixel, pension),
     ("2025/11/electricity-cost-recovery-and-political", "blush", Pixel, meters),
     ("2025/10/how-indians-rank-their-rights-what-26", "beige", Pixel, rights),
     ("2025/10/a-frugal-diy-air-quality-monitor", "sage", Pixel, aqui),
@@ -2413,27 +2380,45 @@ ARTICLES = [
     ("2025/09/a-review-of-outage-reporting-by-indian", "sage", Pixel, lamps),
     ("2025/09/reinforcing-anchor-next-five-years-of", "beige", Pixel, target),
     ("2025/09/a-score-card-for-pre-legislative", "blush", Pixel, abacus),
-    ("2025/09/a-narrow-path-for-india-and-china-de-8", "sage", Pixel, barrage),
     ("2025/09/powering-ai-with-reliable-grids-and", "beige", Pixel, racks),
-    ("2025/08/book-review-of-resilience-decoded-by", "blush", Pixel, controls),
-    ("2025/08/indian-economic-strategy-in-new", "sage", Pixel, table),
-    ("2025/08/the-economies-of-russia-and-ukraine-in", "black", Pixel, frontlights),
     ("2025/08/registration-of-security-interest", "beige", Pixel, crate),
-    ("announcements/2026/07/cross-border-flows-conference", "blush", Pixel, conference),
 ]
+
+
+# Drawings kept one to a file, in scripts/thumbnail-drawings/SLUG.py (since the thumbnails were
+# redone on 2026-12-30). Each file says where its article is (FOLDER, as in ARTICLES), its PAPER, and
+# has draw(shape), which returns the finished picture for "square" or "wide". A file here takes
+# the place of the article's line in ARTICLES.
+DRAWINGS = ROOT / "scripts" / "thumbnail-drawings"
+
+
+def drawing_files():
+    import importlib.util
+    found = {}
+    for f in sorted(DRAWINGS.glob("*.py")):
+        spec = importlib.util.spec_from_file_location("drawing_" + f.stem.replace("-", "_"), f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        found[mod.FOLDER] = mod
+    return found
 
 
 def make(job):
     folder, out = job
-    paper, way, fn = next(a[1:] for a in ARTICLES if a[0] == folder)
+    files = drawing_files()
+    if folder not in files:
+        paper, way, fn = next(a[1:] for a in ARTICLES if a[0] == folder)
     sizes = []
     for shape in WRITTEN:
         name, size = SHAPES[shape]
-        a = way(shape, paper)
-        if way is Found:
-            a.work = thumblib.CACHE / folder.rsplit("/", 1)[-1]
-        fn(a)
-        im = a.image()
+        if folder in files:
+            way, im = Found, files[folder].draw(shape)
+        else:
+            a = way(shape, paper)
+            if way is Found:
+                a.work = thumblib.CACHE / folder.rsplit("/", 1)[-1]
+            fn(a)
+            im = a.image()
         assert im.size == size
         if out:
             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
@@ -2453,7 +2438,8 @@ def main():
     ap.add_argument("--only", help="draw only the articles whose folder contains this text")
     ap.add_argument("--out", help="write previews to this directory instead of the article folders")
     args = ap.parse_args()
-    todo = [(f, args.out) for f, *_ in ARTICLES if not args.only or args.only in f]
+    names = list(dict.fromkeys([*drawing_files(), *(f for f, *_ in ARTICLES)]))
+    todo = [(f, args.out) for f in names if not args.only or args.only in f]
     with ProcessPoolExecutor(max_workers=4) as pool:
         for line in pool.map(make, todo):
             print(line, flush=True)

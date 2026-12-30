@@ -19,6 +19,7 @@ editors-abstract: >
   deregulation and checks on state agencies.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Old and New Delhi. Map data: OpenStreetMap contributors."
 categories: [Regulation, Democracy]
 aliases:
   - /2026/03/gains-from-messy-regulatory-footprints.html

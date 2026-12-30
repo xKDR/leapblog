@@ -20,6 +20,7 @@ editors-abstract: >
   then engage the United States and China from strength.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Land: Mapzen terrain tiles, from NASA SRTM and other open data. The map is centred on Bombay; no borders are drawn."
 categories: [International Relations, GDP Growth, Trade]
 aliases:
   - /2025/08/indian-economic-strategy-in-new.html

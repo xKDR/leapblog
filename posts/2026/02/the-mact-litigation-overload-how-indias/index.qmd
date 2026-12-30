@@ -20,6 +20,7 @@ editors-abstract: >
   liability.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Map data: OpenStreetMap contributors. Central Delhi, with the Patiala House district courts marked."
 categories: [Legal System]
 aliases:
   - /2026/02/the-mact-litigation-overload-how-indias.html

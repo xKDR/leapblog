@@ -390,31 +390,35 @@ def nightlights(lon, lat, width_km, shape="square", work=None):
 ROADS = ("motorway", "trunk", "primary", "secondary", "tertiary")
 
 
-def streets(lon, lat, width_km, shape="square", work=None, minor=False):
+def streets(lon, lat, width_km, shape="square", work=None, minor=False, buildings=False):
     """The real map of a place from OpenStreetMap: a View with .roads, .rail, .water and .parks.
 
     roads   list of (class, [(lon, lat), ...]); class is one of ROADS (and "minor" if asked for)
     rail    list of lines; water and parks: lists of closed outlines
     Good up to about 40 km wide; ask for minor streets only under about 5 km.
+    buildings=True adds .buildings, a list of closed outlines with each building's name ("" if it has
+    none); ask for it only under about 4 km.
     """
     west, south, east, north = _window(lon, lat, width_km, shape)
-    f = SHARED / "osm" / f"{lon:.4f}-{lat:.4f}-{width_km:g}-{shape}{'-minor' if minor else ''}.json"
+    f = SHARED / "osm" / f"{lon:.4f}-{lat:.4f}-{width_km:g}-{shape}{'-minor' if minor else ''}{'-buildings' if buildings else ''}.json"
     if not f.exists():
         kinds = "|".join(ROADS + (("residential", "unclassified", "living_street") if minor else ()))
         box = f"({south},{west},{north},{east})"
         q = (f'[out:json][timeout:90];(way["highway"~"^({kinds})$"]{box};way["railway"="rail"]{box};'
              f'way["natural"="water"]{box};way["leisure"~"^(park|garden)$"]{box};way["landuse"="forest"]{box};'
-             f'relation["natural"="water"]{box};);out geom;')
+             f'relation["natural"="water"]{box};' + (f'way["building"]{box};' if buildings else "") + ');out geom;')
         data = _get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), timeout=180)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(data)
     v = View(west, south, east, north, shape)
-    v.roads, v.rail, v.water, v.parks = [], [], [], []
+    v.roads, v.rail, v.water, v.parks, v.buildings = [], [], [], [], []
     def take(tags, geom):
         pts = [(p["lon"], p["lat"]) for p in geom if p]
         if len(pts) < 2:
             return
-        if "highway" in tags:
+        if "building" in tags:
+            v.buildings.append((tags.get("name", ""), pts))
+        elif "highway" in tags:
             v.roads.append((tags["highway"] if tags["highway"] in ROADS else "minor", pts))
         elif tags.get("railway") == "rail":
             v.rail.append(pts)
@@ -451,9 +455,9 @@ def _commons(params, tries=5):
     raise SystemExit(f"commons: Wikimedia is too busy ({d['error'].get('code')}). Wait a minute and try again.")
 
 
-def commons_info(title, width=2400):
-    page = next(iter(_commons({"titles": title, "prop": "imageinfo", "iiprop": "url|size|extmetadata",
-                               "iiurlwidth": width})["query"]["pages"].values()))
+def commons_info(title, width=2400, page=None):
+    size = {"iiurlparam": f"page{page}-{width or 2400}px"} if page else ({"iiurlwidth": width} if width else {})
+    page = next(iter(_commons({"titles": title, "prop": "imageinfo", "iiprop": "url|size|extmetadata", **size})["query"]["pages"].values()))
     if "imageinfo" not in page:
         raise SystemExit(f"commons: no file called {title!r}")
     ii = page["imageinfo"][0]
@@ -478,13 +482,17 @@ def commons_search(words, limit=12):
     return out
 
 
-def commons(title, work, width=2400):
-    """A file from Wikimedia Commons, only if its licence is public domain, CC0 or CC BY."""
+def commons(title, work, width=2400, page=None):
+    """A file from Wikimedia Commons, only if its licence is public domain, CC0 or CC BY.
+
+    width=None fetches the full-size original (for cropping deep into a large chart).
+    page=N fetches page N of a PDF or DjVu (an old law volume, a report)."""
     work = pathlib.Path(work)
-    info = commons_info(title, width)
+    info = commons_info(title, width, page)
     if not ALLOWED.match(info["licence"]):
         raise SystemExit(f"commons: {info['title']} is marked {info['licence']!r}. Only public domain, CC0 and CC BY may be used.")
     key = "commons-" + re.sub(r"[^a-z0-9]+", "-", info["title"].lower().removeprefix("file:").rsplit(".", 1)[0]).strip("-")[:60]
+    key += (f"-page-{page}" if page else "") + ("-full" if not width and not page else "")
     f = next(iter((work / "sources").glob(key + ".*")), None)
     if not f:
         data = _get(info["get"])
@@ -517,6 +525,19 @@ def place(name):
         pass
     q = urllib.parse.urlencode({"q": name, "format": "json", "limit": 3})
     return [(float(r["lon"]), float(r["lat"]), r["display_name"]) for r in json.loads(_get("https://nominatim.openstreetmap.org/search?" + q, tries=2))]
+
+
+def drawing_tools():
+    """The module scripts/make-thumbnails.py (Pixel, Fine, Clean, Scene, Found and its helpers), loaded once.
+    For a drawing kept in its own file under scripts/thumbnail-drawings/."""
+    import importlib.util
+    import sys
+    if "make_thumbnails" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("make_thumbnails", ROOT / "scripts" / "make-thumbnails.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["make_thumbnails"] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules["make_thumbnails"]
 
 
 # ---- 2. recolour -------------------------------------------------------------
