@@ -37,10 +37,12 @@ How much renewable energy capacity does India have?
 What this platform can do: a working demonstration
 
 - Folder: `posts/2026/12/platform-capabilities-demonstration/`
-- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/platform-capabilities-demonstration.py`.
-- Idea: Every chart on the page is made by the code shown beside it, in all six forms the article demonstrates.
-- Shows: A block of code, joined by dotted lines to six charts: line, grouped bars, stacked areas, scatter, heatmap and ranked bars. The shapes of the charts are illustrative.
-- Yellow: one mark in each chart, as the journal's charts mark a finding.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/platform-capabilities-demonstration.py`.
+- Idea: Every number, chart and table on the page is made by the code shown beside it. Here is an early example of a computation printed with its working.
+- Shows: Ada Lovelace's table for Babbage's Analytical Engine, 1843, with its data, working and results. The square shows the right-hand part, the wide one the whole table. Black squares follow operation 24, which writes the last result. The article does not mention Lovelace.
+- Yellow: the columns of results.
+- Picture from: Wikimedia Commons, public domain, https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg
+- Drawn: 2026-12-30.
 
 ## 2026-12-01 · cross-border-flows-conference
 
@@ -190,10 +192,12 @@ Cross-Border Frictions in India and Impact on Growth - A practitioner's View
 "Fairy Tales of Western Development" by Yuen Yuen Ang: A review
 
 - Folder: `posts/2026/10/fairy-tales-of-western-development-by/`
-- Paper: blush. Drawn: pixel. In code: `fairytales()`.
-- Idea: States have long paid for infrastructure from land as well as from tax. For Indian cities, premiums for extra floor space and development charges are revenue in their own right, not a stopgap for weak property tax.
-- Shows: A tower among lower buildings. A dotted line across the picture is the ordinary limit on floor space; the three floors above it, each drawn on its own, were bought from the city. Nine floors and three are illustrative.
-- Yellow: the three floors above the line.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/fairy-tales-of-western-development-by.py`.
+- Idea: Western states did not build only on taxes that voters agreed to. American states also earned income from canal tolls, bank stock and land sales, and many cut their property taxes.
+- Shows: A closed book, our own drawing and not a real cover. On it are the real hills of New York State and the route of the Erie Canal, simplified between towns. The article speaks of canals and tolls but does not name this canal; it is our example.
+- Yellow: the canal, which earned its state tolls.
+- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM; open data; https://registry.opendata.aws/terrain-tiles/
+- Drawn: 2026-12-30.
 
 ## 2026-10-08 · deposit-surplus-credit-deficient-non
 
@@ -223,11 +227,11 @@ Renewable Energy with Storage Can Match Coal’s Reliability and Operating Profi
 Regulating the regulators: Assessing regulation-making frameworks in India's financial sector
 
 - Folder: `posts/2026/09/regulating-regulators-assessing/`
-- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/regulating-regulators-assessing.py`.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/regulating-regulators-assessing.py`.
 - Idea: Six financial regulators, one consultation paper from each, and none weighed costs against benefits or assessed an alternative to regulation.
-- Shows: The real hills and coast of western, northern and central India, with no borders. Six papers stand at the regulators' home cities: two at Delhi (IBBI, PFRDA), one at GIFT City (IFSCA), two at Mumbai (SEBI, RBI) and one at Hyderabad (IRDAI). The article does not name the cities; they were checked against the regulators' published addresses. The papers are illustrative.
-- Yellow: the empty panel in every paper, where the assessment should be.
-- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/
+- Shows: The government's Currency Office in Calcutta, in a photograph dated 1878, with six of its windows blanked out. In 1935 the Currency Offices became branches of the Reserve Bank's Issue Department. That this was the bank's first central office is often said but not confirmed: the bank's own Kolkata page names another building.
+- Yellow: the six blank windows, one for each regulator, and the same thing missing from each one's paper.
+- Picture from: Wikimedia Commons, unknown photographer, public domain, https://commons.wikimedia.org/wiki/File:Currency_Office_in_Dalhousie_Square,_Calcutta_in_1878.jpg
 - Drawn: 2026-12-30.
 
 ## 2026-09-04 · envisioning-inr-as-floating-exchange
@@ -235,10 +239,11 @@ Regulating the regulators: Assessing regulation-making frameworks in India's fin
 Envisioning the INR as a floating exchange rate
 
 - Folder: `posts/2026/09/envisioning-inr-as-floating-exchange/`
-- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/envisioning-inr-as-floating-exchange.py`.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/envisioning-inr-as-floating-exchange.py`.
 - Idea: India has already had a floating rupee. From June 2009 to October 2011 its volatility against the dollar was 7.4 per cent, against 1.43 under the peg and 4.98 now.
-- Shows: A pendulum with three swings, in true proportion to the three numbers: narrow under the peg, wider now, widest in the float. The pendulum is our image, not something in the article, and it is more regular than the floating rupee was.
-- Yellow: the weight at the end of the widest swing, the float.
+- Shows: One rupee of 1835, three times. The band behind each coin is how far the rupee moved, in true proportion: the peg at the top, now in the middle, the float at the bottom. The coin stands for the rupee and is far older than the three periods.
+- Yellow: the widest band, the float.
+- Picture from: Wikimedia Commons, photograph by Windrain, 2024, CC0, https://commons.wikimedia.org/wiki/File:1_Rupee_William_IV_-_1835.png
 - Drawn: 2026-12-30.
 
 ## 2026-09-02 · the-curious-case-of-definition-and
@@ -246,10 +251,11 @@ Envisioning the INR as a floating exchange rate
 The curious case of definition and adjudication of front running in India
 
 - Folder: `posts/2026/09/the-curious-case-of-definition-and/`
-- Paper: beige. Drawn: pixel. In code: `frontrunning()`.
-- Idea: Front running is a trade placed ahead of a large order, but neither the SEBI Act nor the regulations define it, and 33 orders apply it inconsistently.
-- Shows: A trading screen with its queue of orders, each a band ending in a pixel. The long dark one is a large order; another has got in ahead of it, and breaks up into loose pixels, because the law never says where front running begins and ends.
-- Yellow: the order ahead of the large one.
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-curious-case-of-definition-and.py`.
+- Idea: Front running is trading ahead of a large order, yet neither the SEBI Act nor its regulations define it.
+- Shows: A queue of orders at a counter. A small one has left its place at the back, gone over the large one and got in front of it; a dotted outline marks the place it left. It shows what front running is, not the missing definition. The queue and counter are our image.
+- Yellow: the order that got in ahead, and the way it went.
+- Drawn: 2026-12-30.
 
 ## 2026-08-26 · reassessment-after-finance-act-2021
 
@@ -267,10 +273,12 @@ Reassessment after the Finance Act, 2021: from "reason to believe" to jurisdicti
 Foreign equity investment in India: A stall, not a reversal
 
 - Folder: `posts/2026/08/foreign-equity-investment-in-india/`
-- Paper: sage. Drawn: pixel. In code: `fpi()`.
-- Idea: The Rs 1 trillion that foreign investors took out in a quarter is under 2% of the roughly Rs 75 trillion of Indian shares they hold: a stall, not a flight.
-- Shows: A water tank and a dripping tap. The water is the stock foreign investors hold; the drops are the quarter's exit. The drops add up to one seventy-fifth of the water, and the notch at the top of the water is where they came from.
-- Yellow: the drops.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/foreign-equity-investment-in-india.py`.
+- Idea: Foreign investors hold about Rs.75 trillion of Indian shares, so Rs.1 trillion leaving in a quarter is under 2 per cent of it.
+- Shows: The globe turned to India, with its real coasts and no borders. A broad black arrow into India is built of exactly seventy-five equal squares, one for each trillion rupees held. The directions of the arrows are illustrative, and the dotted trail adds yellow beyond the true share.
+- Yellow: the money going back out, a small arrowhead with the area of one of the seventy-five squares, and its trail.
+- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/
+- Drawn: 2026-12-30.
 
 ## 2026-08-16 · what-happens-when-cci-decides-not-to
 
@@ -325,10 +333,11 @@ Supervising what you cannot inspect
 When remedies become regulation: The Karnataka High Court's intervention in food licensing and street vending
 
 - Folder: `posts/2026/06/when-remedies-become-regulation/`
-- Paper: blush. Drawn: pixel. In code: `vendors()`.
-- Idea: The Karnataka High Court ordered new health and safety rules for street vendors without finding that the existing ones had failed: a third layer on top of the certificate of vending and the food-safety registration.
-- Shows: A street-food cart with three licence plates on its side: the two a vendor already needs, and the third the Court ordered. Steam and the awning's tassels are single pixels.
-- Yellow: the third plate.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/when-remedies-become-regulation.py`.
+- Idea: The High Court upheld the food safety law, then ordered new rules for street vendors it had not heard. A court that decides cases became a court that designs regulation.
+- Shows: The Attara Kacheri in Bengaluru, now the High Court of Karnataka, on a postcard of the early 1900s. A drawn colonnade carries the court out of its building and over a food cart. The one cart stands for all vendors.
+- Yellow: the colonnade, the part added to the court.
+- Picture from: postcard "Cubbon Park, Bangalore" by Raphael Tuck and Sons, early 1900s, from TuckDB.org, public domain, https://commons.wikimedia.org/wiki/File:Attara_Katcheri,_Bangalore_(Early_1900s),_Tucks_Post_Card.jpg
 
 ## 2026-06-07 · trust-in-era-of-ai-informed-customer
 
@@ -393,10 +402,11 @@ Market Reaction to Insider Trading: Evidence from Regulatory Orders in India
 What happens when arbitration deadlines are missed
 
 - Folder: `posts/2026/04/what-happens-when-arbitration-deadlines/`
-- Paper: sage. Drawn: clean. In code: `hourglass()`.
-- Idea: When the time limit for an arbitral award ran out, the Delhi High Court extended it in 198 of 202 cases (98%) and almost never imposed a consequence: no fees cut, costs in 6 cases, an arbitrator replaced in 4.
-- Shows: Two hourglasses, the sand in dots. In the first it has all run out. The second has simply been set running. The amount of sand is illustrative.
-- Yellow: the sand in the second glass, the extension.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/what-happens-when-arbitration-deadlines.py`.
+- Idea: When an arbitration runs past its deadline, the Delhi High Court almost always gives more time (198 of 202 cases) and almost never penalises the delay.
+- Shows: A timeline above the great sundial at Delhi, from a print of 1815. Black steps run up to the deadline, a post with a clock on it, and the time runs on past it. The number of steps is illustrative. The sundial stands for time and for Delhi; the article does not mention it.
+- Yellow: the time after the deadline.
+- Picture from: "The Observatory at Delhi", published by Thomas and William Daniell, 1815, Wellcome Collection V0024773, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Jantar_Mantar,_the_open_air_observatory_at_Delhi_Wellcome_V0024773.jpg
 
 ## 2026-04-01 · evaluating-indias-energy-ambitions
 
@@ -489,10 +499,11 @@ Are all regulators equal? The Supreme Court doesn't think so
 Cholesterol in the Indian GST
 
 - Folder: `posts/2026/01/cholesterol-in-indian-gst/`
-- Paper: blush. Drawn: pixel. In code: `credit()`.
-- Idea: Input tax credit is what makes a GST a value added tax, and many features of the Indian law block it: credits denied on business inputs, refunds that leave out capital goods. The tax that cannot be credited becomes a cost and cascades down the supply chain.
-- Shows: A pipe, and the credit that should run the length of it, in loose pixels. At each deposit less gets through, until almost nothing comes out of the end. Three deposits, and how much passes each, are illustrative. The pipe winds in the square and runs straight in the wide one.
-- Yellow: the deposits, where the law stops the credit.
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/cholesterol-in-indian-gst.py`.
+- Idea: Many features of the Indian GST block the credit for tax paid on inputs, so that tax becomes a cost and builds up along the supply chain.
+- Shows: One artery, cut lengthwise. Five streams of credit come in and only one gets through. One in five is illustrative.
+- Yellow: the cholesterol, the rules that block the credit.
+- Drawn: 2026-12-30.
 
 ## 2025-12-28 · high-voltage-treatment-for-comatose
 
@@ -567,10 +578,10 @@ Electricity cost recovery and the political imagination: A comparison between pr
 How Indians rank their rights: what 26 interviews tell us about Article 19 and property
 
 - Folder: `posts/2025/10/how-indians-rank-their-rights-what-26/`
-- Paper: beige. Drawn: pixel. In code: `rights()`.
-- Idea: The right to property was taken out of the list of fundamental rights in 1978. In 26 interviews people still treat it as the foundation, the thing that makes the other freedoms meaningful.
-- Shows: A house on its plot. The house is an outline of twenty-six pixels, one for each interview: the right that is no longer in the list. The plot under it is solid.
-- Yellow: the plot, the ground the other freedoms stand on.
+- Paper: sage. Kind: object. In code: `scripts/thumbnail-drawings/how-indians-rank-their-rights-what-26.py`.
+- Idea: The right to property left the fundamental rights in 1978, but the people interviewed still treat it as the foundation of their other freedoms.
+- Shows: A public building with six columns, one for each freedom still listed in Article 19(1). Where the middle one should be, a home holds up the roof. That property stands in the middle is our choice, not the order of the list.
+- Yellow: the home: property, still carrying the building.
 
 ## 2025-10-07 · a-frugal-diy-air-quality-monitor
 
@@ -587,22 +598,20 @@ A frugal DIY air quality monitor
 Beyond Pendency: Counting Cases Correctly
 
 - Folder: `posts/2025/10/beyond-pendency-counting-cases-correctly/`
-- Paper: beige. Drawn: pixel. In code: `families()`.
-- Idea: Official figures count every interim application as a case. On the Original Side of the Bombay High Court 40% of filings are such sub-cases (95,435 of 2,36,953), so the caseload is overcounted by 66%.
-- Shows: Six folders, one for each case, and four slips sticking out of them: the sub-cases, which belong to a main case and are heard with it. Counted the official way there are ten. Most folders have none and one has three, as a suit does.
-- Yellow: the four slips, counted as cases when they are not.
+- Paper: blush. Kind: object. In code: `scripts/thumbnail-drawings/beyond-pendency-counting-cases-correctly.py`.
+- Idea: The caseload of the Bombay High Court's Original Side is overcounted by 66 per cent, because four in every ten filings (95,435 of 2,36,953) are sub-cases of a main case.
+- Shows: The same court's files piled twice on one shelf. On the left as officially counted, ten files; on the right as they really are, six.
+- Yellow: the four files that are sub-cases and should not be counted on their own.
 
 ## 2025-10-02 · return-to-sender-misuse-of-remand
 
 Return to sender: The misuse of remand orders by appellate tribunals
 
 - Folder: `posts/2025/10/return-to-sender-misuse-of-remand/`
-- Paper: blush. Drawn: pixel. In code: `remand()`.
-- Idea: Tribunals were set up to decide appeals quickly, and send many back to the regulator instead: one in five at the Appellate Tribunal for Electricity (200 of 919, 2013 to 2022) and one in ten at the Securities Appellate Tribunal (76 of 764). In 2024 the electricity tribunal remanded 37 of 63 appeals for reasons the law on remand does not recognise.
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/return-to-sender-misuse-of-remand.py`.
+- Idea: Tribunals send many appeals back to the regulator instead of deciding them: one in five at the Appellate Tribunal for Electricity (200 of 919, 2013 to 2022).
 - Shows: Five appeals, each an envelope at the end of its dotted way to the tribunal. Four are decided there. The fifth has gone all the way and come back to where it started. Which of the five is illustrative. In the square the appeals travel across; in the wide one they travel down.
 - Yellow: the envelope that came back, and its way back.
-- Considered: (A) one large envelope with a second postmark and a turn-back mark on it; (B) five envelopes on their way, one of them returned; (C) a track from a regulator's building to a tribunal and round again, seen from above; (D) a clean pillar box with a letter coming back out of its slot.
-- Chosen: B. It is the article's number, one in five, and the title made literal; A needed a mark that reads only as a symbol, C is a diagram of boxes, D is a joke.
 - Drawn: 2026-12-30.
 
 ## 2025-09-25 · a-review-of-outage-reporting-by-indian
@@ -623,12 +632,10 @@ A Review of Outage Reporting by Indian DISCOMs
 Reinforcing the Anchor: The Next Five Years of Inflation Targeting in India
 
 - Folder: `posts/2025/09/reinforcing-anchor-next-five-years-of/`
-- Paper: beige. Drawn: pixel. In code: `target()`.
-- Idea: At the 2026 review, keep the target at 4% headline inflation and narrow the tolerance band from 2 to 6% to 3 to 5%.
-- Shows: A target. The bull is 4%. The solid ring round it is one percentage point either side, the band the article asks for. The ring beyond it, out to the dotted edge, is the rest of today's band, coming apart into loose pixels. The radii are to scale. In the wide picture the loose pixels drift off to the sides.
-- Yellow: the ring from 3 to 5%, the narrower band.
-- Considered: (A) a target whose outer ring is coming apart; (B) a ruler marked from 0 to 8 with two clips moved in from 2 and 6 to 3 and 5; (C) a thermometer lying on its side with the same two marks; (D) a clean ship's anchor with a shorter chain.
-- Chosen: A. An inflation target is called a target, so nothing has to be explained, and the rings can be drawn to scale. B and C are thin objects that leave a square empty, and D is the title's figure of speech, not the proposal.
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/reinforcing-anchor-next-five-years-of.py`.
+- Idea: Keep the inflation target at 4 per cent and narrow the permitted range from 2 to 6 per cent down to 3 to 5.
+- Shows: A graph of India's real consumer price inflation, one month in every seven from December 2016 to November 2026, over a pale band for today's range. The line breaks into loose pixels where it leaves that range. The article prints no series; the figures are the International Monetary Fund's (Consumer Price Index, India, change on a year earlier), https://api.imf.org/external/sdmx/2.1/data/CPI/IND.CPI._T.YOY_PCH_PA_PT.M, and some are later than the article.
+- Yellow: the narrower range the authors want, 3 to 5 per cent.
 - Drawn: 2026-12-30.
 
 ## 2025-09-23 · a-score-card-for-pre-legislative
@@ -636,13 +643,11 @@ Reinforcing the Anchor: The Next Five Years of Inflation Targeting in India
 A Score Card for Pre-Legislative Consultation
 
 - Folder: `posts/2025/09/a-score-card-for-pre-legislative/`
-- Paper: blush. Drawn: pixel. In code: `abacus()`.
-- Idea: Civis scores a public consultation on ten tests in four groups, five points each. Kerala's draft IT policy of 2023 scored 37 out of 50: full marks for its justification and for staying open 96 days, 2 for how feedback was collected, and 1 for transparency, because nothing received was ever published.
-- Shows: A counting frame with ten rods, one for each test, and five beads on each. The dark beads are the 37 points scored: 5, 5, 4, 4, then 5, 4, then 2, 3, then 1, 4. The beads pushed to the far end are the 13 lost. The rods sit in the score card's four groups. They run across in the square and down in the wide one.
-- Yellow: the thirteen points lost.
-- Considered: (A) the score card itself, ten rows of five boxes; (B) a counting frame, ten rods of five beads; (C) a comment box with slips going in at the slot and nothing coming out; (D) a clean megaphone, its sound in dots, for outreach.
-- Chosen: B. It carries all ten scores exactly. A would repeat the tally sheet drawn for the regulators article, C shows one test of the ten, and D shows another.
-- Drawn: 2026-12-30.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-score-card-for-pre-legislative.py`.
+- Idea: Ten criteria judge how well a government consults on a draft law. Kerala's draft information technology policy scored 37 out of 50.
+- Shows: Parliament House, New Delhi, on an old lantern slide. In the water before it stand the ten criteria, in the article's order, each filled to the score the draft got. The building stands for lawmaking in general; the policy scored is Kerala's and was not before Parliament. The sky is flattened and the reflection fades out.
+- Yellow: the 13 points of 50 that the draft lost.
+- Picture from: lantern slide by John Törnquist, 20th century, first half, from the archive of the Mission Covenant Church of Sweden, CC0, https://commons.wikimedia.org/wiki/File:Delhi,_Parlamentet,_Dehli.,_Council_c,_0964.b.1002.tif
 
 ## 2025-09-08 · a-narrow-path-for-india-and-china-de-8
 
@@ -660,12 +665,11 @@ A narrow path for India and China: de-risking engagement for a cautious peace
 Powering AI with Reliable Grids and Networks
 
 - Folder: `posts/2025/09/powering-ai-with-reliable-grids-and/`
-- Paper: beige. Drawn: pixel. In code: `racks()`.
-- Idea: A data centre needs two things without a break, electricity and connectivity, and India is unreliable on both: grid outages force costly diesel backup, and India ordered 28% of the world's government internet shutdowns in 2024.
-- Shows: Three racks of servers, every unit a band ending in its light. Two feeds come out of the floor: the power supply, which ends in a plug, and the network, which ends in a router. Both break up into loose pixels before they get there. The number of units, and where each feed fails, are illustrative.
-- Yellow: the two feeds where they fail.
-- Considered: (A) server racks with their power and network feeds both broken; (B) a rack of a hundred lights, 28 of them yellow, for India's share of shutdowns; (C) a line from a pylon to a data hall to a telecom mast, broken twice; (D) a clean data hall beside its diesel generator, the exhaust in dots.
-- Chosen: A. It puts both of the article's prerequisites in one object. B counts shutdowns but says nothing of power, C needs three objects and repeats the pylons, and D shows a cost the article mentions only in passing.
+- Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/powering-ai-with-reliable-grids-and.py`.
+- Idea: Data centres for AI need dependable power and dependable networks, and India's blackouts and internet shutdowns make both a weak link.
+- Shows: India's real transmission lines of 400 kV and above, those of 765 kV and above heavier, over the real coast. Racks of servers stand for data centres at Navi Mumbai, Hyderabad and Chennai. The article names Maharashtra and Tamil Nadu and links to a report on Hyderabad; the points inside the states are our choice. The breaks are illustrative.
+- Yellow: the link between the three, broken in two places.
+- Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; coast from Terrain Tiles on AWS, open data, https://registry.opendata.aws/terrain-tiles/
 - Drawn: 2026-12-30.
 
 ## 2025-08-28 · book-review-of-resilience-decoded-by
@@ -706,10 +710,8 @@ The economies of Russia and Ukraine in the war
 Registration of security interest: A peculiar Indian problem
 
 - Folder: `posts/2025/08/registration-of-security-interest/`
-- Paper: beige. Drawn: pixel. In code: `crate()`.
-- Idea: When a bank lends to a company against its assets, the same security has to be registered three times under three laws: with the Registrar of Companies, with the central registry CERSAI, and with an information utility. Once should be enough, and the overlap has already produced a dispute over which registration counts.
-- Shows: A crate on a pallet: a company's goods, given as security. Three tags hang on it by their strings. The dark tag is the one registration that should be enough.
-- Yellow: the two extra tags.
-- Considered: (A) a crate of pledged goods carrying three tags; (B) three registers open at the same entry; (C) one charge document on its way to three counters; (D) a clean document closed with three wax seals.
-- Chosen: A. It shows the asset, which is what a security interest is over, and the count of three on it. B would be a fourth picture of books and files, C is a diagram of boxes and arrows, and D repeats the deed.
-- Drawn: 2026-12-30.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/registration-of-security-interest.py`.
+- Idea: When a bank lends to a company in India, the same security has to be registered three times, under three laws. Once should be enough.
+- Shows: A mortgage deed of 1613, for a house in Blackfriars, London. Its wax seal hangs from it three times, and each time goes into another register box. The photograph shows one seal; it is repeated here. The deed is a well-known example and is not in the article.
+- Yellow: the same seal, three times.
+- Picture from: Blackfriars mortgage deed, 11 March 1613, British Library, Egerton MS 1787, CC0, https://commons.wikimedia.org/wiki/File:Signature_of_William_Shakespeare_-_Blackfriars_mortgage-deed_(1613)_-_BL_Egerton_MS_1787.jpg

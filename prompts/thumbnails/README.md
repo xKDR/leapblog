@@ -47,8 +47,8 @@ that model.
 2. **Choose.** Send `options.png` to the author. Answer Claude with the
    letter and any changes.
 3. **Finish.** Claude saves the two files in the article's folder, adds the
-   drawing to `scripts/make-thumbnails.py` and an entry to `log.md`, and, if a
-   real picture was used, writes its credit into the article's header. By
+   drawing as `scripts/thumbnail-drawings/SLUG.py` and an entry to `log.md`, and, if
+   a real picture was used, writes its credit into the article's header. By
    hand: save the two files it gives you under the names below, add the
    `thumbnail-credit` line yourself, and add the log entry.
 4. **Check.** `.venv/bin/python scripts/check-names.py posts/YYYY/MM/slug`
@@ -146,6 +146,8 @@ On the site every thumbnail has a fine cloth texture. It is not in the picture. 
 - On a black paper the weave hardly shows, because it works by darkening.
 
 ## Redrawing the ones kept in code
+
+Every thumbnail is kept in code. A drawing made since the thumbnails were redone on 2026-12-30 is one file, `scripts/thumbnail-drawings/SLUG.py`: it says where its article is, its paper and kind, its credit and alt text, and has `draw(shape)` for the square and the wide picture. A drawing that starts from a real picture fetches it again through `scripts/thumblib.py` if the copy in `_cache/thumbnails/` is gone. The few older drawings that were kept are functions in `scripts/make-thumbnails.py`, listed in its `ARTICLES`. Either way the same two commands redraw them:
 
 ```
 .venv/bin/python scripts/make-thumbnails.py --only part-of-the-slug --out /tmp/preview

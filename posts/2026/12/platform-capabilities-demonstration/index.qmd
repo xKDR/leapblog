@@ -13,6 +13,7 @@ abstract: >
 description: "A living tour of the new platform: executable charts, computed tables, mathematics, and reproducible analysis."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Ada Lovelace, diagram for the computation of the numbers of Bernoulli, from Note G to her translation of Menabrea's Sketch of the Analytical Engine, 1843, public domain, via Wikimedia Commons, recoloured."
 categories: [Demonstration]
 jupyter: python3   # the project's own Python, whatever other kernels a machine has
 ---

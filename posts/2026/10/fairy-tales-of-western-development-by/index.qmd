@@ -17,6 +17,7 @@ editors-abstract: >
   design and govern them.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Terrain of New York State, with the route of the Erie Canal. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data."
 categories: [Public Finance, Urban Reforms, Taxation, Tax Administration, State Capacity]
 aliases:
   - /2026/10/fairy-tales-of-western-development-by.html

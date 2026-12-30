@@ -17,6 +17,7 @@ editors-abstract: >
   company should be enough.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Mortgage deed for a house in Blackfriars, London, 11 March 1613, signed by William Shakespeare and others (detail; the seal is repeated). British Library, Egerton MS 1787, CC0, via Wikimedia Commons."
 categories: [Legal Framework, Bankruptcy, Drafting of Law, Credit Market]
 aliases:
   - /2025/08/registration-of-security-interest.html

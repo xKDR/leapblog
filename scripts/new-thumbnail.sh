@@ -18,7 +18,7 @@
 #
 # Then it waits. Send the sheet to whoever decides, and answer with a letter
 # and any changes. It then saves thumbnail-square.png and thumbnail.png in the
-# article's folder, adds the drawing to scripts/make-thumbnails.py and an
+# article's folder, keeps the drawing in scripts/thumbnail-drawings/ and an
 # entry to prompts/thumbnails/log.md, writes `thumbnail-credit` into the
 # article's header if a real picture was used, and runs scripts/check-names.py.
 #
@@ -66,7 +66,7 @@ Where things are, for this repository (these add to the prompt above and do not 
 - For a real picture, fetch it with \`.venv/bin/python scripts/fetch-picture.py $slug ...\` (run it with \`--help\`): \`place\` finds coordinates, \`satellite\`, \`terrain\`, \`nightlights\`, \`streets\`, \`outline\`, \`search\` and \`commons\` fetch, and \`credit\` gives the credit line. It refuses licences we cannot use. Look at what it fetched before drawing on it. Recolour and draw with \`scripts/thumblib.py\`, whose first lines give the recipe. If the fetch fails, say so and make your options of the other two kinds.
 - For step 4, write \`$work/options.json\` and run \`.venv/bin/python scripts/make-options-sheet.py $slug\`, which lays out \`options.png\`; the top of that script shows the fields. Look at the sheet, then stop and wait for my answer.
 - In step 5, save the two files in \`$dir/\` under exactly these names: \`thumbnail-square.png\` (1600 x 1600) and \`thumbnail.png\` (1600 x 900).
-- Then add the drawing to \`scripts/make-thumbnails.py\`: one function with a docstring saying what the picture shows, and one line in ARTICLES with its paper and its way of drawing, so that \`.venv/bin/python scripts/make-thumbnails.py --only $slug\` writes the same two files. Run it and confirm it does.
+- Then keep the drawing in code as \`scripts/thumbnail-drawings/$slug.py\`: a docstring saying what the picture shows, FOLDER, PAPER, KIND, CREDIT, ALT and \`draw(shape)\` for \"square\" and \"wide\", as the files already there do, so that \`.venv/bin/python scripts/make-thumbnails.py --only $slug\` writes the same two files. Run it and confirm it does.
 - If a real picture was used, add its credit to the article's header as \`thumbnail-credit: \"...\"\` on one line, straight after the \`image:\` lines.
 - Add an entry at the top of \`prompts/thumbnails/log.md\`, in the form of the ones already there. For a real picture, add a line \`- Picture from:\` with the source, its licence and the address in \`$work/sources.json\`.
 - Run \`.venv/bin/python scripts/check-names.py $dir\` and fix anything it reports.

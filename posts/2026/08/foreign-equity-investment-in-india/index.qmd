@@ -16,6 +16,7 @@ editors-abstract: >
   that foreign investors own peaked and has fallen since.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The globe, centred near India. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data."
 categories: [Equity, Global Macro]
 aliases:
   - /2026/08/foreign-equity-investment-in-india.html
