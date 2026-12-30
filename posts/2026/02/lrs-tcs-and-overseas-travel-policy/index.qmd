@@ -17,6 +17,7 @@ editors-abstract: >
   the design intact.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Mumbai airport. Map data: OpenStreetMap contributors. Contains modified Copernicus Sentinel data 2026."
 categories: [Capital Controls, Financial Sector Regulation, Regulatory Governance]
 aliases:
   - /2026/02/lrs-tcs-and-overseas-travel-policy.html

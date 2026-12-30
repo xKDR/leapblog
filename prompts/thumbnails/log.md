@@ -15,60 +15,66 @@ with the source, its licence and its address.
 Why and when governments should lease land
 
 - Folder: `posts/2026/12/why-and-when-governments-should-lease-land/`
-- Paper: sage. Drawn: pixel. In code: `lease()`.
-- Idea: Most public uses of land need the right to enter and use it for a time, not ownership. A lease gives exactly that and leaves the ownership where it was.
-- Shows: A title deed and a key. The deed is the ownership, which stays with whoever holds it; the key, a band ending in a pixel, is the right to come in and use the land for a time.
-- Yellow: the key.
-
-## 2026-12-01 · platform-capabilities-demonstration
-
-What this platform can do: a working demonstration
-
-- Folder: `posts/2026/12/platform-capabilities-demonstration/`
-- Paper: beige. Drawn: pixel. In code: `platform()`.
-- Idea: The article shows that a chart on this platform is made by the code beside it. The picture is that sentence.
-- Shows: A web page: text, code, and the live chart it makes, under a cursor.
-- Yellow: the live chart.
+- Paper: blush. Kind: real picture. Option chosen: B. In code: `scripts/thumbnail-drawings/why-and-when-governments-should-lease-land.py`.
+- Idea: Most public uses of land need it only for a time. At Pavagada the land for a solar park was leased for 28 years and not bought, so it can go back to its owners.
+- Shows: The solar park at Pavagada, Karnataka, from above, with its panels in black, and 28 squares, one for each year of the lease. The panels are found by their colour, so the black is approximate and is not the boundary of the lease.
+- Yellow: the 28 squares.
+- Picture from: Sentinel-2, 28 December 2026, scene S2B_43PGR_20261228_0_L2A. Copernicus Sentinel data, free to use and change. https://registry.opendata.aws/sentinel-2-l2a-cogs/
 
 ## 2026-12-01 · renewable-energy-capacity-india
 
 How much renewable energy capacity does India have?
 
 - Folder: `posts/2026/12/renewable-energy-capacity-india/`
-- Paper: sage. Drawn: clean. In code: `renewable()`.
-- Idea: Three sources count India’s solar capacity and get three answers. The picture is one sun that the sources cannot agree on.
-- Shows: Sun over a solar array, between two turbines. The solid sun is the 129 GW of solar every source counts; 34 dots and 8 smaller ones are the gigawatts only some do. The dotted turbine is wind that is missing from project records: they hold 31.3 GW of the official 59.2.
-- Yellow: the sun: solid where every source agrees, dots where only some do.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/renewable-energy-capacity-india.py`.
+- Idea: Sources disagree on how much solar India has. For September 2026 the official total is 171.1 GW and project records show 129.0 GW, so about a quarter is missing from the records.
+- Shows: The Pavagada solar park in Karnataka from a satellite, its panels in black. The yellow share stands for the national gap; it does not mean that those panels are unrecorded.
+- Yellow: 24.6 per cent of the area of panels, the share of official solar capacity that is missing from project records.
+- Picture from: Sentinel-2, scene S2B_43PGR_20261228_0_L2A, 28 December 2026; Copernicus Sentinel data, free to use and change; https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/GR/2026/12/S2B_43PGR_20261228_0_L2A/TCI.tif
+
+## 2026-12-01 · platform-capabilities-demonstration
+
+What this platform can do: a working demonstration
+
+- Folder: `posts/2026/12/platform-capabilities-demonstration/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/platform-capabilities-demonstration.py`.
+- Idea: Every chart on the page is made by the code shown beside it, in all six forms the article demonstrates.
+- Shows: A block of code, joined by dotted lines to six charts: line, grouped bars, stacked areas, scatter, heatmap and ranked bars. The shapes of the charts are illustrative.
+- Yellow: one mark in each chart, as the journal's charts mark a finding.
 
 ## 2026-12-01 · cross-border-flows-conference
 
-Call for Papers: Cross-Border Flows and Frictions in India (announcement)
+Call for Papers: Cross-Border Flows and Frictions in India
 
 - Folder: `announcements/2026/07/cross-border-flows-conference/`
-- Paper: blush. Drawn: pixel. In code: `conference()`.
-- Idea: Money that wants to cross a border, and the frictions it meets.
-- Shows: A border checkpoint, its striped barrier half raised.
-- Yellow: the stripes on the barrier.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/cross-border-flows-conference.py`.
+- Idea: The conference, which meets in Goa, is about the flows that cross India's border and the frictions they meet. There is no number.
+- Shows: A plan of Goa harbour published in 1775. A ship follows the chart's own channel over the bar and into the river, while two routes stop short of the fort and the shoals. The two stopped routes and the ship are illustrative. The library's stamp is removed from the plan, and part of its printed key from the wide picture.
+- Yellow: the one route that gets through.
+- Picture from: Plan of Goa Harbour by Reeves Woodson, published by A. Dalrymple, 1775, public domain, https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_793_Goa_Harbour,_with_a_View,_Published_1775.jpg
+- Drawn: 2026-12-30.
 
 ## 2026-11-23 · let-there-be-light-hansalpur
 
 The local economic effects of the Maruti Suzuki plant at Hansalpur
 
 - Folder: `posts/2026/11/let-there-be-light-hansalpur/`
-- Paper: black. Drawn: clean. In code: `hansalpur()`.
-- Idea: The article measures the plant by its night lights, so the image is that measurement made literal.
-- Shows: Night lights around the plant: yellow at its centre, turning white and fading with distance. The fade is illustrative.
-- Yellow: the light around the plant.
+- Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/let-there-be-light-hansalpur.py`.
+- Idea: Night lights rose sharply around the plant, but the gain was concentrated within about four kilometres of it.
+- Shows: The plant and the land around it from a satellite, toned to night, with dotted rings that fade with distance. The large white ring is 4 km from the middle of the built-up works; the others are not to scale. It is a daytime picture made dark, so the yellow is roofs, not measured light.
+- Yellow: the roofs of the works and the rings nearest to them.
+- Picture from: Sentinel-2 satellite picture, scene S2A_42QZM_20261227_1_L2A, 27 December 2026. Copernicus Sentinel data, free to use and change, with credit. <https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZM/2026/12/S2A_42QZM_20261227_1_L2A/TCI.tif> The wide picture uses scene S2B_42QZM_20261227_0_L2A of the same day. <https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZM/2026/12/S2B_42QZM_20261227_0_L2A/TCI.tif>
 
 ## 2026-11-21 · who-owns-frontier-technologies
 
 Who owns frontier technologies?
 
 - Folder: `posts/2026/11/who-owns-frontier-technologies/`
-- Paper: blush. Drawn: pixel. In code: `frontier()`.
-- Idea: A country can grant many frontier patents and own few of them. In India residents hold 12%.
-- Shows: A chip of 100 cells: Indian residents own 12 in every 100 frontier patents granted in India.
-- Yellow: twelve of the 100 cells.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/who-owns-frontier-technologies.py`.
+- Idea: A country can host a chip plant and not own the technology in it. The plant stands on American ground, and the ownership leads elsewhere.
+- Shows: The chip plant of TSMC, a Taiwanese firm, in Phoenix, Arizona, from a satellite. A dotted line leads from the plant to a drawn chip, on to a patent, and off the map. The frame is drawn by eye around the site.
+- Yellow: the frame around the plant, the core of the chip, the patent and the line to its owner.
+- Picture from: Sentinel-2, 27 December 2026, Copernicus Sentinel data, free to use and change, https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/12/S/UC/2026/12/S2C_12SUC_20261227_0_L2A/TCI.tif
 
 ## 2026-11-20 · concentration-in-market-liquidity-of
 
@@ -85,30 +91,33 @@ Concentration in the market liquidity of Indian equities
 Financing Better Public Parks in Indian Cities
 
 - Folder: `posts/2026/11/financing-public-parks-indian-cities/`
-- Paper: sage. Drawn: clean. In code: `parks()`.
-- Idea: Upkeep of a free public park can be paid for by those around it, as in New York and London, without shutting the gates.
-- Shows: A park in a packed city, its yellow paths open to every street.
-- Yellow: the paths.
+- Paper: blush. Kind: real picture. Option chosen: C. In code: `scripts/thumbnail-drawings/financing-public-parks-indian-cities.py`.
+- Idea: Parks last when steady public money is joined to private money under an agreement both sides can count on. Donors give things such as benches; the agreement gives the park's manager ten years to plan with.
+- Shows: The 1870 map of Central Park, New York, with one drawn bench on a lawn and ten squares under it. The ten squares are the ten years of the park's management agreement, 2023 to 2033. The bench is illustrative and marks no real one.
+- Yellow: the bench, the kind of gift donors pay for.
+- Picture from: Map of the Central Park, 1870, listed on Wikimedia Commons under Vaux and Olmsted (the sheet itself names only the lithographer, Major & Knapp). Public domain. https://commons.wikimedia.org/wiki/File:1870_Vaux_and_Olmstead_Map_of_Central_Park,_New_York_City_-_Geographicus_-_CentralPark-knapp-1870.jpg
 
 ## 2026-11-11 · saul-kriger-wilson-origins-of-land
 
 Saul Kriger Wilson: 'The Origins of Land Finance…': A review
 
 - Folder: `posts/2026/11/saul-kriger-wilson-origins-of-land/`
-- Paper: beige. Drawn: clean. In code: `land()`.
-- Idea: Land revenue in China was collected only once the centre pressed for it. Local need alone did not do it.
-- Shows: Land revenue pressed from the centre: yellow roads run out from a walled capital, and only the plots they reach, in dots, pay in full.
-- Yellow: the walled capital and its roads.
+- Paper: blush. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/saul-kriger-wilson-origins-of-land.py`.
+- Idea: Valuable land did not bring in public money by itself: Shenzhen collected only 25 per cent of its contracted land revenue in 1995, until the centre enforced payment.
+- Shows: The real city blocks of Futian, central Shenzhen, between today's streets. About a quarter of their area is black, the money that came in. Which blocks are black is illustrative; only the share is real.
+- Yellow: the other three quarters: the land money that was owed and not collected.
+- Picture from: OpenStreetMap contributors, roads, water and parks. ODbL. https://www.openstreetmap.org/copyright
 
 ## 2026-11-03 · how-courts-choose-arbitrators
 
 How courts choose arbitrators
 
 - Folder: `posts/2026/11/how-courts-choose-arbitrators/`
-- Paper: blush. Drawn: pixel. In code: `arbitrators()`.
-- Idea: Two High Courts named 201 people in 387 appointments; the ten most used in each court took about a third.
-- Shows: A courthouse with two of its six columns solid yellow: the ten names each court used most took about a third of its appointments.
-- Yellow: two of the six columns.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/how-courts-choose-arbitrators.py`.
+- Idea: The ten people appointed most often received about a third of each court's appointments: 31.6 per cent in Bombay and 34.3 per cent in Madras.
+- Shows: The Madras High Court on an old postcard. Nine appointments leave its tower: six go to six different places, and three go to the same one. One square stands for a group of ten people.
+- Yellow: the three appointments in nine that go to the same place.
+- Picture from: postcard published by Raphael Tuck & Sons, 1900s. TuckDB, CC BY 4.0, https://commons.wikimedia.org/wiki/File:THE_OLD_AND_THE_NEW_LIGHTHOUSE_AND_HIGH_COURT_BUILDINGS_MADRAS.jpg
 
 ## 2026-10-22 · a-district-level-dataset-of-building
 
@@ -125,20 +134,14 @@ A District-Level Dataset of Building Volume and Nighttime Lights
 Better public procurement for IT in India
 
 - Folder: `posts/2026/10/better-public-procurement-for-it-in/`
-- Paper: sage. Drawn: pixel. In code: `procurement()`.
-- Idea: Government IT projects are pushed about by change requests, and the government struggles to take the system over at the end.
-- Shows: A cable from a contract turns at every change request, in yellow, and stops short of the computer.
-- Yellow: every turn in the cable.
-
-## 2026-10-20 · spending-as-planned-efficiency-of-drug
-
-Spending as Planned: Efficiency of Drug Procurement in Tamil Nadu
-
-- Folder: `posts/2026/10/spending-as-planned-efficiency-of-drug/`
-- Paper: beige. Drawn: pixel. In code: `drugs()`.
-- Idea: Tamil Nadu spends on drugs about what it budgeted; Karnataka swings from five times the budget to a fifth of it.
-- Shows: Two packs of twelve pills, each a budget. Yellow pills are spending beyond the plan: about 2 in 12 for Tamil Nadu, 7 in 12 for Karnataka (average gaps of 17.3% and 56.1%).
-- Yellow: the pills left over.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/better-public-procurement-for-it-in.py`.
+- Idea: In three large IT projects, Aadhaar, Passport Seva and MCA-21, the government found it hard to take over the system once the vendor's contract ended.
+- Shows: The real streets of central New Delhi, with a plain building for the government on the central axis. Three computers stand for the three systems, and the dotted line from each stops short of the government. The places of the computers are illustrative.
+- Yellow: the three systems, and the bars where each handover stops.
+- Picture from: OpenStreetMap, through the Overpass API. Licence: ODbL. https://www.openstreetmap.org/copyright. Credit: The streets of central New Delhi. Map data: OpenStreetMap contributors.
+- Considered: (A) the streets of New Delhi with three computers cut off from the government; (B) a computer inside a computer inside a computer, the pilot in the middle.
+- Chosen: A, by the editor.
+- Drawn: 2026-12-30.
 
 ## 2026-10-20 · supply-stress-and-shortfalls-how-india
 
@@ -150,35 +153,37 @@ Supply, stress and shortfalls: How India met its high electricity demand in Sept
 - Shows: Two pylons at sunset. The line between them is solid, then only dots: the power that was not there. Three rings of dots around the sun are its light going. Where the dots begin is illustrative.
 - Yellow: the setting sun and its fading light, the cause.
 
+## 2026-10-20 · spending-as-planned-efficiency-of-drug
+
+Spending as Planned: Efficiency of Drug Procurement in Tamil Nadu
+
+- Folder: `posts/2026/10/spending-as-planned-efficiency-of-drug/`
+- Paper: beige. Drawn: pixel. In code: `drugs()`.
+- Idea: Tamil Nadu spends on drugs about what it budgeted; Karnataka swings from five times the budget to a fifth of it.
+- Shows: Two packs of twelve pills, each a budget. Yellow pills are spending beyond the plan: about 2 in 12 for Tamil Nadu, 7 in 12 for Karnataka (average gaps of 17.3% and 56.1%).
+- Yellow: the pills left over.
+
 ## 2026-10-16 · solar-and-batteries-have-beaten-coal
 
 Solar and batteries have beaten coal pricing in coal's game: Frequently asked questions
 
 - Folder: `posts/2026/10/solar-and-batteries-have-beaten-coal/`
-- Paper: sage. Drawn: pixel. In code: `coal()`.
-- Idea: Firm solar with batteries was bid below new coal (Rs 5.25 a unit against Rs 5.38 to 6.30), and the coal it is measured against is not always on: on 12 October 2026, 12.33% of 225 GW of coal capacity was out of service, 22 GW of it unplanned.
-- Shows: A coal power station with eight chimneys. Seven smoke, in loose pixels. The eighth is only loose pixels itself: the eighth of coal capacity that was out that day.
-- Yellow: the chimney that is out.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/solar-and-batteries-have-beaten-coal.py`.
+- Idea: In a tender for power that mimics a coal plant, solar with batteries came in 10 per cent cheaper than new coal.
+- Shows: The solar park at Bhadla, Rajasthan, and its surroundings from a satellite, the panels black on the desert, joined by a dotted link to a row of batteries under a drawn sun. Bhadla is an example of a solar park, not the site of the tender. Five batteries is not a count.
+- Yellow: the batteries, their link to the park, and the sun.
+- Picture from: Sentinel-2 satellite picture, scene S2A_42RYR_20261227_0_L2A, 27 December 2026. Copernicus Sentinel data, free to use and change, with credit. <https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/R/YR/2026/12/S2A_42RYR_20261227_0_L2A/TCI.tif>
 
 ## 2026-10-15 · cross-border-frictions-in-india-and
 
 Cross-Border Frictions in India and Impact on Growth - A practitioner's View
 
 - Folder: `posts/2026/10/cross-border-frictions-in-india-and/`
-- Paper: beige. Drawn: pixel. In code: `frictions()`.
-- Idea: The article scores five kinds of cross-border flow. India's friction is rated high in three of them: capital, data and finance.
-- Shows: A container ship carrying five boxes, one for each kind of flow: trade, capital, technology, data and finance. Portholes, smoke and the sea are single pixels and dashes.
-- Yellow: three of the five boxes, the flows where friction is rated high.
-
-## 2026-10-08 · deposit-surplus-credit-deficient-non
-
-Is Kerala really credit-deficient?
-
-- Folder: `posts/2026/10/deposit-surplus-credit-deficient-non/`
-- Paper: sage. Drawn: clean. In code: `kerala()`.
-- Idea: Kerala's banks lend 72.9% of all their deposits, but 104.3% of what residents deposit. The low ratio comes from non-resident deposits, about three rupees in every ten.
-- Shows: Two stacks of coins. On the left, every ten rupees deposited: seven by residents, solid, and three by non-residents, drawn only as rims of dots. On the right, what the banks lend in the state: seven, as much as residents deposit. Rounded to whole coins.
-- Yellow: the stack of credit.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/cross-border-frictions-in-india-and.py`.
+- Idea: India puts high friction on three of five kinds of cross-border flow: capital, data and finance (Table 1).
+- Shows: The Admiralty chart of the Port of Bombay with five drawn ships, one for each kind of flow. Two run in to the docks and three are held outside at barriers. The ships and their routes are illustrative.
+- Yellow: the three ships held outside.
+- Picture from: Admiralty chart of the Port of Bombay, surveyed under C.F. Oldham R.N., 1892-3, edition of 1914, Wikimedia Commons. Public domain. <https://commons.wikimedia.org/wiki/File:Bombay_port_admiralty_chart_1914.png>
 
 ## 2026-10-08 · fairy-tales-of-western-development-by
 
@@ -190,35 +195,51 @@ Is Kerala really credit-deficient?
 - Shows: A tower among lower buildings. A dotted line across the picture is the ordinary limit on floor space; the three floors above it, each drawn on its own, were bought from the city. Nine floors and three are illustrative.
 - Yellow: the three floors above the line.
 
+## 2026-10-08 · deposit-surplus-credit-deficient-non
+
+Is Kerala really credit-deficient?
+
+- Folder: `posts/2026/10/deposit-surplus-credit-deficient-non/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/deposit-surplus-credit-deficient-non.py`.
+- Idea: About three rupees in every ten deposited in Kerala's banks come from non-residents, so the label of surplus deposits misreads where the money comes from.
+- Shows: The real hills, coast and outline of Kerala, with ten squares down the state. Three arrive on dotted arcs from across the sea. A stack of ten coins stands in the open sea, three of them yellow. The places of the squares are illustrative.
+- Yellow: three squares and three coins in ten, the deposits of non-residents.
+- Picture from: Mapzen terrain tiles on AWS (NASA SRTM and other open data), open data, https://registry.opendata.aws/terrain-tiles/. Outline of Kerala from Natural Earth, public domain, https://www.naturalearthdata.com/.
+
 ## 2026-09-23 · renewable-energy-with-storage-can-match
 
 Renewable Energy with Storage Can Match Coal’s Reliability and Operating Profile at a Lower, Fixed Price: Evidence from India's Market Test
 
 - Folder: `posts/2026/09/renewable-energy-with-storage-can-match/`
-- Paper: black. Drawn: pixel. In code: `storage()`.
-- Idea: India's thermal-mimic auction asked solar with storage to supply power through the evening and night as a coal plant would, and it was bid at less than new coal. The picture is solar power at night.
-- Shows: Night. A solar panel, a dotted wire, and a battery holding the day's sun as fifteen cells, the top ones already leaving as loose pixels into the dark. The fifteen cells are illustrative.
-- Yellow: the charge in the battery, and the pixels leaving it.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/renewable-energy-with-storage-can-match.py`.
+- Idea: In a real auction, renewable energy with storage agreed to match a coal plant's output through the day and night for Rs 5.25 to 5.26 a unit, fixed for 25 years.
+- Shows: Pinnapuram, Andhra Pradesh, from a satellite: solar parks in black and the two reservoirs of a pumped storage plant. Round them are 24 squares, one for each hour, with noon at the top: 8 solar hours in black, 16 others in yellow. The article does not name this plant and is mostly about batteries; it is a true example of solar with storage.
+- Yellow: the two reservoirs that store power, and the 16 hours outside the solar day, from 6 pm to 10 am.
+- Picture from: Sentinel-2, Copernicus, 13 December 2026; free to use and change; https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/HT/2026/12/S2C_43PHT_20261213_0_L2A/TCI.tif. Credit: Pinnapuram pumped storage plant and Kurnool solar park, Andhra Pradesh, India. Contains modified Copernicus Sentinel data 2026.
+- Drawn: 2026-12-30.
 
 ## 2026-09-04 · regulating-regulators-assessing
 
 Regulating the regulators: Assessing regulation-making frameworks in India's financial sector
 
 - Folder: `posts/2026/09/regulating-regulators-assessing/`
-- Paper: sage. Drawn: pixel. In code: `regulators()`.
-- Idea: All six financial regulators now have a procedure for making regulations, but none of the six papers examined weighed alternatives or set costs against benefits.
-- Shows: A tally sheet on a clipboard: four steps down, the six regulators across. All six have a written procedure; four of the six papers said what problem they meant to solve; none weighed alternatives; none counted costs against benefits.
-- Yellow: the fourteen squares for what was not done: two, six and six.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/regulating-regulators-assessing.py`.
+- Idea: Six financial regulators, one consultation paper from each, and none weighed costs against benefits or assessed an alternative to regulation.
+- Shows: The real hills and coast of western, northern and central India, with no borders. Six papers stand at the regulators' home cities: two at Delhi (IBBI, PFRDA), one at GIFT City (IFSCA), two at Mumbai (SEBI, RBI) and one at Hyderabad (IRDAI). The article does not name the cities; they were checked against the regulators' published addresses. The papers are illustrative.
+- Yellow: the empty panel in every paper, where the assessment should be.
+- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/
+- Drawn: 2026-12-30.
 
 ## 2026-09-04 · envisioning-inr-as-floating-exchange
 
 Envisioning the INR as a floating exchange rate
 
 - Folder: `posts/2026/09/envisioning-inr-as-floating-exchange/`
-- Paper: blush. Drawn: clean. In code: `rupee()`.
-- Idea: When the RBI stayed out of the market, from June 2009 to October 2011, the rupee's volatility against the dollar was 7.4%; under the recent peg it was 1.43%.
-- Shows: Two banknotes. The dark one is solid and lies almost flat, as the rupee did under the peg. The other is all loose dots and ripples about five times as much, as it did under the float. The two ripples are in that proportion.
-- Yellow: the floating note.
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/envisioning-inr-as-floating-exchange.py`.
+- Idea: India has already had a floating rupee. From June 2009 to October 2011 its volatility against the dollar was 7.4 per cent, against 1.43 under the peg and 4.98 now.
+- Shows: A pendulum with three swings, in true proportion to the three numbers: narrow under the peg, wider now, widest in the float. The pendulum is our image, not something in the article, and it is more regular than the floating rupee was.
+- Yellow: the weight at the end of the widest swing, the float.
+- Drawn: 2026-12-30.
 
 ## 2026-09-02 · the-curious-case-of-definition-and
 
@@ -235,10 +256,11 @@ The curious case of definition and adjudication of front running in India
 Reassessment after the Finance Act, 2021: from "reason to believe" to jurisdictional gates
 
 - Folder: `posts/2026/08/reassessment-after-finance-act-2021/`
-- Paper: blush. Drawn: pixel. In code: `reassessment()`.
-- Idea: Five years after the redesign, the tax tribunal quashed 80.64% of the reassessments before it in 2025 (72.79% in 2019) and upheld 1.84%, now mostly on time limits and sanction and not on the officer's reasoning.
-- Shows: A shelf of ten case files, one for every ten reassessments decided in 2025. Eight are crumbling into loose pixels: quashed. Two are whole: sent back or left standing. The crumbling is illustrative.
-- Yellow: the eight files that were quashed.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/reassessment-after-finance-act-2021.py`.
+- Idea: The power to reopen a tax assessment is old, and when it is used it mostly fails: the tribunal quashed 80.64 per cent of reassessments in 2025.
+- Shows: A page of the Indian Income-tax Act, 1922, with section 34 on income escaping assessment, the older form of today's section 147, and ten squares. The article studies the 1961 Act and does not mention this one.
+- Yellow: section 34, and eight of the ten squares, the reassessments quashed in 2025.
+- Picture from: Wikimedia Commons, The Acts of the Indian Legislature for the year 1922, page 113 of the file. Public domain. https://commons.wikimedia.org/wiki/File:The_Acts_of_the_Indian_Legislature_and_of_the_Governor_General_for_the_year_1922.pdf
 
 ## 2026-08-20 · foreign-equity-investment-in-india
 
@@ -255,40 +277,48 @@ Foreign equity investment in India: A stall, not a reversal
 What happens when the CCI decides not to investigate?
 
 - Folder: `posts/2026/08/what-happens-when-cci-decides-not-to/`
-- Paper: beige. Drawn: pixel. In code: `cci()`.
-- Idea: About 42% of the orders closing a complaint without investigation were on matters outside competition law or without evidence, and went through the same procedure as the rest.
-- Shows: A tray of twelve files, each a band ending in its tab: the complaints closed at the threshold. Five of the twelve (42%) are the ones that were never competition matters. Which five is illustrative.
-- Yellow: five of the twelve files.
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/what-happens-when-cci-decides-not-to.py`.
+- Idea: About 42 per cent of 111 sampled orders closing complaints dealt with matters outside competition law or without evidence, yet these went through the same procedure as the rest.
+- Shows: Twelve complaints wait in one winding line that leads to one office. The order of the files is illustrative, and the office is not a drawing of the Commission's building.
+- Yellow: five of the twelve, about 42 per cent: the complaints that fall outside the law or lack evidence.
+- Drawn: 2026-12-30.
 
 ## 2026-08-13 · using-land-for-economic-development
 
 Using Land for Economic Development: India's Land Problem Is Also a Public-Finance Problem
 
 - Folder: `posts/2026/08/using-land-for-economic-development/`
-- Paper: blush. Drawn: pixel. In code: `viaduct()`.
-- Idea: Compulsory acquisition makes the state pay heavily for land before it can build the infrastructure that gives the land its value, so projects stall; land policy is also a question of public finance.
-- Shows: A flyover that stops half way: three spans built, and the rest only loose pixels above two bare piers. Underneath, every plot of the land, bought first. Five piers and three spans are illustrative.
-- Yellow: the plots of land, paid for up front.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/using-land-for-economic-development.py`.
+- Idea: Buying land outright makes the state pay years before it earns; pooling land lowers that first cost and leaves owners a stake.
+- Shows: Amaravati from above, a city laid out on land pooled from farmers, and one of the cases the article names. The Krishna river is black, the farmland is quiet, and the new city's main roads, traced by hand from the picture, run across it.
+- Yellow: the main roads: land the owners gave up, and what makes the rest of it worth more.
+- Picture from: Sentinel-2, Copernicus, 10 December 2026; free to use and change; https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/Q/MD/2026/12/S2C_44QMD_20261210_0_L2A/TCI.tif. Credit: Main road grid of Amaravati, Andhra Pradesh, traced from a satellite picture. Contains modified Copernicus Sentinel data 2026.
+- Drawn: 2026-12-30.
 
 ## 2026-08-11 · what-do-we-observe-about-gst-at-firm
 
 What do we observe about GST at the firm level?
 
 - Folder: `posts/2026/08/what-do-we-observe-about-gst-at-firm/`
-- Paper: sage. Drawn: pixel. In code: `gst()`.
-- Idea: GST passes through a firm and is netted out of its profit and loss account, so company accounts and the databases built on them show almost nothing of it.
-- Shows: A company's account book, every line a band ending in a pixel. On the left page, before 2017, the tax on its goods has a line of its own, the dark one. On the right page, under GST, that line is only loose pixels.
-- Yellow: the line that can no longer be seen.
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/what-do-we-observe-about-gst-at-firm.py`.
+- Idea: GST passes through a firm but is netted out of its accounts, so the database field for it is empty for all three firms the article looks up.
+- Shows: Three filing cabinets, one for each firm: Tata Steel, Britannia Industries and Shriram Finance. The same drawer has no label and no handle in all three. The number of other drawers is illustrative.
+- Yellow: the blank drawers, the GST record.
+- Drawn: 2026-12-30.
 
 ## 2026-07-24 · supervising-what-you-cannot-inspect
 
 Supervising what you cannot inspect
 
 - Folder: `posts/2026/07/supervising-what-you-cannot-inspect/`
-- Paper: beige. Drawn: pixel. In code: `blackbox()`.
-- Idea: A supervisor cannot open an AI system and read how it decides. The article asks instead that every deployment be observable, attributable and reversible, starting with a record of each decision.
-- Shows: A sealed black box and the punched tape running out of it, ending in loose pixels. The holes are illustrative.
-- Yellow: the tape: the record of what the system did.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/supervising-what-you-cannot-inspect.py`.
+- Idea: AI cannot be fully inspected, even by the bank that uses it, so rules should ask that its outcomes can be observed, traced to a cause and reversed.
+- Shows: A real AI data centre campus from a satellite, its eight halls solid and closed, above a row of ten decisions. The campus is in Texas and is not named in the article; it stands for AI that banks rent. The ten decisions, and the hall picked out, are illustrative.
+- Yellow: one decision, and the line that traces it back to the hall it came from.
+- Picture from: Sentinel-2, scene S2B_14SMB_20261227_0_L2A, Copernicus Sentinel data, free to use and change, https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/S/MB/2026/12/S2B_14SMB_20261227_0_L2A/TCI.tif. Credit: Stargate data centre campus, Abilene, Texas, on 27 December 2026. Contains modified Copernicus Sentinel data 2026.
+- Considered: (A) the campus and a decision traced to one hall; (B) two identical applications going into a closed system and getting different answers.
+- Chosen: A, by the editor. It shows both halves of the idea: halls nobody can see into, and an outcome that can still be traced.
+- Drawn: 2026-12-30.
 
 ## 2026-06-09 · when-remedies-become-regulation
 
@@ -305,10 +335,12 @@ When remedies become regulation: The Karnataka High Court's intervention in food
 Trust in the Era of the AI-Informed Customer
 
 - Folder: `posts/2026/06/trust-in-era-of-ai-informed-customer/`
-- Paper: sage. Drawn: clean. In code: `fineprint()`.
-- Idea: Customers trusted a brand because they could not check its promises. With an AI assistant they can, so trust has to rest on what survives being checked.
-- Shows: A contract under a magnifying glass. On the page the terms are rows of dots too small to read; in the glass they are lines, and one clause stands out.
-- Yellow: the clause the customer can now read.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/trust-in-era-of-ai-informed-customer.py`.
+- Idea: Customers trusted a name because they could not check what they were told. With AI they can check a claim, compare alternatives or challenge a recommendation, so the pillars on which trust rests have changed.
+- Shows: An old share certificate of the Bank of Bengal, framed by the corner marks of a phone camera, as the patient in the article's opening photographs her report and asks an AI about it. The bank is not in the article; it stands for the banks whose name customers trusted. The signatures are crossed out because the certificate was cancelled. The wide version shows the whole sheet, with its ornament and revenue stamp.
+- Yellow: the camera's corner marks, and the words "These are to Certify that", the claim a customer can now check.
+- Picture from: Wikimedia Commons, "File:Bank of Bengal, 4000 rupees, 1819.jpg", public domain, https://commons.wikimedia.org/wiki/File:Bank_of_Bengal,_4000_rupees,_1819.jpg. Commons dates it 1819, but the sheet is stamped as subdivided in the 1870s; its issue in the 1860s or early 1870s is an estimate.
+- Drawn: 2026-12-30.
 
 ## 2026-06-04 · information-distortion-and-price
 
@@ -325,30 +357,36 @@ Chinks in market efficiency: A Melody story
 A Market Failure Framework for Evaluating Public Sector Undertakings
 
 - Folder: `posts/2026/05/a-market-failure-framework-for/`
-- Paper: sage. Drawn: pixel. In code: `psu()`.
-- Idea: A public enterprise should be judged by whether it corrects the market failure it exists for, and at what cost, not by its profit: a state bus by whether it reaches the remote village.
-- Shows: A state bus and its route, which thins to loose pixels as it climbs away from town and ends at one stop.
-- Yellow: the remote stop at the end of the route.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-market-failure-framework-for.py`.
+- Idea: Even a classical public good need not be owned by the state. The article's example, from Coase, is English lighthouses.
+- Shows: Winstanley's lighthouse on the Eddystone rock, as finished in 1699, from an old engraving, in a flat sea. The article does not name Eddystone; the paper by Coase that it cites does, as a lighthouse built at a private man's cost under an agreement with Trinity House.
+- Yellow: the lantern and its light, the service that reaches every ship.
+- Picture from: Wikimedia Commons, a plate engraved by Henry Roberts in 1762, in John Smeaton's book on the lighthouse, 1813 edition. Public domain. https://commons.wikimedia.org/wiki/File:Edystone_Winstanley_lighthouse_Smeaton_1813.jpg
 
 ## 2026-05-19 · words-and-deeds-in-indian-exchange-rate
 
 Words and deeds in the Indian exchange rate
 
 - Folder: `posts/2026/05/words-and-deeds-in-indian-exchange-rate/`
-- Paper: beige. Drawn: pixel. In code: `regimes()`.
-- Idea: The data show six exchange rate regimes since 2000, from a float (volatility of 8.7%) to a near-peg (1.5%, the lowest in 25 years), while the official description of a market-determined rupee never changed.
-- Shows: A chart recorder and its tape, with two pens. One draws what was said: a straight, unbroken band ending in a pixel. The other draws what the rupee did, in loose pixels: six stretches, each scattered as widely as its volatility in that regime (2.2%, 4.1%, 8.7%, 5%, 1.5% and 5%). The six are drawn the same length, which they were not. In the square the tape hangs down; in the wide one it runs across.
-- Yellow: the stretch of tape for the near-peg of September 2023 to December 2024.
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/words-and-deeds-in-indian-exchange-rate.py`.
+- Idea: The rupee went through six exchange rate regimes since 2000 with no change in official statements.
+- Shows: Six counter windows under the same notice, one for each regime, in date order. Each shutter is open in proportion to the volatility of the rupee in that regime: 2.2, 4.1, 8.7, 5, 1.5 and 5 per cent. The counter is our image, not something in the article.
+- Yellow: the fifth shutter, almost closed: September 2023 to December 2024, when the rupee was all but fixed to the dollar.
+- Drawn: 2026-12-30.
 
 ## 2026-05-11 · market-reaction-to-insider-trading
 
 Market Reaction to Insider Trading: Evidence from Regulatory Orders in India
 
 - Folder: `posts/2026/05/market-reaction-to-insider-trading/`
-- Paper: blush. Drawn: pixel. In code: `stamp()`.
-- Idea: Share prices do not react to insider trading orders: around 176 final orders of SEBI and 42 of the appeal tribunal, the abnormal return over 21 days cannot be told from zero.
-- Shows: A rubber stamp, and the mark it left: only a faint frame of loose pixels, much of it missing. Which pixels are missing is illustrative. In the square the mark is under the stamp; in the wide one it is beside it.
-- Yellow: the mark the order did not leave.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/market-reaction-to-insider-trading.py`.
+- Idea: Over the 21 days around 176 final SEBI orders on insider trading, share prices show no reaction distinguishable from zero.
+- Shows: An engraving of a stock ticker from 1892. Its tape carries 21 marks, one for each day the study watched, all on one level; the large mark is the day of the order. The machine is American, and the flat row is the average, not every share.
+- Yellow: the paper tape.
+- Picture from: William Maver, American Telegraphy (New York, 1892), page 410, public domain, https://commons.wikimedia.org/wiki/File:Edison_stock_ticker.png. Credit: Edison stock ticker, engraving from William Maver, 1892, public domain, via Wikimedia Commons, recoloured and changed.
+- Considered: (A) the ticker and its flat tape; (B) the streets around the stock exchange on Dalal Street, Mumbai, with 21 level squares passing through.
+- Chosen: A, by the editor. It is an object made for share prices, and the flat yellow tape is the finding.
+- Drawn: 2026-12-30.
 
 ## 2026-04-02 · what-happens-when-arbitration-deadlines
 
@@ -365,50 +403,63 @@ What happens when arbitration deadlines are missed
 Evaluating India's Energy Ambitions: Evidence from Electricity Generation Project-Level Data
 
 - Folder: `posts/2026/04/evaluating-indias-energy-ambitions/`
-- Paper: beige. Drawn: pixel. In code: `unbuilt()`.
-- Idea: Far more generating capacity is announced than built: 15% of the conventional capacity ever announced has been completed and 9% of the renewable, so the 2030 targets are likely to be missed.
-- Shows: A tower crane over a power station's cooling tower. Only the base is built, the bottom 15% of its height; the rest of the tower is its outline in loose pixels.
-- Yellow: the part that was built.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/evaluating-indias-energy-ambitions.py`.
+- Idea: Only 9% of the renewable capacity ever announced has been completed, and on current trends India falls about 77 GW short of its 500 GW target for 2030.
+- Shows: Khavda in Kutch, Gujarat, a vast solar and wind park still being built, from a satellite. Of ten plots drawn on it one is solid and nine are empty outlines: about one in ten announced was completed. That is the national share, not Khavda's own record, and the article does not name Khavda.
+- Yellow: the nine empty plots, capacity announced and not completed.
+- Picture from: Sentinel-2, Copernicus, 23 December 2026; free to use and change; https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/WM/2026/12/S2B_42QWM_20261223_0_L2A/TCI.tif. Credit: Khavda Renewable Energy Park, Kutch, Gujarat, India. Contains modified Copernicus Sentinel data 2026.
+- Drawn: 2026-12-30.
 
 ## 2026-04-01 · comments-on-securities-market-code-bill
 
 Comments on the Securities Market Code Bill, 2025
 
 - Folder: `posts/2026/04/comments-on-securities-market-code-bill/`
-- Paper: blush. Drawn: pixel. In code: `doors()`.
-- Idea: The Bill improves on the SEBI Act but keeps three powers in one place: the same regulator defines the offences, investigates them and adjudicates on them, under regulations of its own design.
-- Shows: Three doors, only one of them real, and it carries three plates. The other two doors are drawn in loose pixels: the separate offices that are not there.
-- Yellow: the three plates on the one door.
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/comments-on-securities-market-code-bill.py`.
+- Idea: The Bill lets one regulator, SEBI, define offences, investigate them, judge them and punish them: four powers in one place.
+- Shows: The plan of a building that should have four rooms, one for each power: a document, a magnifying glass, a court and a lock. The walls between them are only dotted. The building is not SEBI's office, and the sizes are illustrative.
+- Yellow: the floor, which is one room because the walls are missing.
+- Considered: (A) the streets of Bandra Kurla Complex, Mumbai, with the four powers all leading to SEBI's office; (B) the plan of a building whose inner walls are missing.
+- Chosen: B, by the editor.
+- Drawn: 2026-12-30.
 
 ## 2026-03-27 · gains-from-messy-regulatory-footprints
 
 Gains from messy regulatory footprints
 
 - Folder: `posts/2026/03/gains-from-messy-regulatory-footprints/`
-- Paper: sage. Drawn: pixel. In code: `footprints()`.
-- Idea: A tidy block diagram with one box for each regulator and a sharp perimeter is not the ideal. Where footprints overlap and the lines blur, people can choose who regulates them, and power is checked.
-- Shows: The block diagram redrawn: three regulators' boxes overlap, their perimeters only loose pixels. A firm, the small square, sits in each overlap, and one sits outside all three. Three boxes are illustrative.
-- Yellow: the overlaps, where a firm has a choice of regulator.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/gains-from-messy-regulatory-footprints.py`.
+- Idea: Overlapping regulators, and a choice between them, can serve society better than one clean diagram of who controls what. The article compares this with city planning: a highly legible, master-planned city is rarely a thriving one.
+- Shows: The real streets of Delhi. Below, New Delhi, planned as a clean diagram. Above, the lanes of the old walled city, which grew without one. Delhi is our example, not the article's, and the edges of both areas are chosen by eye; the yellow leaves out the Red Fort.
+- Yellow: the old walled city, the untidy place that works.
+- Picture from: OpenStreetMap, through the Overpass API, open (ODbL), https://www.openstreetmap.org/copyright. Credit: Old and New Delhi. Map data: OpenStreetMap contributors.
+- Considered: (A) the streets of old and new Delhi; (B) the American coast around Delaware, with dotted routes to it from six places in other states.
+- Chosen: A, by the editor. It shows the plan and the mess side by side in one real place.
+- Drawn: 2026-12-30.
 
 ## 2026-02-18 · lrs-tcs-and-overseas-travel-policy
 
 LRS TCS and Overseas Travel: A Policy Design Critique
 
 - Folder: `posts/2026/02/lrs-tcs-and-overseas-travel-policy/`
-- Paper: beige. Drawn: pixel. In code: `ticket()`.
-- Idea: The tax collected at source on money sent abroad and on overseas tour packages is a large friction on one kind of transaction, taken up front whatever tax is finally due, at rates of up to 20%, and redesigned more than a dozen times since 2020.
-- Shows: An air ticket with its stub torn off along the perforation, in loose pixels. The stub is a fifth of the ticket, as the tax is 20%.
-- Yellow: the stub, the part taken at the counter.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/lrs-tcs-and-overseas-travel-policy.py`.
+- Idea: Since 2020 India has collected a tax when residents send money abroad or buy an overseas tour, whatever tax they finally owe. For purposes other than education and medical treatment the rate is 20 per cent.
+- Shows: Mumbai airport on the real streets around it, with a drawn plane. The main runway is cut into five equal parts. The airport stands for travel out of India; the article does not name it. The plane and the width of the runways are illustrative.
+- Yellow: one part in five, the 20 per cent collected before the trip begins.
+- Picture from: OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright. Runways traced from Sentinel-2, 12 December 2026, Copernicus Sentinel data, free to use and change, https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZG/2026/12/S2C_42QZG_20261212_0_L2A/TCI.tif
+- Drawn: 2026-12-30.
 
 ## 2026-02-08 · the-mact-litigation-overload-how-indias
 
 The MACT Litigation Overload: How India's Regulatory Trifecta Forces Cases into Court
 
 - Folder: `posts/2026/02/the-mact-litigation-overload-how-indias/`
-- Paper: blush. Drawn: pixel. In code: `crossroads()`.
-- Idea: More than a million motor accident claims are pending because of how the insurance is regulated: cover is compulsory, the premium is fixed and liability is uncapped, so fighting every claim in the tribunal is the only lever an insurer has left.
-- Shows: A crossroads seen from above. Three roads are barred and break up into loose pixels: no choice of customer, no price, no cap. The cars queue down the one road left open. The number of cars is illustrative. In the square the open road runs down; in the wide one it runs to the right.
-- Yellow: the one open road, to the tribunal.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-mact-litigation-overload-how-indias.py`.
+- Idea: More than a million motor accident claims are waiting in Indian courts, because the rules on insurance make fighting every claim the sensible choice for insurers.
+- Shows: The real streets of central Delhi. From nine cars, routes along the real roads all end at one court, the Patiala House courts, where the motor accident claims tribunal for New Delhi district sits. The cars and routes are illustrative, not accident records, and Delhi is one example of an all-India problem.
+- Yellow: the routes, and the court they all lead to.
+- Picture from: OpenStreetMap contributors, roads, water and parks of central Delhi, ODbL, https://www.openstreetmap.org/copyright
+- Drawn: 2026-12-30.
 
 ## 2026-02-02 · beyond-syndication-unlocking-power-of
 
@@ -425,10 +476,13 @@ Beyond Syndication: Unlocking the Power of Single-Asset Securitisation
 Are all regulators equal? The Supreme Court doesn't think so
 
 - Folder: `posts/2026/02/are-all-regulators-equal-supreme-court/`
-- Paper: beige. Drawn: pixel. In code: `stairs()`.
-- Idea: For the same work, setting a tariff, the Supreme Court lets the airports regulator appeal when a tribunal overturns it, and has held that an electricity commission should not: one function is called regulatory, the other quasi-judicial.
-- Shows: Two flights of stairs to the same landing, and at the foot of each a regulator, drawn as equal squares. One flight is solid. The other is only loose pixels.
-- Yellow: the flight that is not there, the appeal an electricity commission does not have.
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/are-all-regulators-equal-supreme-court.py`.
+- Idea: For the same task, setting tariffs, the airport regulator may appeal to the Supreme Court and the electricity regulators may not.
+- Shows: A courthouse cut open. Two regulators, electricity on the left and airports on the right, climb the same first stair to the tribunal. Only the airport stair goes on to the Supreme Court. The steps and columns are illustrative, and in life the two go to different tribunals, APTEL and TDSAT.
+- Yellow: the closed ceiling above the electricity stair.
+- Considered: (A) Delhi airport from a satellite, with a dotted route to the court and the route from an electricity tower stopped at a bar; (B) a courthouse cut open, with one of its two stairs closed off.
+- Chosen: B, by the editor.
+- Drawn: 2026-12-30.
 
 ## 2026-01-14 · cholesterol-in-indian-gst
 
@@ -445,50 +499,58 @@ Cholesterol in the Indian GST
 High-Voltage Treatment for a Comatose Elephant
 
 - Folder: `posts/2025/12/high-voltage-treatment-for-comatose/`
-- Paper: beige. Drawn: pixel. In code: `review()`.
-- Idea: A review of Anand Prasad's Unshackling the Elephant. The diagnosis of the legal system is precise and most of the remedies are sound: better process, better incentives. The reviewer warns against the radical ones: an inquisitorial system, decisions left to AI, settled principles traded for indigenous instinct.
-- Shows: The book, with a flag at every proposal the reviewer stops at, each a band ending in a pixel. Nine are dark. Three come apart into loose pixels. Twelve flags, and where they sit, are illustrative.
-- Yellow: the three flags that come apart, the proposals he warns against.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/high-voltage-treatment-for-comatose.py`.
+- Idea: The review finds that modernising how courts work is a safe bet, and that the book's more radical proposals are a gamble.
+- Shows: The High Court at Calcutta in an archive photograph, with scaffolding drawn round its tower: an old court under careful repair, still standing. The scaffolding is our metaphor, and the review is about India's courts in general, not this one.
+- Yellow: the scaffolding, for careful reform.
+- Picture from: "High Court, Calcutta", unknown photographer, Indian Engineering, 1888, public domain, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:High_Court_Calcutta.jpg
+- Drawn: 2026-12-30.
 
 ## 2025-12-06 · an-analysis-of-electricity-outages-in
 
 An Analysis of Electricity Outages in Delhi: 2024-25
 
 - Folder: `posts/2025/12/an-analysis-of-electricity-outages-in/`
-- Paper: sage. Drawn: pixel. In code: `outage()`.
-- Idea: Delhi's three private distribution companies report a great many outages, each in its own way, and two of the three do not say whether an outage on a feeder reached any consumer. So the reliability of supply cannot be judged from what they publish.
-- Shows: A street of three houses on one line. Where the line fails it breaks into loose pixels. The first house is solid; the two beyond the break are dotted outlines, because nobody recorded whether they lost power. Three houses are illustrative.
-- Yellow: the line where it has failed, the outages that are reported.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/an-analysis-of-electricity-outages-in.py`.
+- Idea: Of the three private companies that supply Delhi, only one counts the consumers an outage affects, so the records cannot show how reliable supply is.
+- Shows: The street map of Delhi, divided among its power companies. Each square is about ten lakh consumers: two are solid, because Tata Power counts them, and five are dotted outlines, three for BSES Rajdhani and two for BSES Yamuna. The areas follow BSES's own map of the companies, to within 1 or 2 km. The pale centre is the municipal council and the cantonment, which are outside the article's count.
+- Yellow: the area of Tata Power, the one company that counts the consumers affected.
+- Picture from: OpenStreetMap contributors; ODbL; https://www.openstreetmap.org/copyright. Outline of Delhi from Natural Earth; public domain; https://www.naturalearthdata.com/
 
 ## 2025-11-21 · establishing-baseline-for-kollam
 
 Establishing the baseline for the Kollam district court reform
 
 - Folder: `posts/2025/11/establishing-baseline-for-kollam/`
-- Paper: blush. Drawn: pixel. In code: `baseline()`.
-- Idea: Before the 24x7 ONCourts reform, the median cheque dishonour case in Kollam took 609 days and 12 hearings, and only 19% of hearings were substantive. The first substantive hearing came after 240 days.
-- Shows: A cheque, and the twelve hearing dates of the median case. Two are solid, with something written on them, the first of them the fifth. The other ten are single loose pixels: dates on which nothing moved. Two in twelve is 17%, the nearest whole count to 19%.
-- Yellow: the two hearings in twelve that moved the case.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/establishing-baseline-for-kollam.py`.
+- Idea: Before the reform, the median cheque case in Kollam took 609 days, which is twenty months.
+- Shows: An old plan of the fort at Kollam inside a border of twenty-four squares, the months of two years. The fort is the right town but has nothing to do with the court.
+- Yellow: twenty months of twenty-four, the length of the median case.
+- Picture from: Jacques-Nicolas Bellin, Plan de la Forteresse de Coylan, 1756, public domain, https://commons.wikimedia.org/wiki/File:1756_Bellin_Map_of_Kollam_Fort,_Kerala,_India_-_Geographicus_-_Coylan-bellin-1756.jpg
+- Drawn: 2026-12-30.
 
 ## 2025-11-18 · from-statute-to-zero-cost-section-31a
 
 From Statute to Zero-Cost: Section 31A and the Bombay High Court's Zero-Cost Culture
 
 - Folder: `posts/2025/11/from-statute-to-zero-cost-section-31a/`
-- Paper: beige. Drawn: pixel. In code: `costs()`.
-- Idea: Since 2015 the Arbitration Act has made loser-pays the default. Of the Bombay High Court's 102 arbitration decisions in 2023 and 2024, costs were ordered in 4 (3.9%), which is one in twenty-five.
-- Shows: A bill of costs as long as a till receipt, with one line for each of twenty-five decisions, each a band ending in a pixel where the costs order would be. One line is marked and has an amount. In the wide one the same bill is in two columns.
-- Yellow: the one line in twenty-five where costs were ordered.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/from-statute-to-zero-cost-section-31a.py`.
+- Idea: Since 2015 the law has said that the loser pays, but the Bombay High Court ordered costs in only 4 of 102 arbitration decisions, about one in twenty-five.
+- Shows: The Bombay High Court in an old photograph, in flat tones. Below it, a row of twenty-five decisions: twenty-four small squares and one bill of costs. The bill's place in the row is illustrative.
+- Yellow: the one decision in twenty-five that ordered costs.
+- Picture from: "High Court of Judicature, Bombay", photograph by Clifton & Co., 1900, public domain, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:High_Court_of_Judicature,_Bombay.jpg
+- Drawn: 2026-12-30.
 
 ## 2025-11-12 · anchor-pension-policy-to-its-core
 
 Anchor pension policy to its core design principles
 
 - Folder: `posts/2025/11/anchor-pension-policy-to-its-core/`
-- Paper: sage. Drawn: pixel. In code: `pension()`.
-- Idea: Four things make a saving scheme a pension: it is compulsory, it is locked in until old age, it is cheap to run, and it pays out as an income. Take any one away and what is left is an ordinary investment account. The EPF and the NPS should be judged, and reformed, by those four.
-- Shows: A combination padlock with four wheels, one for each of the four. Three are solid and one is only loose pixels. Which wheel is illustrative. In the wide one the lock lies on its side.
-- Yellow: the wheel that has come loose.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/anchor-pension-policy-to-its-core.py`.
+- Idea: A pension is a pension only if it ends as an income in old age. Pricing an income for life starts from knowing how long people live.
+- Shows: Edmond Halley's life table for Breslau, 1693: how many people out of a thousand are alive at each age. The article does not mention Halley.
+- Yellow: ages 60 to 84, the years a pension has to pay for. Starting at 60 is our choice.
+- Picture from: Wikimedia Commons, Edmond Halley's table of 1693, from a later printing. Public domain. https://commons.wikimedia.org/wiki/File:Halley_wroclaw.gif
 
 ## 2025-11-02 · electricity-cost-recovery-and-political
 
@@ -587,13 +649,11 @@ A Score Card for Pre-Legislative Consultation
 A narrow path for India and China: de-risking engagement for a cautious peace
 
 - Folder: `posts/2025/09/a-narrow-path-for-india-and-china-de-8/`
-- Paper: sage. Drawn: pixel. In code: `barrage()`.
-- Idea: India need not choose between taking Chinese capital freely and shutting it out. It can let it into plain infrastructure through a narrow, controlled channel with three locks: no say in running the asset, no Chinese technology in it, and a start with roads, bridges and canals only.
-- Shows: A barrage across a river, seen from downstream: four piers built of blocks, a deck with a hoist over each bay, and three gates let down almost to the sill. What comes through under them is a thin stream of loose pixels. How far the gates are open is illustrative.
-- Yellow: the three gates, the three locks.
-- Considered: (A) a barrage with three gates and a thin stream under each; (B) a stone bridge of three arches, each held by its keystone; (C) a mountain road in hairpins with three barriers on it, seen from above; (D) a clean mountain pass with a dotted track through it.
-- Chosen: A. It shows a large pressure held back and a measured amount let through, which is the proposal, and irrigation works are among the assets the article names. B would be the third bridge in the set, C repeats the barrier at a checkpoint, and D shows the border, not the argument.
-- Drawn: 2026-12-30.
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/a-narrow-path-for-india-and-china-de-8.py`.
+- Idea: India needs capital and China has it to spare, but the two are hostile. The article proposes one tightly controlled channel between full engagement and full isolation. The picture is that channel: one way through a wall.
+- Shows: The real Himalaya, from the Ganga plain to the Tibetan plateau, with the steep mountain front in black. Three dotted routes stop at it and one path goes through. The routes and the path are ideas, not real roads. No borders are drawn.
+- Yellow: the path that goes through.
+- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM; open data; https://registry.opendata.aws/terrain-tiles/
 
 ## 2025-09-01 · powering-ai-with-reliable-grids-and
 
@@ -613,38 +673,32 @@ Powering AI with Reliable Grids and Networks
 Resilience Decoded by Sujata Kelkar Shetty: A review
 
 - Folder: `posts/2025/08/book-review-of-resilience-decoded-by/`
-- Paper: blush. Drawn: pixel. In code: `controls()`.
-- Idea: The book likens a teenager's brain to a fast, untested car: the part that drives impulse and reward, its accelerator, is fully there, and the part that plans and holds back, its brake, is still being built. Resilience is what parents help build in the meantime, by steady daily presence and not by prohibition.
-- Shows: The controls of a car: a steering wheel and two pedals. The accelerator is solid. The brake is the same pedal drawn only in loose pixels.
-- Yellow: the brake that is not yet there.
-- Considered: (A) a car's wheel and pedals, the brake only loose pixels; (B) the book with its four chapters as four tabs; (C) a road seen from above with a tyre track that swerves at each stone and comes back to its lane; (D) a clean coil spring pressed down and springing back.
-- Chosen: A. It is the book's own image, and the one the reviewer calls sharp. B would repeat the book with flags drawn for another review, C is nearer to resilience itself but repeats the winding route, and D is a figure of speech.
-- Drawn: 2026-12-30.
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/book-review-of-resilience-decoded-by.py`.
+- Idea: The book's answer to the setbacks of adolescence is resilience: failing, coping and coming back whole.
+- Shows: A black bowl that broke and was mended, with the repair left in plain sight. The bowl is a borrowed image and is not in the book.
+- Yellow: the mended seams, and one lost piece at the rim filled in solid.
 
 ## 2025-08-22 · indian-economic-strategy-in-new
 
 Indian economic strategy in the new globalisation
 
 - Folder: `posts/2025/08/indian-economic-strategy-in-new/`
-- Paper: sage. Drawn: pixel. In code: `table()`.
-- Idea: The open order that India grew under from 1991 to 2011 is over, with the United States and China both turned against it. India should help found a new, deep trade arrangement with the advanced economies other than the United States, reform at home to be able to compete in it, and deal with the two giants later, from strength.
-- Shows: A negotiating table seen from above, a draft agreement on it, and eight chairs drawn up to it. Seven are the other advanced economies; the article names the UK, the EU, Japan, Canada, Australia and South Korea, and others. Two large chairs stand apart, drawn only in loose pixels: the United States and China. Seven chairs, and the sizes, are illustrative.
-- Yellow: India's chair, among the founders.
-- Considered: (A) a negotiating table with India's chair at it and two chairs standing apart; (B) a chain of eight links, one for each domestic reform, each link opened; (C) a railway junction where the old main line breaks up and the points are set for another; (D) a clean compass with its needle swung away from two large marks.
-- Chosen: A. It shows who is in the new arrangement and who is not, which is the article's main proposal. B shows only the domestic half, C says no more than that there is a turning point, and D is a figure of speech.
-- Drawn: 2026-12-30.
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/indian-economic-strategy-in-new.py`.
+- Idea: India should turn to the advanced economies other than the United States, and wait for the two giants.
+- Shows: The world as seen from Bombay, with every direction and distance from it true. Solid routes reach the six partners the article names; dotted routes to the United States and China stop at a bar. One point stands for each partner, and where the dotted routes stop is illustrative.
+- Yellow: the six partners and the routes to them: the United Kingdom, the European Union, Japan, South Korea, Australia and Canada.
+- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/
 
 ## 2025-08-18 · the-economies-of-russia-and-ukraine-in
 
 The economies of Russia and Ukraine in the war
 
 - Folder: `posts/2025/08/the-economies-of-russia-and-ukraine-in/`
-- Paper: black. Drawn: pixel. In code: `frontlights()`.
-- Idea: Night lights show both economies moving away from the war. Radiance in the Russian regions near Ukraine fell by 10 to 58.8% while the eastern regions grew by 8 to 18.56%, and the centre of the Russian economy moved 245 km east between January 2019 and January 2025. Ukraine's moved west.
-- Shows: Night, seen by a satellite: the lights of two economies either side of a front, which is the dark band with nothing in it. Lights are few and dim near the front and brighter far from it. For each economy a ring marks where its centre of gravity was, a dotted track where it went, and a square where it is now. The lights, the scale and the size of Ukraine's move are illustrative, and this is not a map.
-- Yellow: the two centres of gravity, moving apart.
-- Considered: (A) a satellite over two fields of lights and the dark band between them; (B) seven marks in a row, one for each January from 2019 to 2025, drifting east; (C) a single strip of lights from the front to the far east, dim to bright; (D) a clean curve of the earth at night with lights on its rim and the satellite above.
-- Chosen: A. It holds both findings, the lights going out near the front and the centres moving apart, and names how they were measured. B is a chart, C leaves out Ukraine, and D shows the instrument without the result. Black paper because the data is the night.
+- Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/the-economies-of-russia-and-ukraine-in.py`.
+- Idea: After the war began, growth in lights at night reversed in many regions of western Russia, hundreds of kilometres inside the border with Ukraine.
+- Shows: Lights at night over western Russia, with Moscow the largest, and the outlines of the regions. The lamps are from 2016, before the war; only their colour carries the finding. The regional values are estimates read off the colours of the article's second figure, because the article prints no table of them.
+- Yellow: the lamps of the regions where the growth rate of lights fell by 50 points or more. The cut-off is ours.
+- Picture from: NASA Black Marble 2016, through NASA GIBS, public domain, https://earthdata.nasa.gov/gibs; outlines of the regions from Natural Earth, public domain, https://www.naturalearthdata.com/
 - Drawn: 2026-12-30.
 
 ## 2025-08-16 · registration-of-security-interest

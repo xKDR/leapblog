@@ -20,6 +20,7 @@ editors-abstract: >
   them.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Delhi, India. Map data: OpenStreetMap contributors. Outline: Natural Earth. Company areas are approximate."
 categories: [Electricity, Energy, Data Release]
 aliases:
   - /2025/12/an-analysis-of-electricity-outages-in.html

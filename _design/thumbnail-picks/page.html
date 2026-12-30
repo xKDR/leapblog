@@ -46,6 +46,7 @@ h1 { font: 500 40px/1.1 var(--display); margin: 0 0 12px; text-wrap: balance; }
 .save { font: 500 13px var(--ui); color: var(--ink-soft); min-width: 11em; text-align: right; }
 .save.bad { color: var(--ink); background: var(--sand); padding: 3px 8px; }
 
+.group { font: 500 28px/1.2 var(--display); margin: 44px 0 0; padding-top: 18px; border-top: 2px solid var(--ink); max-width: 30em; text-wrap: balance; }
 .art { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-bottom: 1px solid var(--rule); }
 .art[hidden] { display: none; }
 .art h2 { font: 600 21px/1.22 var(--display); margin: 0 0 8px; text-wrap: balance; }
@@ -192,7 +193,9 @@ function build(data) {
   const list = $("list");
   list.textContent = "";
   if (!articles.length) list.append(el("p", "empty", "No options are ready yet."));
+  let group = "";
   for (const a of articles) {
+    if (a.group && a.group !== group) { group = a.group; list.append(el("h2", "group", group)); }
     const sec = el("section", "art"); sec.id = "a-" + a.slug;
     const left = el("div");
     const date = el("p", "date", a.date); const badge = el("span", "done", "Picked"); badge.hidden = true; date.append(badge);

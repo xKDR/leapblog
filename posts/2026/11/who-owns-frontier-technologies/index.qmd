@@ -21,6 +21,7 @@ editors-abstract: >
   production alone.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "TSMC plant, Phoenix, Arizona. Contains modified Copernicus Sentinel data 2026."
 categories: [China, Innovation Policy, Technology Policy, Trade]
 aliases:
   - /2026/11/who-owns-frontier-technologies.html

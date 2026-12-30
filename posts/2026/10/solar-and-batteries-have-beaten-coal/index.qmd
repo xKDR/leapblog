@@ -23,6 +23,7 @@ editors-abstract: >
   batteries.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Bhadla solar park, Rajasthan, India. Contains modified Copernicus Sentinel data 2026."
 categories: []
 aliases:
   - /2026/10/solar-and-batteries-have-beaten-coal.html

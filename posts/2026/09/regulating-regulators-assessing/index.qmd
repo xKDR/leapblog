@@ -20,6 +20,7 @@ editors-abstract: >
   regulators' statutes and require an assessment of each proposal's impact.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Terrain: Mapzen terrain tiles, from NASA SRTM and other open data. No borders are drawn."
 categories: [Legal Framework, Financial Sector Regulation, Review of Regulations, Regulatory Governance]
 aliases:
   - /2026/09/regulating-regulators-assessing.html

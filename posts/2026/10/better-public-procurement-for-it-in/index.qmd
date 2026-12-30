@@ -23,6 +23,7 @@ editors-abstract: >
   a clearly defined product.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The streets of central New Delhi. Map data: OpenStreetMap contributors."
 categories: [Information Technology, Public Administration, Legal Framework, State Capacity]
 aliases:
   - /2026/10/better-public-procurement-for-it-in.html

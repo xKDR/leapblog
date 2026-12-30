@@ -23,6 +23,7 @@ editors-abstract: >
   source should compete against the same performance requirements.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Pinnapuram pumped storage plant and Kurnool solar park, Andhra Pradesh, India. Contains modified Copernicus Sentinel data 2026."
 categories: [Electricity, Climate Change, Renewable Energy, Energy Storage, Reverse Auctions]
 aliases:
   - /2026/09/renewable-energy-with-storage-can-match.html
