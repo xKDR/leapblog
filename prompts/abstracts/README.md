@@ -1,6 +1,7 @@
 # Abstracts
 
-Every article opens with an abstract of under 100 words.
+Every article opens with an abstract of 100 words or less: the problem the
+article takes up and its answer, with no detail the answer does not need.
 
 | File | What it is |
 |---|---|
@@ -26,11 +27,13 @@ so that anyone can tell which abstracts the authors have not yet seen.
 
    ```yaml
    editors-abstract: >
-     The paragraph, under 100 words.
+     The paragraph, 100 words or less.
    ```
 
 4. Run `.venv/bin/python scripts/check-abstracts.py`. It counts the words,
    looks for the words the journal asks authors to avoid, and checks that
-   every number in the abstract is also in the article.
+   every number in the abstract is also in the article. A line that starts
+   `LOOK` marks an abstract with more than three numbers: go back and ask
+   whether each one carries the answer.
 5. Send it to the authors with the proof. If they rewrite it, their version
    goes in `abstract:` and the `editors-abstract:` line is deleted.

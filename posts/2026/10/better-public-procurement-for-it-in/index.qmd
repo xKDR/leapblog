@@ -13,14 +13,14 @@ author:
 date: 2026-10-21
 description: "Information technologies (IT) are now ubiquitous in government."
 editors-abstract: >
-  The Government of India has more than tripled its real spending on
-  large-scale IT projects over the last fifteen years, yet failures persist.
-  The authors followed three projects, Aadhaar, Passport Seva and MCA-21,
-  through the life of each contract. The government finds it difficult to
-  take over a system once the vendor has completed the contract, and it
-  cannot handle change requests efficiently. The authors propose that the
-  government build the proof of concept and the pilot itself, then contract
-  private vendors to scale up a clearly defined output.
+  The Government of India spends ever more on large IT systems, yet the
+  failures continue. An IT system is unlike a bridge, because its scope and
+  features change while the project runs. In three large projects, the
+  government struggled to take over a system when the vendor's contract ended,
+  and could not handle change requests efficiently. The authors propose that
+  the government make before it buys. It should build the proof of concept and
+  run the pilot itself, then bring in private vendors to scale up what is by
+  then a clearly defined product.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Information Technology, Public Administration, Legal Framework, State Capacity]

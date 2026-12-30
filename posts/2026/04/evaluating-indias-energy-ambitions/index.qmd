@@ -13,15 +13,12 @@ author:
 date: 2026-04-01
 description: "India’s electricity demand has been growing rapidly, at 9% per annum since 2021."
 editors-abstract: >
-  India has committed to 500 GW of installed non-fossil capacity by 2030.
-  The authors traced 8,540 electricity generation projects announced between
-  January 1957 and December 2024, and used a survival model to estimate
-  completion by 2030. Only 15 per cent of announced conventional capacity
-  and 9 per cent of announced renewable capacity has been completed. If
-  current completion trends continue, the existing pipeline leaves India
-  about 77 GW short of the target. The findings suggest that the challenge
-  lies not only in announcing new capacity but in completing projects on
-  time.
+  India has committed to 500 GW of electricity capacity from sources other
+  than fossil fuels by 2030. Only a small part of the capacity that developers
+  announced has reached completion. On current completion trends, a model of
+  project timelines puts the projects now in the pipeline around 77 GW short
+  of the target. The findings suggest that the challenge is not only to
+  announce new capacity but to complete projects on time.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Electricity, Energy, Infrastructure]

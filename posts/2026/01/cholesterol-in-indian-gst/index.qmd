@@ -10,14 +10,13 @@ author:
 date: 2026-01-14
 description: "In 2017, the Goods and Services Tax (GST) replaced the fragmented indirect tax structure of excise duties, service tax and state-level value added tax (VAT) with a unified, destination-based value-added tax."
 editors-abstract: >
-  Input tax credit, which sets tax paid on inputs against output tax, is the
-  heart of the GST. A reading of the law finds that many of its features
-  interfere with this credit. Section 17(5) of the CGST Act denies credit
-  for business inputs such as motor vehicles and works contracts, and the
-  refund rules exclude capital goods and services. Denied credit becomes a
-  cost, so the tax cascades and discourages investment. The authors propose
-  full input tax credit across all inputs, a single rate band and automated
-  refunds.
+  A value added tax lets a firm set the tax paid on its inputs against the tax
+  due on its sales. India's GST resembles such a tax, but many of its features
+  interfere with this credit. The law denies credit on several business inputs
+  and keeps capital goods and services out of some refunds. Tax that a firm
+  cannot recover becomes a cost and discourages investment. The GST then works
+  as a tax on production and not on consumption. The authors propose full
+  credit for the tax paid on every input.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Publicfinance (Tax (GST))]

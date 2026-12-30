@@ -11,14 +11,14 @@ date: 2025-11-02
 description: "The Indian electricity system has major problems."
 editors-abstract: >
   Inadequate payment for electricity is the core problem of the Indian
-  electricity system. CMIE household survey data were used to compare
-  household spending on electricity in Bombay, Delhi and Calcutta, which
-  have private distribution, with Bangalore and Madras, which have public
-  distribution. In the richest consumption quartile, the median household
-  pays Rs.1500 a month under private distribution and Rs.75 under public
-  distribution. In the other three quartiles the public median is zero. The
-  authors suggest that private distribution adds value even under a large
-  on-budget subsidy, as in Delhi.
+  electricity system, and politicians in some states think it is hard to make
+  households pay. A household survey of India's biggest cities suggests
+  otherwise. In Bombay, Delhi and Calcutta, where private companies distribute
+  electricity, households pay far more than households of similar affluence in
+  Bangalore and Madras, where the public sector does. In the richest quarter,
+  the median household pays Rs.1500 a month in the private group and Rs.75 in
+  the public group. The comparison should widen what politicians elsewhere
+  think possible.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Electricity, Politics]

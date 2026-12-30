@@ -10,15 +10,14 @@ author:
 date: 2026-06-04
 description: "The main paradigm in finance is the efficient market hypothesis which suggests that as soon as there is new information, the news is rapidly incorporated in the price."
 editors-abstract: >
-  Markets are generally efficient, yet prices are sometimes clearly wrong.
-  After Italian prime minister Giorgia Meloni posted a video of a packet of
-  Melody gifted by Narendra Modi, shares of Parle Industries, an unrelated
-  micro-cap company, hit the upper circuit for five consecutive trading
-  sessions. Parle Products, the maker of Melody, is unlisted. Similar
-  confusions moved Signal Advance, Zoom Technologies and Bombay Oxygen
-  Investments. The authors argue that such errors persist where rational
-  traders cannot short the stock, and that trading works less well for small
-  firms.
+  Financial markets usually absorb news into prices quickly, yet prices are
+  sometimes plainly wrong. After a video of the Italian prime minister
+  receiving Melody toffees from the Indian prime minister went viral, shares
+  of a small, unrelated company with a similar name hit the daily upper price
+  limit five sessions in a row. The maker of Melody has no listed shares. The
+  authors argue that such errors last where informed traders cannot bet
+  against them. Small stocks in India have no derivatives and no working stock
+  lending. Stock market trading serves large firms better than small ones.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Market Liquidity]

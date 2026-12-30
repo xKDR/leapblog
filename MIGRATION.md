@@ -37,7 +37,7 @@ Run everything from the repository folder, with `.venv/bin/python`.
 6. **Thumbnails.** `scripts/new-thumbnail.sh posts/YYYY/MM/slug` for each
    (see `prompts/thumbnails/README.md`).
 7. **Abstracts.** An article whose authors wrote no abstract gets one from
-   the journal: under 100 words, written with the prompt in
+   the journal: 100 words or less, written with the prompt in
    `prompts/abstracts/`, and put in `editors-abstract:` (never in
    `abstract:`, which is the authors' text and is checked in step 4). See
    `prompts/abstracts/README.md`.

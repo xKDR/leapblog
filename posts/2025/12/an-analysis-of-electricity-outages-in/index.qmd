@@ -10,14 +10,14 @@ author:
 date: 2025-12-06
 description: "In a previous article, A Review of Outage Reporting by Indian DISCOMs, we examined the state of outage data reporting across India."
 editors-abstract: >
-  Delhi's three private electricity distribution companies each publish
-  outage data in a different form. Records for 2024-25 cover a full year for
-  BSES Rajdhani and BSES Yamuna and four months for Tata Power. Only Tata
-  Power counts the consumers affected, so the companies cannot be compared
-  and the reliability of the other two cannot be assessed. Planned events
-  account for 54 per cent of BSES Rajdhani's outages and 82 per cent of its
-  outage hours, while BSES Yamuna lists none. The authors recommend a common
-  standard for reporting daily, consumer-facing, feeder-level outages.
+  Improving the reliability of electricity supply requires knowing where, when
+  and why outages occur. Delhi's three private distribution companies each
+  publish outage records, but in different forms. Only one counts the
+  consumers affected. The other two record many outages without saying how
+  many reached consumers, and the network can often route power around a
+  fault. The records therefore cannot show how reliable supply is. The authors
+  recommend a common standard for reporting daily outages as consumers face
+  them.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Electricity, Energy, Data Release]

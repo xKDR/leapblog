@@ -7,15 +7,14 @@ author:
 date: 2025-10-07
 description: "Particulate matter pollution creates a public health crisis in India and other emerging economies."
 editors-abstract: >
-  Government air quality stations in India are sparse and report delayed
-  data, and portable commercial monitors cost around Rs. 10,000. The Aqui
-  project built an open-source monitor around the SDS011 particulate sensor,
-  which costs around Rs. 1,200, and left processing and power to the user's
-  Android phone. A complete unit costs about Rs. 2,000 in components. In
-  demonstrations it measured clear differences in PM2.5 readings between a
-  busy road and a park 50 metres away. The sensor degrades within weeks
-  under continuous operation, so the design suits spot measurements by
-  citizens.
+  Air quality varies over short distances, yet government monitoring stations
+  in India are sparse and slow to report, and portable commercial monitors
+  cost around Rs. 10,000. Aqui, an open design that anyone may copy, brings
+  the component cost to about Rs. 2,000 by leaving processing and power to the
+  user's Android phone. In demonstrations it measured clear differences in
+  fine particle readings between a busy road and a nearby park. The sensor
+  degrades within weeks of continuous operation, so the device suits spot
+  checks and not constant use.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Environment]

@@ -10,71 +10,143 @@ how it is checked.
 
 You are writing the abstract for an article in The Leap Journal, a technical
 journal of law, economics and policy read by researchers, lawyers, officials
-and practitioners. Read the whole article first. Then write one paragraph
-that a reader can take in on its own and know what the article found.
+and practitioners.
 
-## What it must say, in this order
+The journal asks of every article: "Is there a clearly posed question and a
+clear answer, on a question that matters in the world today?" The abstract
+is that question and that answer, in 100 words or less. It is not a summary
+of the article's sections and it is not a list of its results.
 
-1. **The question.** What problem or puzzle does the article take up? One
-   sentence.
-2. **What was done.** The data, the law, the cases or the method the article
-   rests on. One sentence, two at most. Leave it out if the article is a
-   plain argument with no such base.
-3. **What it finds or argues.** The main result, stated as a claim. Give the
-   one or two numbers that carry it, if it has them. One or two sentences.
-4. **What follows.** The implication for policy or for how we understand the
-   matter, only if the article itself draws it. One sentence.
+## Read first, then distil
 
-A book review says what the book argues and what the reviewer makes of it.
-An interview says who speaks and what they hold. The order above still
-applies.
+Read the whole article, to the end, before you write a word. Then do this
+before drafting:
+
+1. Write one sentence of the form: "**The problem is** … **and the article's
+   answer is** … **because** …". This is the main idea. If you cannot write
+   it, read the article again. Do not go on until you can.
+2. Ask what a reader who remembers one thing should remember. That is the
+   answer. Everything else in the abstract exists to make that one thing
+   clear and believable.
+
+The main idea is often not in the article's first paragraph. Many articles
+open with background and reach their point in the middle or at the end. Find
+the point the authors are arguing for, not the place they start from.
+
+## What the abstract says, in this order
+
+1. **The problem.** What is not known, or is believed wrongly, or is not
+   working, and why it matters. Start here, with the world and not with the
+   article. One or two sentences.
+2. **The answer.** The article's main idea, stated as a plain claim. This is
+   the centre of the abstract and gets the most room. One or two sentences.
+3. **The basis.** What the answer rests on: the evidence or the reasoning,
+   in a clause or one sentence. Say enough for a reader to judge whether to
+   believe the answer, and no more.
+4. **What follows.** What should change, or how the matter should now be
+   understood, if the article says so. One sentence, or none.
+
+A research abstract has the same four parts whatever the article is: a study
+of data, a reading of a judgment, a policy argument. A book review gives the
+problem the book takes up, the book's answer, and the reviewer's verdict on
+it.
+
+## No unnecessary detail
+
+Every detail must earn its place by making the answer clearer. For each
+number, name, date and example, ask: would the reader lose the main idea
+without it? If not, cut it.
+
+- **Numbers.** Give the one figure that carries the answer, two at most. A
+  reader should be able to repeat it to a colleague. Many abstracts need no
+  number at all. No sample sizes, date ranges, lists of percentages or
+  figures to two decimal places unless the figure is itself the finding.
+- **Names.** No section numbers, case names, committee names, report titles
+  or names of datasets, unless the article is about that very thing.
+- **Lists.** Do not list the article's factors, criteria, reforms or
+  recommendations. Say what they add up to. Name one if it makes the point.
+- **Method.** "In 202 orders of the Delhi High Court" is enough. How the
+  sample was drawn, cleaned or classified belongs in the article.
+- **Caveats and side findings.** Leave them to the article, unless leaving
+  one out would make the abstract claim more than the article does.
+
+An abstract that is short because it has one clear idea is better than one
+that reaches 100 words by adding facts.
 
 ## Rules
 
-- **Under 100 words.** Aim for 60 to 90. One paragraph, three to five
-  sentences.
-- **Only what the article says.** Every fact, number, name and date must be
-  in the article, written as the article writes it (Rs., crore, USD, per
-  cent). No claim stronger than the article makes. Nothing from your own
-  knowledge.
-- **Findings, not topics.** "Turnover in the top ten stocks rose from 30 to
-  45 per cent", not "the article discusses concentration in turnover".
+- **100 words or less.** Most good ones run 60 to 90. One paragraph, three
+  to five sentences.
+- **Only what the article says.** Every fact and number must be in the
+  article, written as the article writes it. No claim stronger than the
+  article makes: if the article says "suggests", do not write "shows".
+  Nothing from your own knowledge.
+- **Claims, not topics.** "Courts almost always extend the deadline and
+  almost never punish delay", not "the article examines how courts treat
+  missed deadlines".
 - **It stands alone.** No "this article", "this post", "the blog", "below",
-  "the figure". No citations, footnotes, links or quotation of more than a
-  few words. Spell out an abbreviation the first time unless every reader of
-  the journal knows it (RBI, SEBI, GDP, GST).
+  "the figure". No citations, links or quotation. A reader from outside the
+  field must be able to follow it: say what a thing does instead of giving
+  its name, and spell out any abbreviation the journal's readers do not all
+  know (RBI, SEBI, GDP and GST need none).
 - **Third person.** The authors did not write this paragraph, so it does not
-  say "we" or "I". State what is found as plain claims. Where something is
-  the authors' judgement and not a result, say "the authors argue" or "the
-  author proposes", once. Do not name the authors.
-- **Tense.** Present tense for what is found or argued. Past tense for what
-  was done or what happened.
+  say "we" or "I", and it does not name the authors. State the answer as a
+  plain claim. Where it is a judgement or a proposal and not a result, say
+  "the authors argue" or "the author proposes", once.
+- **Tense.** Present tense for what is true, found or argued. Past tense for
+  what was done or what happened.
 
 ## The journal's language
 
-The journal asks its authors for "simple words, simple sentences, short
-sentences, direct language", in the manner of Strunk and White, and for
-claims that are sharp but quiet. The abstract follows the same rules.
+The journal asks its authors for "modern professional English": "simple
+words, simple sentences, short sentences, direct language", in the manner of
+Strunk and White, with "sharp clear claims" that are "expressed in a quiet,
+humble way". The abstract is held to the same standard.
 
-- Short sentences in the active voice. The subject does something.
-- Plain words: "use", not "utilise" or "leverage"; "shows", not
-  "demonstrates"; "about", not "approximately".
-- Strip adjectives and adverbs. Never: novel, rigorous, comprehensive,
+- **Active voice.** The subject does something. Do not write "data were
+  used to test" or "orders were examined". Put the evidence where it acts:
+  "In 202 orders, the Court granted…", or "State budgets show…".
+- **Short sentences.** One idea in each. If a sentence has two commas, try
+  it as two sentences.
+- **Plain words.** "Use", not "utilise" or "leverage". "Shows", not
+  "demonstrates". "About", not "approximately". No word a reader would have
+  to look up.
+- **Strip adjectives and adverbs.** Never: novel, rigorous, comprehensive,
   robust, crucial, critical, key, significant (unless statistical),
   important, interesting, unique, first, contribution, exercise, landscape,
   framework (unless it is the article's own term), delve, shed light,
   highlight, underscore, in-depth.
-- No questions, no exclamation marks, no dashes used as brackets, no
-  semicolons, no lists.
-- British spelling (labour, programme, per cent, analyse).
-- Be exact about doubt. If the article says "suggests", do not write
-  "shows".
+- **Plain punctuation.** No questions, no exclamation marks, no dashes used
+  as brackets, no semicolons, no brackets, no lists.
+- **British spelling.** Labour, programme, analyse, "per cent".
+
+## An example
+
+For an article on what courts do when an arbitration misses its legal
+deadline:
+
+> Indian law sets a deadline for arbitrators to make an award, and lets a
+> court penalise delay when the parties ask for more time. Whether the
+> deadline works depends on what courts do with these requests. In 202
+> orders of the Delhi High Court, the Court granted more time in 98 per
+> cent of cases and almost never imposed a penalty. An extension is easy to
+> give when both parties agree, while a penalty requires finding who caused
+> the delay. Deadlines work best when consequences are easy to apply.
+
+It opens with the problem, gives the answer with the one figure that carries
+it, says why, and ends on what follows. It leaves out the section number,
+the years, the counts of each kind of penalty and the time the court took.
 
 ## Before you hand it in
 
-Count the words. Check each number against the article. Read it once as
-someone who has not seen the article: is there any word you would have to
-look up, or any sentence that says nothing? Cut it.
+- Hold it against your one-sentence main idea. Does the abstract say that,
+  and little else?
+- Take out each number and name in turn. If the abstract still makes its
+  point, leave it out.
+- Check each fact that remains against the article.
+- Read it as someone who has not seen the article. Cut any sentence that
+  says nothing and any word you would have to look up.
+- Count the words.
 
 ## What to return
 

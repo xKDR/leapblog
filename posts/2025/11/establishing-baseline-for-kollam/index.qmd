@@ -7,14 +7,13 @@ author:
 date: 2025-11-21
 description: "An important milestone in Indian legal system reform has been underway in Kollam district for the last year."
 editors-abstract: >
-  The High Court of Kerala launched a court for cheque dishonour cases in
-  Kollam under its 24x7 ONCourts initiative, and assessing it needs a
-  baseline. Five measures of court performance were estimated from a random
-  sample of 100 disposed cases filed in 2015-2024, using public records. In
-  Kollam the median case takes 609 days over 12 hearings, and only 19 per
-  cent of hearings are substantive. Getting the litigants to court takes the
-  most time, and most cases do not reach trial. The same measures for
-  Thrissur allow a later difference-in-differences analysis.
+  The High Court of Kerala is piloting a court in Kollam district for cases of
+  dishonoured cheques. To judge the reform, one must know how such cases fared
+  before it. Public records of disposed cases give that baseline. The median
+  case in Kollam takes 609 days. Only 19 per cent of hearings move a case
+  forward. The most time goes in getting the litigants to court, and most
+  cases never reach trial. The same measures for a control district will let
+  later work separate the effect of the reform from unrelated trends.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Legal System, Public Administration]

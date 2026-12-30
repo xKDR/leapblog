@@ -10,14 +10,14 @@ author:
 date: 2026-10-20
 description: "India has been touching new electricity demand peaks this year: 256.1 GW on 25th April, 265 GW on 20th May, and an all-time peak of 270.8 GW on 21st May."
 editors-abstract: >
-  India's electricity shortages in September 2026 were the highest since
-  August 2023. Daily and 15-minute grid and power exchange data were used to
-  describe demand, supply and shortages that month. About 545 GWh of the
-  1,62,736 GWh required went unmet, concentrated in non-solar hours. Thermal
-  and hydro plants ran near or above 90 per cent of available capacity, and
-  power exchange prices hit the Rs 10/kWh ceiling in more than 60 of 96
-  blocks on most days. Reliability will depend on when and where electricity
-  is available, not only on installed capacity.
+  In September 2026 India generated more electricity than a year earlier, yet
+  shortages were the highest since August 2023. Grid and power exchange data
+  show where the strain lay. Shortages came when solar generation was low,
+  while the system met its highest daytime demand. Thermal and hydro plants
+  ran near or above 90 per cent of available capacity, and prices on the power
+  exchange hit the regulated ceiling on most days. A reliable supply turns on
+  when and where electricity is available, not only on how much capacity
+  exists.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Electricity, Energy, Renewable Energy]

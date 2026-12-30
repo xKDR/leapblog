@@ -13,15 +13,14 @@ author:
 date: 2025-10-05
 description: "The discourse on Indian judicial reform is dominated by questions of pendency and the workload of courts."
 editors-abstract: >
-  The National Judicial Data Grid counts sub-cases, such as interim
-  applications, as distinct cases, which overstates courts' caseload. The
-  2,36,953 cases filed on the Original Side of the Bombay High Court from
-  January 2017 to December 2024 were grouped into families of a main case
-  and its sub-cases. About 40 per cent of filings are sub-cases, so the
-  caseload is overcounted by 66 per cent. Inheritance cases and writ
-  petitions make up half the caseload, and suits generate the most
-  sub-cases. The authors conclude that other courts are likely overreporting
-  as well.
+  Debate on court reform in India turns on the backlog of pending cases, but
+  the official count overstates it. The official national database counts each
+  interim application within a case as a separate case, though courts hear it
+  as part of the main case and often dispose of both in one order. For cases
+  that begin in the Bombay High Court, counting a main case and its
+  applications as one family shows a caseload overcounted by 66 per cent.
+  Other courts are likely to overreport as well. Inflated figures push policy
+  towards more judges and courtrooms.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Bombay, Court Reforms, Legal System, Statistical System]

@@ -13,15 +13,15 @@ author:
 date: 2026-05-11
 description: "Market integrity depends on effective enforcement against market abuse."
 editors-abstract: >
-  Insider trading enforcement produces negative abnormal stock returns in
-  the US and UK. An event study tested whether India is the same, using 176
-  firm-event pairs for final SEBI orders and 42 for Securities Appellate
-  Tribunal orders from 2009 to 2023. Cumulative abnormal returns over a
-  21-day window are statistically indistinguishable from zero for both, and
-  stay so for major violations, connected persons and large monetary
-  outflows. The null result suggests that the market does not see these
-  orders as new information, and the authors question what the enforcement
-  achieves.
+  In the United States and the United Kingdom, share prices fall when a
+  regulator acts against insider trading, a sign that investors take
+  enforcement seriously. In India they do not. Around final SEBI orders on
+  insider trading, and appeal decisions on them, the shares of the firms
+  concerned show no reaction distinguishable from zero, even for serious
+  violations and large payments. The market appears not to treat these orders
+  as new information, perhaps because appeals often overturn the sanctions,
+  delays are long and penalties are low. The result raises the question of
+  what this enforcement achieves.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Securities Regulation, Equity, Regulatory Effectiveness]
