@@ -20,6 +20,10 @@ article from the old blog, the abstract as published moves to
 `abstract-as-published:` in the same front matter, so the word-for-word
 check still has the original.
 
+Whichever abstract the page shows also goes into the labels that Google
+Scholar and search engines read (`scripts/label-articles.py`), and onto the
+first page of the article's PDF.
+
 An article with its authors' own abstract never shows the journal's. The two
 fields are kept apart so that the old text stays exactly as published, and
 so that anyone can tell which abstracts the authors have not yet seen.

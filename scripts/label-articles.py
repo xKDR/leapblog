@@ -12,6 +12,10 @@ left, as the guide "Getting Leap articles found" lists it:
    only when the PDF has actually been built beside the page; and Scholar's
    dates rewritten with slashes (2026/11/23), the form its rulebook asks for.
 3. `citation_keywords` from the article's keywords, or its topics.
+4. The abstract. Quarto writes `citation_abstract` only from the authors'
+   own `abstract:`. Where the authors wrote none, the journal's
+   `editors-abstract:` (prompts/abstracts/README.md) goes into that tag and
+   into the fact sheet, so every article carries an abstract.
 
 Idempotent: a page already labelled is rewritten to the same thing. Runs over
 the built site (_site); a partial render is safe.
@@ -84,8 +88,8 @@ def fact_sheet(meta, rel, reg, has_pdf):
     }
     if meta.get("date-modified"):
         sheet["dateModified"] = str(meta["date-modified"])
-    if meta.get("abstract"):
-        sheet["abstract"] = plain(meta["abstract"])
+    if meta.get("abstract") or meta.get("editors-abstract"):
+        sheet["abstract"] = plain(meta.get("abstract") or meta["editors-abstract"])
     if meta.get("description"):
         sheet["description"] = plain(meta["description"])
     if meta.get("image"):
@@ -112,6 +116,8 @@ def label(page, meta, rel, reg):
         block.append(f'<meta name="citation_pdf_url" content="{SITE}/{rel}/index.pdf">')
     if topics and 'name="citation_keywords"' not in text:
         block.append('<meta name="citation_keywords" content="%s">' % html.escape("; ".join(str(t) for t in topics), quote=True))
+    if "abstract" in sheet and 'name="citation_abstract"' not in text:
+        block.append('<meta name="citation_abstract" content="%s">' % html.escape(sheet["abstract"], quote=True))
     block.append('<script type="application/ld+json">\n%s\n</script>'
                  % json.dumps(sheet, ensure_ascii=False, indent=1).replace("</", "<\\/"))
     block.append(MARK)
@@ -128,6 +134,7 @@ WANT = [("canonical address", r'<link rel="canonical" href="%s/%s/"'),
         ("Scholar author", r'<meta name="citation_author"'),
         ("Scholar date, with slashes", r'<meta name="citation_publication_date" content="\d{4}/\d{2}/\d{2}"'),
         ("Scholar journal", r'<meta name="citation_journal_title" content="The Leap Journal"'),
+        ("Scholar abstract", r'<meta name="citation_abstract" content="[^"]{20,}"'),
         ("structured data", r'<script type="application/ld\+json">'),
         ("description", r'<meta name="description" content=".{20,}"')]
 
