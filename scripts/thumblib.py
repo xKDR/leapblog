@@ -7,7 +7,7 @@ function in scripts/make-thumbnails.py uses it through the Found class there.
 
 The recipe, always the same three steps:
 
-  1. Fetch    terrain(), outline(), satellite(), nightlights(), streets(), commons()
+  1. Fetch    terrain(), outline(), satellite(), nightlights(), streets(), powerlines(), commons()
               Every fetch is cached under _cache/thumbnails/ and adds a record
               (what, where from, licence, credit) to sources.json in the
               article's working folder. commons() refuses a licence that does
@@ -90,7 +90,7 @@ def mix(a, b, t):
 # agents may be fetching at once) takes its turn through one lock file per host, so requests to a
 # host are spaced at least this many seconds apart across all of them.
 SPACING = {"commons.wikimedia.org": 3.0, "upload.wikimedia.org": 1.5, "nominatim.openstreetmap.org": 2.5,
-           "overpass-api.de": 4.0, "photon.komoot.io": 1.0, "earth-search.aws.element84.com": 0.5}
+           "overpass-api.de": 4.0, "overpass.kumi.systems": 4.0, "overpass.private.coffee": 4.0, "photon.komoot.io": 1.0, "earth-search.aws.element84.com": 0.5}
 
 
 def _turn(url):
@@ -407,7 +407,7 @@ def streets(lon, lat, width_km, shape="square", work=None, minor=False, building
         q = (f'[out:json][timeout:90];(way["highway"~"^({kinds})$"]{box};way["railway"="rail"]{box};'
              f'way["natural"="water"]{box};way["leisure"~"^(park|garden)$"]{box};way["landuse"="forest"]{box};'
              f'relation["natural"="water"]{box};' + (f'way["building"]{box};' if buildings else "") + ');out geom;')
-        data = _get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), timeout=180)
+        data = _overpass(q)
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(data)
     v = View(west, south, east, north, shape)
@@ -437,6 +437,58 @@ def streets(lon, lat, width_km, shape="square", work=None, minor=False, building
         note(work, {"key": "streets", "kind": "streets", "what": f"roads, railways, water and parks, {width_km:g} km around {lat:.3f} N, {lon:.3f} E",
                     "from": "OpenStreetMap, through the Overpass API", "url": "https://www.openstreetmap.org/copyright",
                     "licence": "ODbL", "credit": "Map data: OpenStreetMap contributors."})
+    return v
+
+
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter")
+
+
+def _overpass(query, timeout=240):
+    """Ask OpenStreetMap's Overpass service, trying its public mirrors in turn."""
+    last = None
+    for url in OVERPASS:
+        try:
+            data = _get(url, urllib.parse.urlencode({"data": query}).encode(), timeout=timeout, tries=2)
+            json.loads(data)
+            return data
+        except (SystemExit, ValueError) as e:
+            last = e
+    raise SystemExit(f"overpass: no OpenStreetMap server answered ({last})")
+
+
+def powerlines(west, south, east, north, shape="square", work=None, kv=400):
+    """The real high-voltage grid inside a lon/lat box, from OpenStreetMap: a View with .lines,
+    a list of (kilovolts, [(lon, lat), ...]), for lines of `kv` kilovolts and above, and .stations,
+    a list of (lon, lat) of substations at that voltage. Give the box the proportions of `shape`
+    (use _window() for a box about a point). For a whole country ask for 400 or 765 kV only."""
+    f = SHARED / "osm" / f"power-{west:.2f}-{south:.2f}-{east:.2f}-{north:.2f}-{kv}.json"
+    if not f.exists():
+        box = f"({south},{west},{north},{east})"
+        q = f'[out:json][timeout:200];(way["power"="line"]["voltage"]{box};node["power"="substation"]["voltage"]{box};way["power"="substation"]["voltage"]{box};);out geom;'
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(_overpass(q))
+    def top(v):
+        nums = [int(x) for x in re.findall(r"\d+", v or "")]
+        return max(nums) / 1000 if nums else 0
+    v = View(west, south, east, north, shape)
+    v.lines, v.stations = [], []
+    for e in json.loads(f.read_text())["elements"]:
+        k = top(e.get("tags", {}).get("voltage"))
+        if k < kv:
+            continue
+        if e["type"] == "way" and e.get("tags", {}).get("power") == "line" and "geometry" in e:
+            v.lines.append((k, [(p["lon"], p["lat"]) for p in e["geometry"]]))
+        elif e.get("tags", {}).get("power") == "substation":
+            if e["type"] == "node":
+                v.stations.append((e["lon"], e["lat"]))
+            elif "geometry" in e:
+                g = e["geometry"]
+                v.stations.append((sum(p["lon"] for p in g) / len(g), sum(p["lat"] for p in g) / len(g)))
+    if work:
+        note(work, {"key": "powerlines", "kind": "powerlines", "what": f"power lines of {kv} kV and above",
+                    "from": "OpenStreetMap, through the Overpass API", "url": "https://www.openstreetmap.org/copyright",
+                    "licence": "ODbL", "credit": "Power lines: OpenStreetMap contributors."})
     return v
 
 
