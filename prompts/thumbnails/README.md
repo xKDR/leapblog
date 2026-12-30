@@ -6,41 +6,44 @@ holds the prompt that makes them, the pictures that show the level to reach, and
 | File | What it is |
 |---|---|
 | `article-to-thumbnail.md` | The prompt. This is the stable version: change the wording here and nowhere else. |
-| `examples/` | Ten pictures at the level the prompt asks for. `a-` files are option A, `b-` option B, `c-` option C. Attach them when using the prompt by hand. |
+| `examples/` | Pictures at the level the prompt asks for: `1-` files are real pictures, `2-` drawn ideas, `3-` objects. The two `not-this-` files are scenery that was rejected. Attach them when using the prompt by hand. |
 | `log.md` | The record: one entry per published picture, with its idea and what is yellow. |
 
 A picture tells the article's finding in the place where it happens, on one of
 our papers, with Leap yellow marking the finding. It comes from the logo:
 clean, solid bands, each ending in one square pixel.
 
-## Three options, and a person chooses
+## Options, and a person chooses
 
-Since 2026-12-30 the prompt makes three options for every article, each
-telling the finding in a different way:
+Since 2026-12-30 the prompt makes two or three options for every article. There
+are three kinds of picture, and we prefer them in this order:
 
 | | Kind | What it is |
 |---|---|---|
-| A | The place | A full scene, drawn by us: where the article happens, with the finding built into it. |
-| B | The real picture | A map, satellite view or old chart that anyone may reuse, recoloured into our colours, with our drawing on top. Only when the article has a real, named place or something seen from above. Otherwise B is a second scene. |
-| C | The number | The finding as things you can count, large, on or beside something real. |
+| 1 | A real picture | A map, satellite view, lights at night, or an old chart, plan or engraving that anyone may reuse, recoloured into our colours, with our drawing on top. The first choice for most articles. For an article about a place or about land, a map is almost always right; for an institution, its architecture. |
+| 2 | A drawn idea | Fuller than one object, but simple, abstract and conceptual: a few kinds of thing arranged so the finding is built in. Read like a diagram. Only where it makes complete sense, and never a scene of a place. |
+| 3 | A minimal object | One thing, or two, where the object itself is the finding. |
 
-The three go on one sheet, `options.png`, each shown large and at the size of
-a card, with the linen on and a few lines underneath: what it shows, what is
-yellow, one weak point and, for B, where the picture is from. The author
-answers with a letter and at most one round of changes. The editor has the
-final say.
+The options go on one sheet, `options.png`, beside the thumbnail the article
+has now. Each is shown large and at the size of a card, with the linen on and
+a few lines underneath: what it shows, what is yellow, one weak point and, for
+a real picture, where it is from. The author answers with a letter, or "keep",
+and at most one round of changes. The editor has the final say.
+
+Opus draws the thumbnails: `scripts/new-thumbnail.sh` starts Claude Code on
+that model.
 
 ## When an article is written
 
 1. **Make the options.** Both ways use the same prompt.
    - **With Claude Code, in this repository:** run
      `scripts/new-thumbnail.sh posts/YYYY/MM/slug`. Claude reads the article,
-     makes the three options and the sheet in `_cache/thumbnails/slug/`, and
+     makes the options and the sheet in `_cache/thumbnails/slug/`, and
      waits.
    - **By hand, anywhere:** open `article-to-thumbnail.md`, paste everything
      below its line into Claude, and attach the article and the pictures in
-     `examples/`. If Claude cannot fetch pictures where it runs, B comes back
-     as a second scene.
+     `examples/`. If Claude cannot fetch pictures where it runs, the options
+     come back drawn.
 2. **Choose.** Send `options.png` to the author. Answer Claude with the
    letter and any changes.
 3. **Finish.** Claude saves the two files in the article's folder, adds the
@@ -54,9 +57,9 @@ final say.
    itself, at a wide window and at phone width.
 
 Before a sheet goes to anyone, four things must be true: every number drawn
-matches the article; a real picture is from the list below and shows the
-actual place; no outer boundary of India is drawn; yellow is only on the
-finding.
+matches the article; a real picture is from the list below and its credit
+says what it shows; no outer boundary of India is drawn; yellow is only on
+the finding.
 
 ## Names and sizes
 
@@ -87,9 +90,9 @@ The full naming rules for the repository are in `NAMING.md`.
 ## The style in short
 
 - **Serious.** Real things from the article, drawn calmly. No people, animals, faces, puns or gags.
-- **A scene, not an object.** The frame is full: a foreground, a middle and a background, with small true details. One clear centre of attention that still reads on a card.
-- **Layered by tone.** The setting is pale, supporting things are the middle shade, the subject is black, the finding is yellow.
-- **Pixel and clean.** Pixel for built or digital things: courts, lorries, packs, screens. Clean for anything that needs a curve or a taper: trees, water, coastlines, spreading light. A scene may use both. When both would work, pixel.
+- **Nothing arbitrary.** Every part carries the finding or is the plain ground it stands on. No scenery for its own sake.
+- **Layered by tone.** What only supports is pale or the middle shade, the subject is black, the finding is yellow.
+- **Pixel and clean.** Pixel for built or digital things: courts, lorries, packs, screens. Clean for anything that needs a curve or a taper: trees, water, coastlines, spreading light. One picture may use both. When both would work, pixel.
 - **Yellow #FFCE00 is the finding.** The sun or a light may also be yellow.
 - **Dots and pixels that mean something.** Things counted, scattered, fading or missing. No tight grids of small black squares or dots.
 - **Pale papers.** Black only for night. Neighbouring articles in the list should not share a paper.
@@ -104,8 +107,8 @@ The full naming rules for the repository are in `NAMING.md`.
 
 ## Real pictures: what may be used
 
-Option B starts from someone else's picture, so it has rules the drawings do
-not need. `scripts/fetch-picture.py` fetches from these sources only, keeps a
+A real picture starts from someone else's work, so it has rules the drawings
+do not need. `scripts/fetch-picture.py` fetches from these sources only, keeps a
 record of each fetch in `_cache/thumbnails/slug/sources.json`, and refuses a
 licence that is not on the list.
 
@@ -113,17 +116,18 @@ licence that is not on the list.
 |---|---|---|---|
 | Natural Earth | Outlines of states and provinces | Nothing. Public domain. | Yes |
 | Terrain height data (NASA SRTM, through Terrain Tiles on AWS) | Hills, coasts, plains, anywhere | A short credit | Yes |
+| OpenStreetMap | The real roads, railways, water and parks of a town or city | The credit "Map data: OpenStreetMap contributors" | Yes |
 | Sentinel-2 satellite (Copernicus) | A recent picture of any place, 10 m detail | The credit "Contains modified Copernicus Sentinel data" and the year | Yes |
-| NASA pictures | Cities at night, large landscapes | Nothing required; we credit NASA | Yes |
-| Wikimedia Commons, public domain or CC0 | Old maps, charts, engravings | Nothing required; we name the source | Yes |
+| NASA pictures | Lights at night (Black Marble, 2016), astronaut photographs | Nothing required; we credit NASA | Yes |
+| Wikimedia Commons, public domain or CC0 | Old maps, charts, town plans, architectural drawings, engravings, archive photographs | Nothing required; we name the source | Yes |
 | Wikimedia Commons, CC BY | Modern pictures | The author, the licence and the word "changed" | With credit |
 | Anything marked SA, NC or ND | | SA would bind our own licence, ND forbids changes | No |
 | Google Earth and Google Maps | | Not open, even where the article itself uses them. Use Sentinel-2 for the same place. | No |
 | News, stock and agency photographs | | Not ours to change | No |
 
-- **The picture must be the thing itself.** A real picture looks like evidence. It shows the actual plant, city or coast in the article, never a stand-in of the same kind.
+- **The picture is honest about what it is.** It shows the article's own subject, or a true and well-known example of it, and the credit says what and where. One place is never passed off as another.
 - **No outer boundary of India.** Open world datasets draw it differently from the Survey of India. States, districts, terrain and satellite pictures are fine. `fetch-picture.py` refuses the outlines that differ.
-- **No street photographs.** They turn heavy when recoloured and fight the drawing. Maps, terrain, satellite pictures, night lights and old printed charts work.
+- **No modern snapshots.** A photograph taken on a street turns heavy when recoloured and fights the drawing. Maps, terrain, satellite pictures, night lights and old printed charts work; so can an old photograph or engraving of one building against the sky.
 - **Always recoloured, never as found.** Every tone becomes one of the paper's four, in flat areas. Smooth tones only for lights at night and printed charts. No grain or halftone.
 - **The credit is printed.** The article's header gets one line, `thumbnail-credit: "..."`, and the site prints it small under the citation box at the end of the article (`theme/thumbnail-credit.lua`). `fetch-picture.py slug credit` writes the line.
 - **Size.** A drawn thumbnail is about 50 KB; one from a real picture can be a few hundred. `thumblib.write()` keeps it under 900 KB, and the checker fails anything over 2 MB. The site serves smaller WebP copies to readers either way.

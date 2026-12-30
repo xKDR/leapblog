@@ -4,16 +4,17 @@
 #   scripts/new-thumbnail.sh posts/2026/12/some-article
 #   scripts/new-thumbnail.sh posts/2026/12/some-article --print-prompt
 #
-# It starts Claude Code in this repository with the stable prompt
+# It starts Claude Code (on the Opus model, which draws the thumbnails) in
+# this repository with the stable prompt
 # (prompts/thumbnails/article-to-thumbnail.md) and the article. Claude makes
-# three options and puts them on one sheet, options.png, in
-# _cache/thumbnails/SLUG/:
+# two or three options and puts them on one sheet, options.png, in
+# _cache/thumbnails/SLUG/, beside the thumbnail the article has now. The
+# kinds, in our order of preference:
 #
-#   A  the place          a full scene, drawn
-#   B  the real picture   an open-licence map, satellite view or old chart,
-#                         recoloured, with the drawing on top (only when the
-#                         article has a real place; otherwise a second scene)
-#   C  the number         the finding as things you can count
+#   a real picture   an open-licence map, satellite view, night lights or old
+#                    chart, recoloured, with the drawing on top
+#   a drawn idea     fuller but simple and conceptual, only where it fits
+#   an object        one thing that is the finding
 #
 # Then it waits. Send the sheet to whoever decides, and answer with a letter
 # and any changes. It then saves thumbnail-square.png and thumbnail.png in the
@@ -58,11 +59,11 @@ text="$body
 Where things are, for this repository (these add to the prompt above and do not change it):
 
 - The article is \`$dir/index.qmd\`. Read it, and look at its figures if that helps.
-- Before drawing, look at every picture in \`prompts/thumbnails/examples/\`. They are the level to reach: \`a-\` files are option A, \`b-\` files option B, \`c-\` files option C.
+- Before drawing, look at every picture in \`prompts/thumbnails/examples/\`. They are the level to reach: \`1-\` files are real pictures, \`2-\` drawn ideas, \`3-\` objects. The two \`not-this-\` files are scenery that was rejected.
 - Run Python with \`.venv/bin/python\`. Pillow and numpy are installed.
-- Until an option is chosen, write only in \`$work/\` (create it): your drawing script, \`option-a.png\`, \`option-b.png\`, \`option-c.png\` (each 1600 x 1600), \`options.json\` and \`options.png\`. Put nothing in the article's folder yet.
+- Until an option is chosen, write only in \`$work/\` (create it): your drawing script, \`option-a.png\`, \`option-b.png\` and, if there is a third, \`option-c.png\` (each 1600 x 1600), \`options.json\` and \`options.png\`. If \`$dir/thumbnail-square.png\` exists, copy it to \`$work/now.png\` so the sheet shows it. Put nothing in the article's folder yet.
 - Draw with the helpers of \`scripts/make-thumbnails.py\`: Pixel, Fine (smaller pixels), Clean, Scene (pixels and clean shapes on one canvas) and Found (a real picture). Load it from your script with importlib, as a module; do not edit it yet.
-- For option B, fetch the picture with \`.venv/bin/python scripts/fetch-picture.py $slug ...\` (run it with \`--help\`): \`place\` finds coordinates, \`satellite\`, \`terrain\`, \`outline\`, \`search\` and \`commons\` fetch, and \`credit\` gives the credit line. It refuses licences we cannot use. Look at what it fetched before drawing on it. Recolour and draw with \`scripts/thumblib.py\`, whose first lines give the recipe. If the fetch fails, say so and make B a second scene.
+- For a real picture, fetch it with \`.venv/bin/python scripts/fetch-picture.py $slug ...\` (run it with \`--help\`): \`place\` finds coordinates, \`satellite\`, \`terrain\`, \`nightlights\`, \`streets\`, \`outline\`, \`search\` and \`commons\` fetch, and \`credit\` gives the credit line. It refuses licences we cannot use. Look at what it fetched before drawing on it. Recolour and draw with \`scripts/thumblib.py\`, whose first lines give the recipe. If the fetch fails, say so and make your options of the other two kinds.
 - For step 4, write \`$work/options.json\` and run \`.venv/bin/python scripts/make-options-sheet.py $slug\`, which lays out \`options.png\`; the top of that script shows the fields. Look at the sheet, then stop and wait for my answer.
 - In step 5, save the two files in \`$dir/\` under exactly these names: \`thumbnail-square.png\` (1600 x 1600) and \`thumbnail.png\` (1600 x 900).
 - Then add the drawing to \`scripts/make-thumbnails.py\`: one function with a docstring saying what the picture shows, and one line in ARTICLES with its paper and its way of drawing, so that \`.venv/bin/python scripts/make-thumbnails.py --only $slug\` writes the same two files. Run it and confirm it does.
@@ -83,4 +84,5 @@ command -v claude >/dev/null 2>&1 || {
 }
 
 cd "$ROOT"
-exec claude "$text"
+# Opus draws the thumbnails (decided 2026-12-30). THUMBNAIL_MODEL=name overrides it.
+exec claude --model "${THUMBNAIL_MODEL:-opus}" "$text"

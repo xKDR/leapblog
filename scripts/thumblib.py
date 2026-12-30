@@ -7,7 +7,7 @@ function in scripts/make-thumbnails.py uses it through the Found class there.
 
 The recipe, always the same three steps:
 
-  1. Fetch    terrain(), outline(), satellite(), commons()
+  1. Fetch    terrain(), outline(), satellite(), nightlights(), streets(), commons()
               Every fetch is cached under _cache/thumbnails/ and adds a record
               (what, where from, licence, credit) to sources.json in the
               article's working folder. commons() refuses a licence that does
@@ -24,6 +24,10 @@ What may be fetched, and what each source asks for:
   Terrain Tiles on AWS          open data (mostly NASA SRTM); a short credit
   Sentinel-2, Copernicus        free to use and change; the credit
                                 "Contains modified Copernicus Sentinel data YEAR"
+  NASA Black Marble             lights at night, 2016; public domain
+  OpenStreetMap                 roads, railways, water and parks of a city; open
+                                (ODbL), with the credit "Map data: OpenStreetMap
+                                contributors"
   Wikimedia Commons             only files marked public domain, CC0 or CC BY;
                                 CC BY needs the author, the licence and
                                 "changed" in the credit
@@ -303,6 +307,103 @@ def satellite(lon, lat, half_km, work, start=None, end=None, cloud=2):
                      "Try a smaller half_km, other dates, or a higher cloud limit.")
 
 
+class View:
+    """A picture or a set of map lines covering a window of the Earth, and where a place falls in it.
+
+    im      the picture (nightlights), or None
+    to()    lon, lat -> position in the drawing's 25-unit cells
+    """
+
+    def __init__(self, west, south, east, north, shape, im=None):
+        self.box, self.shape, self.im = (west, south, east, north), shape, im
+
+    def to(self, lon, lat):
+        west, south, east, north = self.box
+        w, h = SIZES[self.shape]
+        return (lon - west) / (east - west) * w / U, (north - lat) / (north - south) * h / U
+
+
+def _window(lon, lat, width_km, shape):
+    """The lon/lat box `width_km` wide about a point, in the proportions of `shape`."""
+    w, h = SIZES[shape]
+    dx = width_km / (111.32 * math.cos(math.radians(lat)))
+    dy = width_km * h / w / 110.57
+    return lon - dx / 2, lat - dy / 2, lon + dx / 2, lat + dy / 2
+
+
+def nightlights(lon, lat, width_km, shape="square", work=None):
+    """Lights at night around a point, from NASA's Black Marble (2016, about 500 m a pixel): view.im is the picture.
+
+    Good from about 60 km wide (a city) to a few thousand (a country). It is the 2016 picture: never
+    use it to show a change over time."""
+    west, south, east, north = _window(lon, lat, width_km, shape)
+    w, h = SIZES[shape]
+    f = SHARED / "nightlights" / f"{lon:.3f}-{lat:.3f}-{width_km:g}-{shape}.png"
+    if not f.exists():
+        q = urllib.parse.urlencode({"SERVICE": "WMS", "REQUEST": "GetMap", "VERSION": "1.3.0", "LAYERS": "VIIRS_Black_Marble",
+                                    "CRS": "EPSG:4326", "BBOX": f"{south},{west},{north},{east}", "WIDTH": w, "HEIGHT": h,
+                                    "FORMAT": "image/png", "TIME": "2016-01-01"})
+        data = _get("https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?" + q)
+        if data[:4] != b"\x89PNG":
+            raise SystemExit("nightlights: NASA GIBS did not return a picture: " + data[:200].decode("latin1"))
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+    if work:
+        note(work, {"key": "nightlights", "kind": "nightlights", "what": f"lights at night, {width_km:g} km around {lat:.2f} N, {lon:.2f} E, 2016",
+                    "from": "NASA Black Marble 2016, through NASA GIBS", "url": "https://earthdata.nasa.gov/gibs",
+                    "licence": "public domain", "credit": "Night lights: NASA Black Marble, 2016."})
+    return View(west, south, east, north, shape, Image.open(f).convert("RGB"))
+
+
+ROADS = ("motorway", "trunk", "primary", "secondary", "tertiary")
+
+
+def streets(lon, lat, width_km, shape="square", work=None, minor=False):
+    """The real map of a place from OpenStreetMap: a View with .roads, .rail, .water and .parks.
+
+    roads   list of (class, [(lon, lat), ...]); class is one of ROADS (and "minor" if asked for)
+    rail    list of lines; water and parks: lists of closed outlines
+    Good up to about 40 km wide; ask for minor streets only under about 5 km.
+    """
+    west, south, east, north = _window(lon, lat, width_km, shape)
+    f = SHARED / "osm" / f"{lon:.4f}-{lat:.4f}-{width_km:g}-{shape}{'-minor' if minor else ''}.json"
+    if not f.exists():
+        kinds = "|".join(ROADS + (("residential", "unclassified", "living_street") if minor else ()))
+        box = f"({south},{west},{north},{east})"
+        q = (f'[out:json][timeout:90];(way["highway"~"^({kinds})$"]{box};way["railway"="rail"]{box};'
+             f'way["natural"="water"]{box};way["leisure"~"^(park|garden)$"]{box};way["landuse"="forest"]{box};'
+             f'relation["natural"="water"]{box};);out geom;')
+        data = _get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), timeout=180)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+    v = View(west, south, east, north, shape)
+    v.roads, v.rail, v.water, v.parks = [], [], [], []
+    def take(tags, geom):
+        pts = [(p["lon"], p["lat"]) for p in geom if p]
+        if len(pts) < 2:
+            return
+        if "highway" in tags:
+            v.roads.append((tags["highway"] if tags["highway"] in ROADS else "minor", pts))
+        elif tags.get("railway") == "rail":
+            v.rail.append(pts)
+        elif tags.get("natural") == "water":
+            v.water.append(pts)
+        elif "leisure" in tags or tags.get("landuse") == "forest":
+            v.parks.append(pts)
+    for e in json.loads(f.read_text())["elements"]:
+        if e["type"] == "way" and "geometry" in e:
+            take(e.get("tags", {}), e["geometry"])
+        elif e["type"] == "relation":
+            for m in e.get("members", []):
+                if m.get("role") == "outer" and "geometry" in m:
+                    take(e.get("tags", {}), m["geometry"])
+    if work:
+        note(work, {"key": "streets", "kind": "streets", "what": f"roads, railways, water and parks, {width_km:g} km around {lat:.3f} N, {lon:.3f} E",
+                    "from": "OpenStreetMap, through the Overpass API", "url": "https://www.openstreetmap.org/copyright",
+                    "licence": "ODbL", "credit": "Map data: OpenStreetMap contributors."})
+    return v
+
+
 def _plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s or "")).strip()
 
@@ -461,6 +562,13 @@ class Board:
     def poly(self, pts, k="m"):
         s = U * SS
         self.d.polygon([(x * s, y * s) for x, y in pts], fill=self.col(k))
+
+    def line(self, pts, w=0.3, k="m"):
+        """A clean line of width w through points (in cells), with round joins: roads, rivers, railways."""
+        s = U * SS
+        self.d.line([(x * s, y * s) for x, y in pts], fill=self.col(k), width=max(1, round(w * s)), joint="curve")
+        for x, y in (pts[0], pts[-1]):
+            self.dot(x, y, w / 2, k)
 
     def path(self, pts, k="m", t=1, step=2):
         """Square pixels of side t along straight runs, one every `step` cells; step = t makes a solid band."""

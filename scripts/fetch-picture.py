@@ -15,6 +15,12 @@ drawing on it.
   .venv/bin/python scripts/fetch-picture.py SLUG terrain LON LAT WIDTH_DEG [--shape wide]
         heights (hills, coast, plains) for a window WIDTH_DEG degrees of longitude wide
 
+  .venv/bin/python scripts/fetch-picture.py SLUG nightlights LON LAT WIDTH_KM [--shape wide]
+        lights at night around the point (NASA Black Marble, 2016), from a city to a country
+
+  .venv/bin/python scripts/fetch-picture.py SLUG streets LON LAT WIDTH_KM [--shape wide]
+        the real roads, railways, water and parks of a place, from OpenStreetMap
+
   .venv/bin/python scripts/fetch-picture.py SLUG outline "Kerala"
         the outline of a state or province, from Natural Earth
 
@@ -44,7 +50,7 @@ import thumblib as tl  # noqa: E402
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("slug", help="the article's folder name, e.g. let-there-be-light-hansalpur")
-    ap.add_argument("what", choices=["place", "satellite", "terrain", "outline", "search", "commons", "credit"])
+    ap.add_argument("what", choices=["place", "satellite", "terrain", "nightlights", "streets", "outline", "search", "commons", "credit"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--from", dest="start")
     ap.add_argument("--to", dest="end")
@@ -70,6 +76,28 @@ def main():
         out = src / f"terrain-{lon:g}-{lat:g}-{width:g}-{a.shape}.png"
         Image.fromarray((np.clip((t.el - lo) / max(hi - lo, 1), 0, 1) * 255).astype(np.uint8)).save(out)
         print(f"heights from {t.el.min():.0f} m to {hi:.0f} m; white is highest")
+        show(out)
+    elif a.what == "nightlights":
+        lon, lat, width = map(float, a.args[:3])
+        v = tl.nightlights(lon, lat, width, a.shape, work)
+        out = src / f"nightlights-{lon:g}-{lat:g}-{width:g}-{a.shape}.png"
+        v.im.save(out)
+        show(out)
+    elif a.what == "streets":
+        lon, lat, width = map(float, a.args[:3])
+        v = tl.streets(lon, lat, width, a.shape, work)
+        b = tl.Board(a.shape, "beige")
+        for ring in v.water:
+            b.poly([v.to(*p) for p in ring], "s")
+        for ring in v.parks:
+            b.poly([v.to(*p) for p in ring], "q")
+        for line in v.rail:
+            b.line([v.to(*p) for p in line], 0.12, "s")
+        for kind, line in v.roads:
+            b.line([v.to(*p) for p in line], {"motorway": 0.4, "trunk": 0.4, "primary": 0.3}.get(kind, 0.16), "m")
+        out = src / f"streets-{lon:g}-{lat:g}-{width:g}-{a.shape}.png"
+        b.image().save(out)
+        print(f"{len(v.roads)} roads, {len(v.rail)} railway lines, {len(v.water)} waters, {len(v.parks)} parks (a plain preview; use thumblib.streets() in the drawing)")
         show(out)
     elif a.what == "outline":
         rings = tl.outline(" ".join(a.args), work)
