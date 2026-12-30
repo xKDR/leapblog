@@ -3023,7 +3023,11 @@ $row-thumb: 200px;
     display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: $s3; align-items: start;
     margin: 0 0 $s3 0; padding: $s3 0; border-bottom: $rule; background: transparent; box-shadow: none;
     &::after { display: none; }
-    .leap-article-header-media { position: static; display: block; padding: 0; border: 0; overflow: visible; }
+    // The picture stays square and sits halfway down the title block beside
+    // it, which is nearly always the taller of the two now that every article
+    // has an abstract. Stretching it to the block's height would crop the
+    // drawing or bend it (the user asked for one or the other, 2026-12-30).
+    .leap-article-header-media { position: static; display: block; padding: 0; border: 0; overflow: visible; align-self: center; }
     .leap-article-header-media img.leap-article-image { position: static; width: 100%; height: auto; max-width: none; }
     .leap-article-header-text { display: flex; flex-direction: column; justify-content: flex-start; gap: $s2; padding: 0;
       .leap-article-titles { gap: $s1; padding: 0 0 $s2 0;
