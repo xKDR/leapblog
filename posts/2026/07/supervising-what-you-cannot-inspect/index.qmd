@@ -13,12 +13,11 @@ editors-abstract: >
   Bank supervisors build trust by inspecting what they regulate. AI defeats
   this: banks rent their models, the models change continuously, and even the
   deploying bank cannot fully inspect them. Demanding more documentation
-  raises costs and leads banks to defer AI. The authors argue that regulators
-  should instead require every AI deployment to be supervisable, so that
-  people can observe its outcomes, trace them to causes and reverse them.
-  These are engineering choices made at design time. Rules that prescribe how
-  a bank operates then remain only for harms that are systemic or
-  irreversible.
+  raises costs and leads banks to defer AI. We argue that regulators should
+  instead require every AI deployment to be supervisable, so that people can
+  observe its outcomes, trace them to causes and reverse them. These are
+  engineering choices made at design time. Rules that prescribe how a bank
+  operates then remain only for harms that are systemic or irreversible.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Banking, Consumer Protection, Financial Sector Policy, Information Technology, Market Failure, Prudential Regulation, Risk Management, Systemic Risk, Artificial Intelligence]

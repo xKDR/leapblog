@@ -12,11 +12,11 @@ description: "An overlooked yet transformative pillar of India’s evolving secu
 editors-abstract: >
   Indian banks fund long infrastructure loans with short deposits, and the
   loans stay on their books. RBI rules now let a lender place a single project
-  loan in a trust and issue securities against it. The authors argue that a
-  bank could then pass the loan, once a project's early risks recede, to
-  insurers and pension funds that want long cash flows. No such market has
-  formed. Stamp duty on the transfer is high in many states, and listing rules
-  shut out securities backed by one borrower, which keeps insurers away.
+  loan in a trust and issue securities against it. A bank could then pass the
+  loan, once a project's early risks recede, to insurers and pension funds
+  that want long cash flows. No such market has formed. Stamp duty on the
+  transfer is high in many states, and listing rules shut out securities
+  backed by one borrower, which keeps insurers away.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Securities Regulation, Infrastructure]

@@ -33,6 +33,13 @@ import yaml
 WORD = re.compile(r"[^\W_]+(?:[.,'/:\-][^\W_]+)*|[$%&@#+=<>]")
 
 
+def published_abstract(meta):
+    """The abstract as the post published it. Where the journal has cut an
+    authors' abstract to 100 words (prompts/abstracts/README.md), the
+    published text is kept in `abstract-as-published` and checked from there."""
+    return meta.get("abstract-as-published") or meta.get("abstract")
+
+
 def words(text):
     return WORD.findall(B.normal(text))
 
@@ -71,7 +78,7 @@ def check(post, folder):
     # the site prints "Figure N: " and "Table N: " itself, from {#fig-N} / {#tbl-N}
     body = re.sub(r"!\[(.*?)\]\(([^)\s]+)\)\{#fig-(\d+)[^}]*\}", r"![Figure \3: \1](\2)", body, flags=re.S)
     body = re.sub(r"(?m)^: (.*?) \{#tbl-(\d+)\}[ \t]*$", r": Table \2: \1", body)
-    target_html = render((meta.get("abstract") or "") + "\n\n" + body)
+    target_html = render((published_abstract(meta) or "") + "\n\n" + body)
     target_html = re.sub(r'<a href="#fnref\d+"[^>]*>.*?</a>', "", target_html, flags=re.S)   # footnote back-arrows
     # maths: the marks around it ($x$, \(x\), $$x$$) are not words. Take them
     # off both sides and compare what is inside. A dollar sign that is money
@@ -83,7 +90,7 @@ def check(post, folder):
     src = re.sub(r"<!--.*?-->", "", src, flags=re.S)        # text the author had commented out was never published
     a = words(" ".join(B.words_of_html(src)))
     b = words(" ".join(B.words_of_html(target_html)))
-    if meta.get("abstract") and a[:1] == ["Abstract"]:
+    if published_abstract(meta) and a[:1] == ["Abstract"]:
         a = a[1:]                                           # the heading became the abstract block
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     for op, i1, i2, j1, j2 in sm.get_opcodes():
@@ -102,7 +109,7 @@ def check(post, folder):
         else:
             h = re.sub(r'(?s)<span class="math[^"]*">.*?</span>', " ", h)
         return " ".join(B.words_of_html(h)).count("\\")
-    raw_target = render((meta.get("abstract") or "") + "\n\n" + body)
+    raw_target = render((published_abstract(meta) or "") + "\n\n" + body)
     extra = slashes(raw_target, False) - slashes(B.byline(post["html"])[1], True)
     if extra > 0:
         problems.append(f"words  {extra} backslash(es) show in the article that the post did not show")

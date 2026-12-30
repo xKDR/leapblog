@@ -6,14 +6,18 @@
 
 An article has `abstract:` (its authors' own words) or `editors-abstract:`
 (written by the journal with prompts/abstracts/article-to-abstract.md).
-The authors' own is only counted. The journal's must pass:
+The authors' own must be 100 words or less (a longer one is cut by the
+journal, and the published text kept in `abstract-as-published`). The
+journal's must pass:
 
   length    100 words or less
-  voice     no "we", "our", "I"; no "this article / post / blog";
-            no passive account of the work ("data were used")
+  voice     written as the author: "we" only if the article says "we",
+            "I" only if it says "I"; never "the author", "the reviewer",
+            "this article / post / blog"; no passive account of the work
+            ("data were used")
   words     none of the words the journal asks authors to avoid
-  marks     no question or exclamation mark, semicolon, bracket, or dash
-            used as a bracket
+  marks     no em dash or en dash; no question or exclamation mark,
+            semicolon or bracket
   numbers   every number in the abstract is also in the article
 
 It also points (LOOK, not an error) at an abstract with more than three
@@ -35,7 +39,10 @@ AVOID = ("novel", "rigorous", "rigorously", "comprehensive", "comprehensively", 
          "unique", "uniquely", "contribution", "contributions", "exercise", "landscape", "delve",
          "delves", "highlight", "highlights", "underscore", "underscores", "in-depth", "utilise",
          "utilises", "leverage", "leverages", "demonstrates", "approximately", "notably", "very")
-VOICE = (r"\bwe\b", r"\bour\b", r"\bI\b", r"\bthis (article|post|blog|essay|paper|piece)\b", r"\bthe blog\b")
+VOICE = (r"\bthe authors?\b", r"\bthe reviewer\b", r"\b(?:this|the) (article|post|blog|essay|piece)\b",
+         r"\bthis paper\b")
+WE = r"\b(?:[Ww]e|[Oo]ur)\b"
+I = r"\bI (?=[a-z])"
 PASSIVE = (r"\b(?:was|were|is|are) (?:used|examined|analysed|studied|tested|reviewed|compared|collected|"
            r"grouped|assessed|measured|surveyed|scored|coded|classified)\b")
 MANY = 3
@@ -70,6 +77,13 @@ def main():
             own += 1
             if show:
                 print(f"\n{rel}  [authors' own, {len(words(str(theirs)))} words]\n  {' '.join(str(theirs).split())}")
+            if len(words(str(theirs))) > LIMIT:
+                print(f"ERROR  {rel}: the authors' abstract is {len(words(str(theirs)))} words (limit: {LIMIT}); "
+                      f"cut it and keep the published text in abstract-as-published")
+                bad += 1
+            if "—" in str(theirs):
+                look += 1
+                print(f"LOOK   {rel}: an em dash in the authors' own abstract")
             if mine:
                 print(f"ERROR  {rel}: has both abstract and editors-abstract; delete the editors' one")
                 bad += 1
@@ -86,9 +100,13 @@ def main():
         if n > LIMIT:
             faults.append(f"{n} words (limit: {LIMIT})")
         for pat in VOICE:
-            m = re.search(pat, a) if pat == r"\bI\b" else re.search(pat, a, re.I)
+            m = re.search(pat, a, re.I)
             if m:
                 faults.append(f"voice: “{m.group(0)}”")
+        if re.search(WE, a) and not re.search(WE, body):
+            faults.append("voice: the abstract says “we” but the article does not")
+        if re.search(I, a) and not re.search(I, body):
+            faults.append("voice: the abstract says “I” but the article does not")
         m = re.search(PASSIVE, a, re.I)
         if m:
             faults.append(f"passive: “{m.group(0)}”")
@@ -98,7 +116,7 @@ def main():
             faults.append("words to avoid: " + ", ".join(hit))
         for mark, name in (("?", "question mark"), ("!", "exclamation mark"), (";", "semicolon"),
                            ("(", "bracket"), ("[", "bracket"),
-                           ("—", "dash"), (" – ", "dash"), (" - ", "dash")):
+                           ("—", "em dash"), ("–", "en dash"), (" - ", "dash")):
             if mark in a:
                 faults.append(name)
         missing = sorted(numbers(a) - numbers(body) - numbers(str(meta.get("title", ""))))

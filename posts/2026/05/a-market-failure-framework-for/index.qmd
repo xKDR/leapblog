@@ -9,12 +9,11 @@ description: "Commentators and investors often judge companies, including state-
 editors-abstract: >
   Debate on India's public sector enterprises turns on profit and loss. Profit
   shows neither whether an enterprise should exist nor whether it does its
-  job. The author argues that the state should own an enterprise only to
-  correct a large and lasting market failure that regulation, taxes, subsidies
-  or contracts cannot. The test is then whether the enterprise corrects that
-  failure, and at what cost. A loss may be a subsidy the government has not
-  paid. Some profitable enterprises would fail the test and some that make
-  losses would pass.
+  job. The state should own an enterprise only to correct a large and lasting
+  market failure that regulation, taxes, subsidies or contracts cannot. The
+  test is then whether the enterprise corrects that failure, and at what cost.
+  A loss may be a subsidy the government has not paid. Some profitable
+  enterprises would fail the test and some that make losses would pass.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Market Failure, Privatisation, Incentives]

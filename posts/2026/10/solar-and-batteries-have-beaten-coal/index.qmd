@@ -15,12 +15,12 @@ description: "We recently published three articles, triggered by the remarkable 
 editors-abstract: >
   In an Indian tender for power that mimics a coal plant, solar with batteries
   came in 10 per cent cheaper than new coal. The result drew debate over
-  whether the two are comparable. The authors argue that they are. The
-  contract demands supply in the peak hours the buyer names and penalises
-  shortfalls, a test most existing coal plants would fail. Coal plants also
-  suffer unplanned outages, and their tariffs rise with fuel costs. In a
-  system that relies on solar power, the remedy for evening shortages is
-  higher prices, not more batteries.
+  whether the two are comparable. We argue that they are. The contract demands
+  supply in the peak hours the buyer names and penalises shortfalls, a test
+  most existing coal plants would fail. Coal plants also suffer unplanned
+  outages, and their tariffs rise with fuel costs. In a system that relies on
+  solar power, the remedy for evening shortages is higher prices, not more
+  batteries.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: []

@@ -15,7 +15,7 @@ editors-abstract: >
   publish outage records, but in different forms. Only one counts the
   consumers affected. The other two record many outages without saying how
   many reached consumers, and the network can often route power around a
-  fault. The records therefore cannot show how reliable supply is. The authors
+  fault. The records therefore cannot show how reliable supply is. We
   recommend a common standard for reporting daily outages as consumers face
   them.
 image: thumbnail.png              # 16:9: link-preview cards only

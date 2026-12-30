@@ -11,12 +11,12 @@ date: 2026-03-27
 description: "Regulatory architecture is the design of regulatory agencies as a block diagram with a box for each agency, a clear problem statement for each agency, and a set of definitions about how the agencies interact."
 editors-abstract: >
   Indian thinking on the design of regulators prizes a clean diagram, in which
-  one agency holds each power and no firm can choose its regulator. The
-  authors argue that this tidiness has a cost. Overlapping agencies and a
-  choice of regulator disperse power, allow rival approaches and add to
-  knowledge. The risk is a race to the bottom, and the conditions that avoid
-  it need study. Some ambiguity about who regulates what is a third path to
-  reform, beside deregulation and checks on state agencies.
+  one agency holds each power and no firm can choose its regulator. We argue
+  that this tidiness has a cost. Overlapping agencies and a choice of
+  regulator disperse power, allow rival approaches and add to knowledge. The
+  risk is a race to the bottom, and the conditions that avoid it need study.
+  Some ambiguity about who regulates what is a third path to reform, beside
+  deregulation and checks on state agencies.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Regulation, Democracy]

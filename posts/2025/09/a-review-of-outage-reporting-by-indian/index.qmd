@@ -15,9 +15,9 @@ editors-abstract: >
   India's 72 electricity distribution companies, half publish no outage data
   on their websites. The rest differ in how they measure outages, the periods
   they cover and the areas they report for. Other studies also find that
-  official outage figures do not match what households report. The authors
-  argue for one reporting format across all companies, and for independent
-  monitoring to verify accuracy.
+  official outage figures do not match what households report. We argue for
+  one reporting format across all companies, and for independent monitoring to
+  verify accuracy.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Energy, Data Release]

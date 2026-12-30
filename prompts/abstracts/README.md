@@ -12,7 +12,13 @@ article takes up and its answer, with no detail the answer does not need.
 | Front matter field | Who wrote it | Shown as |
 |---|---|---|
 | `abstract:` | The authors. For an article brought over from the old blog it is part of the published text and is checked word for word (`scripts/blogger-verify.py`). | "Abstract", at the top of the article |
-| `editors-abstract:` | The journal, from the article, with the prompt in this folder. | "Abstract", at the top of the article, when the authors wrote none |
+| `editors-abstract:` | The journal, from the article, with the prompt in this folder. It is written in the authors' own voice ("we" or "I", as the article has it), so the authors must see it. | "Abstract", at the top of the article, when the authors wrote none |
+
+An authors' abstract of more than 100 words is cut to 100 or less by the
+journal, in the authors' words and voice, and stays in `abstract:`. For an
+article from the old blog, the abstract as published moves to
+`abstract-as-published:` in the same front matter, so the word-for-word
+check still has the original.
 
 An article with its authors' own abstract never shows the journal's. The two
 fields are kept apart so that the old text stays exactly as published, and

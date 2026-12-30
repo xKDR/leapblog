@@ -17,10 +17,10 @@ editors-abstract: >
   failures continue. An IT system is unlike a bridge, because its scope and
   features change while the project runs. In three large projects, the
   government struggled to take over a system when the vendor's contract ended,
-  and could not handle change requests efficiently. The authors propose that
-  the government make before it buys. It should build the proof of concept and
-  run the pilot itself, then bring in private vendors to scale up what is by
-  then a clearly defined product.
+  and could not handle change requests efficiently. We propose that the
+  government make before it buys. It should build the proof of concept and run
+  the pilot itself, then bring in private vendors to scale up what is by then
+  a clearly defined product.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Information Technology, Public Administration, Legal Framework, State Capacity]

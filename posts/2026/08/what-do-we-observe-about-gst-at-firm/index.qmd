@@ -14,9 +14,9 @@ editors-abstract: >
   company accounts. Accounting rules treat the firm as a collector that passes
   the tax to the government, so firms report sales and expenses net of GST.
   Where the law denies credit for tax paid on inputs, the tax sinks into costs
-  and no longer appears as tax. The authors propose a mandatory note to the
-  accounts on the gross flows of GST and the credit a firm could not claim.
-  Firms already compute these figures for their tax filings.
+  and no longer appears as tax. We propose a mandatory note to the accounts on
+  the gross flows of GST and the credit a firm could not claim. Firms already
+  compute these figures for their tax filings.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance (Tax)]

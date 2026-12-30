@@ -89,10 +89,14 @@ that reaches 100 words by adding facts.
   field must be able to follow it: say what a thing does instead of giving
   its name, and spell out any abbreviation the journal's readers do not all
   know (RBI, SEBI, GDP and GST need none).
-- **Third person.** The authors did not write this paragraph, so it does not
-  say "we" or "I", and it does not name the authors. State the answer as a
-  plain claim. Where it is a judgement or a proposal and not a result, say
-  "the authors argue" or "the author proposes", once.
+- **The author's voice.** Write as the author, in the person the article is
+  written in. If the authors write "we" ("we find", "our working paper"),
+  the abstract says "we". If the author writes "I", it says "I". If the
+  article uses neither, the abstract uses neither and states its claims
+  plainly. Never write "the author", "the authors", "the reviewer" or "the
+  article", and never name the authors. A book review speaks as its
+  reviewer: "I find the argument useful", or simply "The argument is
+  useful".
 - **Tense.** Present tense for what is true, found or argued. Past tense for
   what was done or what happened.
 
@@ -116,8 +120,9 @@ humble way". The abstract is held to the same standard.
   important, interesting, unique, first, contribution, exercise, landscape,
   framework (unless it is the article's own term), delve, shed light,
   highlight, underscore, in-depth.
-- **Plain punctuation.** No questions, no exclamation marks, no dashes used
-  as brackets, no semicolons, no brackets, no lists.
+- **Plain punctuation.** No em dashes and no en dashes, anywhere: use a
+  full stop, a comma or "to". No questions, no exclamation marks, no
+  semicolons, no brackets, no lists.
 - **British spelling.** Labour, programme, analyse, "per cent".
 
 ## An example
@@ -134,7 +139,9 @@ deadline:
 > the delay. Deadlines work best when consequences are easy to apply.
 
 It opens with the problem, gives the answer with the one figure that carries
-it, says why, and ends on what follows. It leaves out the section number,
+it, says why, and ends on what follows. The article speaks of "our new
+working paper", so a sentence of the authors' own would say "we": "We
+propose that the law make penalties simple to apply." It leaves out the section number,
 the years, the counts of each kind of penalty and the time the court took.
 
 ## Before you hand it in
@@ -144,6 +151,8 @@ the years, the counts of each kind of penalty and the time the court took.
 - Take out each number and name in turn. If the abstract still makes its
   point, leave it out.
 - Check each fact that remains against the article.
+- Check the voice: "we" only if the article says "we", "I" only if it says
+  "I", and no "the author" anywhere.
 - Read it as someone who has not seen the article. Cut any sentence that
   says nothing and any word you would have to look up.
 - Count the words.
