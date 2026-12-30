@@ -265,8 +265,10 @@ local function meta_values(meta)
   else
     v["url-meta"] = raw(url)
   end
-  local subject = text_of(fm.description) or text_of(fm.abstract)
-  if subject then v.subject = raw(subject) end
+  -- what the file says it is about: the abstract printed on its first page
+  -- (the authors' own, else the journal's), else the one-line description
+  local subject = text_of(fm.abstract) or text_of(fm["editors-abstract"]) or text_of(fm.description)
+  if subject then v.subject = raw((subject:gsub("%s+", " "))) end
   if #keywords > 0 then v.keywords = raw(table.concat(keywords, ", ")) end
   if #topics > 0 then
     -- "Keywords: a, b, c": a line may end after a comma, never inside a topic

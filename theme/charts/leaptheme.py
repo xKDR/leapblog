@@ -168,6 +168,10 @@ def use_matplotlib():
             pass  # a missing font must never break a build
 
     matplotlib.rcParams.update({
+        # In a PDF, letters are stored as TrueType outlines. matplotlib's own
+        # choice (Type 3) is the kind Google Scholar asks publishers to avoid.
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
         "font.family": "sans-serif",
         # "Public Sans SemiBold" is a static 600 cut (assets/fonts/
         # PublicSans-SemiBold.ttf) instanced from the variable font:
