@@ -6,6 +6,16 @@ author:
       family: Sane
 date: 2025-09-01
 description: "There is much action and anticipation related to the AI decade, and especially about the potential of building large data centres, in India."
+editors-abstract: >
+  Large data centres are planned in India, but real scale will come only when
+  a rational firm would choose India without a data-localisation mandate. One
+  hyperscale centre drawing 100 MW has an indicative annual electricity cost
+  of US$ 89.4 million on the Indian grid, against 205.5 million in Germany and
+  66.6 million in Texas. Grid outages force firms to build alternatives. In
+  2024 India accounted for 28 per cent of government ordered internet
+  shutdowns globally. The author argues that India's AI strategy needs
+  dependable power and dependable networks, with shutdowns as the last
+  instrument.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Energy, Technology Policy]

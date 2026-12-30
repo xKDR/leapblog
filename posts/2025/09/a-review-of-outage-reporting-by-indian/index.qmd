@@ -9,6 +9,16 @@ author:
       family: Sane
 date: 2025-09-25
 description: "In 2023, 99.5% of India’s population had access to electricity."
+editors-abstract: >
+  In 2023, 99.5 per cent of India's population had access to electricity, but
+  judging the quality of supply begins with measuring outages. The official
+  websites of all 72 distribution companies (DISCOMs) were reviewed. Only 36
+  have some form of outage data, 17 of them as reliability indices of
+  interruption frequency and duration, which are calculated in inconsistent
+  ways. Only eight have data going back at least five years. Availability
+  shows no clear pattern by state, ranking or ownership. The authors argue for
+  a standard format across DISCOMs and for independent monitoring to verify
+  accuracy.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Energy, Data Release]
