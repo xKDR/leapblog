@@ -26,8 +26,8 @@ Run everything from the repository folder, with `.venv/bin/python`.
    name, use the brief in `prompts/citations/check-names.md`.
 3. **Convert.** `scripts/blogger-convert.py --batch N`.
 4. **Check against the old post.** `scripts/blogger-verify.py --batch N`
-   compares every word, link, picture and table with the Blogger post and
-   must end "10 of 10 the same". A difference is fixed in the article, or
+   compares every word, link, picture, table and list item with the Blogger
+   post and must end "10 of 10 the same". A difference is fixed in the article, or
    explained in the tracker's `notes`.
 5. **Read each article once** in `quarto preview`: headings in the right
    order, tables with the right header row, each figure with its caption,
@@ -64,7 +64,17 @@ Run everything from the repository folder, with `.venv/bin/python`.
   caption. The words do not change.
 - A table with no header cells has its first row taken as the header (noted
   in the tracker, to be looked at).
-- The closing lines about the authors become the author note.
+- The closing lines about the authors become the author note, at the end of
+  the post or set off by empty lines just above the references.
+- Styling the old blog put on a table (`style="font-size: 90%"`) is dropped:
+  it is not the article's, and the site would print it as words.
+- HTML that is broken the way the old blog often broke it is read as a
+  browser reads it: a stray `<p>` around a list item or inside a table is
+  dropped.
+- A post broken in a way no rule mends has a file in `migration/repairs/`:
+  the broken piece of HTML and what it should have been, tags only, with
+  the reason. The converter applies it first; the checker still compares
+  the article with the untouched post.
 - A closing heading "Bibliography" is renamed "References", the name this
   site uses. It is the only wording the converter changes, and the checker
   expects exactly that.

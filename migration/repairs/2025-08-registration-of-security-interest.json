@@ -1,0 +1,10 @@
+{
+  "old_url": "/2025/08/registration-of-security-interest.html",
+  "why": "The quotation opens italics, then a list numbered i, ii, iii, and closes the italics inside the last item; the list is never closed. A browser shows an italic sentence and three italic numbered items. pandoc ran the items together into one paragraph with no numbers.",
+  "replace": [
+    [
+      "<blockquote><i>The existence of a security interest may be proved by a secured creditor on the basis of -  \n\n<ol type=\"i\">\n<li>the records available in an information utility, if any;</li> \n<li>certificate of registration of charge issued by the Registrar of Companies; or</li>\n<li>proof of registration of charge with the Central Registry of Securitisation Asset Reconstruction and Security Interest of India.</i></li>\n</blockquote>",
+      "<blockquote><p><i>The existence of a security interest may be proved by a secured creditor on the basis of -</i></p>\n<ol type=\"i\">\n<li><i>the records available in an information utility, if any;</i></li>\n<li><i>certificate of registration of charge issued by the Registrar of Companies; or</i></li>\n<li><i>proof of registration of charge with the Central Registry of Securitisation Asset Reconstruction and Security Interest of India.</i></li>\n</ol>\n</blockquote>"
+    ]
+  ]
+}

@@ -245,6 +245,14 @@ local function meta_values(meta)
   end
   if iso then v["date-iso"] = str(iso) end
   v.url = raw(url)
+  -- The address as the file's own description of itself carries it. An
+  -- underscore written the LaTeX way (\_) is dropped there, so an address
+  -- made only of plain characters is handed over letter for letter.
+  if url:match("^[%w:/%._~%-]+$") then
+    v["url-meta"] = pandoc.MetaInlines({ ilatex("\\detokenize{" .. url .. "}") })
+  else
+    v["url-meta"] = raw(url)
+  end
   local subject = text_of(fm.description) or text_of(fm.abstract)
   if subject then v.subject = raw(subject) end
   if #keywords > 0 then v.keywords = raw(table.concat(keywords, ", ")) end

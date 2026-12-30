@@ -138,6 +138,17 @@ def check(post, folder):
     t_have = len(re.findall(r"<table\b", target_html, re.I))
     if t_src != t_have:
         problems.append(f"tables  {t_src} in the post, {t_have} in the article")
+
+    # ---- list items: as many as the post has, none of them empty (an empty
+    # item where the post has none pushes every number after it up by one)
+    def items(h):
+        found = re.findall(r"(?is)<li\b[^>]*>(.*?)(?=<li\b|</li>|</[ou]l>)", h)
+        return len(found), sum(1 for x in found if not re.sub(r"(?s)<[^>]+>|&nbsp;|\s", "", x))
+    (li_src, empty_src), (li_have, empty_have) = items(src), items(target_html)
+    if li_src != li_have:
+        problems.append(f"lists  {li_src} items in the post, {li_have} in the article")
+    if empty_have > empty_src:
+        problems.append(f"lists  {empty_have - empty_src} empty item(s) the post does not have")
     return problems, len(a), n_src
 
 
@@ -154,9 +165,10 @@ def main():
     for r in todo:
         problems, n, n_img = check(posts[r["blogger_id"]], B.ROOT / r["new_path"])
         wordy = [p for p in problems if not p.startswith("pictures")]
-        r["text_checked"] = "no" if wordy else "yes"
-        if n_img:
-            r["images_done"] = "no" if any(p.startswith("pictures") for p in problems) else "yes"
+        if r["batch"] != "0":     # batch 0 was edited by hand on purpose: reported, never re-ticked
+            r["text_checked"] = "no" if wordy else "yes"
+            if n_img:
+                r["images_done"] = "no" if any(p.startswith("pictures") for p in problems) else "yes"
         print(("DIFFERS " if problems else "same    ") + r["new_path"] + f"  ({n} words, {n_img} pictures)")
         for p in problems[:40]:
             print("    " + p)
