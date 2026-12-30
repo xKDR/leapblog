@@ -11,13 +11,17 @@ author:
       given: Ajay
       family: Shah
 date: 2026-12-01
-abstract: >
-  Official statistics, satellite detection and project-level databases give
-  materially different answers to a basic question: how much solar and wind
-  capacity India actually has. We compare the three sources, reconcile what
-  can be reconciled, and argue that a public plant-level dataset would put
-  the energy transition on firmer ground.
 description: "CEA, satellite and project databases disagree on India's solar and wind capacity. Here is how much, and why it matters."
+editors-abstract: >
+  Planning investment in power generation and transmission depends on knowing
+  how much solar and wind capacity India has built. The official agency
+  publishes totals, but not the plant-level data needed to check them. We
+  compare its figures with estimates from satellite imagery and with records
+  of investment projects. The sources are easier to reconcile for solar than
+  for wind. For wind in September 2026, the official figure is 59.2 GW and
+  project records show 31.3 GW. A public dataset of each plant's location,
+  capacity and operational status would allow the official totals to be
+  checked.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Energy]
