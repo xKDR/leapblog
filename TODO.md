@@ -67,7 +67,8 @@ The process is in `MIGRATION.md`; the state of every post is in
       line, so none is written into the PDFs; (2) when the host is chosen,
       send a `Link: <article address>; rel="canonical"` header with each
       PDF so that search engines show the web page, not the PDF; (3) tagged
-      PDFs (for screen readers) were tried and not switched on. See "What a
+      PDFs (for screen readers) were tried and the user chose to leave them
+      off (2026-12-30): nothing to do unless that changes. See "What a
       PDF says about itself" and "Known limits" in `PDF.md`.
 - [ ] A picture with no caption stays where it is written in the PDF, so the
       page before a large one can end early. Giving the picture a caption and

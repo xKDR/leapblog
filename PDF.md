@@ -300,7 +300,8 @@ Loretta, the web page's title font, is not used in the PDFs at all.
   description; screen readers use this. LaTeX can now do it
   (`\DocumentMetadata{tagging=on}`), and a trial on one article worked, but
   it moved lines in lists, dropped two of the metadata fields above, and
-  is still called experimental by the LaTeX team. Not switched on.
+  is still called experimental by the LaTeX team. The user chose to leave it
+  off (2026-12-30).
 - **No licence or copyright line** is written into the files, because the
   journal has not stated one. When it has, `pdfcopyright` and
   `pdflicenseurl` in `theme/pdf/title.tex` carry it.
