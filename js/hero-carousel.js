@@ -1,5 +1,7 @@
 // Homepage hero carousel: rotates the featured-article slides rendered by
-// ejs/hero-carousel.ejs. No library; pauses on hover; dashes jump.
+// ejs/hero-carousel.ejs. No library. A new slide every 3 seconds; it waits
+// while the pointer is over it; a dash jumps to its slide; on a touch screen
+// a sideways swipe goes to the next or the previous one.
 document.addEventListener("DOMContentLoaded", function () {
   var media = document.querySelector(".leap-hero-media");
   if (!media) return;
@@ -22,14 +24,36 @@ document.addEventListener("DOMContentLoaded", function () {
       if (getComputedStyle(im).display !== "none") im.loading = "eager";
     });
   }
-  function start() { timer = setInterval(function () { show(i + 1); }, 6000); }
-  function stop() { if (timer) clearInterval(timer); }
+  function start() { stop(); timer = setInterval(function () { show(i + 1); }, 3000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
 
   dashes.forEach(function (d, k) {
     d.addEventListener("click", function () { stop(); show(k); start(); });
   });
   media.addEventListener("mouseenter", stop);
   media.addEventListener("mouseleave", start);
+
+  // Swipe. The page still scrolls up and down under the finger (touch-action:
+  // pan-y in theme/leap.scss); a mostly sideways drag of 40px or more turns
+  // the slide, and the tap that a browser may send after it opens nothing.
+  var x0 = null, y0 = null, swiped = 0;
+  media.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; stop();
+  }, { passive: true });
+  media.addEventListener("touchend", function (e) {
+    if (x0 !== null) {
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+        show(dx < 0 ? i + 1 : i - 1); swiped = Date.now();
+      }
+    }
+    x0 = null; start();
+  }, { passive: true });
+  media.addEventListener("touchcancel", function () { x0 = null; start(); }, { passive: true });
+  media.addEventListener("click", function (e) {
+    if (Date.now() - swiped < 500) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   start();
   window.addEventListener("load", function () { prefetch(1); });
 });

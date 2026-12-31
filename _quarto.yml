@@ -76,7 +76,9 @@ format:
     code-summary: "Show the code"
     toc: false
     anchor-sections: false
-    link-external-newwindow: true
+    # links to other sites open in the same tab, as on the rest of the web;
+    # a reader who wants a new tab asks for one (Ctrl- or Cmd-click)
+    link-external-newwindow: false
     date-format: "MMMM DD, YYYY"
 
 execute:

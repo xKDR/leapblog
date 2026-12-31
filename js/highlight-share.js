@@ -155,8 +155,9 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.textContent = msg;
     setTimeout(function () { btn.textContent = btn.dataset.label; }, 1600);
   }
+  // an ordinary new tab, as share links open elsewhere (no sized window)
   function popup(url) {
-    window.open(url, "_blank", "noopener,noreferrer,width=640,height=560");
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   bar.addEventListener("click", function (e) {

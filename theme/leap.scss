@@ -1723,7 +1723,8 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
         background: url("/assets/icons/list.svg") no-repeat center / 18px 18px; }
     }
     .navbar-toggler:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
-    .quarto-navbar-tools { display: none; }
+    // the light / night switch (section 15h) sits just before the menu icon
+    .quarto-navbar-tools { order: 1; margin: 0 6px 0 0; }
   }
 
   // Open menu: Figma 2053:85 / 2053:509 — full screen under the bar,
@@ -2471,10 +2472,35 @@ main.content .leap-cite::before { content: ""; display: block; width: 26px; heig
 // (the scales beside it are gone: a symbol of law over a list of everything)
 .leap-section-head { border-bottom: 2px solid $leap-black; }
 
-// ---- 15h. The light/dark toggle sits 24px from Subscribe, as the search icon does
-.navbar .quarto-navbar-tools { margin-left: 24px; }
-.navbar .quarto-color-scheme-toggle { display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; padding: 0 !important; color: $leap-black; }
+// ---- 15h. The light / night switch ------------------------------------
+// A small pill, 24px from Subscribe. The knob carries a sun on the brand
+// yellow in light mode and slides across to a moon in night mode; the other
+// sign waits, faint, on the far side. Quarto supplies the element (an <a>
+// holding an empty <i class="bi">) and adds "alternate" when night is on;
+// js/night-switch.js names it for screen readers. The id in the selectors
+// is there to outrank Quarto's own picture of a plain toggle.
+.navbar .quarto-navbar-tools { margin-left: 24px; display: flex; align-items: center; }
+#quarto-header .navbar .quarto-color-scheme-toggle {
+  position: relative; display: block; flex: none; box-sizing: border-box;
+  width: 44px; height: 24px; padding: 0 !important; margin: 0;
+  border: 1px solid $leap-black; border-radius: 12px; background: transparent;
+  .bi { position: absolute; inset: 0; display: block; }
+  .bi::before, .bi::after { content: ""; position: absolute; display: block; background-repeat: no-repeat;
+    background-position: center; background-size: 12px 12px; }
+  .bi::before { left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%;
+    background-color: $leap-yellow; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23161615' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Cpath d='M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1'/%3E%3C/svg%3E");
+    transition: transform 0.18s ease; }
+  .bi::after { right: 4px; top: 5px; width: 12px; height: 12px; opacity: 0.6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23161615' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M13.2 9.7A5.7 5.7 0 0 1 6.3 2.8a5.7 5.7 0 1 0 6.9 6.9z'/%3E%3C/svg%3E"); }
+  &.alternate .bi::before { transform: translateX(20px); background-color: #F3F1E9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23161615' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M13.2 9.7A5.7 5.7 0 0 1 6.3 2.8a5.7 5.7 0 1 0 6.9 6.9z'/%3E%3C/svg%3E"); }
+  &.alternate .bi::after { right: auto; left: 4px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F3F1E9' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='2.6'/%3E%3Cpath d='M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M3.5 12.5l1.1-1.1M11.4 4.6l1.1-1.1'/%3E%3C/svg%3E"); }
+  &:focus-visible { outline: 2px solid $leap-yellow; outline-offset: 3px; }
+  &::after { content: ""; position: absolute; inset: -11px -2px; }   // a 46px-tall touch, as the hero's dashes have
+}
+@media (prefers-reduced-motion: reduce) {
+  #quarto-header .navbar .quarto-color-scheme-toggle .bi::before { transition: none; } }
 
 // ---- 15i. Phone home: the title article, no welcome ------------------
 // Below 992px the page opened with the picture, its title as an 11px
@@ -2524,6 +2550,14 @@ main.content .leap-cite::before { content: ""; display: block; width: 26px; heig
 }
 // the slide you are on is marked in yellow, at every width
 .leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
+// The dashes stay 2px lines, but each answers a touch 44px tall (the usual
+// size for a finger) and the touches meet edge to edge. The strip around
+// them takes a near miss, so it no longer opens the article underneath.
+// (The padding is taken back by the shift, so the lines sit where they did.)
+.leap-hero .leap-hero-media .leap-hero-dashes { padding: 21px 0; transform: translateY(21px); cursor: default;
+  .leap-hero-dash::after { content: ""; position: absolute; inset: -21px -5px; } }
+// a finger moving sideways on the strip is a swipe (js/hero-carousel.js); up and down still scrolls the page
+.leap-hero .leap-hero-media { touch-action: pan-y; }
 
 // ---- 15j. Menus: one language for every list that drops down --------
 // Sort and Topic, the Authoring menu in the nav, and the search panel. A
@@ -2930,7 +2964,6 @@ $row-thumb: 200px;
   #quarto-header .navbar .navbar-nav .dropdown-menu { margin-top: 21px; min-width: 232px; }
   #quarto-header .navbar .navbar-nav .dropdown-menu .dropdown-item { font-size: $d-ui; padding: $s1 $s2 $s1 $s1; }
   .navbar .quarto-navbar-tools { margin-left: $s2; }
-  .navbar .quarto-color-scheme-toggle { width: 20px; height: 20px; }
 
   // ---- 16d. Home --------------------------------------------------------
   // The title article runs from one edge of the screen to the other, directly
