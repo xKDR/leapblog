@@ -23,9 +23,9 @@ $body-color: #F3F1E9;
 
 // ---- Text on yellow is ink -------------------------------------------
 .btn-leap-yellow, .btn-leap-yellow:hover,
-.navbar .nav-item a.nav-link[href$="subscribe.html"],
-.navbar .nav-item a.nav-link[href$="subscribe.html"]:hover,
-.navbar .nav-item a.nav-link[href$="subscribe.html"] .menu-text { color: $ink !important; }
+.navbar .nav-item a.nav-link[href*="/subscribe"],
+.navbar .nav-item a.nav-link[href*="/subscribe"]:hover,
+.navbar .nav-item a.nav-link[href*="/subscribe"] .menu-text { color: $ink !important; }
 
 // ---- Logo: the white wordmark ----------------------------------------
 #quarto-header .navbar img.navbar-logo { content: url("/assets/logo/leap-logo-white.svg"); }

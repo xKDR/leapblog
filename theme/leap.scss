@@ -134,7 +134,8 @@ html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grays
     margin-left: 0.5rem;
   }
   // The Subscribe item is a yellow square button (per Figma)
-  .nav-item a.nav-link[href$="subscribe.html"] {
+  // the address may end in /subscribe.html or, on hosts that shorten it (Netlify), in /subscribe
+  .nav-item a.nav-link[href*="/subscribe"] {
     background: $leap-yellow;
     padding: 0.7rem 1.25rem;
     margin-left: 1rem;
@@ -1422,12 +1423,12 @@ $rule: 0.5px solid rgba($leap-grey, 0.5);   // Figma hairline
   img.navbar-logo { height: clamp(34px, 6.10vw, 61px); }
   .nav-link { font-size: clamp(16px, 1.80vw, 18px); margin-left: 0; }
   .navbar-nav .nav-item + .nav-item { margin-left: clamp(8px, 3.60vw, 36px); }
-  .nav-item a.nav-link[href$="subscribe.html"] { padding: 20px; margin-left: 0;
+  .nav-item a.nav-link[href*="/subscribe"] { padding: 20px; margin-left: 0;
     line-height: 21px; }
 }
 @media (max-width: 991.98px) {
   .navbar .navbar-nav .nav-item + .nav-item { margin-left: 0; }
-  .navbar .nav-item a.nav-link[href$="subscribe.html"] { display: inline-block;
+  .navbar .nav-item a.nav-link[href*="/subscribe"] { display: inline-block;
     padding: 12px 16px; margin: 8px 0; }
 }
 
@@ -1467,7 +1468,7 @@ $rule: 0.5px solid rgba($leap-grey, 0.5);   // Figma hairline
   .navbar .navbar-collapse { align-items: center; }
   .navbar .navbar-nav { align-items: center; gap: 36px; }
   .navbar .navbar-nav .nav-item + .nav-item { margin-left: 0; }
-  .navbar .navbar-nav .nav-item:has(> a[href$="subscribe.html"]) { margin-left: -12px; }
+  .navbar .navbar-nav .nav-item:has(> a[href*="/subscribe"]) { margin-left: -12px; }
   .navbar .navbar-nav .nav-link { display: inline-flex; align-items: center; }
   .navbar .dropdown-toggle::after {
     border: 0; margin: 0 0 0 12px; width: 24px; height: 24px; vertical-align: 0;
@@ -1684,7 +1685,7 @@ main.content div.sourceCode {
 // ---- Navbar: 32 + 61 + 32 = 125px (Figma) ----------------------------
 .navbar .navbar-nav .nav-link { line-height: 21px; padding-top: 0; padding-bottom: 0;
   padding-left: 0; padding-right: 0; }
-.navbar .nav-item a.nav-link[href$="subscribe.html"] { padding: 20px; }
+.navbar .nav-item a.nav-link[href*="/subscribe"] { padding: 20px; }
 
 // ---- Author banner (Figma 179:1070: name, bio, links left; photo right)
 .leap-page-banner.leap-author-banner .leap-page-banner-inner {
@@ -1776,7 +1777,7 @@ main.content div.sourceCode {
 // the link spacing (sizes unchanged)
 @media (min-width: 992px) and (max-width: 1099.98px) {   // must stay last: overrides the 36px gaps
   .navbar .navbar-nav { gap: 20px; }
-  .navbar .navbar-nav .nav-item:has(> a[href$="subscribe.html"]) { margin-left: 0; }
+  .navbar .navbar-nav .nav-item:has(> a[href*="/subscribe"]) { margin-left: 0; }
   .navbar #quarto-search { margin-left: 20px; }
   #quarto-header > nav.navbar img.navbar-logo { height: 48px; }
   .navbar .navbar-nav .nav-link { font-size: 16px; }
@@ -1884,7 +1885,7 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
       .dropdown-item:hover, .dropdown-item:focus { background: transparent; color: $leap-black; }
     }
     // Subscribe: yellow, 10px padding (2053:550)
-    .nav-item a.nav-link[href$="subscribe.html"] {
+    .nav-item a.nav-link[href*="/subscribe"] {
       display: inline-flex; margin: 0; padding: 10px; background: $leap-yellow;
     }
   }
@@ -3144,8 +3145,8 @@ $row-thumb: 200px;
   #quarto-header .navbar .navbar-nav .nav-link.active,
   #quarto-header .navbar .navbar-nav .nav-link:hover,
   #quarto-header .navbar .navbar-nav .nav-link:focus-visible { border-bottom-color: $leap-yellow; }
-  #quarto-header .navbar .navbar-nav .nav-item:has(> a[href$="subscribe.html"]) { margin-left: -$s1; }
-  #quarto-header .navbar .nav-item a.nav-link[href$="subscribe.html"] { padding: 9px $s1; border: 0; line-height: 18px; }
+  #quarto-header .navbar .navbar-nav .nav-item:has(> a[href*="/subscribe"]) { margin-left: -$s1; }
+  #quarto-header .navbar .nav-item a.nav-link[href*="/subscribe"] { padding: 9px $s1; border: 0; line-height: 18px; }
   #quarto-header .navbar .dropdown-toggle::after { width: 16px; height: 16px; margin-left: 4px; background-size: 16px 16px; }
   #quarto-header .navbar .navbar-nav .dropdown-menu { margin-top: 21px; min-width: 232px; }
   #quarto-header .navbar .navbar-nav .dropdown-menu .dropdown-item { font-size: $d-ui; padding: $s1 $s2 $s1 $s1; }
