@@ -30,11 +30,13 @@ It must pass:
 
   length    140 to 200 characters
   marks     ends with a full stop; no em dash or en dash
-  words     never "this article", "the author(s)", "we", "our" or "I"
+  words     never "this article", "this paper" or "the author(s)", nor a word
+            the journal asks authors to avoid ("key", "crucial", "robust"...)
   own       not the article's first sentence
-  numbers   every number in it is also in the article
+  numbers   one at most, and it is also in the article: the summary gives the
+            gist, and a figure without its setting tells a reader nothing
 
-and it too gets a LOOK when it carries more than three numbers.
+and it gets a LOOK for each adverb in -ly.
 
 Reads only. Exit status 1 if anything fails.
 """
@@ -59,8 +61,9 @@ PASSIVE = (r"\b(?:was|were|is|are) (?:used|examined|analysed|studied|tested|revi
            r"grouped|assessed|measured|surveyed|scored|coded|classified)\b")
 MANY = 3
 SHORT, LONG = 140, 200          # characters in a `description`
-NOT_IN_SUMMARY = ((r"\bthis article\b", re.I), (r"\bthe authors?\b", re.I),
-                  (r"\bwe\b", re.I), (r"\bour\b", re.I), (r"\bI\b", 0))
+NOT_IN_SUMMARY = (r"\bthis (?:article|paper|study|post|essay)\b", r"\bthe authors?\b", r"\bthe study\b")
+NOT_ADVERBS = {"only", "supply", "family", "apply", "reply", "early", "rely", "july", "italy", "daily",
+               "monthly", "yearly", "comply", "imply", "multiply", "monopoly", "assembly", "elderly", "fly"}
 
 
 def words(text):
@@ -91,10 +94,10 @@ def bare(text):
 
 
 def summary_faults(meta, body):
-    """What is wrong with an article's `description`, and how many numbers it has."""
+    """What is wrong with an article's `description`, and the adverbs in it."""
     d = " ".join(str(meta.get("description") or "").split())
     if not d:
-        return ["no description"], 0
+        return ["no description"], []
     faults = []
     if not SHORT <= len(d) <= LONG:
         faults.append(f"{len(d)} characters (wanted: {SHORT} to {LONG})")
@@ -103,17 +106,23 @@ def summary_faults(meta, body):
     for mark, name in (("—", "em dash"), ("–", "en dash")):
         if mark in d:
             faults.append(name)
-    for pat, flags in NOT_IN_SUMMARY:
-        m = re.search(pat, d, flags)
+    for pat in NOT_IN_SUMMARY:
+        m = re.search(pat, d, re.I)
         if m:
             faults.append(f"voice: “{m.group(0)}”")
+    avoid = sorted({w.lower() for w in words(d)} & set(AVOID))
+    if avoid:
+        faults.append("words to avoid: " + ", ".join(avoid))
     if bare(d) == bare(first_sentence(body)):
         faults.append("is the article's first sentence")
     article = " ".join([body] + [str(meta.get(k) or "") for k in ("title", "abstract", "abstract-as-published")])
     missing = sorted(numbers(d) - numbers(article))
     if missing:
         faults.append("numbers not in the article: " + ", ".join(missing))
-    return faults, len(re.findall(r"\d[\d,]*(?:\.\d+)?", d))
+    figures = re.findall(r"\d[\d,]*(?:\.\d+)?", d)
+    if len(figures) > 1:
+        faults.append(f"{len(figures)} numbers (one at most): " + ", ".join(figures))
+    return faults, sorted({w for w in re.findall(r"\b[A-Za-z]+ly\b", d) if w.lower() not in NOT_ADVERBS})
 
 
 def main():
@@ -131,14 +140,14 @@ def main():
             continue
         total += 1
         rel = qmd.parent.relative_to(ROOT)
-        faults, figures = summary_faults(meta, body)
+        faults, adverbs = summary_faults(meta, body)
         for f in faults:
             print(f"ERROR  {rel}: description: {f}")
         d_bad += len(faults)
         d_fail += bool(faults)
-        if figures > MANY:
+        if adverbs:
             d_look += 1
-            print(f"LOOK   {rel}: description: {figures} numbers; does each one carry the answer?")
+            print(f"LOOK   {rel}: description: does it need “{'”, “'.join(adverbs)}”?")
         theirs, mine = meta.get("abstract"), meta.get("editors-abstract")
         if theirs:
             own += 1

@@ -5,7 +5,7 @@ author:
       given: Ayush
       family: Patnaik
 date: 2025-10-07
-description: "Aqui is an open-source particulate sensor that plugs into an Android phone. Its parts cost about Rs. 2,000, against about Rs. 10,000 for a portable commercial air quality monitor."
+description: "The air beside a busy road is not the air in the park next to it, and official monitors are too few to show the difference. Here is a cheap sensor you can build and plug into an Android phone."
 editors-abstract: >
   Air quality varies over short distances, yet government monitoring stations
   in India are sparse and slow to report, and portable commercial monitors

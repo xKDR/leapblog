@@ -10,7 +10,7 @@ abstract: >
   and zoom, tables generated from data, typeset mathematics, footnotes,
   citations-grade pull quotes. Everything on this page is reproducible:
   the code that made each figure is right beside it.
-description: "A demonstration page built on synthetic data, showing what the journal's platform can do: interactive charts computed from code, generated tables, typeset mathematics and footnotes."
+description: "The charts on this page are drawn by the code beside them, so a reader can see how each was made. The numbers are invented. It is a tour of what an article in this journal can do."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 thumbnail-credit: "Ada Lovelace, diagram for the computation of the numbers of Bernoulli, from Note G to her translation of Menabrea's Sketch of the Analytical Engine, 1843, public domain, via Wikimedia Commons, recoloured."

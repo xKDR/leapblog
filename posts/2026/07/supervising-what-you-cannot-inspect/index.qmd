@@ -8,7 +8,7 @@ author:
       given: Renuka
       family: Sane
 date: 2026-07-24
-description: "Banks' AI models keep changing and cannot be fully inspected. Regulators should instead require deployments whose outcomes people can observe, trace to causes and reverse, built in at design."
+description: "A bank's old scorecard could be laid on a table and checked. Its AI is rented, keeps changing, and cannot be read that way. Regulators should ask that its decisions can be seen, traced and undone."
 editors-abstract: >
   Bank supervisors build trust by inspecting what they regulate. AI defeats
   this: banks rent their models, the models change continuously, and even the

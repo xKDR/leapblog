@@ -1,68 +1,118 @@
 # The two-line summary (`description`)
 
 Every article has a `description` in its header. It is the two lines a
-reader sees under the title in every list of articles on the site, and the
-text a search engine or a shared link shows under the headline. Its job is
-to tell someone who has not opened the article what it is about and what it
-found, so they can decide whether to read it.
+reader sees under the title in every list on the site, and the text a search
+engine or a shared link shows under the headline. The journal writes it. It
+is never part of the article's text.
 
-It used to be the article's first sentence. First sentences set a scene
-("Public institutions do not face a market test."); they do not say what
-the article does. So the journal writes this line, as it writes the
-abstract where the authors wrote none. It is never part of the article's
-text.
+Its job is to give the **gist**. Imagine a friend sees the title and asks,
+"What's this one about?" You have read the article. You answer in two
+sentences, and they want to read it. That answer is the summary.
 
-## What to write
+## Find the gist first
 
-Read the whole article first (and its abstract). Then write one or two
-sentences that give:
+Read the whole article. Before writing, answer three questions in your head:
 
-1. **The subject, concretely**: the place, the institution, the law, the
-   data. "Delhi's two private distribution companies", not "the power
-   sector".
-2. **The finding or the argument**: what the article shows or proposes,
-   with its main number where it has one.
+1. **What is going on?** The puzzle, the quarrel, the thing in the world
+   that made someone sit down and write this.
+2. **What do the authors do about it?** Watch a factory rise from space. Read
+   every order a court passed. Build a sensor. Take apart a law.
+3. **So what?** The one thing a reader carries away.
 
-## Rules
+Two sentences that hold these together are the summary. You will rarely fit
+all three in full. Keep the one that makes this article different from
+every other article, and let the rest go.
 
-- **140 to 200 characters**, counting spaces. This is what fits in two
-  lines of a list and in a search result. Count it; do not guess.
-- **One or two full sentences**, ending in a full stop. No question, no
-  teaser ("Here's why..."), no colon leading into nothing.
-- **Say the thing directly.** Not "This article examines...", not "The
-  authors argue that...", not "we find". Write "Half of India's 72
-  distribution companies publish no outage data."
-- **True to the article.** Every number, name and claim is in the article
-  and is right. Nothing the article does not say. If the article's own
-  numbers disagree with each other, use none of them.
-- **Do not repeat the title.** The title sits directly above; add to it.
-- **Plain words.** Spell out an abbreviation the title has not already
-  explained, unless it is a household name in India (RBI, SEBI, GST).
-- No em dashes. No semicolon chains. Indian English spelling, as the
-  article uses it. Sentence case.
-- In the header it is one double-quoted line:
-  `description: "..."` (a `"` inside it is written `\"`). Do not fold it.
+## Style
 
-## Examples
+This is the journal's own house style, from its instructions for authors:
+Strunk and White, Hemingway, Chandler. Simple words, simple sentences, short
+sentences, direct language. A quiet, conversational voice.
 
-Title: *A review of outage reporting by Indian DISCOMs*
-> Half of India's 72 electricity distribution companies publish no outage
-> data, and the rest measure outages in different ways. The case for one
-> reporting format and independent checks.
+- **Nouns and verbs.** Strip out adjectives and adverbs. If a word can go and
+  the meaning stays, it goes.
+- **Things you can see**, before abstractions: farmland, a judge, a bounced
+  cheque, a wind farm. Not "outcomes", "frameworks", "mechanisms",
+  "implications".
+- **People and institutions do things.** Active voice.
+- **The authors' voice**: "we" where the article says "we" or has several
+  authors, "I" where one author writes as "I". Use it when it helps ("we read
+  the orders of two High Courts"), not in every summary.
+- **No numbers, as a rule.** A figure without its setting tells a reader
+  nothing. One number is allowed when it *is* the story and a stranger would
+  feel its size at once. Never two. Say "most", "half", "one in nine" or
+  "a handful" in words if the article supports it. Leave out dates unless
+  the article is about that moment.
+- **Quiet claims.** Say what was found and no more. No hype, no drama, no
+  "shocking", "crucial", "key", "first", "rigorous".
+- No em dashes or semicolon chains. British spelling. Spell out an
+  abbreviation the title has not explained, unless every Indian newspaper
+  reader knows it (RBI, SEBI, GST).
 
-Title: *How courts choose arbitrators*
-Shape to follow: who chooses, what the data are, what pattern they show.
+## Limits
 
-Title: *Is Kerala really credit-deficient?*
-Shape to follow: the common claim in a few words, then what the numbers
-say instead.
+- **140 to 200 characters**, counting spaces. Count; do not guess.
+- One to three full sentences, the last ending in a full stop. A question may
+  open a summary if the next sentence answers it or says how we go about it.
+  Do not make a habit of it.
+- Do not repeat the title. It sits directly above.
+- Never "this article", "this paper", "the authors", "the study finds".
+- **True.** Every claim is in the article. Do not sharpen a finding past what
+  the article says. If the article says "suggests", do not write "proves".
+- In the header it is one double-quoted line: `description: "..."`.
 
-A book review: the book and its author in a few words, then the reviewer's
-verdict or main point. A reply or comment on a draft law: what the law
-would do, then the main objection or suggestion.
+## Dry, and what to write instead
 
-## Check
+*The local economic effects of the Maruti Suzuki plant at Hansalpur*
+- Dry: Satellite images show Gujarat farmland turn into a plant able to make a
+  million cars a year. Nighttime lights show a spillover that was intense but
+  concentrated within about four kilometres.
+- Gist: **What does a big investment do to the place where it lands? From
+  space, we watch fields in Gujarat become a car factory, and look for how far
+  from its gates the money travelled.**
 
-`scripts/check-abstracts.py` reports a `description` that is too short or
-too long, that does not end in a full stop, or that carries a number the
-article does not have.
+*Supply, stress and shortfalls: How India met its high electricity demand in
+September 2026*
+- Dry: India's power shortages in September 2026 were the highest since August
+  2023, despite higher generation. They came when solar was low, as thermal
+  and hydro ran near 90 per cent of capacity.
+- Gist: **India made more electricity than the year before and still ran
+  short. The trouble came in the hours when solar power fades and the other
+  plants have little left to give.**
+
+*How courts choose arbitrators*
+- Dry: In 372 Bombay and Madras High Court orders, the court usually named the
+  arbitrator, mostly a retired judge, and only 4.8 per cent gave any reason.
+- Gist: **When a court picks the person who will settle a dispute, it seldom
+  says why. We read the orders of two High Courts and find the same kind of
+  person chosen: a retired judge.**
+
+*How much renewable energy capacity does India have?*
+- Dry: The Central Electricity Authority puts wind capacity in September 2026
+  at 59.2 GW; project records show 31.3 GW.
+- Gist: **The government says how much solar and wind power India has built,
+  but not where each plant is. We set its totals beside satellite pictures and
+  project records, and for wind they do not match.**
+
+*Is Kerala really credit-deficient?*
+- Dry: Money sent from abroad swells Kerala's bank deposits and lowers its
+  lending ratio. Against residents' deposits alone, banks in the state have
+  lent over 100 per cent since 2024.
+- Gist: **Kerala's banks are said to lend too little. But much of the money
+  they hold was earned abroad and sent home. Set it aside, and the shortage of
+  credit goes away.**
+
+What the dry ones share: they report results to someone who already knows
+the question. The others tell a stranger what the question is.
+
+A book review: what the book claims, then what the reviewer makes of it. A
+comment on a draft law: what the law would do to people, then the objection.
+
+## Before you finish
+
+Read it aloud. Would a bright fifteen-year-old know what the article is
+about? Would they want to open it? Is there a word you could cut?
+
+`scripts/check-abstracts.py` reports a summary that is too short or too long,
+does not end in a full stop, carries more than one number or a number the
+article does not have, or uses a word the journal asks authors to avoid.

@@ -55,6 +55,7 @@ Every article also has a `description`: the two lines under its title in the
 lists on the site, and the text search engines and shared links show. It is
 not the abstract and never part of the article's text. How to write it is in
 `article-to-summary.md`. Write it with the abstract, at step 7 of
-`MIGRATION.md`. `scripts/check-abstracts.py` checks it: 140 to 200 characters,
-a full stop at the end, no dashes, not the article's first sentence, and no
-number the article does not have.
+`MIGRATION.md`. It gives the gist, in the journal's house style, and not a
+list of results. `scripts/check-abstracts.py` checks it: 140 to 200
+characters, a full stop at the end, no dashes, not the article's first
+sentence, one number at most, and no number the article does not have.
