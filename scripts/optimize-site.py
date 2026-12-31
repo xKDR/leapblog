@@ -337,12 +337,24 @@ def images(html, page):
 
 
 # ---------------------------------------------------------------------------
+# 5. one tidy-up the page template cannot do
+# ---------------------------------------------------------------------------
+AUTHORS_STOP = re.compile(r'(<p class="leap-authors">[^<]*?)\.\.</p>')
+
+
+def authors_line(html):
+    # the template ends the authors line with a full stop; a name that itself
+    # ends in one ("Abhilash S.") would otherwise get two
+    return AUTHORS_STOP.sub(r"\1.</p>", html)
+
+
+# ---------------------------------------------------------------------------
 def main():
     pages = list(OUT.rglob("*.html"))
     changed = 0
     for page in pages:
         html = page.read_text(encoding="utf-8")
-        new = unblock(mathjax(lazy_charts(html)))
+        new = authors_line(unblock(mathjax(lazy_charts(html))))
         new = images(thumbnails(new, page), page)
         if new != html:
             page.write_text(new, encoding="utf-8")
