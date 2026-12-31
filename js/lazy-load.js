@@ -1,8 +1,10 @@
-// Load the heavy libraries only when a page needs them, and only when the
-// reader gets near the thing that needs them.
+// Load the heavy libraries only when a page needs them; Plotly, only when
+// the reader gets near a chart.
 //
-// MATH: MathJax (2.3 MB) is loaded when the first formula (.math) comes
-// within ~1.5 screens; on load it typesets the whole page by itself.
+// MATH: a page with a formula (.math) asks for MathJax (2.3 MB, about 680 KB
+// as sent) at once, not on scrolling: until it arrives all there is to show is
+// the TeX source. On load it typesets the whole page by itself. Meanwhile
+// scripts/optimize-site.py keeps the source out of sight (html.leap-math-wait).
 //
 // CHARTS:
 // scripts/optimize-site.py strips the 4.8 MB Plotly bundle (and MathJax)
@@ -61,15 +63,20 @@
     return out;
   }
   // ---- math ---------------------------------------------------------------
-  var formulas = document.querySelectorAll("main .math");
-  if (formulas.length) {
-    var mio = "IntersectionObserver" in window && new IntersectionObserver(function (entries) {
-      if (!entries.some(function (e) { return e.isIntersecting; })) return;
-      mio.disconnect();
-      needMath();
-    }, { rootMargin: "150% 0px" });
-    if (mio) formulas.forEach(function (f) { mio.observe(f); }); else needMath();
+  // The formulas are shown once they are typeset. If the library cannot be
+  // fetched, their source is shown (better than a blank) and it is asked for
+  // again when the connection returns.
+  function showMath() { document.documentElement.classList.remove("leap-math-wait"); }
+  function typesetPage() {
+    needMath().then(function () {
+      return window.MathJax.startup && window.MathJax.startup.promise;
+    }).then(showMath, function (e) {
+      showMath();
+      console.error("Formulas failed to load:", e);
+      window.addEventListener("online", typesetPage, { once: true });
+    });
   }
+  if (document.querySelector("main .math")) typesetPage();
 
   // ---- charts -------------------------------------------------------------
   var all = pairs();

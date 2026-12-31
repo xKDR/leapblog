@@ -16,7 +16,10 @@ partial `quarto render some/page.qmd` is safe.
 
 2. MathJax
    Removed from the head of every page. js/lazy-load.js loads it only on
-   pages with math, when the first formula comes near the screen.
+   pages with math, as soon as the page is read. Those pages get, in the
+   head, an early request for the file and a rule that keeps the TeX source
+   out of sight until the formulas are typeset (without JavaScript the
+   source shows; so it does after 45 seconds, should nothing else answer).
 
 3. Images
    Every raster image in the page gets
@@ -153,10 +156,20 @@ HEAD_MATHJAX = re.compile(
     r'\s*<script src="/js/vendor/mathjax-tex-svg-full\.js" type="text/javascript"( async)?></script>')
 
 
+MATH_HEAD = """<link rel="preload" as="script" href="/js/vendor/mathjax-tex-svg-full.js">
+<style id="leap-math-wait">html.leap-math-wait main .math { visibility: hidden; }</style>
+<script>(function (c) { c.add("leap-math-wait");
+  setTimeout(function () { c.remove("leap-math-wait"); }, 45000); })(document.documentElement.classList);</script>
+"""
+
+
 def mathjax(html):
-    # never in the head: js/lazy-load.js loads it when a formula (or a chart
-    # with TeX labels) comes near the screen
-    return HEAD_MATHJAX.sub("", html)
+    # never as a <script> in the head: js/lazy-load.js runs it, on a page with
+    # a formula or when a chart with TeX labels is drawn
+    html = HEAD_MATHJAX.sub("", html)
+    if '<span class="math ' in html and 'id="leap-math-wait"' not in html:
+        html = html.replace("</head>", MATH_HEAD + "</head>", 1)
+    return html
 
 
 # ---------------------------------------------------------------------------
