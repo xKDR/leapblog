@@ -36,6 +36,9 @@ h2 { font: 500 27px/1.2 var(--display); margin: 0 0 8px; text-wrap: balance; }
 .opt.picked { border-color: var(--yellow); box-shadow: 0 0 0 4px var(--yellow); }
 .shot { display: block; width: 100%; padding: 0; border: 0; background: var(--sand); cursor: zoom-in; }
 .shot img { margin: 0 auto; max-height: 520px; width: auto; height: auto; outline: 1px solid var(--rule); }
+.intro { margin: 14px 0 0; max-width: 52em; font-weight: 600; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.pair .shot img { max-height: 640px; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .letter { background: var(--ink); color: var(--paper); padding: 1px 8px; font-weight: 700; }
 h3 { font: 600 19px/1.3 var(--display); margin: 0; }
@@ -60,7 +63,7 @@ dialog .pick { margin: 0; }
 <body>
 <div class="wrap"><header class="top">
   <h1>Pick how the site should look</h1>
-  <p class="lede">Each question has a few options, shown as pictures of the real site. Tap a picture to see it full size. Pick one for each question, and add a note if you want something changed.</p>
+  <p class="lede">Each question has a few options, shown as pictures of the real site. Tap a picture to see it full size. Pick one for each question, and add a note if you want something changed.</p>__INTRO__
 </header></div>
 <div class="bar"><div class="wrap">
   <span class="count" id="count">Loading</span>
@@ -137,13 +140,15 @@ function build() {
     const opts = el("div", "opts");
     for (const o of q.options) {
       const box = el("article", "opt"); box.dataset.key = o.key;
+      let shots = box;
+      if (q.layout === "pair") { shots = el("div", "pair"); box.append(shots); }
       for (const src of o.images) {
         const shot = el("button", "shot"); shot.type = "button";
         shot.setAttribute("aria-label", "See " + o.name + " full size");
         const im = el("img"); im.src = src; im.alt = o.name; im.loading = "lazy";
         shot.append(im);
         shot.addEventListener("click", () => { $("bigimg").src = src; $("bigimg").alt = o.name; $("big").showModal(); });
-        box.append(shot);
+        shots.append(shot);
       }
       const head = el("div", "head");
       head.append(el("span", "letter", o.key.toUpperCase()), el("h3", "", o.name));

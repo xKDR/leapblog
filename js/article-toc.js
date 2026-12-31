@@ -9,8 +9,9 @@
 // full-bleed element (our split article header) occupies the margin column.
 //
 // Wide screens (>= 1280px, see .leap-rail in theme/leap.scss): a rail in the
-// left column. It holds a small card (the article's picture and title, a
-// link back to the top) over the contents box. The contents starts level
+// left column. It holds a tall card (the article's square picture, its title,
+// share boxes and a link back to the top) over the contents box. The
+// contents starts level
 // with the text, follows the reader down the page, comes to rest a fixed
 // distance below the top of the window, and stops at the end of the
 // article. The card appears once the article's own header has scrolled
@@ -85,18 +86,33 @@ document.addEventListener("DOMContentLoaded", function () {
   var rail = document.createElement("aside");
   rail.className = "leap-rail";
 
-  // the card: picture and title, a link back to the top of the article
-  var card = document.createElement("a");
+  // the card: picture and title over a row of share boxes and "Back to top".
+  // It is not one link any more, because links cannot sit inside a link: the
+  // picture with the title, and the words "Back to top", each go to the top.
+  var card = document.createElement("div");
   card.className = "leap-rail-card";
-  card.href = "#title-block-header";
   var pic = header.querySelector(".leap-article-header-media img");
   var box = header.querySelector(".leap-thumb");
   var title = header.querySelector("h1.title");
   var name = title ? title.textContent.trim() : document.title;
-  card.setAttribute("aria-label", "Back to the top of: " + name);
+
+  function toTop(link) {
+    link.href = "#title-block-header";
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  var head = document.createElement("a");
+  head.className = "leap-rail-head";
+  head.setAttribute("aria-label", "Back to the top of: " + name);
+  toTop(head);
   var thumb = document.createElement("span");
   thumb.className = "leap-rail-thumb";
-  if (box && box.style.getPropertyValue("--paper")) thumb.style.background = box.style.getPropertyValue("--paper");
+  if (box) {
+    thumb.classList.add("leap-thumb");      // square, under the same linen as elsewhere
+    thumb.style.setProperty("--paper", box.style.getPropertyValue("--paper"));
+  }
   if (pic) {
     var im = document.createElement("img");
     im.alt = ""; im.decoding = "async";
@@ -104,16 +120,77 @@ document.addEventListener("DOMContentLoaded", function () {
     if (pic.complete) use(); else pic.addEventListener("load", use);
     thumb.appendChild(im);
   }
-  var words = document.createElement("span");
-  words.className = "leap-rail-words";
   var t = document.createElement("span"); t.className = "leap-rail-title"; t.textContent = name;
-  var up = document.createElement("span"); up.className = "leap-rail-up"; up.textContent = "Back to top";
-  words.appendChild(t); words.appendChild(up);
-  card.appendChild(thumb); card.appendChild(words);
-  card.addEventListener("click", function (e) {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  head.appendChild(thumb); head.appendChild(t);
+
+  // the page's published address, as js/highlight-share.js finds it
+  var canon = document.querySelector('link[rel="canonical"]');
+  var url = (canon && canon.href) || location.href.split(/[?#]/)[0];
+  function icon(name) { return '<i class="bi bi-' + name + '" aria-hidden="true"></i>'; }
+  var shares = document.createElement("div");
+  shares.className = "leap-rail-shares";
+  [["twitter-x", "Share on X", "https://x.com/intent/post?text=" + encodeURIComponent(name) +
+                               "&url=" + encodeURIComponent(url)],
+   ["linkedin", "Share on LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url)],
+   ["whatsapp", "Share on WhatsApp", "https://wa.me/?text=" + encodeURIComponent(name + " " + url)]
+  ].forEach(function (s) {
+    var a = document.createElement("a");
+    a.className = "leap-rail-share";
+    a.href = s[2];
+    a.target = "_blank"; a.rel = "noopener noreferrer";   // opens beside the article
+    a.setAttribute("aria-label", s[1]);
+    a.title = s[1];
+    a.innerHTML = icon(s[0]);
+    shares.appendChild(a);
   });
+
+  var copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "leap-rail-share";
+  copyBtn.setAttribute("aria-label", "Copy link");
+  copyBtn.title = "Copy link";
+  copyBtn.innerHTML = icon("link-45deg");
+  var said = document.createElement("span");
+  said.className = "visually-hidden";
+  said.setAttribute("aria-live", "polite");
+  function copy(text) {
+    function old() {                       // no clipboard API, or it refused
+      var box = document.createElement("textarea");
+      box.value = text; box.setAttribute("readonly", "");
+      box.style.position = "fixed"; box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      box.remove();
+      copyBtn.focus({ preventScroll: true });
+      return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+    }
+    return navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(text).catch(old) : old();
+  }
+  var copyTimer = null;
+  copyBtn.addEventListener("click", function () {
+    copy(url).then(function () {
+      copyBtn.innerHTML = icon("check2");
+      said.textContent = "Link copied";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        copyBtn.innerHTML = icon("link-45deg");
+        said.textContent = "";
+      }, 1600);
+    }, function () { window.prompt("Copy this link", url); });
+  });
+  shares.appendChild(copyBtn);
+
+  var up = document.createElement("a");
+  up.className = "leap-rail-up";
+  up.textContent = "Back to top";
+  toTop(up);
+  var row = document.createElement("div");
+  row.className = "leap-rail-row";
+  row.appendChild(shares); row.appendChild(up);
+  card.appendChild(head); card.appendChild(row); card.appendChild(said);
   rail.appendChild(card);
 
   var toc = null, disc = null;
@@ -160,6 +237,17 @@ document.addEventListener("DOMContentLoaded", function () {
     card.classList.toggle("is-on", headBottom < top && end - top > card.offsetHeight + GAP);
   }
 
+  // A contents box too tall for the window scrolls inside itself; keep the
+  // row being read in sight there. Only the box moves, never the page.
+  function keepInView() {
+    var row = toc.querySelector(".leap-toc-sublink.is-active") ||
+              toc.querySelector(".leap-toc-item.is-active > .leap-toc-link");
+    if (!row || toc.scrollHeight <= toc.clientHeight) return;
+    var r = row.getBoundingClientRect(), view = toc.getBoundingClientRect(), room = 40;
+    if (r.top < view.top + room) toc.scrollTop -= view.top + room - r.top;
+    else if (r.bottom > view.bottom - room) toc.scrollTop += r.bottom - view.bottom + room;
+  }
+
   // ---- highlight where the reader is --------------------------------------
   var LINE = 200;   // a heading counts as "reached" once it passes this line
   var lastKey = null;
@@ -200,6 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
     place();          // the box changes height when a section opens
+    keepInView();
   }
   document.addEventListener("scroll", spy, { passive: true });
   window.addEventListener("resize", function () { lastKey = null; spy(); });

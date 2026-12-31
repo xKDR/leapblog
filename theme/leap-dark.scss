@@ -62,7 +62,7 @@ $deep: #0E0E0D;
 .leap-figure .js-plotly-plot, .leap-figure .plot-container, .leap-figure .leap-figure-plot,
 .cell-output-display .js-plotly-plot { background: $paper; }
 main.content figure img { background: $paper; }
-// (not the strip under a chart: its logo is the white wordmark and its buttons
+// (not the strip under a chart: its mark has paper squares and its buttons
 //  are line drawings, and a paper rectangle behind either hides or boxes them)
 main.content figure .leap-figure-foot img { background: transparent; }
 
@@ -75,8 +75,11 @@ img.leap-initials { filter: invert(1) hue-rotate(180deg) brightness(1.7); }
 // ---- Highlight toolbar: a light chip on the dark page; its hover is a step darker, not near-black
 .leap-highlight-bar button:hover { background: #D8D6CC; }
 
-// ---- The Leap logo under charts and pictures: the white wordmark
-.leap-figure-logo { content: url("/assets/logo/leap-logo-white.svg"); }
+// ---- The mark under charts and pictures: its ink squares would be lost on
+// the dark strip, so the same drawing with paper squares stands in
+// (assets/logo/leap-logomark.svg, recoloured; redraw both together)
+main.content .leap-figure-foot img.leap-figure-mark {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='49' height='54' viewBox='0 0 48.83 53.53'%3E%3Cpath fill='%23FFCE00' d='M4.88335 4.8672H0V53.5224H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFCE00' d='M4.88335 48.6552H0V53.5224H4.88335V48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L4.88335 53.5224L34.1708 4.8672L29.2917 0L0 48.6552Z'/%3E%3Cpath fill='%23FFCE00' d='M7.32081 21.894L12.2042 26.7612L4.88335 53.5224L0 48.6552L7.32081 21.894Z'/%3E%3Cpath fill='%23FFCE00' d='M29.2917 38.925L34.1708 43.7922L4.88335 53.5224L0 48.6552L29.2917 38.925Z'/%3E%3Cpath fill='%23FFCE00' d='M0 48.6552L34.1708 19.4646L39.0542 24.3276L4.88335 53.5224L0 48.6552Z'/%3E%3Cpath fill='%23FFFEFA' d='M4.88335 4.8672H0V9.7344H4.88335V4.8672Z'/%3E%3Cpath fill='%23FFFEFA' d='M34.175 0H29.2917V4.8672H34.175V0Z'/%3E%3Cpath fill='%23FFFEFA' d='M12.2042 21.894H7.3208V26.7612H12.2042V21.894Z'/%3E%3Cpath fill='%23FFFEFA' d='M34.175 38.925H29.2917V43.7922H34.175V38.925Z'/%3E%3Cpath fill='%23FFFEFA' d='M39.0542 19.4646H34.1708V24.3318H39.0542V19.4646Z'/%3E%3Cpath fill='%23FFCE00' d='M48.8293 48.6552H0V53.5224H48.8293V48.6552Z'/%3E%3Cpath fill='%23FFFEFA' d='M43.946 48.6552V53.5224H48.8293V48.6552H43.946Z'/%3E%3C/svg%3E"); }
 // strip buttons are ink drawings
 .leap-fig-btn img { filter: invert(1) hue-rotate(180deg); }
 // the copy icon is light on the dark page, and ink again on the yellow hover

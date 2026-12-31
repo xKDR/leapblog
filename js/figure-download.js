@@ -2,8 +2,8 @@
 // Leap-branded downloads.
 //
 // Chart cards (.leap-figure) — Figma "Leap Website", Desktop, 2095:150:
-//   a footer strip under the notes (2187:616) with the Leap logo on the left
-//   and two 32px icon buttons on the right: download and share. Download
+//   a footer strip under the notes (2187:616) with the yellow Leap mark and
+//   the journal's name on the left and two 32px icon buttons on the right: download and share. Download
 //   opens a menu (Figma "Options", 2190:1048):
 //       Download Image        a PNG laid out as Figma "Downloaded" (2187:652)
 //       Download Chart Data   a CSV of exactly what the chart plots
@@ -29,6 +29,10 @@ document.addEventListener("DOMContentLoaded", function () {
   var SERIF = '"Spectral", Georgia, serif';
   var SANS = '"Public Sans", "Helvetica Neue", Arial, sans-serif';
   var MARK = "/assets/logo/leap-logo.svg";   // yellow Leap logo, 294 x 61
+  // on the page the strip is quieter: the mark alone, and the name in type
+  var CREDIT = '<span class="leap-figure-credit">' +
+    '<img class="leap-figure-mark" src="/assets/logo/leap-logomark.svg" alt="">' +
+    '<span>The Leap Journal</span></span>';
   var ICONS = "/assets/icons/";              // exported from the Figma file
 
   // ---- find the figures ---------------------------------------------------
@@ -74,8 +78,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---- pictures an author sent in: the Leap frame --------------------------
   // A chart or photograph that arrives as an image file is not redrawn. It is
   // set, untouched, on the same panel as the journal's own charts, with the
-  // same strip under it: the Leap logo on the left, download and share on the
-  // right. The caption stays below, as "Figure N: ...".
+  // same strip under it: the journal's mark and name on the left, download and
+  // share on the right. The caption stays below, as "Figure N: ...".
   function isPicture(f) {
     if (f.kind !== "figure" || f.anchor.classList.contains("hx-stage")) return false;
     return f.anchor.querySelectorAll("img").length === 1 && !f.anchor.querySelector(PLOT);
@@ -86,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var foot = document.createElement("div");
     foot.className = "leap-figure-foot";
     foot.innerHTML =
-      '<img class="leap-figure-logo" src="' + MARK + '" alt="The Leap Journal">' +
+      CREDIT +
       '<div class="leap-figure-actions">' +
         '<button type="button" class="leap-fig-btn leap-fig-dl" title="Download as PNG" ' +
           'aria-label="Download this figure as a PNG">' + icon("download-simple", 32, 32) + '</button>' +
@@ -108,7 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var foot = document.createElement("div");
     foot.className = "leap-figure-foot";
     foot.innerHTML =
-      '<img class="leap-figure-logo" src="' + MARK + '" alt="The Leap Journal">' +
+      CREDIT +
       '<div class="leap-figure-actions">' +
         '<div class="leap-fig-menu-wrap">' +
           '<button type="button" class="leap-fig-btn leap-fig-dl" title="Download" ' +
