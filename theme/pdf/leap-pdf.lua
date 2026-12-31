@@ -722,7 +722,18 @@ local function fit_table(tbl)
 
   -- Column widths come from what is in the columns. (Widths in the source
   -- are not used: in a pipe table they are only the number of dashes.)
-  if not wrap then
+  -- A table with a cell that runs down several rows is always given widths,
+  -- even when nothing wraps: pandoc writes such a cell as
+  -- \multirow{n}{=}, "as wide as the column", and a column left to find its
+  -- own width has none, so LaTeX takes the whole line and pushes the columns
+  -- after it off the page.
+  local runs_down = false
+  for _, r in ipairs(rows) do
+    for _, at in ipairs(r.cells) do
+      if at.cell.row_span > 1 then runs_down = true end
+    end
+  end
+  if not wrap and not runs_down then
     for i = 1, n do tbl.colspecs[i][2] = nil end
   else
     local base, want, wanted, based = {}, {}, 0, 0
@@ -778,7 +789,7 @@ local function fit_table(tbl)
     local most = 1
     for _, at in ipairs(r.cells) do
       local cell, col = at.cell, at.col
-      if wrap and cell.col_span == 1 and col <= n and tbl.colspecs[col][2] then
+      if cell.col_span == 1 and col <= n and tbl.colspecs[col][2] then
         local w = 0
         for _, line in ipairs((cell_lines(cell))) do w = w + em_width(line) * size end
         most = math.max(most, math.ceil(w / math.max(1, tbl.colspecs[col][2] * room)))
