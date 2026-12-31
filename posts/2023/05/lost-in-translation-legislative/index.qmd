@@ -1,5 +1,5 @@
 ---
-title: "Lost in Translation: Legislative Drafting and Judicial Discretion"
+title: "Lost in translation: Legislative drafting and judicial discretion"
 author:
   - name:
       given: Madhav
@@ -8,7 +8,16 @@ author:
       given: Renuka
       family: Sane
 date: 2023-05-07
-description: "Precisely drafted legislation that reflects its objective and boundaries, and judicial discretion that confines itself to legislative intent are critical pillars of a rule of law economy."
+description: "The Supreme Court's Vidarbha ruling let tribunals refuse insolvency petitions even after a debt and default are shown, exposing flaws in legal drafting and judicial interpretation."
+editors-abstract: >
+  India's insolvency law expected a tribunal to start insolvency proceedings
+  once a financial creditor showed a debt and a default. In Vidarbha, the
+  Supreme Court read the word may in the law to give the tribunal discretion
+  to refuse. We argue that this shows faults in both drafting and judicial
+  interpretation. The Court did not follow legislative intent and gave no
+  tests for using the discretion. Amending the law would fix the drafting
+  error, but deeper reform is needed in how laws are drafted and how courts
+  read economic laws.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Bankruptcy, Drafting of Law]

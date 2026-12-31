@@ -5,7 +5,16 @@ author:
       given: Siddarth
       family: Raman
 date: 2023-06-05
-description: "Cheque bounce cases under Section 138 of the Negotiable Instruments Act are an important source of case load at the Indian judiciary."
+description: "In Mumbai's district courts, financial firms file more than half of cheque bounce cases, mostly against individuals. In Jhabua-Nimar, most cases are between individuals."
+editors-abstract: >
+  Cheque bounce cases burden India's courts, but efforts at reform lack
+  evidence on who files them. In district court data for Mumbai, we find that
+  financial firms filed more than half the cases, and most cases were against
+  individuals. These firms appear to use criminal law to recover loans because
+  civil remedies are poor. In Jhabua-Nimar, a region of lower economic
+  activity, individuals file most cases. Reform should allow for such local
+  differences. Remedies may also lie in banking regulation and personal
+  bankruptcy law.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Criminal Justice System, Incentives, Legal System]

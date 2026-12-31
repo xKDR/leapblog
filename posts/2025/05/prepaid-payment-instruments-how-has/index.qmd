@@ -1,5 +1,5 @@
 ---
-title: "Prepaid Payment Instruments: How has regulation impacted market outcomes?"
+title: "Prepaid payment instruments: How has regulation impacted market outcomes?"
 author:
   - name:
       given: Amol
@@ -8,7 +8,16 @@ author:
       given: Renuka
       family: Sane
 date: 2025-05-06
-description: "Regulatory interventions often function as de-facto industrial policy, by favouring certain business models over others, effectively picking winners and losers."
+description: "Prepaid wallets grew fast in India until 2017 rules from the RBI restricted how much users could load and transfer. Regulation, not only a better product, helped UPI overtake them."
+editors-abstract: >
+  Prepaid payment instruments, such as digital wallets, grew fast in India and
+  then stalled as the Unified Payments Interface overtook them. Some see a
+  better product winning. We argue that regulation also held these instruments
+  back, especially those of non-banks, and favoured its rival. The RBI's rules
+  of October 2017 restricted how much money users could load and transfer, and
+  many non-bank issuers gave up their licences. Later relaxations did not
+  restore growth. Public consultation and cost-benefit analysis can help avoid
+  such disproportionate rules.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Sector Policy, Regulatory Governance, Payments, Financial Sector Regulation]

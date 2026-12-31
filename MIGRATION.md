@@ -41,6 +41,11 @@ Run everything from the repository folder, with `.venv/bin/python`.
    `prompts/abstracts/`, and put in `editors-abstract:` (never in
    `abstract:`, which is the authors' text and is checked in step 4). See
    `prompts/abstracts/README.md`.
+   Every article also gets the journal's two-line summary in
+   `description:`, 140 to 200 characters, written with
+   `prompts/abstracts/article-to-summary.md`. It is the line shown under the
+   title in every list and in search results, and it replaces the first
+   sentence the converter put there.
 8. **Authors.** `scripts/make-authors.py` writes pages for any new authors.
 9. **Build and check.** `quarto render`, then
    `scripts/check-citations.py` (every citation exact),
@@ -59,6 +64,8 @@ Run everything from the repository folder, with `.venv/bin/python`.
 
 - "by A, B and C." becomes the article's `author:`, each name in the parts
   the registry gives.
+  A first paragraph that is only names, two or more of them linked to their
+  old author pages, is the same line written without "by".
 - The date is the Blogger date in Indian time. The old address is kept as an
   alias, so old links keep working.
 - The old labels become topics (`categories`), in Title Case, without the
@@ -66,7 +73,8 @@ Run everything from the repository folder, with `.venv/bin/python`.
 - A post that opens with an "Abstract" heading has that text as its
   abstract. Otherwise the converter writes none (the journal's own is added
   in step 7, in a field of its own), and `description` is the article's own
-  first sentence.
+  first sentence, a placeholder until the journal's two-line summary
+  replaces it in step 7.
 - The lowest heading level in the post becomes a section heading.
 - Pictures are fetched at full size into the article's folder, numbered in
   order. A line "Figure N: …" beside a picture becomes its caption, and the
@@ -75,7 +83,9 @@ Run everything from the repository folder, with `.venv/bin/python`.
 - A table with no header cells has its first row taken as the header (noted
   in the tracker, to be looked at).
 - The closing lines about the authors become the author note, at the end of
-  the post or set off by empty lines just above the references.
+  the post or set off by empty lines just above the references. A last paragraph with nothing
+  before it to set it off is taken only if it says who the authors are or
+  whom they thank.
 - Styling the old blog put on a table (`style="font-size: 90%"`, `<style>`
   blocks, even when mistyped) is dropped: it is not the article's, and the
   site would print it as words.

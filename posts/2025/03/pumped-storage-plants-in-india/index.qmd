@@ -1,5 +1,5 @@
 ---
-title: "Pumped storage plants in India: assessing policies and progress"
+title: "Pumped storage plants in India: Assessing policies and progress"
 author:
   - name:
       given: Upasa
@@ -11,7 +11,15 @@ author:
       given: Renuka
       family: Sane
 date: 2025-03-20
-description: "The transition to renewable energy faces challenges related to intermittency and variability in energy availability."
+description: "Policy now favours pumped storage plants, which store surplus renewable power, and private firms are far more involved. Yet of 91 projects in India, only six have been completed."
+editors-abstract: >
+  India's shift to renewable energy needs a way to store power, and pumped
+  storage plants, an adaptation of hydropower, can do so at large scale for
+  decades. We study the policy on these plants and their progress. Policy has
+  become favourable and private firms take part far more than before. Yet few
+  approved projects get completed. Of 91 projects, only six are complete.
+  India will meet its need for this storage by 2031-32 only if all the planned
+  projects are completed within six years.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Infrastructure, Policy Process, Energy]

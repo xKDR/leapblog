@@ -5,7 +5,16 @@ author:
       given: Renuka
       family: Sane
 date: 2025-08-01
-description: "There is great ire among consumers about financial fraud."
+description: "The collapse of the invoice discounting platform Falcon suggests that customers in India bear the cost of fraud. Making payment intermediaries liable for much more of it deserves attention now."
+editors-abstract: >
+  When financial fraud occurs, who ends up paying for it is not obvious. The
+  loss can stay with the customer, fall on the firm that committed the fraud,
+  or rest on an intermediary such as a payment aggregator. The collapse of
+  Falcon, an invoice discounting platform, suggests that India now leaves it
+  with the customer. We argue that shifting much more liability to
+  intermediaries merits immediate attention. A system that gives
+  profit-seeking financial firms a reason to block fraud has the best chance
+  of success.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Household Finance, Financial Sector Regulation]

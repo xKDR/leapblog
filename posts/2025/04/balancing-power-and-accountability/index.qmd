@@ -1,5 +1,5 @@
 ---
-title: "Balancing Power and Accountability: An Evaluation of SEBI's Adjudication of Insider Trading"
+title: "Balancing power and accountability: An evaluation of SEBI's adjudication of insider trading"
 author:
   - name:
       given: Natasha
@@ -17,7 +17,15 @@ author:
       given: Renuka
       family: Sane
 date: 2025-04-02
-description: "Insider trading is considered to undermine the fairness of the market and erode investor confidence."
+description: "SEBI's orders against insider trading over 15 years often omit basic facts or fail to show clearly that the violator is an insider. Once appealed, an order has only about an even chance of holding."
+editors-abstract: >
+  SEBI has stepped up enforcement against insider trading, which calls for a
+  check on how well it follows the rule of law. We evaluate its orders over 15
+  years and the appeals against them at the Securities Appellate Tribunal.
+  Many orders omit basic facts, most cite no earlier order, and many do not
+  clearly show that the violator is an insider. Once appealed, an order has
+  only about an even chance of holding. Better order writing and a fresh look
+  at the insider trading regulations could improve this record.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Market Abuse, Regulatory Governance, Regulatory Effectiveness, Legal Framework, Securities Regulation, Financial Sector Regulation, Legal System]

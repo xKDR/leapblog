@@ -8,7 +8,14 @@ author:
       given: Susan
       family: Thomas
 date: 2025-07-11
-description: "The economic well-being of households is primarily about their ability to spend on consumption."
+description: "Almost all Indian households spend less than they earn over a year, but in 2024 only 54 per cent did so in every month. Higher and steadier incomes and having no debt set these households apart."
+editors-abstract: >
+  A household that spends less than it earns builds savings, while one that
+  spends more borrows or draws down wealth. We ask what sets the two apart in
+  India. Over a full year, almost all households live within their means.
+  Month by month, only 54 per cent did so in every month of 2024. These
+  households tend to have higher and steadier incomes, more members at work,
+  fewer dependents, older heads, more kinds of financial assets and no debt.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Household Finance]

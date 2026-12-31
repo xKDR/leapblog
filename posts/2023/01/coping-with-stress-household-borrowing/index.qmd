@@ -8,7 +8,15 @@ author:
       given: Renuka
       family: Sane
 date: 2023-01-11
-description: "There are concerns that household balance sheets are under stress due to rising levels of debt."
+description: "A large panel survey shows that Indian households borrowing to repay debt rose from 0.75 million in 2015 to 23 million in 2022, with self-help groups now the main lender."
+editors-abstract: >
+  Rising debt has raised concern about stress on Indian households, and
+  borrowing to repay debt is one sign of it. In a large household panel
+  survey, we find that the number of households borrowing to repay debt rose
+  from 0.75 million in 2015 to 23 million in 2022. Self-help groups have
+  replaced moneylenders as the main source of such loans. Households in the
+  middle income groups borrow this way the most. These facts are building
+  blocks for research on debt and distress.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Household Finance]

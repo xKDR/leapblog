@@ -8,7 +8,16 @@ author:
       given: Renuka
       family: Sane
 date: 2025-04-25
-description: "A core function of several Indian regulators is adjudication, which involves investigating potential violations, determining culpability, and imposing appropriate sanctions."
+description: "The RBI does not publish its orders against the entities it regulates, and its press releases are inconsistent. US and European central banks show what clearer disclosure of sanctions looks like."
+editors-abstract: >
+  Unlike most Indian financial regulators, the RBI does not publish its orders
+  when it sanctions the entities it regulates. It announces penalties and
+  restrictions in press releases. We examine two such cases and compare them
+  with practice at the central banks of the United States and the euro area.
+  The RBI's releases are inconsistent about violations and reasons, and say
+  little about why it lifts restrictions. The RBI should disclose violations,
+  corrective actions and reasons clearly, and Parliament should require it to
+  publish its written orders.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Regulatory Governance]

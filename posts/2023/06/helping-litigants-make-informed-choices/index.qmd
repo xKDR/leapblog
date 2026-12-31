@@ -11,7 +11,16 @@ author:
       given: Bhargavi
       family: Zaveri-Shah
 date: 2023-06-15
-description: "The Indian legal system faces numerous difficulties, and the discourse on legal system reforms has emphasised the workings of the courts from the perspective of judges and registries."
+description: "Court data on debt disputes show that the Bombay High Court, the debt recovery tribunal and the company law tribunal differ sharply in the chances of a hearing within a year."
+editors-abstract: >
+  Reform of Indian courts is mostly discussed from the view of judges and
+  registries. Yet litigants must decide whether and where to sue with little
+  systematic evidence. We show that court data can help them forecast delay
+  and cost. For debt disputes in three Bombay courts, we estimate the chances
+  of a first hearing and of disposal within a year, and the number of
+  hearings. The courts differ widely. The chance of a first hearing within a
+  year is under 40 per cent at the High Court and nearly 100 per cent at the
+  company law tribunal.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Statistical System, Legal System]

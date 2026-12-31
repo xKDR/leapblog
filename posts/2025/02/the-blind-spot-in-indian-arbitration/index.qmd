@@ -1,5 +1,5 @@
 ---
-title: "The Blind Spot in Indian Arbitration: Fees, Power, and Structural Oversights"
+title: "The blind spot in Indian arbitration: Fees, power, and structural oversights"
 author:
   - name:
       given: Prashant
@@ -8,7 +8,16 @@ author:
       given: Vishnu
       family: Suresh
 date: 2025-02-27
-description: "In India, when parties fail to agree on the composition of an arbitral tribunal, courts intervene and appoint retired judges as arbitrators, who unilaterally determine their own fees-without the consent of both parties."
+description: "Retired judges appointed by courts as arbitrators set their own fees. Fee caps alone are unlikely to fix this, and arbitration run by institutions may offer a more competitive route."
+editors-abstract: >
+  When parties in India cannot agree on an arbitral tribunal, courts appoint
+  retired judges, who set their own fees. Most reforms have adjusted fee
+  schedules instead of reducing reliance on this narrow circle. We argue that
+  fee regulation alone is unlikely to work, because judges who design and
+  enforce the rules often later serve as arbitrators. Policymakers should
+  first gather evidence on how widespread high fees are. Stronger
+  institutional arbitration would let competition and reputation discipline
+  fees.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Legal System, Market Failure]

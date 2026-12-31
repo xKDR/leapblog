@@ -14,7 +14,15 @@ author:
       given: Srishti
       family: Sharma
 date: 2022-12-28
-description: "Banks are witnessing persistent consumer complaints."
+description: "A survey of 21,355 people in five states finds that 10 to 19 per cent of users of banking and payment products had a grievance, and only half of those with a bank deposit grievance complained."
+editors-abstract: >
+  India's regulatory system does not record how many users of financial
+  products have grievances, or of what kind. This makes policy hard to design.
+  We surveyed households in five states about banking and payment products.
+  Between 10 and 19 per cent of users had faced a grievance in the previous
+  year. Only half of those with a grievance about bank deposits complained,
+  and few unresolved complaints were escalated. First complaints are resolved
+  more often for deposit and payment products than for credit.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Consumer Protection, Grievance Redress]

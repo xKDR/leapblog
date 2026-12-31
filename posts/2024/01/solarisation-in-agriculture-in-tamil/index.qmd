@@ -11,7 +11,16 @@ author:
       given: Ajay
       family: Shah
 date: 2024-01-15
-description: "Highly subsidised electricity for farmers is an important problem faced in the working of the electricity sector."
+description: "In Erode district, a government-paid solar panel for farmers makes financial sense for the grid if the surplus power can be sold at the high rates charged to commercial and industrial users."
+editors-abstract: >
+  Subsidised electricity for farmers is a burden on public finances and
+  distorts prices. Falling prices open up another path, where the government
+  subsidises solar panels for farmers. In a study of Erode district in Tamil
+  Nadu, where the government pays the full cost of the panel, we find that the
+  results turn on the price at which the discom can sell the surplus energy.
+  At the high prices charged to commercial and industrial customers, the
+  approach is financially efficient for the grid. At lower prices, it is less
+  attractive.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Finance, Redistribution, Energy]
@@ -41,8 +50,4 @@ The results turn on the price at which the surplus energy, that comes from the f
 
 This paper is about one district (Erode) in Tamil Nadu. The methods adopted are general and could be applied to other locations in India. The answers are likely to vary considerably depending on the precise setting. There is value in discovering how this varies across India.
 
-::: {.leap-author-note}
-
 This is a field with many intricacies in implementation. These include the mechanism of selling surplus electricity, the choice of the tariff paid to the farmer, the problems of (the lack of) metering of electricity connections to farmers, the trustworthiness of the government on timely payments to farmers, the financing mechanism for the capital cost the puzzles of operations and maintenance at the level of one farmer, and the path to a sound monitoring and evaluation of such programs. These are much studied areas where considerable research has taken place. These discussions will improve through using the carefully constructed numerical estimates, on a per-district basis, all across the country.
-
-:::

@@ -1,5 +1,5 @@
 ---
-title: "Get them to the court on time: bumps in the road to justice"
+title: "Get them to the court on time: Bumps in the road to justice"
 author:
   - name:
       given: Mugdha
@@ -11,7 +11,15 @@ author:
       given: Susan
       family: Thomas
 date: 2025-06-12
-description: "India’s district courts currently face a staggering backlog of 4.6 crore pending cases (as of May 2025): 3.5 crore criminal and 1.1 crore civil."
+description: "In India's district courts, most cheque bouncing and motor accident claim cases studied end before trial. Waiting for parties to appear causes most delay, so court administration needs strengthening."
+editors-abstract: >
+  India's district courts have 4.6 crore pending cases, and the usual remedies
+  are more judges, special courts and new technology. We trace where cheque
+  bouncing and motor accident claim cases get stuck. Most cases end before
+  they reach trial, and most of the time goes in getting the parties to court.
+  Once all are present, cases resolve in 3 to 4 months. Courts need stronger
+  administration, such as better ways to serve summons, along with more
+  judicial capacity.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Legal System, Public Administration]

@@ -1,5 +1,5 @@
 ---
-title: "Offshore wind in Tamil Nadu: from potential to reality"
+title: "Offshore wind in Tamil Nadu: From potential to reality"
 author:
   - name:
       given: Akshay
@@ -14,7 +14,17 @@ author:
       given: Ajay
       family: Shah
 date: 2024-01-13
-description: "The world of renewables is comprised primarily of solar and wind."
+description: "Turning the offshore wind off Tamil Nadu into power needs auctions of sea-bed rights, regulated open-access transmission and a larger state role than the union-run strategy allows."
+editors-abstract: >
+  Offshore wind off Tamil Nadu could yield vast amounts of renewable
+  electricity, but turning this potential into capacity needs policies that
+  make investment viable. The present strategy, run largely by the union
+  government, leaves firms with heavy government engagement and exposure to
+  policy risk. Our analysis suggests that the state's role is to auction
+  rights to blocks of sea-bed, ensure open access and price regulation in
+  transmission, and possibly release good data on wind speed. It also makes
+  sense to rely more on the state government, which leads on electricity once
+  the energy reaches the shore.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Government Contracting, Regulation, Public Administration, Infrastructure, Energy]

@@ -11,7 +11,15 @@ author:
       given: Karan
       family: Singh
 date: 2025-03-13
-description: "India has several regulators that are vested with quasi-judicial powers and that play a pivotal role in economic governance."
+description: "Poorly reasoned orders by Indian regulators weaken trust and can be overturned on appeal. A proposed structure for orders covers the information, layout, legal requirements and plain style they need."
+editors-abstract: >
+  Indian regulators decide cases much as courts do, but their orders often
+  lack clear reasoning and structure. Such orders weaken trust and can be
+  overturned or sent back on appeal, which adds cost and uncertainty. We
+  propose a method of structuring regulatory orders so that they are easier to
+  read and better argued. It sets out what an order should record, how to
+  arrange it, how to meet the requirements of the governing law and how to
+  write in plain language.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Regulatory Governance, Regulatory Effectiveness, Legal Framework, Enforcement, Financial Sector Regulation, Legal System]

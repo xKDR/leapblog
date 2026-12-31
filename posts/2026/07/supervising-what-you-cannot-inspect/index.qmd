@@ -8,7 +8,7 @@ author:
       given: Renuka
       family: Sane
 date: 2026-07-24
-description: "In traditional financial regulation, supervisors are able to inspect the thing being regulated."
+description: "Banks' AI models keep changing and cannot be fully inspected. Regulators should instead require deployments whose outcomes people can observe, trace to causes and reverse, built in at design."
 editors-abstract: >
   Bank supervisors build trust by inspecting what they regulate. AI defeats
   this: banks rent their models, the models change continuously, and even the

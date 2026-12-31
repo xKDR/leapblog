@@ -8,7 +8,16 @@ author:
       given: Ajay
       family: Shah
 date: 2024-02-24
-description: "Many countries (e.g. New Zealand, Poland, Germany, Norway) have discontinued paper cheques."
+description: "Cheque use persists in India partly because a bounced cheque can mean jail, so lenders take post-dated cheques as security. Repealing that law would have wide consequences."
+editors-abstract: >
+  Paper cheques are fading in many countries but not in India, although
+  instant digital payments are widely available. Parliament made a bounced
+  cheque a crime in 1988. Because civil law and collateral serve lenders
+  poorly, creditors now demand post-dated cheques as security, so that they
+  can threaten borrowers with jail. This may encourage lending, but it also
+  deters borrowing, adds to imprisonment and weakens the push for better
+  credit institutions. The case for repeal is strong, though its effects would
+  be far reaching while contract enforcement remains weak.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Criminal Justice System, State Capacity, Credit Market, Household Credit, Legal System]

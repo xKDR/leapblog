@@ -5,7 +5,16 @@ author:
       given: Ajay
       family: Shah
 date: 2023-07-25
-description: "Linux has long been a great operating system, but there is a bottleneck on getting it properly installed and working."
+description: "New laptops often lack working Linux support. Three safe routes: a Chromebook, a machine with Linux pre-installed, or a model at least a year older than the kernel it will run."
+editors-abstract: >
+  Linux is a great operating system, but it is hard to get it working on new
+  hardware because device support arrives late. I describe three cautious ways
+  to get a fully working machine: a Chromebook, a computer with Linux
+  pre-installed, or a laptop checked against the age of the Linux kernel. For
+  the third, compare the laptop's release date with that of the kernel you
+  will run. I ask that the kernel be at least a year younger than the laptop.
+  Each user should choose this gap to suit their own skill and tolerance for
+  risk.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Information Technology]

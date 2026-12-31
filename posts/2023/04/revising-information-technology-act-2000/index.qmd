@@ -14,7 +14,16 @@ author:
       given: Karthik
       family: Suresh
 date: 2023-04-04
-description: "The Information Technology Act, 2000 (‘IT Act’) is a comprehensive law enacted to build trust in the digital ecosystem by regulating e-commerce, e-filing of documents, and by creating criminal offences applicable to the digital ecosystem."
+description: "Rewriting India's information technology law calls for safeguards on blocking and surveillance, protection for passive intermediaries and clearer roles for cybersecurity agencies."
+editors-abstract: >
+  The Information Technology Act, 2000 is widely considered outdated, and the
+  government proposes to replace it. We find that its powers to block content
+  and monitor communications lack adequate safeguards and oversight. We
+  recommend procedural safeguards for blocking and a separate law on
+  surveillance. Intermediaries that play a passive role should keep their
+  protection from liability, and the roles of the cybersecurity agencies
+  should be clearer. A revised law must balance national security, fundamental
+  rights and innovation.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Information Technology, Legal Framework, Technology Policy, Surveillance, Drafting of Law, Review of Regulations]

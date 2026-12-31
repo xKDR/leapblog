@@ -8,7 +8,15 @@ author:
       given: Renuka
       family: Sane
 date: 2024-05-06
-description: "Insider trading is one of the areas of financial regulation where the order of complexity required of state capability is relatively high, and the gains to society from successful implementation are relatively low."
+description: "SEBI's rule that price sensitive news stays unpublished until a firm confirms it, even after the media report it, could bar ordinary readers from trading and hinder price discovery."
+editors-abstract: >
+  India's securities regulator has decided that price sensitive information
+  which a firm has not published remains so, even after the media report it,
+  until the firm verifies it. We argue that this goes against how markets
+  discover prices. It can turn readers of a news story into insiders, barred
+  from trading on the exchange but not from some private trades. Such a change
+  should come only through amendments to regulations laid before Parliament,
+  after a clear statement of the problem and of costs and benefits.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Sector Policy, Regulatory Governance, Securities Regulation, Financial Sector Regulation]

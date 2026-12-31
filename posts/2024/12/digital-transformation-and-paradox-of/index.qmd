@@ -5,7 +5,16 @@ author:
       given: Suyash
       family: Rai
 date: 2024-12-23
-description: "India has made great strides in digital technology, becoming a leading exporter of digitally delivered services to the global economy."
+description: "Bank account ownership in India surged between 2011 and 2021, but use stayed low. Government mandates, more than Aadhaar as a digital ID, explain the rush to open accounts."
+editors-abstract: >
+  India's Aadhaar digital ID is a prime example of the Digital Public
+  Infrastructure approach, presented as a path to growth. I examine financial
+  inclusion in India and find a paradox: account ownership surged, but account
+  use remained low. Government and RBI mandates drove account opening, largely
+  to pay welfare benefits directly, and Aadhaar served mainly as a physical
+  ID. The accounts were unattractive to banks and did not meet the varied
+  needs of the poor. Better outcomes require attention to market forces and
+  user needs.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Financial Sector Policy, Finance (Innovation), Incentives, Aadhaar, Policy Process, Household Finance, Competition, PSU Banks, Technology Policy, Financial Sector Regulation, Banking]

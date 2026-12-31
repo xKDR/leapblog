@@ -11,7 +11,15 @@ author:
       given: Diya
       family: Uday
 date: 2023-04-25
-description: "What is a startup? The academic literature takes a broad view — startups:"
+description: "Patent filings and income tax exemption approvals suggest Indian startups are not driving innovation in the conventional sense. Under 2 per cent of registered ones got the exemption."
+editors-abstract: >
+  India gives startups tax and patent concessions to promote innovation. We
+  ask whether startups in fact innovate. Data on patents and on approvals for
+  income tax exemption suggest that they do not, in the conventional sense.
+  Patent filings by startups have grown but remain a small share of the total,
+  and less than 2 per cent of registered startups have received the tax
+  exemption. Policy should rethink what innovation means in India and what
+  role the government should play in encouraging it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Finance (Innovation), Regulatory Effectiveness, Policy Process, Taxation, Innovation Policy]

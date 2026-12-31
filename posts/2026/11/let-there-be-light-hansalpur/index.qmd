@@ -14,7 +14,7 @@ abstract: >
   CMIE CapEx data, we watch Maruti Suzuki's Hansalpur complex grow out of
   rain-fed farmland into a plant producing a car every 31.5 seconds, and
   measure how far its economic spillover reaches.
-description: "Satellite imagery, nighttime lights and project data tell the story of how a million-car factory grew out of empty Gujarat farmland."
+description: "Satellite images show Gujarat farmland turn into a plant able to make a million cars a year. Nighttime lights show a spillover that was intense but concentrated within about four kilometres."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 thumbnail-credit: "Maruti Suzuki plant, Hansalpur, Gujarat, India. Contains modified Copernicus Sentinel data 2026."

@@ -95,6 +95,20 @@ def strip_tags(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
 
+def _bare_byline(post_html):
+    """(names, rest) for a byline written without "by": a first paragraph that
+    holds nothing but names, at least two of them linked to their old author
+    pages ("<a>A</a>, <a>B</a> and C"). ([], post_html) otherwise."""
+    m = re.match(r"(?is)\s*<p\b[^>]*>(.*?)</p>", post_html)
+    if not m or len(re.findall(r"""<a\b[^>]*href="[^"]*/author-[^"/]*\.html""", m.group(1))) < 2:
+        return [], post_html
+    names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*",
+                                         strip_tags(m.group(1).replace("</a>", "</a> ")).rstrip(". ").replace(" ,", ",")) if n.strip()]
+    if any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 4 for n in names):
+        return [], post_html
+    return names, post_html[m.end():]
+
+
 def byline(post_html):
     """(names, html without the byline). names is [] when the post has no
     'by A, B and C.' line, or the line does not read as a list of names."""
@@ -109,7 +123,7 @@ def byline(post_html):
                 names, rest = byline(post_html[first.end():])
                 if names:
                     return names, first.group(0) + rest
-        return [], post_html
+        return _bare_byline(post_html)
     text = strip_tags(m.group("names")).rstrip(". ")
     names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*", text) if n.strip()]
     if not names or len(names) > 15 or any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 5 for n in names):

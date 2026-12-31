@@ -1,5 +1,5 @@
 ---
-title: "Do court vacations matter: evidence from the Bombay High Court"
+title: "Do court vacations matter: Evidence from the Bombay High Court"
 author:
   - name:
       given: Tushar
@@ -11,7 +11,15 @@ author:
       given: Bhargavi
       family: Zaveri-Shah
 date: 2024-09-23
-description: "Court vacations are often invoked as a problematic feature of the Indian judiciary."
+description: "Filings and disposals at the Bombay High Court fall sharply during vacations, but cases filed then take only marginally longer. Ending vacations would not make a significant difference."
+editors-abstract: >
+  Court vacations are often blamed for delays in Indian courts, but neither
+  critics nor defenders have shown how much they matter. In civil and
+  commercial suits at the Bombay High Court, we find that daily filings and
+  disposals drop sharply during vacations, though the gap shrinks over longer
+  periods. Filing during a vacation affects the early stage of a case but has
+  only a marginal effect on how long it lasts. Ending vacations would not
+  significantly change disposal rates or durations there.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Bombay, Legal System]

@@ -1,5 +1,5 @@
 ---
-title: "Reducing challenges to arbitration awards: lessons from court data"
+title: "Reducing challenges to arbitration awards: Lessons from court data"
 author:
   - name:
       given: Madhav
@@ -14,7 +14,16 @@ author:
       given: Anjali
       family: Sharma
 date: 2023-10-26
-description: "Contracts form the bedrock of economic activity in the formal economy."
+description: "In 74 of 82 cases involving the National Highways Authority of India, the Delhi High Court let the arbitration award stand. Yet weak challenges continue, and the law could deter them."
+editors-abstract: >
+  Arbitration can ease the burden on courts only if challenges to awards stay
+  within narrow legal grounds. We study judgments of the Delhi High Court in
+  matters involving the National Highways Authority of India. Both the
+  Authority and private parties routinely challenge awards on their merits,
+  which the law does not allow. The court refused to interfere in 74 of 82
+  cases, yet the challenges continue, apparently as a way to delay
+  enforcement. We propose amending the law to screen weak challenges early,
+  require a deposit and remove the second round of appeal.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Incentives, Court Reforms, Legal Framework, Enforcement, Drafting of Law, Legal System, Contracting]

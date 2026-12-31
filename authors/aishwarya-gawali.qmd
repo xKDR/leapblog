@@ -1,0 +1,47 @@
+---
+title: "Aishwarya Gawali"
+toc: false
+page-layout: full    # wide enough for the Figma 952px column
+hide-title: true
+listing:
+  id: author-articles
+  contents: ../posts/*/*/*/index.qmd
+  include:
+    author: "Aishwarya Gawali"
+  sort: "date desc"
+  type: custom
+  template: ../ejs/article-rows.ejs
+---
+
+<!-- Written by scripts/make-authors.py from authors/_authors.yml. Do not edit:
+     change the registry and run the script again. -->
+
+```{=html}
+<div class="leap-page-banner leap-masthead leap-masthead-author">
+  <div class="leap-masthead-band">
+    <div class="leap-masthead-inner">
+      <div class="leap-masthead-text">
+        <div class="leap-masthead-kicker">Author</div>
+        <span class="leap-masthead-title" role="heading" aria-level="1">Aishwarya Gawali</span>
+      </div>
+      <img class="leap-masthead-photo leap-initials" src="/authors/img/aishwarya-gawali.png" alt="Aishwarya Gawali" />
+    </div>
+  </div>
+  <div class="leap-masthead-bar">
+    <div class="leap-masthead-bar-inner">
+      <div class="leap-masthead-tools">
+        <div class="leap-topics" data-leap-topics></div>
+        <label>Sort <select id="leap-sort" aria-label="Sort articles">
+          <option value="latest">Latest first</option>
+          <option value="oldest">Oldest first</option>
+        </select></label>
+      </div>
+    </div>
+    <div class="leap-masthead-state" data-leap-state="article|articles" hidden></div>
+  </div>
+</div>
+```
+
+::: {#author-articles}
+Loading articles…
+:::

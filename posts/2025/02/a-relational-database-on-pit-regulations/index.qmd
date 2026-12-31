@@ -5,7 +5,15 @@ author:
       given: Natasha
       family: Aggarwal
 date: 2025-02-14
-description: "The Indian legal framework on insider trading is complex and has, over the years, been significantly updated and amended."
+description: "A new database links key terms and violations under SEBI's insider trading rules to amendments, board meetings and consultation papers, showing how the law changed and why."
+editors-abstract: >
+  India's insider trading regulations have changed often, which makes it hard
+  to know the current law or to study past events. We have built a database
+  that breaks the violation of insider trading into its parts, such as who is
+  an insider and what is unpublished price sensitive information. It links
+  each part to amendments, consultation papers, circulars, SEBI board meetings
+  and the earlier 1992 regulations. Users can trace how a definition or
+  violation evolved and why SEBI changed it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Legal Framework, Financial Sector Regulation]

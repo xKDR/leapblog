@@ -8,7 +8,16 @@ author:
       given: Anjali
       family: Sharma
 date: 2024-07-17
-description: "Governments require and use goods and services to operate their machinery and deliver schemes and programs to their constituents."
+description: "A set of benchmarks to judge public buying at each stage, from tender to payment, tried on the National Highways Authority of India, shows gaps in timeline estimates, monitoring and data."
+editors-abstract: >
+  India's public procurement system suffers from altered tenders, late
+  payments, limited competition and delayed contracts. Finding where it fails
+  needs clear benchmarks. We propose a framework that measures procurement at
+  each stage, from before the award to the final payment, treating the
+  government both as the state and as a participant in the market. Applied to
+  the National Highways Authority of India, it shows where the authority can
+  improve, including how it estimates project timelines and how it reports
+  data.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Government Contracting, Public Procurement, Public Administration, Public Finance, Infrastructure]

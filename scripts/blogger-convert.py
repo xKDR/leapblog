@@ -352,6 +352,13 @@ def tables(html_):
     return re.sub(r"(?i)<table\b(?![^>]*tr-caption-container)[^>]*>", "<table>", html_), n[0]
 
 
+# words that a closing line about the authors has, and the last paragraph of an
+# argument seldom does: who they are, where they work, whom they thank
+_ABOUT = re.compile(r"(?i)\b(authors?|thank(s|ful)?|grateful|acknowledge|researchers?|research (associate|fellow|scholar|director|lead)|fellows?"
+                    r"|professors?|student|scholar|director|founder|candidate|advocate|consultant|economist|lawyer|counsel|partner|associate"
+                    r"|teach(es)?|works? (at|with|for|as|in)|is (at|with)|are (at|with)|historian|university|school of|college|institute|forum|NIPFP|XKDR|IGIDR)\b")
+
+
 def end_note(md):
     """The post's closing lines about its authors, set off by a blank line or
     a rule on the old blog, become the article's author note: the site sets
@@ -364,7 +371,7 @@ def end_note(md):
     if blocks[-1].startswith("\\\n"):
         blocks[-1] = re.sub(r"\A(?:\\\n)+", "", blocks[-1])
     if cut < 0 and re.match(r"(The authors? (is|are|thanks?|would)\b|[A-Z][\w.\- ]{2,60}? (is|are) (a|an|the|researchers?|with|at)\b)", blocks[-1]) \
-            and len(blocks[-1]) <= 900:
+            and len(blocks[-1]) <= 900 and _ABOUT.search(blocks[-1]):     # not "This is a field ..."
         return "\n\n".join(blocks[:-1] + ["::: {.leap-author-note}", blocks[-1], ":::"]) + "\n", True
     if cut < 0 or not 1 <= len(tail) <= 2 or sum(len(b) for b in tail) > 900 or any(b.lstrip().startswith(("#", "|", "!", "-", "[^")) for b in tail):
         # set off by line breaks alone, just above the references: a block of

@@ -13,7 +13,16 @@ author:
       given: Ajay
       family: Shah
 date: 2024-01-09
-description: "About 95% of nationwide transmission assets in India are presently owned by the government company, Power Grid Corporation of India Limited (PGCIL)."
+description: "No state has taken up the Acquire, Operate, Maintain and Transfer model for leasing transmission lines to private firms. Investment trusts and toll-operate-transfer are more natural paths."
+editors-abstract: >
+  India needs large private investment in electricity transmission. To raise
+  it, the Ministry of Power asked states to lease existing assets to private
+  firms through a new model, and no state has taken it up. We see two main
+  problems. The design does not suit state assets, given how electricity is
+  governed in states, and state governments are unfamiliar with it. Two
+  existing models, infrastructure investment trusts and toll-operate-transfer,
+  offer more natural paths. A new model needed public consultation and a first
+  principles argument for why the existing ones would not work.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Transmission, Public Administration, State Capacity, Infrastructure, Energy]

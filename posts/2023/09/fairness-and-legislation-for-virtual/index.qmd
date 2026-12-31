@@ -8,7 +8,16 @@ author:
       given: Ajay
       family: Shah
 date: 2023-09-28
-description: "The weaknesses of the judicial branch are a major problem impeding the Indian state."
+description: "Indian law does not yet allow a fully online court: summons, evidence and witness statements have physical requirements that protect fairness. Changing them calls for careful research."
+editors-abstract: >
+  Virtual courts, where every stage of a case happens online, could ease the
+  burden on litigants and courts. We find that Indian procedural and evidence
+  law does not permit them today. Delivering summons, submitting evidence, and
+  recording statements and cross-examination cannot be done entirely online.
+  The rules in the way are safeguards of fairness. They ensure that people
+  know of cases against them, that evidence is authentic and that witnesses
+  are not coached or coerced. The path to virtual courts is careful research
+  and gradual change in the law, not a quick amendment.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Court Reforms, Legal Framework, Drafting of Law, Legal System]

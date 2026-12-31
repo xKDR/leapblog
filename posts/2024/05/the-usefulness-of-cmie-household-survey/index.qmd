@@ -11,7 +11,15 @@ author:
       given: Ajay
       family: Shah
 date: 2024-05-08
-description: "The problems of the electricity system are of particular importance in India given that the existing institutional arrangements work relatively poorly."
+description: "A test against four changes in Tamil Nadu's electricity prices finds that household spending in a large CMIE survey mostly moved as expected, supporting its use in electricity research."
+editors-abstract: >
+  Research on electricity in India needs to know what households spend on it,
+  but there are doubts about the accuracy of household survey data. We test a
+  large survey of households, run by the Centre for Monitoring Indian Economy,
+  against four changes in electricity prices in Tamil Nadu. Spending on
+  electricity generally moved as the price changes predict, although the rise
+  after the 2022 tariff increase was unusually small. The data appear sensible
+  enough to support research in this field.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Household Finance, Energy]

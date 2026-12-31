@@ -8,7 +8,14 @@ author:
       given: Anjali
       family: Sharma
 date: 2023-10-26
-description: "Judgments form the basis of a sound legal system."
+description: "People who win a money judgment in India often wait long to be paid. Letting them start insolvency proceedings against a defaulting debtor would push debtors to comply."
+editors-abstract: >
+  Enforcing a money judgment in India is slow, which weakens the reason to go
+  to court and trust in contracts. We propose that a person who holds such a
+  judgment be allowed to start insolvency resolution proceedings against the
+  debtor who has not paid. The threat of losing control of the company, or of
+  its liquidation, would push debtors to pay. This requires amending the
+  insolvency law to treat these creditors as financial creditors.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Bankruptcy, Drafting of Law, Legal System, Contracting]

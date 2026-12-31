@@ -11,7 +11,15 @@ author:
       given: Renuka
       family: Sane
 date: 2024-07-20
-description: "Financial market regulators, such as the Securities and Exchange Board of India (SEBI), can impose monetary penalties and other sanctions, including debarment from capital markets and restraint from dealing in particular securities."
+description: "SEBI's insider trading orders often bar people from the securities market without giving reasons, or repeat the reasons used for fines, leaving them open to constitutional challenge."
+editors-abstract: >
+  India's securities regulator can bar people from the capital market, with
+  grave effects on their business and careers, and the law requires it to give
+  reasons. In its insider trading orders, we find that it often gives none.
+  When it does, the reasons are nearly identical to those for imposing a fine
+  and do not explain why a bar is needed. The length of a bar has no
+  consistent link to the gain made. Such orders are open to challenge as
+  arbitrary. We recommend clear guidelines for the regulator's discretion.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Administrative Discretion, Regulatory Governance, Securities Regulation, Financial Sector Regulation]

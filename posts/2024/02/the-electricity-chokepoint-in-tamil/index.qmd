@@ -5,13 +5,24 @@ author:
       given: Charmi
       family: Mehta
   - name:
+      given: Radhika
+      family: Pandey
+  - name:
       given: Renuka
       family: Sane
   - name:
-      given: Radhika
-      family: Pandey
+      given: Ajay
+      family: Shah
 date: 2024-02-26
-description: "Charmi Mehta, Radhika Pandey, Renuka Sane and Ajay Shah"
+description: "Adding the debt of the state electricity utilities to Tamil Nadu's own shows a worse fiscal position, and simulations suggest that reforming the power sector would ease it substantially."
+editors-abstract: >
+  Many Indian states face both fiscal distress and trouble in their
+  electricity systems. We study the two together for Tamil Nadu, adding the
+  debt of its state electricity companies to that of the government.
+  Electricity proves material to solving the fiscal problem. In our
+  simulations, complete reform of the sector, compared with business as usual,
+  brings debt in FY 2028 to 32.47 per cent of state output instead of 43.53
+  per cent. Electricity reform should be a priority in fiscal strategy.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Public Debt Management, Public Finance, Energy]
@@ -21,8 +32,6 @@ aliases:
 
 <!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
      published post, converted mechanically; the byline moved into the header. -->
-
-[Charmi Mehta](https://blog.theleapjournal.org/2024/02/author-charmi-mehta.html#gsc.tab=0), [Radhika Pandey](https://blog.theleapjournal.org/2016/03/author-radhika-pandey.html), [Renuka Sane](https://blog.theleapjournal.org/2014/10/author-renuka-sane.html) and Ajay Shah
 
 Each state in India can be visualised as an entity in itself. Vast magnitudes of finance will be needed to put the states on an energy transition pathway. While this pathway will be different for every state, the electricity sector is likely to be the recipient of much of these funds. The *investibility* of the electricity sector is thus an important field of study.
 

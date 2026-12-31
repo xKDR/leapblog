@@ -11,7 +11,16 @@ author:
       given: Karthik
       family: Suresh
 date: 2024-01-10
-description: "In a previous report on the Information Technology Act, 2000 we described the infirmities in the laws and institutions that govern cybersecurity threat detection and response in India."
+description: "Share prices of Indian listed companies tend to fall after news of a cybersecurity incident. Across 48 incidents, they fell 3.48% below expected returns in the first month, with some uncertainty."
+editors-abstract: >
+  Little is known about how often Indian firms suffer cybersecurity breaches
+  or what these cost them. We study how share prices of listed companies moved
+  after news of such incidents became public. Across 48 incidents, investors
+  tended to react negatively. Returns fell below what the market would
+  predict, by 3.48 per cent on average in the first month, though with some
+  uncertainty as the sample is small and public information is limited. Recent
+  disclosure rules of SEBI could make this information richer and allow better
+  studies.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 categories: [Information Technology, Privacy, Technology Policy, Securities Regulation, Financial Sector Regulation]
