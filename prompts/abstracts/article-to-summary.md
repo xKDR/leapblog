@@ -31,6 +31,12 @@ sentences, direct language. A quiet, conversational voice.
 
 - **Nouns and verbs.** Strip out adjectives and adverbs. If a word can go and
   the meaning stays, it goes.
+- **Professional.** This is a research journal. Tell the story plainly, but not
+  as a magazine would: no scene-setting for colour, no coyness about what was
+  done.
+- **Name the data or the method when it is what makes the article new**:
+  satellite imagery, a sensor someone built, every order a court passed. Say it
+  outright ("satellite imagery and nighttime lights", not "from space").
 - **Things you can see**, before abstractions: farmland, a judge, a bounced
   cheque, a wind farm. Not "outcomes", "frameworks", "mechanisms",
   "implications".
@@ -67,9 +73,12 @@ sentences, direct language. A quiet, conversational voice.
 - Dry: Satellite images show Gujarat farmland turn into a plant able to make a
   million cars a year. Nighttime lights show a spillover that was intense but
   concentrated within about four kilometres.
-- Gist: **What does a big investment do to the place where it lands? From
-  space, we watch fields in Gujarat become a car factory, and look for how far
-  from its gates the money travelled.**
+- Also rejected, as unprofessional: One of the world's largest car plants rose
+  from a field in Gujarat, and suppliers, truck yards and Japanese inns
+  followed. We watch from space, by day and by night.
+- Gist: **We use satellite imagery, nighttime lights and investment records to
+  trace how farmland in Gujarat became one of the world's largest car plants,
+  and to measure how far economic activity spread from it.**
 
 *Supply, stress and shortfalls: How India met its high electricity demand in
 September 2026*
