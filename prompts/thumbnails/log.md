@@ -193,12 +193,12 @@ Cross-border frictions in India and impact on growth: A practitioner's view
 "Fairy Tales of Western Development" by Yuen Yuen Ang: A review
 
 - Folder: `posts/2026/10/fairy-tales-of-western-development-by/`
-- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/fairy-tales-of-western-development-by.py`.
-- Idea: Western states did not build only on taxes that voters agreed to. American states also earned income from canal tolls, bank stock and land sales, and many cut their property taxes.
-- Shows: A closed book, our own drawing and not a real cover. On it are the real hills of New York State and the route of the Erie Canal, simplified between towns. The article speaks of canals and tolls but does not name this canal; it is our example.
-- Yellow: the canal, which earned its state tolls.
-- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM; open data; https://registry.opendata.aws/terrain-tiles/
-- Drawn: 2026-12-30.
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/fairy-tales-of-western-development-by.py`.
+- Idea: Ang's essay calls the usual history of Western development a fairy tale: incomplete and sanitised. The editor asked for an old fairy-tale illustration.
+- Shows: The disguised queen offering the apple to Snow White at her window, on an old German postcard chosen by the editor. It is cropped, enlarged from a small copy, and made a little lighter and warmer. The review does not mention Snow White; the tale stands for fairy tales.
+- Yellow: none added. The picture keeps the colours it was printed in.
+- Picture from: "Schneewittchen", postcard by Otto Kubel, Stuttgart, 1922 or earlier. The Jack Zipes Historic Fairy Tale Postcard Collection, MCAD Library, CC BY 2.0, <https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs_-_53078643357_-_Jack_Zipes_Historic_Fairy_Tale_Postcard_Collection_-_Kubel,_Otto_(German,_1868-1951).jpg>
+- Drawn: 2026-12-31.
 
 ## 2026-10-08 · deposit-surplus-credit-deficient-non
 
