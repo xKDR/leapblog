@@ -1880,7 +1880,8 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
   .leap-section, #quarto-content > .leap-section { padding: $m-pad $m-pad 0 $m-pad; }
   .leap-section-tight, #quarto-content > .leap-section-tight { padding-top: 0; }
   .leap-section-head {
-    justify-content: space-between; padding: 12px; gap: 12px; border-bottom: $m-rule;
+    // no left padding: the heading lines up with the cards and rule below
+    justify-content: space-between; padding: 12px 12px 12px 0; gap: 12px; border-bottom: $m-rule;
     h2 { font-size: 24px; line-height: normal; order: 0; }
     img, svg { order: 1; height: 32px; width: auto; flex: none; }
   }
