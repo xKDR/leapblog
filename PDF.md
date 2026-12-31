@@ -85,10 +85,16 @@ article's words.
   runs down several rows, are counted. A short table stays on one page; a
   long one breaks and repeats its header. A table too wide for the page at
   the smallest size (about thirteen columns of figures) is set on a page
-  turned sideways.
+  turned sideways. A heading over several columns is centred over them. A
+  caption numbered by hand and set wholly in bold is printed once, as typed.
+- **Small notes.** A note marked `::: {.leap-small-note}` is set in footnote
+  size. Under a table, the two are kept on one page.
+- **A heading above a table or figure card** moves to the next page with it,
+  and is not left at the foot of the page before.
 - **The end.** The author note is set in italics before the references,
   wherever it is in the source, and is never left alone at the top of a
-  page. The reference list is headed "References".
+  page. The reference list is headed "References"; a source heading of
+  "References:" or "References." counts as that heading.
 - **Long addresses.** A web address typed as plain words (in a reference
   list, say) may break after a slash, a dot, a hyphen or an underscore, so
   it does not run into the margin.

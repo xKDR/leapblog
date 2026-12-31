@@ -93,8 +93,9 @@
 % starts with its header and a few rows. The first penalty is a place where
 % TeX may (but would rather not) break the page, which makes it bring the
 % page up to date before the room left is measured.
+\newdimen\leap@extraneed
 \newcommand\leapneed[1]{\par\penalty9999 \begingroup
-  \dimen@=\dimexpr#1\relax \dimen@ii=\pagegoal \advance\dimen@ii-\pagetotal
+  \dimen@=\dimexpr#1+\leap@extraneed\relax \global\leap@extraneed\z@ \dimen@ii=\pagegoal \advance\dimen@ii-\pagetotal
   \ifdim\pagetotal>\z@ \ifdim\dimen@ii<\dimen@ \penalty-10000 \fi\fi
   \endgroup}
 
@@ -181,8 +182,23 @@
 % A table caption the author numbered by hand, set as typed (leap-pdf.lua).
 \newcommand\leaptypedcaption[1]{\par\addvspace{\medskipamount}%
   {\small\centering #1\par}\nobreak\vskip-4pt}
-% A note under a table or figure ("Source: ...").
-\newenvironment{leapnote}{\par\footnotesize\noindent\ignorespaces}{\par}
+% A note under a table that the old posts set in small type (the article
+% writes `::: {.leap-small-note}`; leap-pdf.lua).
+\newenvironment{leapnote}{\par\footnotesize\setlength\parindent{0pt}}
+  {\par\addvspace{\medskipamount}}
+% \leapholdnote{<height of the note>}: the next table has such a note under
+% it. Room is asked for both together, and no page ends between them
+% (longtable offers a break after its last rule; that one offer is refused).
+\def\leap@tableend{0 }
+\newcommand\leapholdnote[1]{\global\leap@extraneed=#1\relax
+  \gdef\leap@tableend{10000 }}
+\@ifundefined{endlongtable}{}{%
+  \ExplSyntaxOn
+  \patchcmd{\endlongtable}{\penalty\z@}
+    {\penalty\leap@tableend\relax\gdef\leap@tableend{0~}}{}%
+    {\PackageWarning{leap}{longtable has changed: a small note may be parted
+      from its table (theme/pdf/preamble.tex)}}%
+  \ExplSyntaxOff}
 
 % ---- the figure card --------------------------------------------------------
 % On the web a chart sits in a card: a title, the chart, a strip of notes.

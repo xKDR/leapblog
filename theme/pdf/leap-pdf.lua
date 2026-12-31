@@ -15,6 +15,8 @@ stylesheet cannot, and never touches an article's words:
                the PDF stays under 5 MB and the web images are not touched
   tables       each table gets the type size and column widths at which it
                fits the column
+  small notes  a note the old posts set small is set in footnote size and
+               kept with its table
   end matter   the author note is set in italics before the references; the
                reference list is set a size smaller, under "References"
 
@@ -621,6 +623,24 @@ local function fit_table(tbl)
       end
     end
   end
+  -- A heading over several columns is centred over them, as on the web page
+  -- (theme/leap.scss): every such cell of the header, and those of a row
+  -- below it that has two or more.
+  local function centre(list, every)
+    for _, row in ipairs(list) do
+      local spans = 0
+      for _, cell in ipairs(row.cells) do
+        if cell.col_span > 1 then spans = spans + 1 end
+      end
+      if every or spans > 1 then
+        for _, cell in ipairs(row.cells) do
+          if cell.col_span > 1 then cell.alignment = "AlignCenter" end
+        end
+      end
+    end
+  end
+  centre(tbl.head.rows, true)
+  for _, body in ipairs(tbl.bodies) do centre(body.head, true) centre(body.body) end
   -- A table that came from HTML carries its alignment on each cell
   -- (style="text-align: right"), and LaTeX wants it on the column: where the
   -- cells of a column agree, the column takes their alignment.
@@ -811,14 +831,19 @@ end
 local function typed_caption(tbl)
   local long = tbl.caption.long
   if #long ~= 1 or (long[1].t ~= "Plain" and long[1].t ~= "Para") then return nil end
-  local il = long[1].content
+  local il, bold = long[1].content, false
+  if #il == 1 and il[1].t == "Strong" then il, bold = il[1].content, true end
   if #il < 3 or il[1].t ~= "Str" or il[1].text ~= "Table" or il[2].t ~= "Space"
     or il[3].t ~= "Str" or not il[3].text:match("^%d+[:.]$") then
     return nil
   end
-  local out = pandoc.Inlines({ ilatex("\\leaptypedcaption{"),
-    pandoc.Strong({ il[1], il[2], il[3] }) })
-  for i = 4, #il do out:insert(il[i]) end
+  local out = pandoc.Inlines({ ilatex("\\leaptypedcaption{") })
+  if bold then
+    out:insert(pandoc.Strong(il))
+  else
+    out:insert(pandoc.Strong({ il[1], il[2], il[3] }))
+    for i = 4, #il do out:insert(il[i]) end
+  end
   out:insert(ilatex("}"))
   tbl.caption = pandoc.Caption()
   return pandoc.Plain(out)
@@ -834,6 +859,76 @@ local function fit_plain(tbl)
   out:insert(tbl)
   out:extend(after)
   return out
+end
+
+-- ---------------------------------------------------------------------------
+-- Small notes
+-- ---------------------------------------------------------------------------
+-- A note the old posts set in small type, under a table
+-- (`::: {.leap-small-note}`): set in footnote size. Where a table is just
+-- above it, the table is told before it starts, so that room is found for the
+-- two together and no page ends between them.
+local function is_table(b)
+  return b ~= nil and (b.t == "Table"
+    or (b.t == "Div" and b.attributes["__quarto_custom_type"] == "FloatRefTarget"))
+end
+
+-- A table or a figure card asks for its room after the heading above it, and
+-- would then start a new page alone, leaving the heading at the foot of the
+-- page before. So the room is asked for before the heading as well.
+local function said(b)
+  -- LaTeX said for the table that follows, or its hand-numbered caption
+  return b.t == "RawBlock" or (b.t == "Plain" and b.content[1] ~= nil and b.content[1].t == "RawInline"
+    and b.content[1].text == "\\leaptypedcaption{")
+end
+
+local function keep_headings(blocks)
+  local out, changed = pandoc.Blocks({}), false
+  for i, b in ipairs(blocks) do
+    out:insert(b)
+    local need
+    if b.t == "RawBlock" and b.format == "latex" then
+      local pt = b.text:match("^\\leapneed{(%d+)pt}")
+      if pt then need = pt .. "pt" end
+      if b.text == "\\begin{leapcard}" then need = "0.3\\textheight" end
+    end
+    if need then
+      -- back over what was said for this table, to the headings above it
+      local j = #out - 1
+      while j > 0 and said(out[j]) do j = j - 1 end
+      if j > 0 and out[j].t == "Header" then
+        while j > 1 and out[j - 1].t == "Header" do j = j - 1 end
+        out:insert(j, latex("\\leapneed{\\dimexpr " .. need .. "+60pt\\relax}"))
+        changed = true
+      end
+    end
+  end
+  if changed then return out end
+  return nil
+end
+
+local function small_notes(blocks)
+  local out, changed = pandoc.Blocks({}), false
+  for _, b in ipairs(blocks) do
+    if b.t == "Div" and b.classes:includes("leap-small-note") then
+      changed = true
+      -- the table above, past the LaTeX said just before it and after it
+      local j = #out
+      while j > 0 and out[j].t == "RawBlock" do j = j - 1 end
+      if is_table(out[j]) then
+        while j > 1 and said(out[j - 1]) do j = j - 1 end
+        local lines = math.max(1, math.ceil(em_width(stringify(b)) * 9 / TEXT_PT))
+        out:insert(j, latex(string.format("\\leapholdnote{%dpt}", lines * 11 + 12)))
+      end
+      out:insert(latex("\\begin{leapnote}"))
+      out:extend(b.content)
+      out:insert(latex("\\end{leapnote}"))
+    else
+      out:insert(b)
+    end
+  end
+  if changed then return out end
+  return nil
 end
 
 -- ---------------------------------------------------------------------------
@@ -890,7 +985,8 @@ end
 -- ---------------------------------------------------------------------------
 local function is_references(b)
   if b.t ~= "Header" then return false end
-  local t = stringify(b.content):lower():gsub("^%s+", ""):gsub("%s+$", "")
+  -- ("References:" too: a colon or full stop after the word is not part of it)
+  local t = stringify(b.content):lower():gsub("^%s+", ""):gsub("[%s:%.]+$", "")
   return t == "references" or t == "bibliography" or t == "selected references"
     or t == "selected bibliography"
 end
@@ -992,7 +1088,7 @@ local function heading_text(h)
 end
 
 local function plain_heading(h)
-  local t = heading_text(h):lower()
+  local t = heading_text(h):lower():gsub("[%s:%.]+$", "")
   return PLAIN_HEADINGS[t] or t:match("appendix") ~= nil or t:match("^annex") ~= nil
 end
 
@@ -1109,6 +1205,8 @@ return {
     end,
   },
   { Table = fit_plain },
+  { Blocks = small_notes },
+  { Blocks = keep_headings },
   { Figure = unnumbered_figure },
   {
     -- A paragraph that is nothing but a line break (a spacer carried over
