@@ -8,6 +8,8 @@ project:
     - assets/   # referenced only by the post-render hook, so Quarto's
                    # resource discovery would otherwise skip it
     - "!assets/fonts/pdf/"   # fonts only LaTeX reads, for the article PDFs: not part of the website
+  pre-render:
+    - scripts/make-picture-credits.py   # one page of credits, from the articles' headers
   post-render:
     - scripts/localize-plotly.py   # self-host plotly.js — no CDN dependency
     - scripts/optimize-site.py     # load only what each page needs, when it needs it

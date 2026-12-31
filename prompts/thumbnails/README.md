@@ -129,7 +129,7 @@ licence that is not on the list.
 - **No outer boundary of India.** Open world datasets draw it differently from the Survey of India. States, districts, terrain and satellite pictures are fine. `fetch-picture.py` refuses the outlines that differ.
 - **No modern snapshots.** A photograph taken on a street turns heavy when recoloured and fights the drawing. Maps, terrain, satellite pictures, night lights and old printed charts work; so can an old photograph or engraving of one building against the sky.
 - **Always recoloured, never as found.** Every tone becomes one of the paper's four, in flat areas. Smooth tones only for lights at night and printed charts. No grain or halftone.
-- **The credit is printed.** The article's header gets one line, `thumbnail-credit: "..."`, and the site prints it small under the citation box at the end of the article (`theme/thumbnail-credit.lua`). `fetch-picture.py slug credit` writes the line.
+- **The credit is printed, on one page for the whole site.** The article's header gets one line, `thumbnail-credit: "..."`; `scripts/make-picture-credits.py` gathers them on `picture-credits.qmd`, linked from the footer. Nothing about the thumbnail is printed on the article itself (the user's instruction, 2026-12-31). `fetch-picture.py slug credit` writes the line.
 - **Size.** A drawn thumbnail is about 50 KB; one from a real picture can be a few hundred. `thumblib.write()` keeps it under 900 KB, and the checker fails anything over 2 MB. The site serves smaller WebP copies to readers either way.
 
 ## How the site uses the two files

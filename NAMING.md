@@ -80,7 +80,7 @@ and, if it has a picture, both thumbnails.
 | Page script | `js/what-it-does.js` | `js/highlight-share.js` |
 | Listing template | `ejs/what-it-lists.ejs` | `ejs/article-rows.ejs` |
 | Repo script | `scripts/verb-noun.py` or `.sh`; a library other scripts import is `scripts/namelib.py` | `scripts/new-post.py`, `scripts/fetch-picture.py`, `scripts/thumblib.py` |
-| Page filter | `theme/what-it-does.lua` | `theme/thumbnail-credit.lua` |
+| Page filter | `theme/what-it-does.lua` | `theme/pdf/leap-pdf.lua` |
 | Prompt | `prompts/topic/what-it-does.md` | `prompts/thumbnails/article-to-thumbnail.md` |
 | CSS class | `leap-` then kebab-case | `leap-masthead-title` |
 | Front-matter key | kebab-case | `image-square`, `thumbnail-credit`, `event-date`, `banner-kicker` |

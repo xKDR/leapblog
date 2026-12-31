@@ -18,12 +18,7 @@ citation:
 # so announcements and other pages never claim to be papers.
 google-scholar: true
 format:
-  html:
-    # Prints `thumbnail-credit` (the credit for a thumbnail that starts from
-    # someone else's picture) at the end of the page. Does nothing for an
-    # article without that line.
-    filters:
-      - ../theme/thumbnail-credit.lua
+  html: default
   # The article's PDF: a plain academic paper in Computer Modern, the
   # standard LaTeX `article` layout (theme/pdf/). PDF.md explains how it is
   # made, built and checked.

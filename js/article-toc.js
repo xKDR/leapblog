@@ -363,28 +363,12 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---- the tall card or the small one -------------------------------------
-  // The card folds small when, standing tall, it would leave the contents
-  // under five whole rows (any five, whichever section is open). Measured on
+  // The card stands tall, on every article alike. Only a window too short to
+  // hold it and a line or two of the contents gets the small one. Set on
   // loading and when the window changes, never while scrolling.
+  var SHORT = 680;
   function chooseCard() {
-    if (!toc || getComputedStyle(rail).display === "none") return;
-    rail.classList.remove("is-compact");
-    var items = Array.prototype.slice.call(list.querySelectorAll(".leap-toc-item"));
-    var open = items.filter(function (li) { return li.classList.contains("is-open"); });
-    var cap = list.style.maxHeight, at = list.scrollTop, railCap = rail.style.maxHeight;
-    rail.style.maxHeight = list.style.maxHeight = "";
-    var need = 0;
-    items.forEach(function (one) {           // each section open in turn
-      items.forEach(function (li) { li.classList.toggle("is-open", li === one); });
-      var all = rows(), n = Math.min(5, all.length);
-      for (var i = 0; i + n <= all.length; i++) need = Math.max(need, all[i + n - 1].end - all[i].top);
-    });
-    items.forEach(function (li) { li.classList.toggle("is-open", open.indexOf(li) > -1); });
-    var room = window.innerHeight - PIN - GAP - card.offsetHeight -
-               (parseFloat(getComputedStyle(rail).rowGap) || 0) -
-               (toc.offsetHeight - view.offsetHeight) - STRIP;
-    list.style.maxHeight = cap; rail.style.maxHeight = railCap; list.scrollTop = at;
-    rail.classList.toggle("is-compact", need > room);
+    if (toc) rail.classList.toggle("is-compact", window.innerHeight < SHORT);
   }
 
   // ---- highlight where the reader is --------------------------------------
