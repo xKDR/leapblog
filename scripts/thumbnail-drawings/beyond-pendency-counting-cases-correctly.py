@@ -1,4 +1,4 @@
-"""Beyond Pendency: Counting Cases Correctly.
+"""Beyond pendency: Counting cases correctly.
 
 Shows: the same court's files piled twice on one shelf. On the left as officially
 counted, ten files; on the right as they really are, six.

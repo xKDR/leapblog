@@ -1,4 +1,4 @@
-"""Powering AI with Reliable Grids and Networks: India's real electricity grid, with a broken link between data centres.
+"""Powering AI with reliable grids and networks: India's real electricity grid, with a broken link between data centres.
 
 Shows     The real transmission lines of 400 kV and above, lines of 765 kV and above heavier, over the real
           coast. Three racks of servers stand for data centres at Navi Mumbai, Hyderabad and Chennai.

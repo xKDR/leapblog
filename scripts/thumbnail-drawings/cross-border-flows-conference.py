@@ -1,4 +1,4 @@
-"""Call for Papers: Cross-Border Flows and Frictions in India (Goa, 3 to 5 July 2026).
+"""Call for papers: Cross-Border Flows and Frictions in India (Goa, 3 to 5 July 2026).
 
 Shows   A plan of Goa harbour published in 1775; the conference meets in Goa. A ship follows the
         chart's own channel over the bar and into the river. Two other routes stop short, one at the

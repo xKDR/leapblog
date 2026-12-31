@@ -34,7 +34,7 @@ How much renewable energy capacity does India have?
 
 ## 2026-12-01 · platform-capabilities-demonstration
 
-What this platform can do: a working demonstration
+What this platform can do: A working demonstration
 
 - Folder: `posts/2026/12/platform-capabilities-demonstration/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/platform-capabilities-demonstration.py`.
@@ -46,7 +46,7 @@ What this platform can do: a working demonstration
 
 ## 2026-12-01 · cross-border-flows-conference
 
-Call for Papers: Cross-Border Flows and Frictions in India
+Call for papers: Cross-Border Flows and Frictions in India
 
 - Folder: `announcements/2026/07/cross-border-flows-conference/`
 - Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/cross-border-flows-conference.py`.
@@ -90,7 +90,7 @@ Concentration in the market liquidity of Indian equities
 
 ## 2026-11-18 · financing-public-parks-indian-cities
 
-Financing Better Public Parks in Indian Cities
+Financing better public parks in Indian cities
 
 - Folder: `posts/2026/11/financing-public-parks-indian-cities/`
 - Paper: blush. Kind: real picture. Option chosen: C. In code: `scripts/thumbnail-drawings/financing-public-parks-indian-cities.py`.
@@ -123,7 +123,7 @@ How courts choose arbitrators
 
 ## 2026-10-22 · a-district-level-dataset-of-building
 
-A District-Level Dataset of Building Volume and Nighttime Lights
+A district-level dataset of building volume and nighttime lights
 
 - Folder: `posts/2026/10/a-district-level-dataset-of-building/`
 - Paper: black. Drawn: clean. In code: `districts()`.
@@ -157,7 +157,7 @@ Supply, stress and shortfalls: How India met its high electricity demand in Sept
 
 ## 2026-10-20 · spending-as-planned-efficiency-of-drug
 
-Spending as Planned: Efficiency of Drug Procurement in Tamil Nadu
+Spending as planned: Efficiency of drug procurement in Tamil Nadu
 
 - Folder: `posts/2026/10/spending-as-planned-efficiency-of-drug/`
 - Paper: beige. Drawn: pixel. In code: `drugs()`.
@@ -178,7 +178,7 @@ Solar and batteries have beaten coal pricing in coal's game: Frequently asked qu
 
 ## 2026-10-15 · cross-border-frictions-in-india-and
 
-Cross-Border Frictions in India and Impact on Growth - A practitioner's View
+Cross-border frictions in India and impact on growth: A practitioner's view
 
 - Folder: `posts/2026/10/cross-border-frictions-in-india-and/`
 - Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/cross-border-frictions-in-india-and.py`.
@@ -212,7 +212,7 @@ Is Kerala really credit-deficient?
 
 ## 2026-09-23 · renewable-energy-with-storage-can-match
 
-Renewable Energy with Storage Can Match Coal’s Reliability and Operating Profile at a Lower, Fixed Price: Evidence from India's Market Test
+Renewable energy with storage can match coal's reliability and operating profile at a lower, fixed price: Evidence from India's market test
 
 - Folder: `posts/2026/09/renewable-energy-with-storage-can-match/`
 - Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/renewable-energy-with-storage-can-match.py`.
@@ -259,7 +259,7 @@ The curious case of definition and adjudication of front running in India
 
 ## 2026-08-26 · reassessment-after-finance-act-2021
 
-Reassessment after the Finance Act, 2021: from "reason to believe" to jurisdictional gates
+Reassessment after the Finance Act, 2021: From "reason to believe" to jurisdictional gates
 
 - Folder: `posts/2026/08/reassessment-after-finance-act-2021/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/reassessment-after-finance-act-2021.py`.
@@ -293,7 +293,7 @@ What happens when the CCI decides not to investigate?
 
 ## 2026-08-13 · using-land-for-economic-development
 
-Using Land for Economic Development: India's Land Problem Is Also a Public-Finance Problem
+Using land for economic development: India's land problem is also a public-finance problem
 
 - Folder: `posts/2026/08/using-land-for-economic-development/`
 - Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/using-land-for-economic-development.py`.
@@ -341,7 +341,7 @@ When remedies become regulation: The Karnataka High Court's intervention in food
 
 ## 2026-06-07 · trust-in-era-of-ai-informed-customer
 
-Trust in the Era of the AI-Informed Customer
+Trust in the era of the AI-informed customer
 
 - Folder: `posts/2026/06/trust-in-era-of-ai-informed-customer/`
 - Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/trust-in-era-of-ai-informed-customer.py`.
@@ -363,7 +363,7 @@ Chinks in market efficiency: A Melody story
 
 ## 2026-05-28 · a-market-failure-framework-for
 
-A Market Failure Framework for Evaluating Public Sector Undertakings
+A market failure framework for evaluating public sector undertakings
 
 - Folder: `posts/2026/05/a-market-failure-framework-for/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-market-failure-framework-for.py`.
@@ -385,7 +385,7 @@ Words and deeds in the Indian exchange rate
 
 ## 2026-05-11 · market-reaction-to-insider-trading
 
-Market Reaction to Insider Trading: Evidence from Regulatory Orders in India
+Market reaction to insider trading: Evidence from regulatory orders in India
 
 - Folder: `posts/2026/05/market-reaction-to-insider-trading/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/market-reaction-to-insider-trading.py`.
@@ -410,7 +410,7 @@ What happens when arbitration deadlines are missed
 
 ## 2026-04-01 · evaluating-indias-energy-ambitions
 
-Evaluating India's Energy Ambitions: Evidence from Electricity Generation Project-Level Data
+Evaluating India's energy ambitions: Evidence from electricity generation project-level data
 
 - Folder: `posts/2026/04/evaluating-indias-energy-ambitions/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/evaluating-indias-energy-ambitions.py`.
@@ -449,7 +449,7 @@ Gains from messy regulatory footprints
 
 ## 2026-02-18 · lrs-tcs-and-overseas-travel-policy
 
-LRS TCS and Overseas Travel: A Policy Design Critique
+LRS TCS and overseas travel: A policy design critique
 
 - Folder: `posts/2026/02/lrs-tcs-and-overseas-travel-policy/`
 - Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/lrs-tcs-and-overseas-travel-policy.py`.
@@ -461,7 +461,7 @@ LRS TCS and Overseas Travel: A Policy Design Critique
 
 ## 2026-02-08 · the-mact-litigation-overload-how-indias
 
-The MACT Litigation Overload: How India's Regulatory Trifecta Forces Cases into Court
+The MACT litigation overload: How India's regulatory trifecta forces cases into court
 
 - Folder: `posts/2026/02/the-mact-litigation-overload-how-indias/`
 - Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-mact-litigation-overload-how-indias.py`.
@@ -473,7 +473,7 @@ The MACT Litigation Overload: How India's Regulatory Trifecta Forces Cases into 
 
 ## 2026-02-02 · beyond-syndication-unlocking-power-of
 
-Beyond Syndication: Unlocking the Power of Single-Asset Securitisation
+Beyond syndication: Unlocking the power of single-asset securitisation
 
 - Folder: `posts/2026/02/beyond-syndication-unlocking-power-of/`
 - Paper: sage. Drawn: clean. In code: `bridge()`.
@@ -507,7 +507,7 @@ Cholesterol in the Indian GST
 
 ## 2025-12-28 · high-voltage-treatment-for-comatose
 
-High-Voltage Treatment for a Comatose Elephant
+High-voltage treatment for a comatose elephant
 
 - Folder: `posts/2025/12/high-voltage-treatment-for-comatose/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/high-voltage-treatment-for-comatose.py`.
@@ -519,7 +519,7 @@ High-Voltage Treatment for a Comatose Elephant
 
 ## 2025-12-06 · an-analysis-of-electricity-outages-in
 
-An Analysis of Electricity Outages in Delhi: 2024-25
+An analysis of electricity outages in Delhi: 2024-25
 
 - Folder: `posts/2025/12/an-analysis-of-electricity-outages-in/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/an-analysis-of-electricity-outages-in.py`.
@@ -542,7 +542,7 @@ Establishing the baseline for the Kollam district court reform
 
 ## 2025-11-18 · from-statute-to-zero-cost-section-31a
 
-From Statute to Zero-Cost: Section 31A and the Bombay High Court's Zero-Cost Culture
+From statute to zero-cost: Section 31A and the Bombay High Court's zero-cost culture
 
 - Folder: `posts/2025/11/from-statute-to-zero-cost-section-31a/`
 - Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/from-statute-to-zero-cost-section-31a.py`.
@@ -575,7 +575,7 @@ Electricity cost recovery and the political imagination: A comparison between pr
 
 ## 2025-10-30 · how-indians-rank-their-rights-what-26
 
-How Indians rank their rights: what 26 interviews tell us about Article 19 and property
+How Indians rank their rights: What 26 interviews tell us about Article 19 and property
 
 - Folder: `posts/2025/10/how-indians-rank-their-rights-what-26/`
 - Paper: sage. Kind: object. In code: `scripts/thumbnail-drawings/how-indians-rank-their-rights-what-26.py`.
@@ -595,7 +595,7 @@ A frugal DIY air quality monitor
 
 ## 2025-10-05 · beyond-pendency-counting-cases-correctly
 
-Beyond Pendency: Counting Cases Correctly
+Beyond pendency: Counting cases correctly
 
 - Folder: `posts/2025/10/beyond-pendency-counting-cases-correctly/`
 - Paper: blush. Kind: object. In code: `scripts/thumbnail-drawings/beyond-pendency-counting-cases-correctly.py`.
@@ -616,7 +616,7 @@ Return to sender: The misuse of remand orders by appellate tribunals
 
 ## 2025-09-25 · a-review-of-outage-reporting-by-indian
 
-A Review of Outage Reporting by Indian DISCOMs
+A review of outage reporting by Indian DISCOMs
 
 - Folder: `posts/2025/09/a-review-of-outage-reporting-by-indian/`
 - Paper: sage. Drawn: pixel. In code: `lamps()`.
@@ -629,7 +629,7 @@ A Review of Outage Reporting by Indian DISCOMs
 
 ## 2025-09-23 · reinforcing-anchor-next-five-years-of
 
-Reinforcing the Anchor: The Next Five Years of Inflation Targeting in India
+Reinforcing the anchor: The next five years of inflation targeting in India
 
 - Folder: `posts/2025/09/reinforcing-anchor-next-five-years-of/`
 - Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/reinforcing-anchor-next-five-years-of.py`.
@@ -640,7 +640,7 @@ Reinforcing the Anchor: The Next Five Years of Inflation Targeting in India
 
 ## 2025-09-23 · a-score-card-for-pre-legislative
 
-A Score Card for Pre-Legislative Consultation
+A score card for pre-legislative consultation
 
 - Folder: `posts/2025/09/a-score-card-for-pre-legislative/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-score-card-for-pre-legislative.py`.
@@ -651,7 +651,7 @@ A Score Card for Pre-Legislative Consultation
 
 ## 2025-09-08 · a-narrow-path-for-india-and-china-de-8
 
-A narrow path for India and China: de-risking engagement for a cautious peace
+A narrow path for India and China: De-risking engagement for a cautious peace
 
 - Folder: `posts/2025/09/a-narrow-path-for-india-and-china-de-8/`
 - Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/a-narrow-path-for-india-and-china-de-8.py`.
@@ -662,7 +662,7 @@ A narrow path for India and China: de-risking engagement for a cautious peace
 
 ## 2025-09-01 · powering-ai-with-reliable-grids-and
 
-Powering AI with Reliable Grids and Networks
+Powering AI with reliable grids and networks
 
 - Folder: `posts/2025/09/powering-ai-with-reliable-grids-and/`
 - Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/powering-ai-with-reliable-grids-and.py`.

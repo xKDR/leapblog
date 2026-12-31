@@ -1,4 +1,4 @@
-"""From Statute to Zero-Cost: Section 31A and the Bombay High Court's Zero-Cost Culture.
+"""From statute to zero-cost: Section 31A and the Bombay High Court's zero-cost culture.
 
 Shows      The Bombay High Court in an old photograph, in flat tones. Below it, a row of twenty-five
            decisions: twenty-four small squares and one bill of costs.

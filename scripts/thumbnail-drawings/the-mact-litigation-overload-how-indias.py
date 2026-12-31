@@ -1,4 +1,4 @@
-"""The MACT Litigation Overload: How India's Regulatory Trifecta Forces Cases into Court.
+"""The MACT litigation overload: How India's regulatory trifecta forces cases into court.
 
 Shows      The real streets of central Delhi. From nine cars, routes along the real roads all end at
            one court.

@@ -1,4 +1,4 @@
-"""LRS TCS and Overseas Travel: A Policy Design Critique.
+"""LRS TCS and overseas travel: A policy design critique.
 
 Shows   Mumbai airport on the real streets around it, with a drawn plane. The main runway is cut into
         five equal parts.

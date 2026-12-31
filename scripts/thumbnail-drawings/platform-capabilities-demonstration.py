@@ -1,4 +1,4 @@
-"""What this platform can do: a working demonstration (2026-12-01)
+"""What this platform can do: A working demonstration (2026-12-01)
 
 Shows: Ada Lovelace's table for Charles Babbage's Analytical Engine, 1843, which sets out step by step
 how the machine would compute the numbers of Bernoulli: the data, the working and the results, printed

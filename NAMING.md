@@ -85,6 +85,7 @@ and, if it has a picture, both thumbnails.
 | CSS class | `leap-` then kebab-case | `leap-masthead-title` |
 | Front-matter key | kebab-case | `image-square`, `thumbnail-credit`, `event-date`, `banner-kicker` |
 | Topic (`categories`) | Title Case, the same spelling every time | `Public Finance` |
+| Article title (`title`) | Sentence case: a capital on the first word, on the first word after a colon, and on proper nouns and acronyms; lower case everywhere else. The name of a book, a law or a conference keeps its own capitals | `Beyond pendency: Counting cases correctly` |
 | Date | ISO, `YYYY-MM-DD` | `2026-11-23` |
 
 ## Kept as they came

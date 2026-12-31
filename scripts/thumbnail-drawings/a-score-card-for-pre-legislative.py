@@ -1,4 +1,4 @@
-"""A Score Card for Pre-Legislative Consultation (23 September 2025).
+"""A score card for pre-legislative consultation (23 September 2025).
 
 Shows   Parliament House, New Delhi, on an old lantern slide. In the water before it stand the ten
         criteria of the scorecard, in the article's order, each five points high and filled to the

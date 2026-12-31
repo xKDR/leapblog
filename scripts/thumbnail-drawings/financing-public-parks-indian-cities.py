@@ -1,4 +1,4 @@
-"""Thumbnail for "Financing Better Public Parks in Indian Cities" (2026-11-18).
+"""Thumbnail for "Financing better public parks in Indian cities" (2026-11-18).
 
 Shows: the 1870 map of Central Park, New York, recoloured, with one drawn bench on one of its
 lawns and ten squares under the bench.

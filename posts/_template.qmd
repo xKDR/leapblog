@@ -1,6 +1,8 @@
 ---
 # COPY of this file is created by scripts/new-post.py — do not publish as-is.
 # Files starting with "_" are ignored by Quarto's render.
+# Sentence case: capitals only on the first word, the first word after a
+# colon, and proper nouns and acronyms. Not Title Case.
 title: "TITLE HERE"
 # Everything a reader's software sees is made from this header: the PDF's
 # first page and the labels inside it, the citation, and the tags Google

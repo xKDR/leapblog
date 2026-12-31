@@ -1,4 +1,4 @@
-"""Reinforcing the Anchor: The Next Five Years of Inflation Targeting in India (2025-09-23): a drawn idea.
+"""Reinforcing the anchor: The next five years of inflation targeting in India (2025-09-23): a drawn idea.
 
 Shows   A graph of India's real consumer price inflation, year on year. The pale band is the range
         permitted today, 2 to 6 per cent. The line breaks into loose pixels where it leaves that range.

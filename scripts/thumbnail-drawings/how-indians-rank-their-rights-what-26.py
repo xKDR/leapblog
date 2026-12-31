@@ -1,4 +1,4 @@
-"""How Indians rank their rights: what 26 interviews tell us about Article 19 and property.
+"""How Indians rank their rights: What 26 interviews tell us about Article 19 and property.
 
 Shows: a public building with six columns, three on each side. Where the middle one
 should be, a home holds up the roof.

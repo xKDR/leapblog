@@ -1,4 +1,4 @@
-"""High-Voltage Treatment for a Comatose Elephant: a review of Unshackling the Elephant by Anand Prasad.
+"""High-voltage treatment for a comatose elephant: a review of Unshackling the Elephant by Anand Prasad.
 
 Shows      The High Court at Calcutta in an archive photograph, with scaffolding drawn round its
            tower: an old court under careful repair, still standing, not pulled down.
