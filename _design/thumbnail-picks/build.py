@@ -28,6 +28,18 @@ page (page-new.html) with a, b and c only:
 The file names the folders (`label: posts/YYYY/MM/slug ...`). Each article's id,
 here and in the saved picks, is YYYY-MM-slug, because two articles can share a
 slug. Pictures are written as JPEG at 800 px, at most 150 KB each.
+
+A second try at articles whose first three options were not good enough (the
+first try sits in each work folder's round-1/):
+
+  build.py --round 4 --new _cache/thumbnails/_round2-pages.txt \
+      --notes _cache/thumbnails/_round2-new.txt --cautions _cache/thumbnails/_round2-cautions.txt
+  make-single.py _cache/thumbnail-picks-4
+
+--notes has one article a line (`posts/... | work folder: ... | she picked: a |
+her note: "..."`); the page shows her words and a small copy of that first pick.
+--cautions has `article id | option letter | text`, shown under that option.
+make-single.py puts the whole round into one file, single/index.html.
 """
 import argparse
 import json
@@ -56,8 +68,8 @@ def author_name(a):
     return str(n)
 
 
-def jpeg(src, dst, limit=150_000):
-    im = Image.open(src).convert("RGB").resize((800, 800), Image.LANCZOS)
+def jpeg(src, dst, limit=150_000, side=800):
+    im = Image.open(src).convert("RGB").resize((side, side), Image.LANCZOS)
     for q in (88, 84, 80, 76, 72, 68, 62, 56):
         im.save(dst, "JPEG", quality=q, optimize=True, progressive=True)
         if dst.stat().st_size <= limit:
@@ -65,13 +77,38 @@ def jpeg(src, dst, limit=150_000):
     print(f"  problem: {dst.name} is still {dst.stat().st_size} bytes")
 
 
-def build_new(out, round_name, listing):
+def read_notes(path):
+    """{folder: (letter she picked, her note exactly as typed)}"""
+    found = {}
+    for line in pathlib.Path(path).read_text().splitlines():
+        if not line.startswith("posts/"):
+            continue
+        m = re.match(r'(\S+) \|.*\| she picked: ([abc]) \| her note: "(.*)"\s*$', line)
+        if not m:
+            raise SystemExit(f"{path}: cannot read this line: {line}")
+        found[m[1]] = (m[2], m[3])
+    return found
+
+
+def read_cautions(path):
+    """{(article id, letter): text}"""
+    found = {}
+    for line in pathlib.Path(path).read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            ident, key, text = (part.strip() for part in line.split("|", 2))
+            found[ident, key] = f"{found[ident, key]} {text}" if (ident, key) in found else text
+    return found
+
+
+def build_new(out, round_name, listing, notes_file=None, cautions_file=None):
     """A round of articles that have no thumbnail yet; see the top of this file."""
     import yaml
 
     folders = [f for line in pathlib.Path(listing).read_text().splitlines()
                if line.strip() and not line.startswith("#") for f in line.split(":", 1)[-1].split()]
     slugs = [f.split("/")[-1] for f in folders]
+    notes = read_notes(notes_file) if notes_file else {}
+    cautions = read_cautions(cautions_file) if cautions_file else {}
     (out / "img").mkdir(parents=True, exist_ok=True)
     rows, problems = [], []
     for folder, slug in zip(folders, slugs):
@@ -96,7 +133,22 @@ def build_new(out, round_name, listing):
             if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
                 jpeg(src, dst)
             opts.append({"key": k, **{f: o.get(f, "") for f in ("kind", "shows", "yellow", "weakness", "credit")}})
-        rows.append({"id": ident, "folder": folder, "title": head["title"], "date": str(head["date"])[:10],
+            if (ident, k) in cautions:
+                opts[-1]["caution"] = cautions.pop((ident, k))
+        earlier = {}
+        if notes_file:
+            if folder not in notes:
+                problems.append(f"{folder}: no line in the notes file")
+            else:
+                first, said = notes[folder]
+                src = w / "round-1" / f"option-{first}.png"
+                if src.exists():
+                    jpeg(src, out / "img" / f"{ident}-first.jpg", 60_000, 400)
+                    earlier = {"earlier_pick": first, "earlier_note": said}
+                else:
+                    problems.append(f"{folder}: the first pick, round-1/option-{first}.png, is missing")
+                    earlier = {"earlier_note": said}
+        rows.append({"id": ident, **earlier, "folder": folder, "title": head["title"], "date": str(head["date"])[:10],
                      "authors": [author_name(a) for a in (authors if isinstance(authors, list) else [authors])],
                      "description": head.get("description", ""), "suggest": spec.get("pick", ""),
                      "why": spec.get("why", ""), "options": opts})
@@ -105,7 +157,19 @@ def build_new(out, round_name, listing):
         raise SystemExit("two articles have the same id")
     rows.sort(key=lambda r: r["date"], reverse=True)
     (out / "data.json").write_text(json.dumps({"articles": rows, "round": round_name}, ensure_ascii=False, indent=1).replace("<", "\\u003c"))
-    page = (HERE / "page-new.html").read_text().replace("__COUNT__", str(len(rows))).replace("__ROUND__", round_name)
+    problems += [f"caution for {i} option {k} matches nothing on the page" for i, k in cautions]
+    page = (HERE / "page-new.html").read_text()
+    if notes_file:
+        for tag, text in (("title", "Leap Journal: thumbnails, second try for __COUNT__ articles"),
+                          ("h1", "Thumbnails for __COUNT__ articles, second try"),
+                          ('p class="lede"', "These are __COUNT__ articles where the first options were not good enough, "
+                                             "with three new ones for each, made from your notes. "
+                                             "Pick one, or leave a note if none works.")):
+            end = tag.split()[0]
+            page, n = re.subn(f"<{tag}>.*?</{end}>", lambda m: f"<{tag}>{text}</{end}>", page, count=1)
+            if n != 1:
+                raise SystemExit(f"page-new.html has no <{tag}>")
+    page = page.replace("__COUNT__", str(len(rows))).replace("__ROUND__", round_name)
     (out / "index.html").write_text(page)
     for f in ("linen-1x.png", "linen-2x.png"):
         if not (out / "img" / f).exists():
@@ -121,12 +185,16 @@ def main():
     ap.add_argument("--round")
     ap.add_argument("--only")
     ap.add_argument("--new")
+    ap.add_argument("--notes")
+    ap.add_argument("--cautions")
     args = ap.parse_args()
     if args.new:
         if not args.round:
             ap.error("--new needs --round")
-        build_new(ROOT / "_cache" / f"thumbnail-picks-{args.round}", args.round, args.new)
+        build_new(ROOT / "_cache" / f"thumbnail-picks-{args.round}", args.round, args.new, args.notes, args.cautions)
         return
+    if args.notes or args.cautions:
+        ap.error("--notes and --cautions go with --new")
     only = None
     if args.only:
         only = {}

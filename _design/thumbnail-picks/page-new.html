@@ -50,6 +50,14 @@ h1 { font: 600 34px/1.15 var(--display); margin: 0 0 10px; text-wrap: balance; }
 .art h2 { font: 600 23px/1.22 var(--display); margin: 0 0 6px; text-wrap: balance; }
 .desc { font: 400 16px/1.45 var(--display); margin: 0; }
 
+.first { display: flex; align-items: flex-start; gap: 16px; max-width: 52em; margin: 0 0 20px; }
+.first figure { flex: 0 0 132px; margin: 0; }
+.first .thumb { display: block; }
+.first figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+.said { margin: 0; min-width: 0; }
+.said span { display: block; font-size: 13px; color: var(--ink-soft); }
+.said q { font: 400 17px/1.45 var(--display); quotes: "\201C" "\201D"; overflow-wrap: anywhere; }
+.caution { font-size: 13px; margin: 10px 0 0; padding: 7px 10px; background: var(--sand); border: 1px dashed var(--ink-soft); overflow-wrap: anywhere; }
 .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .opt { min-width: 0; }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-soft); }
@@ -93,6 +101,8 @@ dialog::backdrop { background: rgba(10, 10, 9, .84); }
   .meter { flex-basis: 60px; }
   .bar .wrap { gap: 6px 10px; }
   .chip { padding: 4px 9px; }
+  .first { gap: 12px; }
+  .first figure { flex-basis: 96px; }
   .save { font-size: 12px; }
   .art { scroll-margin-top: 130px; }
 }
@@ -197,6 +207,20 @@ function picture(a, o, alt) {
   return th;
 }
 
+// A second try shows what she picked and said the first time.
+function firstTime(a) {
+  const box = el("div", "first");
+  if (a.earlier_pick) {
+    const fig = el("figure"), th = el("span", "thumb"), im = el("img");
+    im.src = "img/" + a.id + "-first.jpg"; im.alt = "Your first pick for " + a.title; im.loading = "lazy"; im.width = 400; im.height = 400;
+    th.append(im);
+    fig.append(th, el("figcaption", "", "Your first pick"));
+    box.append(fig);
+  }
+  if (a.earlier_note) { const p = el("p", "said"); p.append(el("span", "", "First time you said:"), el("q", "", a.earlier_note)); box.append(p); }
+  return box;
+}
+
 function drawBig() {
   const o = open.a.options[open.i], src = "img/" + open.a.id + "-" + o.key + ".jpg";
   if ($("bigimg").getAttribute("src") !== src) { $("bigimg").src = src; $("bigimg").alt = o.shows || ""; }
@@ -236,6 +260,7 @@ function build(data) {
       const pick = el("button", "pick", "Pick " + o.key.toUpperCase()); pick.type = "button"; pick.setAttribute("aria-pressed", "false");
       pick.addEventListener("click", () => choose(a.id, o.key));
       box.append(head, pics, pick);
+      if (o.caution) { const c = el("p", "caution"); c.append(el("b", "", "To check: "), document.createTextNode(o.caution)); box.append(c); }
       if (a.suggest === o.key && a.why) { const w = el("p", "why"); w.append(el("b", "", "Why this one: "), document.createTextNode(a.why)); box.append(w); }
       if (o.shows) box.append(el("p", "shows", o.shows));
       if (o.yellow || o.weakness || o.credit) {
@@ -251,7 +276,9 @@ function build(data) {
     const note = el("textarea"); note.id = "n-" + a.id;
     note.addEventListener("change", () => { picks[a.id] = Object.assign({}, picks[a.id], { note: note.value.trim() }); store(a.id); if (window.claude && claude.hot) claude.hot.snapshot(() => picks); });
     wrap.append(lab, note);
-    sec.append(intro, opts, wrap);
+    sec.append(intro);
+    if (a.earlier_pick || a.earlier_note) sec.append(firstTime(a));
+    sec.append(opts, wrap);
     list.append(sec);
   }
   $("tail").hidden = false;
