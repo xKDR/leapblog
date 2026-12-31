@@ -14,7 +14,7 @@ abstract: >
   CMIE CapEx data, we watch Maruti Suzuki's Hansalpur complex grow out of
   rain-fed farmland into a plant producing a car every 31.5 seconds, and
   measure how far its economic spillover reaches.
-description: "We measure the economic spillovers of the Maruti Suzuki plant at Hansalpur, Gujarat, using satellite imagery and project-level investment data."
+description: "We study how large capital investments reshape economic geography, using satellite imagery and project-level data to measure the spillovers of the Maruti Suzuki plant at Hansalpur, Gujarat."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 thumbnail-credit: "Maruti Suzuki plant, Hansalpur, Gujarat, India. Contains modified Copernicus Sentinel data 2026."
