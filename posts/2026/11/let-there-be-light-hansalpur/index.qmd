@@ -14,7 +14,7 @@ abstract: >
   CMIE CapEx data, we watch Maruti Suzuki's Hansalpur complex grow out of
   rain-fed farmland into a plant producing a car every 31.5 seconds, and
   measure how far its economic spillover reaches.
-description: "We use satellite imagery, nighttime lights and investment records to trace how farmland in Gujarat became one of the world's largest car plants, and to measure how far economic activity spread from it."
+description: "We use satellite imagery, nighttime lights and investment records to trace how farmland in Gujarat became one of the world's largest car plants, and measure how far economic activity spread from it."
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
 thumbnail-credit: "Maruti Suzuki plant, Hansalpur, Gujarat, India. Contains modified Copernicus Sentinel data 2026."

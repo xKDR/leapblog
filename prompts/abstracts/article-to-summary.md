@@ -78,7 +78,7 @@ sentences, direct language. A quiet, conversational voice.
   followed. We watch from space, by day and by night.
 - Gist: **We use satellite imagery, nighttime lights and investment records to
   trace how farmland in Gujarat became one of the world's largest car plants,
-  and to measure how far economic activity spread from it.**
+  and measure how far economic activity spread from it.**
 
 *Supply, stress and shortfalls: How India met its high electricity demand in
 September 2026*
