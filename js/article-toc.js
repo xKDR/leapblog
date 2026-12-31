@@ -220,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function () {
     view.appendChild(list);
     toc.appendChild(view);
     rail.appendChild(toc);
-    list.addEventListener("scroll", fades, { passive: true });
+    list.addEventListener("scroll", function () { turned(); }, { passive: true });
     document.body.classList.add("leap-has-toc");
 
     // Narrower screens: the same box as a disclosure above the body, behind
@@ -242,7 +242,8 @@ document.addEventListener("DOMContentLoaded", function () {
   //   PIN   where the rail rests: clear of the top bar when it slides back
   //         in (64px), so the rail never moves when the bar comes and goes
   //   LEAD  the contents starts this far under the header, level with the text
-  var PIN = 96, LEAD = 48, GAP = 24;
+  var PIN = 96, LEAD = 48, GAP = 24, STRIP = 17;    // STRIP: theme's "more below" line
+  var lastRoom = 0;
   function place() {
     if (getComputedStyle(rail).display === "none") return;
     var headBottom = header.getBoundingClientRect().bottom;
@@ -254,7 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // header is still in the window; the contents always keeps a few rows
     var room = Math.max(toc ? toc.offsetTop + 170 : 200, window.innerHeight - Math.max(PIN, top) - GAP);
     rail.style.maxHeight = room + "px";
-    if (toc) size(room);
+    if (toc) size(lastRoom = room);
     var end = content.getBoundingClientRect().bottom - GAP;
     top = Math.min(top, end - rail.offsetHeight);
     rail.style.top = Math.round(top) + "px";
@@ -263,34 +264,58 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---- a contents box too tall for the window -----------------------------
-  // where each shown row of the list ends, from the top of the list
-  function rowEnds() {
-    var from = list.getBoundingClientRect().top - list.scrollTop, ends = [];
-    list.querySelectorAll(".leap-toc-link, .leap-toc-sub li").forEach(function (row) {
-      var r = row.getBoundingClientRect();
-      if (r.height) ends.push(Math.round(r.bottom - from));
+  // where each shown row of the list starts and ends, from the top of the list
+  function rows() {
+    var zero = list.getBoundingClientRect().top - list.scrollTop, out = [];
+    list.querySelectorAll(".leap-toc-link, .leap-toc-sub li").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height) out.push({ el: el, top: r.top - zero, end: r.bottom - zero });
     });
-    return ends;
+    if (out.length) out[0].top = 0;
+    return out;
   }
-  // its list scrolls, and is cut between two rows rather than through one.
-  // A list that scrolls has a strip under it for the chevron, so that nothing
-  // is drawn over a row.
-  var from = 0;       // the row end the list was last scrolled to (keepInView)
+  // how much of the list shows when it starts at `top`: down to the foot of
+  // the last row that fits whole
+  function cutAt(all, top, most) {
+    var end = 0;
+    all.forEach(function (r) { if (r.end - top <= most + 0.5) end = r.end; });
+    return end > top ? end - top : most;
+  }
+  // the first row to start from that already reaches the end of the list
+  function lastStart(all, most) {
+    var foot = all[all.length - 1].end;
+    for (var i = 0; i < all.length; i++) if (foot - all[i].top <= most + 0.5) return all[i].top;
+    return all[all.length - 1].top;
+  }
+  function nearest(all, y) {
+    return all.reduce(function (best, r) {
+      return Math.abs(r.top - y) < Math.abs(best - y) ? r.top : best;
+    }, 0);
+  }
+
+  // The list scrolls, and always rests with a whole row at its head and a
+  // whole row at its foot: whatever changes (a section opening, the window,
+  // the reader's own scrolling), both are worked out again from the row it
+  // starts at. A list that scrolls has a strip under it for the chevron, so
+  // that nothing is drawn over a row.
+  var from = 0;            // where the row at the head of the list starts
+  var most = 0;            // the room the list has
+  var turning = null;      // set while the reader is scrolling the list
   function size(room) {
+    if (turning) return;                // not under the reader's fingers
     // everything in the rail that is not the list: the card, the gap, the heading
     var rest = card.offsetHeight + (parseFloat(getComputedStyle(rail).rowGap) || 0) +
                toc.offsetHeight - view.offsetHeight;
-    var most = room - rest, cut = "";
-    var long = list.scrollHeight > most;
+    var long = list.scrollHeight > room - rest + 0.5, cut = "";
     view.classList.toggle("is-long", long);
-    if (long) {
-      most -= view.offsetHeight - list.offsetHeight;          // the strip
-      var ends = rowEnds();
-      if (ends.indexOf(from) < 0) from = 0;        // a section opened or closed
-      var fits = ends.filter(function (y) { return y > from && y - from <= most; });
-      cut = Math.max(0, fits.length ? fits[fits.length - 1] - from : most) + "px";
-    }
+    var all = rows();
+    if (long && all.length) {
+      most = room - rest - (view.offsetHeight - list.offsetHeight);          // the strip
+      from = Math.min(nearest(all, from), lastStart(all, most));
+      cut = cutAt(all, from, most) + "px";
+    } else from = 0;
     if (list.style.maxHeight !== cut) list.style.maxHeight = cut;
+    if (Math.abs(list.scrollTop - from) > 0.5) list.scrollTop = from;
     fades();
   }
   function fades() {
@@ -298,26 +323,68 @@ document.addEventListener("DOMContentLoaded", function () {
     view.classList.toggle("can-up", more > 1 && list.scrollTop > 1);
     view.classList.toggle("can-down", more > 1 && list.scrollTop < more - 1);
   }
+  // the reader's own scrolling comes to rest on the next row the way it went
+  function turned() {
+    fades();
+    if (!turning && Math.abs(list.scrollTop - from) <= 1) return;    // ours
+    clearTimeout(turning);
+    turning = setTimeout(function () {
+      turning = null;
+      var y = list.scrollTop, all = rows();
+      var tops = all.map(function (r) { return r.top; });
+      var next = y > from
+        ? tops.filter(function (t) { return t >= y - 2; })[0]
+        : tops.filter(function (t) { return t <= y + 2; }).pop();
+      from = next === undefined ? nearest(all, y) : next;
+      size(lastRoom);
+    }, 160);
+  }
 
   // Keep the row being read in sight. Only the list moves, never the page.
   function keepInView() {
     var row = toc.querySelector(".leap-toc-sublink.is-active") ||
               toc.querySelector(".leap-toc-item.is-active > .leap-toc-link");
-    if (!row || list.scrollHeight <= list.clientHeight) return;
-    var r = row.getBoundingClientRect(), box = list.getBoundingClientRect();
-    var room = Math.min(40, Math.max(0, (box.height - r.height) / 2));
-    var to = list.scrollTop;
-    if (r.top < box.top + room) to -= box.top + room - r.top;
-    else if (r.bottom > box.bottom - room) to += r.bottom - box.bottom + room;
-    else return;
-    // start the view at the top of a row, when that keeps this row in sight
-    var mine = list.scrollTop + r.bottom - box.top;
-    var starts = [0].concat(rowEnds()).filter(function (y) { return y >= to && mine - y <= box.height; });
-    if (starts.length) {
-      to = from = starts[0];
-      place();                 // cut the foot between rows as seen from here
-    }
-    list.scrollTop = to;
+    if (!row || !view.classList.contains("is-long")) return;
+    if (row.classList.contains("leap-toc-sublink")) row = row.parentElement;
+    var all = rows();
+    var me = all.filter(function (r) { return r.el === row; })[0];
+    if (!me) return;
+    // a row's worth of neighbours stays in view on either side, if there is room
+    var spare = Math.min(40, Math.max(0, (most - (me.end - me.top)) / 2));
+    var tops = all.map(function (r) { return r.top; });
+    if (me.top < from + spare) {
+      from = tops.filter(function (t) { return t <= me.top - spare; }).pop() || 0;
+    } else if (me.end > from + cutAt(all, from, most) - spare) {
+      var foot = Math.min(me.end + spare, all[all.length - 1].end);
+      from = tops.filter(function (t) { return t <= me.top && foot - t <= most; })[0];
+      if (from === undefined) from = me.top;
+    } else return;
+    size(lastRoom);
+  }
+
+  // ---- the tall card or the small one -------------------------------------
+  // The card folds small when, standing tall, it would leave the contents
+  // under five whole rows (any five, whichever section is open). Measured on
+  // loading and when the window changes, never while scrolling.
+  function chooseCard() {
+    if (!toc || getComputedStyle(rail).display === "none") return;
+    rail.classList.remove("is-compact");
+    var items = Array.prototype.slice.call(list.querySelectorAll(".leap-toc-item"));
+    var open = items.filter(function (li) { return li.classList.contains("is-open"); });
+    var cap = list.style.maxHeight, at = list.scrollTop, railCap = rail.style.maxHeight;
+    rail.style.maxHeight = list.style.maxHeight = "";
+    var need = 0;
+    items.forEach(function (one) {           // each section open in turn
+      items.forEach(function (li) { li.classList.toggle("is-open", li === one); });
+      var all = rows(), n = Math.min(5, all.length);
+      for (var i = 0; i + n <= all.length; i++) need = Math.max(need, all[i + n - 1].end - all[i].top);
+    });
+    items.forEach(function (li) { li.classList.toggle("is-open", open.indexOf(li) > -1); });
+    var room = window.innerHeight - PIN - GAP - card.offsetHeight -
+               (parseFloat(getComputedStyle(rail).rowGap) || 0) -
+               (toc.offsetHeight - view.offsetHeight) - STRIP;
+    list.style.maxHeight = cap; rail.style.maxHeight = railCap; list.scrollTop = at;
+    rail.classList.toggle("is-compact", need > room);
   }
 
   // ---- highlight where the reader is --------------------------------------
@@ -363,9 +430,14 @@ document.addEventListener("DOMContentLoaded", function () {
     keepInView();
   }
   document.addEventListener("scroll", spy, { passive: true });
-  window.addEventListener("resize", function () { lastKey = null; spy(); });
+  window.addEventListener("resize", function () { chooseCard(); lastKey = null; spy(); });
   // heartbeat fallback: scroll events are suppressed in some embedded /
   // virtualised contexts; a twice-a-second geometry check costs nothing
   setInterval(spy, 500);
+  chooseCard();
   spy();
+  // a title can take a line more or less once its face has arrived
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+    chooseCard(); lastKey = null; spy();
+  });
 });

@@ -105,6 +105,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, 0);
 
+  // ---- the before/after carousel on a phone -------------------------------
+  // It is written in its article (.hx-carousel), with arrows and buttons laid
+  // over the picture. On a phone nothing sits over it: the arrows go down
+  // beside the dots, and enlarge and download go into a strip under the
+  // picture, like any other figure's. Wider screens keep the article's own.
+  var narrow = window.matchMedia("(max-width: 767.98px)");
+  main.querySelectorAll(".hx-carousel").forEach(function (car) {
+    var stage = car.querySelector(".hx-stage"), dots = car.querySelector(".hx-dots");
+    var prev = car.querySelector(".hx-prev"), next = car.querySelector(".hx-next");
+    if (!stage || !dots || !prev || !next) return;
+    var foot = document.createElement("div");
+    foot.className = "leap-figure-foot hx-foot";
+    foot.innerHTML = CREDIT + '<div class="leap-figure-actions"></div>';
+    function place() {
+      var buttons = car.querySelectorAll(".leap-fig-expand, .leap-fig-download");
+      if (narrow.matches) {
+        stage.insertAdjacentElement("afterend", foot);
+        buttons.forEach(function (b) { foot.lastChild.appendChild(b); });
+        dots.insertAdjacentElement("beforebegin", prev);
+        dots.insertAdjacentElement("afterend", next);
+      } else {
+        buttons.forEach(function (b) { stage.appendChild(b); });
+        stage.insertBefore(prev, stage.firstChild);
+        stage.appendChild(next);
+        foot.remove();
+      }
+    }
+    // after the viewer (js/figure-viewer.js) has added its button
+    setTimeout(place, 0);
+    narrow.addEventListener("change", place);
+  });
+
   // ---- pictures an author sent in: the Leap frame --------------------------
   // A chart or photograph that arrives as an image file is not redrawn. It is
   // set, untouched, on the same panel as the journal's own charts, with the

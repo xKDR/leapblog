@@ -1297,9 +1297,16 @@ main.content table a.leap-address, main.content table a.uri {
   display: inline-block; min-width: 14ch; overflow-wrap: anywhere; }
 
 // A long note under a table, set small as the old post had it
-main.content p.leap-small-note { font-family: $font-ui; font-weight: 400; font-size: 13px; line-height: 1.5;
-  letter-spacing: 0; color: rgba($leap-black, 0.64); margin-top: 8px; overflow-wrap: break-word;   // secondary grey
+// (written as a paragraph, or as a fenced block around paragraphs)
+main.content p.leap-small-note, main.content div.leap-small-note > p {
+  font-family: $font-ui; font-weight: 400; font-size: 13px; line-height: 1.5;
+  letter-spacing: 0; color: rgba($leap-black, 0.64); overflow-wrap: break-word;   // secondary grey
   a { color: inherit; } }
+main.content p.leap-small-note { margin-top: 8px; }
+main.content div.leap-small-note { margin-top: 8px; margin-bottom: 20px;
+  > p { margin-top: 0; margin-bottom: 6px; &:last-child { margin-bottom: 0; } } }
+// a note stands with its table, not a block's gap below it
+main.content .leap-table-card:has(+ .leap-small-note) { margin-bottom: 0; }
 
 // the narrower cell padding of a table being fitted; the size is set inline
 main.content table.leap-fit { th, td { padding-left: var(--fit-pad) !important; padding-right: var(--fit-pad) !important; } }
@@ -2233,6 +2240,18 @@ main.content a { overflow-wrap: anywhere; }
 // sections, and the ruled article column. The mobile frames did not change,
 // so everything here is for the web view only (992px and wider).
 .leap-hero-authors { display: none; }
+// the article's two-line summary, between its title and its authors. The
+// whole slide is one link, so it takes no underline or hover colour of its own.
+.leap-hero .leap-hero-media .leap-hero-summary {
+  margin: 0; max-width: 34em; font-family: $font-body; font-weight: 300; font-size: 15px; line-height: 21px;
+  letter-spacing: 0; color: rgba($paper, 0.82); text-decoration: none; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
+@media (min-width: 576px) and (max-width: 991.98px) {
+  // half the screen is a narrow column: a little smaller than the desktop's,
+  // with room for the lines it takes, and a long title stepped down
+  .leap-hero .leap-hero-media .leap-hero-summary { font-size: 16px; line-height: 22px; -webkit-line-clamp: 6; }
+  .leap-hero .leap-hero-media .leap-hero-caption.is-long { font-size: 22px; line-height: 28px; }
+}
 @media (min-width: 992px) {
   // ---- Home hero: 152:437 ---------------------------------------------
   // The square thumbnail fills the left half (169:342, 720 x 680); the black
@@ -2821,6 +2840,22 @@ main.content .leap-figure-actions .leap-fig-expand { position: static; width: 32
   border: 0; background: transparent; opacity: 1; font-size: 18px;
   &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
 
+// The before/after carousel on a phone (js/figure-download.js moves its
+// controls): the strip under the picture, then the name, then the two arrows
+// with the dots between them. The article's own rules are read after these,
+// hence the longer selectors.
+main.content .hx-carousel .hx-foot { display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px; background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5); border-top: 0;
+  .leap-figure-actions { display: flex; align-items: center; gap: 8px; }
+  .leap-fig-download { position: static; width: 32px; height: 32px; border: 0; background: transparent;
+    opacity: 1; font-size: 18px;
+    &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } } }
+@media (max-width: 767.98px) {
+  main.content .hx-carousel .hx-bar { flex-wrap: wrap; justify-content: center; gap: 10px 20px; padding-top: 10px;
+    .hx-name { flex-basis: 100%; text-align: center; }
+    .hx-btn { position: static; transform: none; width: 44px; height: 36px; } }
+}
+
 // ---- 15m. Articles: search, topics, year, pages (js/listing-controls.js)
 // The search field sits where the count used to, with the yellow line of the
 // Authors search. Nothing is said about how many articles there are until the
@@ -3007,6 +3042,17 @@ $row-thumb: 200px;
     font-family: $font-body; font-weight: 300; font-size: 14px; line-height: 20px; color: $ink-soft; margin: 8px 0 0 0; max-width: none; }
   main.content :is(#listing-all-articles, #listing-author-articles) .leap-row-card .leap-row-match ~ .leap-row-desc { display: none; }
 }
+// The cards under "Latest Articles" (ejs/article-cards.ejs): title, authors,
+// the article's two-line summary, date. The summary shows whole (seven lines,
+// the most the narrowest card needs, is only a guard), and the date stands at the foot of every card, so a row is even.
+// (the home page has no <main>, so these hang on the grid)
+.leap-card-grid .leap-card { display: flex; flex-direction: column;
+  .leap-card-authors { margin-bottom: 0; }
+  .leap-card-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden;
+    flex: none; margin: 8px 0 0 0; max-width: none; font-family: $font-body; font-weight: 300; font-size: 14px;
+    line-height: 20px; letter-spacing: 0; color: $ink-soft; }
+  .leap-card-date { margin-top: auto; padding-top: 16px; } }
+
 // on a phone the home page lists four articles, not six
 @media (max-width: 575.98px) { #listing-latest-articles .leap-card:nth-child(n + 5) { display: none; } }
 
@@ -3082,7 +3128,12 @@ $row-thumb: 200px;
     .leap-hero-media .leap-hero-slide > img { position: static; grid-column: 1; align-self: start; width: 100%; height: auto; }
     .leap-hero-text { grid-column: 2; padding: $s3 $frame-pad 96px $s3; gap: $s1; }
     .leap-hero-media .leap-hero-caption { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; max-width: 20em; }
+    .leap-hero-media .leap-hero-summary { font-size: 20px; line-height: 28px; }
     .leap-hero-authors { font-size: 18px; line-height: 1.3; letter-spacing: 0; max-width: 42em; }
+    .leap-hero-media .leap-hero-authors { color: rgba($paper, 0.82); }
+    // A long title (over 80 characters, marked by ejs/hero-carousel.ejs) is
+    // set a step smaller, so that title and summary fit beside the picture
+    .leap-hero-media .leap-hero-caption.is-long { font-size: clamp(24px, 2.6vw, 36px); }
     .leap-hero-media .leap-hero-dashes { left: calc(#{$hero-pic} + #{$s3}); bottom: $s3; width: 220px; max-width: none; gap: 8px; }
   }
   #quarto-content > .leap-section { max-width: $frame; box-sizing: content-box; padding: $s3 $frame-pad 0 $frame-pad; }
@@ -3230,6 +3281,11 @@ $row-thumb: 200px;
   .leap-footer .leap-footer-credit { grid-column: 1 / -1; font-size: 12px; }
 }
 
+// the narrowest of the desktop hero: the picture is small, so is the summary
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  #quarto-content .leap-hero .leap-hero-media .leap-hero-summary { font-size: 17px; line-height: 24px; }
+}
+
 // ---- 16i. Article, wide enough for the contents beside it ------------
 @media (min-width: 1280px) {
   #quarto-content > main.content:has(> header.leap-article-header) {
@@ -3302,13 +3358,16 @@ $row-thumb: 200px;
       text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
 }
-// A short window: the tall card would leave the contents under five rows, so
-// the card takes its compact form, a small square picture beside the title.
-// It turns on the window's height only, so nothing moves while reading.
-@media (min-width: 1280px) and (max-height: 820px) {
-  .leap-rail-head { flex-direction: row; align-items: center; }
-  .leap-rail-thumb { width: 72px; }
-  .leap-rail-title { flex: 1; min-width: 0; font-size: 16px; line-height: 20px; }
+// Where the tall card would leave the contents under five rows, the card
+// takes its compact form, a small square picture beside the title.
+// js/article-toc.js measures that when the page loads and when the window
+// changes, never while reading.
+@media (min-width: 1280px) {
+  .leap-rail.is-compact {
+    .leap-rail-head { flex-direction: row; align-items: center; }
+    .leap-rail-thumb { width: 72px; }
+    .leap-rail-title { flex: 1; min-width: 0; font-size: 16px; line-height: 20px; -webkit-line-clamp: 4; }
+  }
 }
 // below 1280px there is no rail; the old fixed box is not used at any width
 .leap-rail { display: none; }

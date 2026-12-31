@@ -39,7 +39,9 @@ $deep: #0E0E0D;
   .leap-footer-links a:hover { color: $leap-yellow; } }
 .leap-hero .leap-hero-panel, .leap-hero .leap-hero-text { background: $deep; color: $paper;
   h1, h2, p, a { color: $paper; } }
-.leap-hero .leap-hero-media .leap-hero-caption, .leap-hero .leap-hero-authors { color: $paper; }
+.leap-hero .leap-hero-media .leap-hero-caption { color: $paper; }
+// the summary and the authors stand back from the title
+.leap-hero .leap-hero-media .leap-hero-summary, .leap-hero .leap-hero-media .leap-hero-authors { color: rgba($paper, 0.82); }
 // slide markers are drawn in "white" on the ink half: keep them light here
 .leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash { background: rgba($paper, 0.35); }
 .leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
@@ -87,3 +89,8 @@ main.content .leap-figure-foot img.leap-figure-mark {
 
 // ---- Code named in a sentence: a dark chip, not Bootstrap's pale one
 main.content :not(pre) > code { background: rgba($paper, 0.1); color: $leap-black; }
+
+// ---- The before/after carousel's dots ----------------------------------
+// (written in the article, in ink: the one you are on was ink on ink)
+main.content .hx-carousel .hx-dot { border-color: $paper; background: transparent; }
+main.content .hx-carousel .hx-dot.is-on { background: $leap-yellow; }
