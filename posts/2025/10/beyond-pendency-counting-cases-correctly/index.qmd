@@ -74,17 +74,15 @@ On applying our categorisation framework, we find that six case-types contribute
 
 : No. of filings per case-type {#tbl-2}
 
-\
-
 ## Finding 3: Suits generate the most sub-cases
 
 We take a closer look at the number of sub-cases per main case in Table 4 for the top six case-types. We find that, while Inheritance cases and Writ petitions are the highest contributor to the caseload of the Court, Suits that is at the bottom of Table 2, has the highest number of sub-cases per main case. 50% of Suits have upto two sub-cases, suggesting that on a per-case basis, Suits may generate more workload for judges compared to Writ petitions and Inheritance cases.
 
 +----------------------------------+--------------------------------------------+
 | Case category                    | Sub-cases per main case (in %)             |
-+==================================+:======:+:======:+:======:+:======:+:======:+
-|                                  | 0      | 1-2    | 3-5    | 6-10   | \>10   |
 +----------------------------------+--------+--------+--------+--------+--------+
+|                                  | 0      | 1-2    | 3-5    | 6-10   | \>10   |
++==================================+=======:+=======:+=======:+=======:+=======:+
 | Writs                            | 86     | 13     | 1      | 0      | 0      |
 +----------------------------------+--------+--------+--------+--------+--------+
 | Inheritance and Succession cases | 77     | 21     | 2      | 0      | 0      |
@@ -99,8 +97,6 @@ We take a closer look at the number of sub-cases per main case in Table 4 for th
 +----------------------------------+--------+--------+--------+--------+--------+
 
 : Sub-cases per case-type {#tbl-3}
-
-\
 
 ## Conclusion
 

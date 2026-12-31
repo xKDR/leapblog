@@ -4,9 +4,13 @@
   list-files.py          every file
   list-files.py --new    index.html, data.json and the pictures made since the last --mark
   list-files.py --mark   remember now as the time of the last publish
+  add --round N          for _cache/thumbnail-picks-N/ instead
 """
 import json, pathlib, sys
-out = pathlib.Path(__file__).resolve().parent.parent.parent / "_cache" / "thumbnail-picks"
+name = "thumbnail-picks"
+if "--round" in sys.argv:
+    name += "-" + sys.argv[sys.argv.index("--round") + 1]
+out = pathlib.Path(__file__).resolve().parent.parent.parent / "_cache" / name
 mark = out / ".published"
 if "--mark" in sys.argv:
     mark.touch(); sys.exit()

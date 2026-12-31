@@ -74,12 +74,20 @@ def check(post, folder):
     meta = yaml.safe_load(front)
     names, src = B.byline(post["html"])
     src = B.references_heading(src)                         # the one rename the editors asked for
+    # "Table 3:Average": the site prints a numbered caption's label itself, with
+    # a space after the colon. The space is the only difference allowed.
+    for kind, n in re.findall(r"\{#(fig|tbl)-(\d+)\}", body):
+        label = "Table" if kind == "tbl" else r"(?:Figure|Fig\.?)"
+        src = re.sub(r"\b(%s\s*%s\s*:)(?=[^\s\d<&])" % (label, n), r"\1 ", src)
     problems = []
 
     # ---- words
     # the site prints "Figure N: " and "Table N: " itself, from {#fig-N} / {#tbl-N}
-    body = re.sub(r"!\[(.*?)\]\(([^)\s]+)\)\{#fig-(\d+)[^}]*\}", r"![Figure \3: \1](\2)", body, flags=re.S)
-    body = re.sub(r"(?m)^: (.*?) \{#tbl-(\d+)\}[ \t]*$", r": Table \2: \1", body)
+    def figure_label(m):        # "Fig 1:" in the post is numbered, and printed, as Figure 1
+        short = re.search(r"\bFig\.?\s*%s\s*[:.]" % m.group(3), B.strip_tags(post["html"]))
+        return "![%s %s: %s](%s)" % ("Fig" if short else "Figure", m.group(3), m.group(1), m.group(2))
+    body = re.sub(r"!\[((?:(?!!\[).)*?)\]\(([^)\s]+)\)\{#fig-(\d+)[^}]*\}", figure_label, body, flags=re.S)
+    body = re.sub(r"(?m)^([ \t]*): ((?:.*\\\n)*.*?) \{#tbl-(\d+)\}[ \t]*$", r"\1: Table \3: \2", body)
     target_html = render((published_abstract(meta) or "") + "\n\n" + body)
     target_html = re.sub(r'<a href="#fnref\d+"[^>]*>.*?</a>', "", target_html, flags=re.S)   # footnote back-arrows
     # maths: the marks around it ($x$, \(x\), $$x$$) are not words. Take them
@@ -158,7 +166,51 @@ def check(post, folder):
         problems.append(f"lists  {li_src} items in the post, {li_have} in the article")
     if empty_have > empty_src:
         problems.append(f"lists  {empty_have - empty_src} empty item(s) the post does not have")
+    problems += layout(src, target_html)
     return problems, len(a), n_src
+
+
+def header_rows(h):
+    """For each table, the words of its header cells: the rows of <thead>, or
+    the rows of <th> at the top."""
+    out = []
+    for t in re.findall(r"(?is)<table\b.*?</table>", h):
+        if "tr-caption" in t:
+            continue
+        head = re.search(r"(?is)<thead\b[^>]*>(.*?)</thead>", t)
+        rows = re.findall(r"(?is)<tr\b[^>]*>(.*?)(?=<tr\b|</tr>|</table>|</thead>|</tbody>)", head.group(1) + "</thead>" if head else t)
+        if not head:
+            top = []
+            for r in rows:
+                if not re.search(r"(?i)<th\b", r) or re.search(r"(?i)<td\b", r):
+                    break
+                top.append(r)
+            rows = top if len(top) < len(rows) else []
+        out.append(words(" ".join(B.words_of_html(" ".join(rows)))))
+    return out
+
+
+def layout(src, target):
+    """Faults the word check cannot see."""
+    found = []
+    want, have = header_rows(src), header_rows(target)
+    for i, (w, h) in enumerate(zip(want, have)):
+        lost = [x for x in w if x not in h]
+        if lost:
+            found.append(f"header  table {i + 1}: header cells of the post are not header cells here: " + " ".join(lost)[:120])
+    if re.search(r"(?is)<h[1-6]\b[^>]*>\s*(?:<[^>]+>\s*)*</h[1-6]>", target):
+        found.append("headings  an empty heading")
+    ids = set(re.findall(r'\bid="([^"]+)"', target))
+    for x in sorted(set(re.findall(r'href="#([^"]*)"', target)) - ids):
+        found.append(f"links  #{x} points to a place that is not in the article")
+    plain = re.sub(r'(?is)<(pre|code)\b.*?</\1>|<span class="math[^"]*">.*?</span>', " ", target)
+    stars = lambda h: " ".join(B.words_of_html(h)).count("*")
+    if stars(plain) > stars(src):
+        found.append(f"words  {stars(plain) - stars(src)} asterisk(s) show that the post did not show: broken italics")
+    for x in re.findall(r"(?is)<su[bp]\b[^>]*>(.*?)</su[bp]>", target):
+        if len(B.strip_tags(x)) > 30:
+            found.append("layout  a long superscript or subscript, which cannot break: " + B.strip_tags(x)[:60])
+    return found
 
 
 def main():

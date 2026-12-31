@@ -62,7 +62,7 @@ Before we describe our results, it is useful to present the existing grievance r
   Employee Provident Fund (EPF)                  Employees' Provident Fund Organisation (EPFO)                                                                   EPF i-Grievance Management System ([EPFiGMS](https://epfigms.gov.in/))
   New Pension System (NPS) and annuity schemes   Pension Fund Regulatory and Development Authority (PFRDA)                                                       A [multi-leveled](https://www.hdfc.com/PFRDA-Grievance-Redressal-Policy-2021-Clean.pdf) Grievance Redressal System
 
-  : *Table 1: Pension products, regulatory body and GRMs*
+: Pension products, regulatory body and GRMs {#tbl-1}
 
 Our analysis thus pertains to the use of *contributory* plans, which include, but are not limited to the schemes mentioned above.
 
@@ -78,8 +78,6 @@ Of the pension users, about 11.4% (71 out of 622) reported having faced grievanc
 
 Table 2 presents the life cycle of pension related grievances - this helps us understand the working of the redress mechanisms, both at the level of financial service providers (FSPs) as well as the regulators. As described earlier, 622 respondents owned a pension product, while 71 had a grievance. Out of the 71, 59 (83%) complained to the FSP. The FSP was able to resolve 33 (56%)complaints. This implies that 26 complaints were not resolved. Of these only 8 (31%) were escalated to a higher authority, leading to a resolution of 5 (63%). Overall, this suggests that 33 grievances (46%) were not resolved - either because the respondent didn't complain at all, or because the problem was not resolved either at the FSP or regulatory level.
 
-*Table 2: Grievances, complaints and resolution*
-
   Pension Product                     N
   ------------------------------- -----
   Own the product                   622
@@ -89,13 +87,13 @@ Table 2 presents the life cycle of pension related grievances - this helps us un
   Escalated to higher authority       8
   Resolved upon escalation            5
 
+: Grievances, complaints and resolution {#tbl-2}
+
 We also explore the reasons why people do not complain when faced with a grievance with pension products. We focus on those respondents who didn't complain to the financial service provider/regulator. This doesn't include those who did not escalate their complaint after it was not resolved by the FSP. As seen in Table 2, 12 out of the 71 respondents who had a grievance chose not to complain. Of these 12 respondents, four felt that their problem would not get resolved sometimes because they didn't know if their problem was valid in the first place, while four were reluctant to access the process - either because they didn't have enough knowledge of the same, or because they felt the process was too costly and complex. These are very small sample sizes, and hence the results may not be generalisable.
 
 ## Impact of grievance on usage
 
 In Table 3, we present the impact on usage for those who had faced any grievance while using the pension products.
-
-*Table 3: Impact on usage of pension schemes*
 
   Impact on usage of pensions      N   \%
   ----------------------------- ---- ----
@@ -105,6 +103,8 @@ In Table 3, we present the impact on usage for those who had faced any grievance
   Reduced the use of product       5    7
   Do not know/wish to answer       5    7
   Increased the use                3    5
+
+: Impact on usage of pension schemes {#tbl-3}
 
 Regardless of the respondent's course of action, the experience of having faced a grievance is bound to have an impact on the usage. As a result of encountering grievance, a majority of the respondents chose to change their service provider. 51% of those who had a grievance (36 out of 71) changed their service provider. 7% (5 out of 71) users having faced grievance reduced the usage of the pension products, while 15% (11 out of 71)stopped using the product.
 

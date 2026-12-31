@@ -41,11 +41,11 @@ In the last ten years, both the Union and various state governments have perceiv
   Registered as startups by DPIIT\*         90,939 (36.5)   1,31,191 (41.7)
   Granted tax exemptions by the IMB\*\*       1,100 (1.2)       2,976 (2.3)
 
-  : **Table 1: Overview of the landscape of startups**
+: Overview of the landscape of startups {#tbl-1}
 
 *Table notes: \* fraction of total startups;\
 \*\* fraction of DPIIT registered startups.\
-Source: Authors' compilation and analysis\*
+Source: Authors' compilation and analysis*
 
 **The income tax exemption for startups**
 
@@ -67,9 +67,9 @@ We integrate this framework with Adam Smith's Canons of Taxation which sets out 
   **Process transparency**            Publication of rules and processes                Certainty
   **Administrative discretion**       Issue of reasoned orders                     Equality, certainty
   **Administrative accountability**   Procedure for appeals from orders            Equality, certainty
-                                      Audit oversight mechanism            
+                                      Audit oversight mechanism
 
-  : **Table 2: Our framework for analysing the process of tax exemptions to startups**
+: Our framework for analysing the process of tax exemptions to startups {#tbl-2}
 
 We hand-collected and evaluated a sample of the minutes of the IMB meetings published on the [Startup India portal](https://www.startupindia.gov.in/content/sih/en/startupgov/imb.html) to determine the eligibility of startups for tax exemptions. Our dataset comprises 52 decision documents out of the 72 available on the portal from 2016 to 2023, with the most recent document being from February 2023. There have been no additions to the IMB decisions since February 2023. Table 3 summarises our sample and provides insights into the total number of cases heard and the corresponding board decisions, forming the foundation of our study. Of the 72 IMB decisions published on the IMB website from May 2016 to February 2023, we have hand-collected data from 52 of these meetings, covering a total of 2,102 cases (72.2 per cent) each representing a startup.
 
@@ -97,12 +97,10 @@ We hand-collected and evaluated a sample of the minutes of the IMB meetings publ
 | Total    | 52                    | 1061        | 715          | 326          | 2102        |
 +----------+-----------------------+-------------+--------------+--------------+-------------+
 
-: **Table 3: Overview of the sample data of IMB meetings**
+: Overview of the sample data of IMB meetings {#tbl-3}
 
 *Table notes: \*No of meetings from which data was used for this article.\
 Source: Authors' compilation from the [Startup India](https://www.startupindia.gov.in/content/sih/en/startupgov/imb.html) website.*
-
-\
 
 ## Results
 
@@ -117,7 +115,7 @@ Source: Authors' compilation from the [Startup India](https://www.startupindia.g
   **Criteria 3**   The entity's turnover does not exceed one hundred crore rupees.                                                                                                                Turnover of the entity for any of the financial years since incorporation/ registration has not exceeded one hundred crore rupees.
   **Criteria 4**   The entity has not been formed by splitting up, or the reconstruction, or using more than 20% by value of machinery, of a business already in existence.                       The entity shall not be formed by the splitting up or the reconstruction of an existing business
 
-  : **Table 4: Mandate of the IMB compared with the mandate of DPIIT for startups**
+: Mandate of the IMB compared with the mandate of DPIIT for startups {#tbl-4}
 
 *Source: DPIIT notification dated 19 February 2019 and Section 80 IAC of the Income Tax Act 1961*
 
@@ -133,10 +131,10 @@ This is further highlighted through our analysis of the reasons for rejection of
                    Rejection without reasons                                                         141                                                                         19.7
                    **Total**                                                                     **715**                                                                      **100**
 
-  : **Table 5: Overview of the reasons for rejection of applications for the IT exemption**
+: Overview of the reasons for rejection of applications for the IT exemption {#tbl-5}
 
 *Table notes: \* "Others" includes reasons not part of Criteria 1 to 4 in Table 4 above.\
-Source: Authors' compilation and analysis\*
+Source: Authors' compilation and analysis*
 
 *Composition of the board*: It is not apparent how the composition of the IMB is relevant for the purpose of the IMB. Since its constitution, the IMB has had a Joint Secretary from the Department for Promotion of Industry and Internal Trade (DPIIT), a scientist from the Department of Science and Technology, and a scientist from the Department of Biotechnology. For a year, between 2018 and 2019, the IMB also included representatives from SEBI, RBI, the Ministry of Corporate Affairs, the Ministry of Electronics and IT, and the Central Board of Direct Taxes. The IMB also has a "technical consultant". This consultant is an employee of the National Research Development Corporation (NRDC), a public sector undertaking owned by the Government of India. We are unable to find documentation that highlights the selection process and requisite qualifications of these members. All of them are ex-officio members. The role of the NRDC consultant has also not been clearly defined.
 

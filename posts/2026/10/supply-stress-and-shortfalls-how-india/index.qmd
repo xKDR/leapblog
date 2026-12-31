@@ -102,8 +102,6 @@ Figure 5 shows daily wind and solar curtailment for September, distinguishing be
 
 ![Solar and wind curtailment](05-solar-and-wind-curtailment.png){#fig-5}
 
-\
-
 ## Role of power exchanges
 
 When the long-term contracted capacity of distribution companies is insufficient to meet demand, power exchanges provide a platform for short-term procurement. There are three power exchanges in India, but most of the trade happens on the India Energy Exchange (IEX). In our analysis, we focus on three of IEX's market segments that reflect procurement under different system conditions; Table 1 summarises their key features.
@@ -120,7 +118,7 @@ When the long-term contracted capacity of distribution companies is insufficient
   **Price discovery**   Market-clearing price at the point of demand and supply intersection, capped at Rs 10/kWh   Market-clearing price at the point of demand and supply intersection, capped at Rs 10/kWh   Market-clearing price at the point of demand and supply intersection, capped at Rs 20/kWh
   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  : Table 1: Comparison of DAM, RTM and HP-DAM
+: Comparison of DAM, RTM and HP-DAM {#tbl-1}
 
 In September, both the DAM and RTM were heavily stressed. Purchase bids were high in both markets, while sell bids and, consequently, market clearing volumes, were significantly lower. In the DAM, purchase bids were, on average, four times the volume of sell bids, reaching a maximum of eight times the sell bid on 17 September. In the RTM, purchase bids were, on average, five times sell bids. It was the highest at 13 times the sell bid on 16 September. The gap narrowed towards the end of the month as demand pressures eased (See Figures 6 and 7).
 
@@ -149,8 +147,6 @@ Another market in the IEX is the high price day ahead market (HP-DAM), which all
 Figure 11 plots market conditions in 15-minute blocks on 9 and 27 September. On 9 September, the HP-DAM was active in just 16 of the 96 blocks. Prices hit the Rs 20/kWh ceiling in all 16 blocks, with an average of only 9.5 MW clearing in each block. On 27 September, the market was not active, with no purchase or sell bids.
 
 ![15-minute blockwise buy and sell bids, MCV and MCP in the HP-DAM](11-15-minute-blockwise-buy-and-sell-bids-mcv-and.png){#fig-11}
-
-\
 
 ## Conclusion
 

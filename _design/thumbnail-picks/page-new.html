@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leap Journal: thumbnails for __COUNT__ migrated articles</title>
+<meta name="claude:search" content="A page for choosing the thumbnail of newly migrated articles of a research journal. Each article shows three options; the editor picks one and may leave a note. Picks are saved as they are made.">
+<link rel="icon" href="data:,">
+<style>
+/* A sticky count, then one band per article: what it is about on top, its three options in a row. */
+:root {
+  --paper: #FFFEFA; --ink: #161615; --ink-soft: #5c5b57; --rule: #d9d5ca;
+  --yellow: #FFCE00; --on-yellow: #161615; --sand: #F1E9D6; --field: #ffffff;
+  --display: Charter, "Iowan Old Style", Georgia, serif;
+  --ui: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #181816; --ink: #F2EFE6; --ink-soft: #ADA99E; --rule: #3d3b35; --sand: #2b2923; --field: #201f1c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #181816; --ink: #F2EFE6; --ink-soft: #ADA99E; --rule: #3d3b35; --sand: #2b2923; --field: #201f1c; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.45 var(--ui); }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+
+header.top { padding-top: 36px; padding-bottom: 20px; }
+h1 { font: 600 34px/1.15 var(--display); margin: 0 0 10px; text-wrap: balance; }
+.lede { font: 400 17px/1.5 var(--display); max-width: 46em; margin: 0; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-top: 9px; padding-bottom: 9px; }
+.count { font-weight: 700; font-variant-numeric: tabular-nums; }
+.meter { flex: 1 1 120px; min-width: 80px; height: 8px; background: var(--sand); }
+.meter i { display: block; height: 100%; width: 0; background: var(--yellow); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1.5px solid var(--ink); background: var(--paper); padding: 5px 11px; font-weight: 600; font-size: 13px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.save { font-size: 13px; color: var(--ink-soft); }
+.save.bad { color: var(--ink); background: var(--sand); padding: 3px 8px; }
+
+.art { padding: 30px 0 28px; border-bottom: 1px solid var(--rule); scroll-margin-top: 90px; }
+.art[hidden] { display: none; }
+.intro { max-width: 52em; margin-bottom: 18px; }
+.meta { font-size: 13px; color: var(--ink-soft); margin: 0 0 6px; }
+.done { background: var(--yellow); color: var(--on-yellow); font-weight: 700; padding: 1px 7px; margin-left: 8px; white-space: nowrap; }
+.art h2 { font: 600 23px/1.22 var(--display); margin: 0 0 6px; text-wrap: balance; }
+.desc { font: 400 16px/1.45 var(--display); margin: 0; }
+
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.opt { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink-soft); }
+.letter { background: var(--ink); color: var(--paper); font-weight: 700; font-size: 13px; padding: 1px 8px; }
+.tag { border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 11.5px; padding: 0 7px; margin-left: auto; box-shadow: inset 0 -3px 0 var(--yellow); }
+.pics { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; align-items: start; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.thumb { display: block; position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--sand); outline: 1px solid var(--rule); }
+.thumb::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: url("img/linen-1x.png"); background-image: image-set(url("img/linen-1x.png") 1x, url("img/linen-2x.png") 2x); background-size: 128px 128px; mix-blend-mode: multiply; }
+.opt.picked .zoom .thumb { outline: 4px solid var(--yellow); }
+.pick { display: block; width: 100%; margin-top: 10px; border: 1.5px solid var(--ink); background: var(--paper); padding: 9px; font-weight: 700; font-size: 14px; }
+.pick:hover { box-shadow: inset 0 -3px 0 var(--yellow); }
+.pick[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
+.shows { font-size: 13.5px; margin: 10px 0 0; }
+.why { font-size: 13.5px; margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--yellow); }
+details { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+dl { margin: 6px 0 0; }
+dt { font-weight: 700; margin-top: 6px; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.note { margin-top: 18px; max-width: 52em; }
+.note label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+textarea { width: 100%; min-height: 54px; resize: vertical; border: 1.5px solid var(--rule); background: var(--field); color: var(--ink); padding: 8px 10px; font: 400 14px/1.4 var(--ui); }
+
+.empty, .tail { padding: 30px 0; font: 400 16px/1.5 var(--display); color: var(--ink-soft); }
+.tail textarea { min-height: 120px; margin-top: 10px; display: block; }
+.tail textarea[hidden] { display: none; }
+
+dialog { border: 1px solid var(--rule); padding: 12px; background: var(--paper); color: var(--ink); width: min(92vw, calc(92vh - 90px)); max-width: 92vw; max-height: 96vh; }
+dialog::backdrop { background: rgba(10, 10, 9, .84); }
+.dbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.dbar span { font-weight: 700; margin-right: auto; }
+.dbar .chip[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
+
+@media (max-width: 1100px) {
+  .opts { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 540px; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  h1 { font-size: 27px; }
+  .meter { flex-basis: 60px; }
+  .bar .wrap { gap: 6px 10px; }
+  .chip { padding: 4px 9px; }
+  .save { font-size: 12px; }
+  .art { scroll-margin-top: 130px; }
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1>Thumbnails for __COUNT__ migrated articles</h1>
+  <p class="lede">These articles have no thumbnail yet. For each one, press "Pick" under the option to use, and add a note if you want something changed. The small copy beside each one shows how it reads as a small thumbnail. Click a picture to see it large. Picks save as you go.</p>
+</header>
+<div class="bar"><div class="wrap">
+  <span class="count" id="count">Loading</span>
+  <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+  <span class="chips" role="group" aria-label="Show">
+    <button class="chip" data-show="all" aria-pressed="true">All</button>
+    <button class="chip" data-show="todo" aria-pressed="false">Still to pick</button>
+    <button class="chip" data-show="done" aria-pressed="false">Picked</button>
+  </span>
+  <span class="save" id="save" role="status"></span>
+</div></div>
+<main class="wrap" id="list"><p class="empty">Loading the options.</p></main>
+<section class="tail wrap" id="tail" hidden>
+  <p>If the page says your picks could not be saved, press this and paste the text to Claude.</p>
+  <button class="chip" id="copy">Copy my picks as text</button>
+  <textarea id="copytext" hidden readonly aria-label="Your picks as text"></textarea>
+</section>
+<dialog id="big" aria-label="Large view">
+  <div class="dbar"><span id="bigname"></span><button class="chip" id="prev">Previous</button><button class="chip" id="next">Next</button><button class="chip" id="bigpick">Pick</button><button class="chip" id="close">Close</button></div>
+  <div class="thumb"><img id="bigimg" alt=""></div>
+</dialog>
+
+<script>
+const KEY = "leap-thumbnail-picks-round-__ROUND__";
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let articles = [], picks = {}, show = "all", db = null, dbReady = false, open = null;
+const writing = {}, again = {};
+
+function readLocal() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} }
+function say(text, bad) { const s = $("save"); s.textContent = text; s.classList.toggle("bad", !!bad); }
+
+async function store(id) {
+  writeLocal();
+  if (!db || !dbReady) { say(db ? "Waiting for the saved picks" : "Saved in this browser only", !db); return; }
+  if (writing[id]) { again[id] = true; return; }
+  writing[id] = true;
+  say("Saving");
+  try {
+    const p = picks[id] || {};
+    const a = articles.find(x => x.id === id);
+    if (!p.pick && !p.note) await db.doc("picks/" + id).delete();
+    else await db.doc("picks/" + id).set({ pick: p.pick || "", note: p.note || "", folder: a ? a.folder : "", at: new Date().toISOString() });
+    say("Saved");
+  } catch (e) {
+    say("Could not save. Use the copy button at the bottom.", true);
+  }
+  writing[id] = false;
+  if (again[id]) { again[id] = false; store(id); }
+}
+
+function choose(id, key) {
+  const cur = picks[id] || {};
+  picks[id] = Object.assign({}, cur, { pick: cur.pick === key ? "" : key });
+  refresh(); store(id);
+}
+
+// An article picked while "Still to pick" is showing stays put until the filter is pressed again.
+function filter() {
+  for (const a of articles) {
+    const p = picks[a.id] || {};
+    $("a-" + a.id).hidden = (show === "todo" && !!p.pick) || (show === "done" && !p.pick);
+  }
+}
+
+function refresh() {
+  let done = 0;
+  for (const a of articles) {
+    const p = picks[a.id] || {};
+    const sec = $("a-" + a.id);
+    if (p.pick) done++;
+    sec.querySelector(".done").hidden = !p.pick;
+    sec.querySelectorAll(".opt").forEach(o => {
+      const on = o.dataset.key === p.pick;
+      const b = o.querySelector(".pick");
+      o.classList.toggle("picked", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Picked " + o.dataset.key.toUpperCase() : "Pick " + o.dataset.key.toUpperCase();
+    });
+    const t = sec.querySelector("textarea");
+    if (document.activeElement !== t && t.value !== (p.note || "")) t.value = p.note || "";
+  }
+  $("count").textContent = done + " of " + articles.length + " picked";
+  $("meter").style.width = (articles.length ? 100 * done / articles.length : 0) + "%";
+  if (open) drawBig();
+}
+
+function picture(a, o, alt) {
+  const th = el("span", "thumb"); const im = el("img");
+  im.src = "img/" + a.id + "-" + o.key + ".jpg"; im.alt = alt; im.loading = "lazy"; im.width = 800; im.height = 800;
+  th.append(im);
+  return th;
+}
+
+function drawBig() {
+  const o = open.a.options[open.i], src = "img/" + open.a.id + "-" + o.key + ".jpg";
+  if ($("bigimg").getAttribute("src") !== src) { $("bigimg").src = src; $("bigimg").alt = o.shows || ""; }
+  $("bigname").textContent = "Option " + o.key.toUpperCase() + (open.a.suggest === o.key ? " (recommended)" : "");
+  const on = (picks[open.a.id] || {}).pick === o.key;
+  $("bigpick").setAttribute("aria-pressed", String(on));
+  $("bigpick").textContent = on ? "Picked " + o.key.toUpperCase() : "Pick " + o.key.toUpperCase();
+}
+function step(n) { if (!open) return; open.i = (open.i + n + open.a.options.length) % open.a.options.length; drawBig(); }
+
+const longDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const names = n => n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n.join("");
+
+function build(data) {
+  articles = data.articles;
+  const list = $("list");
+  list.textContent = "";
+  for (const a of articles) {
+    const sec = el("section", "art"); sec.id = "a-" + a.id;
+    const intro = el("div", "intro");
+    const meta = el("p", "meta", longDate(a.date) + " · " + names(a.authors)); const badge = el("span", "done", "Picked"); badge.hidden = true; meta.append(badge);
+    intro.append(el("h2", "", a.title), meta, el("p", "desc", a.description));
+    const opts = el("div", "opts");
+    a.options.forEach((o, i) => {
+      const box = el("div", "opt"); box.dataset.key = o.key;
+      const name = "option " + o.key.toUpperCase() + " for " + a.title;
+      const head = el("div", "head");
+      head.append(el("span", "letter", o.key.toUpperCase()), el("span", "", o.kind));
+      if (a.suggest === o.key) head.append(el("span", "tag", "Recommended"));
+      const pics = el("div", "pics");
+      for (const [cls, label] of [["zoom", "See " + name + " large"], ["zoom mini", "See " + name + " large, from the small copy"]]) {
+        const b = el("button", cls); b.type = "button"; b.setAttribute("aria-label", label);
+        b.append(picture(a, o, cls === "zoom" ? o.shows || "" : ""));
+        b.addEventListener("click", () => { open = { a, i }; drawBig(); $("big").showModal(); });
+        pics.append(b);
+      }
+      const pick = el("button", "pick", "Pick " + o.key.toUpperCase()); pick.type = "button"; pick.setAttribute("aria-pressed", "false");
+      pick.addEventListener("click", () => choose(a.id, o.key));
+      box.append(head, pics, pick);
+      if (a.suggest === o.key && a.why) { const w = el("p", "why"); w.append(el("b", "", "Why this one: "), document.createTextNode(a.why)); box.append(w); }
+      if (o.shows) box.append(el("p", "shows", o.shows));
+      if (o.yellow || o.weakness || o.credit) {
+        const d = el("details"); d.append(el("summary", "", "More"));
+        const dl = el("dl");
+        for (const [k, t] of [["yellow", "Yellow"], ["weakness", "Weak point"], ["credit", "Picture from"]]) if (o[k]) dl.append(el("dt", "", t), el("dd", "", o[k]));
+        d.append(dl); box.append(d);
+      }
+      opts.append(box);
+    });
+    const wrap = el("div", "note");
+    const lab = el("label", "", "Anything to change?"); lab.htmlFor = "n-" + a.id;
+    const note = el("textarea"); note.id = "n-" + a.id;
+    note.addEventListener("change", () => { picks[a.id] = Object.assign({}, picks[a.id], { note: note.value.trim() }); store(a.id); if (window.claude && claude.hot) claude.hot.snapshot(() => picks); });
+    wrap.append(lab, note);
+    sec.append(intro, opts, wrap);
+    list.append(sec);
+  }
+  $("tail").hidden = false;
+  refresh(); filter();
+}
+
+function asText() {
+  return articles.filter(a => (picks[a.id] || {}).pick || (picks[a.id] || {}).note)
+    .map(a => a.id + ": " + ((picks[a.id].pick || "no pick").toUpperCase()) + (picks[a.id].note ? " | " + picks[a.id].note : "")).join("\n");
+}
+
+document.querySelectorAll(".chip[data-show]").forEach(b => b.addEventListener("click", () => {
+  show = b.dataset.show;
+  document.querySelectorAll(".chip[data-show]").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+  filter();
+}));
+$("copy").addEventListener("click", async () => {
+  const text = asText() || "No picks yet.";
+  try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy my picks as text", 1500); }
+  catch (e) { const t = $("copytext"); t.hidden = false; t.value = text; t.select(); }
+});
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+$("bigpick").addEventListener("click", () => { if (open) choose(open.a.id, open.a.options[open.i].key); });
+$("close").addEventListener("click", () => $("big").close());
+$("big").addEventListener("click", e => { if (e.target === $("big")) $("big").close(); });
+$("big").addEventListener("close", () => { open = null; });
+$("big").addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+
+async function start(saved) {
+  picks = Object.assign({}, readLocal(), saved && typeof saved === "object" ? saved : {});
+  try { build(await (await fetch("data.json")).json()); }
+  catch (e) { $("list").textContent = ""; $("list").append(el("p", "empty", "The list of options could not be loaded. Reload the page.")); return; }
+  if (window.claude && claude.hot) claude.hot.snapshot(() => picks);
+  say("Looking for saved picks");
+  const timer = setTimeout(() => { if (!dbReady) say("Saved picks could not be reached yet. New picks stay in this browser.", true); }, 10000);
+  try {
+    db = window.claude && claude.use ? await claude.use("db") : null;
+    if (!db) { clearTimeout(timer); say("Saved in this browser only", true); return; }
+    const snap = await db.collection("picks").limit(1000).get();
+    clearTimeout(timer);
+    const local = picks; picks = {};
+    for (const d of snap.docs) { const v = d.data() || {}; picks[d.id] = { pick: typeof v.pick === "string" ? v.pick : "", note: typeof v.note === "string" ? v.note : "" }; }
+    dbReady = true;
+    // anything picked in this browser while the store could not be reached is sent now
+    for (const id of Object.keys(local)) {
+      const l = local[id] || {}, s = picks[id];
+      if (!s && (l.pick || l.note)) { picks[id] = l; store(id); }
+    }
+    writeLocal(); refresh(); filter(); say("Saved picks loaded");
+  } catch (e) { clearTimeout(timer); say("Saved in this browser only", true); }
+}
+if (window.claude && claude.hot && claude.hot.ready) claude.hot.ready(start); else start(window.claude && claude.hot ? claude.hot.data : {});
+</script>
+</body>
+</html>

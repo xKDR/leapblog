@@ -78,7 +78,7 @@ The second inconsistency concerns the time for which the data is reported. Only 
                   Current day                  5
   ----------------------------------------------------------------------
 
-  : Table 1: Coverage period of outage data
+: Coverage period of outage data {#tbl-1}
 
 *Spatial unit of measurement*
 
@@ -98,9 +98,7 @@ The final inconsistency relates to the spatial unit of reporting, summarised in 
   Areas affected                                 1
   ------------------------------------------------------------------------
 
-  : Table 2: Spatial units used in reporting outages
-
-\
+: Spatial units used in reporting outages {#tbl-2}
 
 ## Findings: Does DISCOM ranking, ownership, or state matter?
 

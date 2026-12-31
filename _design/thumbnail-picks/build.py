@@ -19,6 +19,15 @@ The file has one article a line: `slug` for all its options, or `slug: c` for
 only those letters, with an optional ` | group heading` at the end. The round is
 written to _cache/thumbnail-picks-2/ and published as its own artifact, so its
 picks do not mix with the first round's.
+
+A round of newly migrated articles, which have no thumbnail yet, has its own
+page (page-new.html) with a, b and c only:
+
+  build.py --round 3 --new _cache/thumbnails/_batches-new.txt
+
+The file names the folders (`label: posts/YYYY/MM/slug ...`). Each article's id,
+here and in the saved picks, is YYYY-MM-slug, because two articles can share a
+slug. Pictures are written as JPEG at 800 px, at most 150 KB each.
 """
 import argparse
 import json
@@ -40,12 +49,84 @@ def front(qmd, key):
     return m.group(1).strip().strip('"').replace('\\"', '"') if m else ""
 
 
+def author_name(a):
+    n = a.get("name", a) if isinstance(a, dict) else a
+    if isinstance(n, dict):
+        return n.get("literal") or f"{n.get('given', '')} {n.get('family', '')}".strip()
+    return str(n)
+
+
+def jpeg(src, dst, limit=150_000):
+    im = Image.open(src).convert("RGB").resize((800, 800), Image.LANCZOS)
+    for q in (88, 84, 80, 76, 72, 68, 62, 56):
+        im.save(dst, "JPEG", quality=q, optimize=True, progressive=True)
+        if dst.stat().st_size <= limit:
+            return
+    print(f"  problem: {dst.name} is still {dst.stat().st_size} bytes")
+
+
+def build_new(out, round_name, listing):
+    """A round of articles that have no thumbnail yet; see the top of this file."""
+    import yaml
+
+    folders = [f for line in pathlib.Path(listing).read_text().splitlines()
+               if line.strip() and not line.startswith("#") for f in line.split(":", 1)[-1].split()]
+    slugs = [f.split("/")[-1] for f in folders]
+    (out / "img").mkdir(parents=True, exist_ok=True)
+    rows, problems = [], []
+    for folder, slug in zip(folders, slugs):
+        _, year, month, _ = folder.split("/")
+        ident = f"{year}-{month}-{slug}"
+        # work folders are named by slug, with the month added where two articles share one
+        w = WORK / (f"{slug}-{year}-{month}" if slugs.count(slug) > 1 else slug)
+        head = yaml.safe_load((ROOT / folder / "index.qmd").read_text().split("\n---", 1)[0])
+        authors = head.get("author") or []
+        try:
+            spec = json.loads((w / "options.json").read_text())
+        except (OSError, json.JSONDecodeError) as e:
+            problems.append(f"{folder}: options.json cannot be read ({e})")
+            spec = {}
+        opts = []
+        for k in "abc":
+            o, src = spec.get("options", {}).get(k), w / f"option-{k}.png"
+            if not o or not src.exists():
+                problems.append(f"{folder}: option {k} is missing its notes or its picture")
+                continue
+            dst = out / "img" / f"{ident}-{k}.jpg"
+            if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+                jpeg(src, dst)
+            opts.append({"key": k, **{f: o.get(f, "") for f in ("kind", "shows", "yellow", "weakness", "credit")}})
+        rows.append({"id": ident, "folder": folder, "title": head["title"], "date": str(head["date"])[:10],
+                     "authors": [author_name(a) for a in (authors if isinstance(authors, list) else [authors])],
+                     "description": head.get("description", ""), "suggest": spec.get("pick", ""),
+                     "why": spec.get("why", ""), "options": opts})
+    ids = [r["id"] for r in rows]
+    if len(set(ids)) != len(ids):
+        raise SystemExit("two articles have the same id")
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    (out / "data.json").write_text(json.dumps({"articles": rows, "round": round_name}, ensure_ascii=False, indent=1).replace("<", "\\u003c"))
+    page = (HERE / "page-new.html").read_text().replace("__COUNT__", str(len(rows))).replace("__ROUND__", round_name)
+    (out / "index.html").write_text(page)
+    for f in ("linen-1x.png", "linen-2x.png"):
+        if not (out / "img" / f).exists():
+            shutil.copy(ROOT / "assets" / "images" / f, out / "img" / f)
+    print(f"{len(rows)} articles on the page, {sum(len(r['options']) for r in rows)} pictures")
+    for p in problems:
+        print("  problem:", p)
+
+
 def main():
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--round")
     ap.add_argument("--only")
+    ap.add_argument("--new")
     args = ap.parse_args()
+    if args.new:
+        if not args.round:
+            ap.error("--new needs --round")
+        build_new(ROOT / "_cache" / f"thumbnail-picks-{args.round}", args.round, args.new)
+        return
     only = None
     if args.only:
         only = {}

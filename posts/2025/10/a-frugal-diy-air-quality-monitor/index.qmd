@@ -35,13 +35,17 @@ The Aqui project addresses these gaps. It demonstrates that a DIY product which 
 
 Project website: <https://ayushpatnaikgit.github.io/aqui/>
 
+::: {.quarto-figure .quarto-figure-center}
 ![](01-product.gif)
+:::
 
 ## Design approach
 
 The design follows radical frugality through functional delegation to the host device. It centres on the SDS011 sensor, which costs around Rs. 1,200, for real-time measurement of PM2.5 and PM10 concentrations.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](02-sds011-large.png)
+:::
 
 This class of low-cost optical sensor has limitations. It degrades within weeks under continuous operation as particles trap in its mechanism (World Air Quality Index, 2025). But the design objective focuses on intermittent monitoring driven by citizen curiosity and spot measurements. This mitigates the degradation issue.
 

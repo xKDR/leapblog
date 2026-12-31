@@ -53,29 +53,28 @@ Each case was tracked through its entire journey by analysing court orders and h
 
 1.  The first finding relates to the stage at which the cases are disposed. Table 1 shows the number of cases disposed at each stage.
 
-    **Table 1: Where cases end their journey**
-
-    +:---------:+:------------:+:----------:+:------------:+:----------:+
+    +-----------+---------------------------+---------------------------+
     | Stage     | Case type: MV             | Case type: S138           |
     |           +--------------+------------+--------------+------------+
     |           | No. of cases | Percentage | No. of cases | Percentage |
-    +-----------+--------------+------------+--------------+------------+
+    +:==========+=============:+===========:+=============:+===========:+
     | Pre-trial | 38           | 54 %       | 55           | 71 %       |
     +-----------+--------------+------------+--------------+------------+
     | Trial     | 32           | 46 %       | 22           | 29 %       |
     +-----------+--------------+------------+--------------+------------+
 
+    : Where cases end their journey {#tbl-1}
+
     More than half of the cases analysed never reached trial. This is higher for the (criminal) cheque bouncing cases, where 70% of cases are disposed before they reach trial. For the (civil) motor accident claims cases, 54% of the cases are disposed before reaching trial.
 
 2.  The second finding relates to the time spent in the two stages
 
-    **Table 2: Time taken by stage**
+      Case type        Total no. of cases    Pre-trial        Trial
+      ----------- ----------------------- ------------ ------------
+      MV            70 (32 reached trial)   9.5 months     4 months
+      S138          77 (22 reached trial)    12 months   3.5 months
 
-      ----------- ----------------------- ------------ ------------
-      Case type     Total no. of cases     Pre-trial      Trial
-      MV           70 (32 reached trial)   9.5 months    4 months
-      S138         77 (22 reached trial)   12 months    3.5 months
-      ----------- ----------------------- ------------ ------------
+      : Time taken by stage {#tbl-2}
 
     Once all parties are in present in court, cases resolve quickly - usually in 3-4 months. Most of the delay in matters is in the pre-trial stage where the court is waiting for parties to appear (usually the respondent). This takes between 9 months to a year.
 

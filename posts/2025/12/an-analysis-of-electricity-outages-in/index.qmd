@@ -62,7 +62,7 @@ We collected outage data from each DISCOM's website (see [Data appendix](#data))
   BYPL           April 2024 to March 2025           Division and sub-division        28 divisions and 108 subdivisions
   ----------------------------------------------------------------------------------------------------------------------
 
-  : Table 1: Availability of data on power outages
+: Availability of data on power outages {#tbl-1}
 
 TPDDL data is available only for April, May, July and August 2024. It reports data on zone-wise outages and the number of consumers impacted. BRPL, on the other hand, provides data on grid and feeder levels, without noting how many consumers were affected. Since outages at the feeder level may not always indicate consumer-level interruptions, understanding redundancy systems is important, but data on these was not available. There is also no data on how many consumers are serviced by a grid or feeder. Finally, BYPL reports outage data at the division and sub-division level without specifying feeder details or the number of consumers affected.
 
@@ -85,7 +85,7 @@ Over the four months for which data is available, we analysed outage days and du
 | 12                    | 4.17        | 4.75        | 121       | 116       | 8.39         | 13.59        |
 +-----------------------+-------------+-------------+-----------+-----------+--------------+--------------+
 
-: Table 2: Average days of outages, intensity and number of consumers impacted in the four reported months
+: Average days of outages, intensity and number of consumers impacted in the four reported months {#tbl-2}
 
 *\* cumulative value across all feeders*
 
@@ -112,7 +112,7 @@ Of the 428 BRPL grids, an average grid had around 8 feeders under outages, with 
 | 428                   | 2                | 8                | 2         | 28        | 0.75         | 1.80         |
 +-----------------------+------------------+------------------+-----------+-----------+--------------+--------------+
 
-: Table 3:Average days of outages, intensity and number of feeders impacted 2024-25
+: Average days of outages, intensity and number of feeders impacted 2024-25 {#tbl-3}
 
 *\* cumulative value across all feeders*
 
@@ -137,7 +137,7 @@ For an average subdivision serviced by BYPL, outages occurred on about 22 days i
 | 108                          | 3             | 22            | 0.92          | 0.96          |
 +------------------------------+---------------+---------------+---------------+---------------+
 
-: Table 4: Days of outages, intensity per outage day during the year 2024-25
+: Days of outages, intensity per outage day during the year 2024-25 {#tbl-4}
 
 *\* cumulative value across all feeders*
 
@@ -169,9 +169,7 @@ Moreover, when we look at the time when most outages occur, we find similar dive
 | 6pm - 12am  | 15.5              | 13.4              | 8.4               | 2.6               | 24.4           | 24.6           |
 +-------------+-------------------+-------------------+-------------------+-------------------+----------------+----------------+
 
-: Table 5: Proportion of total outages and duration by time of day
-
-\
+: Proportion of total outages and duration by time of day {#tbl-5}
 
 ## Conclusion
 
@@ -193,7 +191,7 @@ Aklin et al. (2016) had conducted a household survey in six Indian states and fo
 
 [Stalemate - How Consumers are Losing in the Fight Between the Regulator and Discoms in Delhi](https://csep.org/blog/stalemate-how-consumers-are-losing-in-the-fight-between-the-regulator-and-discoms-in-delhi/) by Chitnis, A., Dmonty, A. N., & Singh, D., 2025, CSEP.
 
-## Data appendix
+## []{#data} Data appendix
 
 The data on outages was extarcted from:
 

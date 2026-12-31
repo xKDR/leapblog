@@ -98,7 +98,9 @@ These probabilities are estimated for each of the three chosen courts separately
 
 ## **Q1**: Chances of getting a first hearing in the first year from filing of a case
 
+::: {.quarto-figure .quarto-figure-center}
 ![](01-timetillhearing1-sep2021dec2022.png)
+:::
 
 Figure 1 presents a graph of the survivor function for a matter getting a first hearing across the Bombay HC, the DRT and the NCLT. Here, time to first hearing is on the x-axis. We pull up the probability of getting to the first hearing within a year from these curves for the three courts and present this in Table 2.
 
@@ -114,13 +116,9 @@ A case at the NCLT has the highest chance (of nearly 100%) of being heard with t
 
 Using this approach, we could similarly estimate the probability of a case being heard atleast once within say, the first three months of filing. Our analysis finds that for a litigant at the NCLT, there is an 86% chance of getting atleast one hearing within the first three months of filing a case. The corresponding probabilities for the DRT and the Bom HC are 74% and 5% respectively.
 
-## 
+## **Q2**: Chances of getting a case disposed in the first year from filing of a case
 
-**Q2**: Chances of getting a case disposed in the first year from filing of a case
-
-Figure 2: the survivor function for disposal for three courts
-
-![](02-timetilldisposal-sep2021dec2022.png)
+![Figure 2: the survivor function for disposal for three courts](02-timetilldisposal-sep2021dec2022.png)
 
 Figure 2 shows the litigant the chances of a debt dispute resolution matter getting *disposed*, within one year of it being filed in each of these three courts. This presents a very different picture than for the survivor function for the chances of getting a first hearing that we see in Figure 1. The chances of disposal are (logically) much lower at any given point in time. Table 3 presents the chances of disposal of case within the first year of being filed. The NCLT has the highest chance of disposal at nearly 40%. Between the Bombay HC and the DRT, the DRT has a higher chance at 17.3%. But the Bombay HC has a similar chance at 16.3% of the case being disposed within the first year.
 
@@ -131,8 +129,6 @@ Figure 2 shows the litigant the chances of a debt dispute resolution matter gett
   NCLT            39.3
 
 : Chance of disposal within the first year at Bombay HC, DRT, NCLT {#tbl-3}
-
-\
 
 ## **Q3**: Expected number of hearings in the first year from the filing
 

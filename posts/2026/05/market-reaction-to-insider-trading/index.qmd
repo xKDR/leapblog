@@ -76,9 +76,7 @@ We further look for heterogeneity in market reactions by partitioning the sample
 
 - *Monetary outflow*: Above-median ($N = 59$) vs. at-or-below-median ($N = 60$) alleged illegal gains. Monetary outflow is the total penalty and disgorgement paid to SEBI. We analyze market reaction based on the magnitude of this outflow to see if the amount paid affects the reaction.
 
-## 
-
-Results
+## Results
 
 ## Baseline Event-Study Findings
 
@@ -86,13 +84,17 @@ Our event-study results indicate that Indian stock markets exhibit no statistica
 
 Figures display the CAR trajectories. In all two cases, the CARs fluctuate around zero with no discernible trend before, during, or after the announcement date.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](01-sebi-order-1-1.png)
+:::
 
 Cumulative Abnormal Returns (CARs) around SEBI final order announcements ($N = 176$). The shaded region represents the 95% confidence interval.
 
 The result for SEBI final orders is striking: these orders contain explicit findings of misconduct and penalties, yet markets do not react. We discuss four candidate explanations below: high appeal and reversal rates, long enforcement delays, low penalty amounts, and pre-existing credibility discount.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](02-satorder-1-1.png)
+:::
 
 Cumulative Abnormal Returns (CARs) around SAT order announcements ($N = 42$). The shaded region represents the 95% confidence interval.
 

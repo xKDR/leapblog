@@ -67,8 +67,6 @@ We processed the text of the orders through LLMs, which we prompted to collect t
 
 In order to study the issues that were being agitated before APTEL, we identified themes from the statement of issues in appeals which explicitly articulated them. There were 318 appeals (out of 919) that did not include a statement of issues. After classifying the issues thematically, we decided upon the final categories presented in Table 1 in consultation with practitioners. We ran keyword searches to sort the statement of issues into identified categories and verified the classification by reading the statements when they yielded unclear results for accuracy and reliability.
 
-Table 1: Categorisation of Issues
-
   Issue Category                           Coverage
   ---------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Tariff determination and restructuring   Challenges to tariff determination and adoption under Sections 62 and 63; inadequate attention to principles in arriving at tariff; revision of tariff and truing up.
@@ -81,7 +79,7 @@ Table 1: Categorisation of Issues
   Captive status                           Captive status of power plants or group captive power plants.
   Others                                   Issues not falling under previous categories, e.g., distribution licensing.
 
-\
+: Categorisation of Issues {#tbl-1}
 
 ## Methods: Limitations
 
@@ -101,8 +99,6 @@ ERCs are empowered to decide a wide range of issues. As a consequence, the issue
 
 Our results corroborate the findings of an earlier study (Prayas 2018) which had found that a third of the issues being litigated before APTEL were concerned with tariff. Pertinently, the ERCs have enacted specific regulations related to tariff determination and made the calculation of tariff an exercise which is assisted by detailed delegated legislation. In this context, it is worrying that tariff continues to be the predominant category with regard to appellate litigation.
 
-Table 2: Issue portfolio at different ERCs (Values in percentages)
-
   State            Total Issues   Tariff related   Procedural & Jurisdictional   Contractual disputes   Specific Compliance   Change in law & force majeure   Open access   Trans-mission & grid   Captive status   Other
   ---------------- -------------- ---------------- ----------------------------- ---------------------- --------------------- ------------------------------- ------------- ---------------------- ---------------- -------
   Maharashtra      248            26.61            32.66                         2.82                   3.63                  3.63                            6.85          4.44                   16.53            2.82
@@ -116,11 +112,9 @@ Table 2: Issue portfolio at different ERCs (Values in percentages)
   Odisha           49             34.69            16.33                         6.12                   16.33                 0.00                            8.16          10.20                  6.12             2.04
   West Bengal      29             62.07            13.79                         3.45                   13.79                 3.45                            0.00          3.45                   0.00             0.00
 
+: Issue portfolio at different ERCs (Values in percentages) {#tbl-2}
+
 In addition to the most litigated issues, we could also identify the states which contributed most to the litigation of a particular issue at APTEL. Maharashtra contributes the most to issues related to tariff, and procedure and jurisdiction. This outcome is also a function of Maharashtra being involved in the highest number of appeals in our dataset. The findings are presented in Table 3 below.
-
-Table 3: Distribution of Issues
-
-ERC which contributes most to the litigation of a particular issue at APTEL and the percentage share of their contribution
 
   ERC           Issue                                  Contribution (%)
   ------------- -------------------------------------- ------------------
@@ -129,13 +123,14 @@ ERC which contributes most to the litigation of a particular issue at APTEL and 
   Karnataka     Contractual disputes                   33
   Tamil Nadu    Specific compliance with regulations   34.5
 
+: Distribution of Issues\
+  ERC which contributes most to the litigation of a particular issue at APTEL and the percentage share of their contribution {#tbl-3}
+
 3\. Outcomes
 
 We focus on indicators related to the 'disposition' of the appeal from the information we had collected. We scored the performance of the ERCs relative to each other by making the number of decisions that were upheld, overturned or modified by APTEL as the basis of comparison. The results have been compiled in Table 4.
 
 At an outcome level, if an ERC succeeds in defending its decisions, then it would indicate that the orders are well-reasoned, and the ERC follows the procedure under the law. A high overturn rate would indicate weak decision-making capacity.
-
-Table 4: Dispositions at APTEL across ERCs
 
   ERC              Allowed   Dismissed   Partly Allowed   Other   Remanded   Total
   ---------------- --------- ----------- ---------------- ------- ---------- -------
@@ -151,7 +146,9 @@ Table 4: Dispositions at APTEL across ERCs
   West Bengal      4         8           6                4       5          22
   Total            352       314         145              108     200        919
 
-~The\ categories\ "allowed",\ "dismissed",\ "partly\ allowed",\ and\ "other"\ are\ mutually\ exclusive.\ That\ is,\ if\ an\ appeal\ is\ allowed,\ it\ cannot\ be\ dismissed.\ However,\ the\ appeals\ that\ are\ remanded\ form\ a\ subset\ of\ either\ allowed\ or\ partly\ allowed.~
+: Dispositions at APTEL across ERCs {#tbl-4}
+
+The categories "allowed", "dismissed", "partly allowed", and "other" are mutually exclusive. That is, if an appeal is allowed, it cannot be dismissed. However, the appeals that are remanded form a subset of either allowed or partly allowed.
 
 We find that ERCs are differently situated in their ability to defend their decisions at APTEL and the quality and clarity of their orders. Rajasthan found the most success at APTEL, Maharashtra had the least.
 
@@ -184,7 +181,7 @@ In summary, we find that:
 - ERCs are differently situated in their ability to defend their decisions at APTEL and the quality and clarity of their orders. We find that Rajasthan found the most success at APTEL, while Maharashtra had the least.
 - Remands lengthen the resolution of disputes and burden regulated entities with legal and compliance costs. This can stymie the growth of the electricity sector, especially in states like Karnataka, since KERC has been asked to reconsider the most number of its decisions when compared to other ERCs.
 
-References
+## References
 
 [Amicus Populi? A public interest review of the Appellate Tribunal for Electricity](https://energy.prayaspune.org/images/pdf/a-public-interest-review-of-the-aptel-for-electricity.pdf) , by Vaishnava S, Chitnis A and Dixit S, 2018, Prayas Energy Group
 

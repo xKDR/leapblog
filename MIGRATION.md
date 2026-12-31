@@ -28,8 +28,9 @@ Run everything from the repository folder, with `.venv/bin/python`.
    name, use the brief in `prompts/citations/check-names.md`.
 3. **Convert.** `scripts/blogger-convert.py --batch N`.
 4. **Check against the old post.** `scripts/blogger-verify.py --batch N`
-   compares every word, link, picture, table and list item with the Blogger
-   post and must end "10 of 10 the same". A difference is fixed in the article, or
+   compares every word, link, picture, table, list item and table header with
+   the Blogger post, and looks for empty headings, dead in-page links, stray
+   asterisks and unbreakable superscripts, and must end "10 of 10 the same". A difference is fixed in the article, or
    explained in the tracker's `notes`.
 5. **Read each article once** in `quarto preview`: headings in the right
    order, tables with the right header row, each figure with its caption,
@@ -111,6 +112,30 @@ Run everything from the repository folder, with `.venv/bin/python`.
 - A closing heading "Bibliography" is renamed "References", the name this
   site uses. It is the only wording the converter changes, and the checker
   expects exactly that.
+- Converting an article again (`--redo`) keeps the header fields finished by
+  hand: the journal's abstract, the two-line `description`, a thumbnail's
+  credit and any key the converter never writes; the title when only its
+  capitals were changed; and the topics of a post the old blog gave none.
+- Rows of header cells at the top of a table are its header. Two such rows
+  where the second only finishes the last column's name are one. Any other header two rows
+  deep is written as a grid table, which can hold it.
+- A first row that is one cell across the table, reading "Table N: ...", is
+  the table's caption; a row all in bold under it is the header.
+- A table's own `<caption>`, or a "Table N:", "Figure N:", "Fig N:" or
+  "Fig. N:" line beside its table or picture (in a list item too), is the
+  numbered caption. A single short line between a table's caption and the
+  table stays in the caption, under its title. Where the post's numbers do not
+  run 1, 2, 3, the line is a plain caption, word for word.
+- A picture with no caption is still put in a figure, so that it is framed.
+- Line breaks just inside the end of bold or italics are moved outside, and an
+  asterisk set bold on its own is left plain: otherwise asterisks are printed.
+- A `<sup>` or `<sub>` holding a sentence or a paragraph is ordinary text.
+- An empty heading is dropped; a paragraph inside a heading does not undo it.
+- A place a link in the same post points to (a footnote) keeps its name.
+- A lone line reading "References", "Reference" or "References:" is the
+  heading of the closing list.
+- The old blog's empty lines are not kept: a run of them is one paragraph
+  break.
 - On the page, every picture an author sent sits in the Leap frame with the
   logo, and its download carries the article's citation. Nothing is done to
   the picture itself.

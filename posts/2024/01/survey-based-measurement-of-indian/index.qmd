@@ -77,9 +77,9 @@ We aggregated the ranks assigned by the respondents to each of these forums on t
 
 +---------------------+-------------------------------------------------------------------------------+------------------------------------------------------------+
 | Metric              | Survey Statement                                                              | Ranking                                                    |
-+=====================+===============================================================================+============+=========+===========+============+============+
-|                     |                                                                               | 1          | 2       | 3         | 4          | 5          |
 +---------------------+-------------------------------------------------------------------------------+------------+---------+-----------+------------+------------+
+|                     |                                                                               | 1          | 2       | 3         | 4          | 5          |
++=====================+===============================================================================+:==========:+:=======:+:=========:+:==========:+:==========:+
 | **Efficiency**      | Most likely to dispose of my matter in a timely manner                        | NCLT       | ADR     | Bom HC    | DRT        | MM Courts  |
 +---------------------+-------------------------------------------------------------------------------+------------+---------+-----------+------------+------------+
 | **Effectiveness**   | Easiest to recover the amount awarded in the judgement decree.                | NCLT       | Bom HC  | DRT, ADR  | MM Courts  |            |
@@ -95,7 +95,7 @@ We aggregated the ranks assigned by the respondents to each of these forums on t
 |                     | \(ii\) Ease of navigation; staff helpfulness; website; ease of filing process | ADR        | Bom HC  | NCLT      | DRT        | MM Courts  |
 +---------------------+-------------------------------------------------------------------------------+------------+---------+-----------+------------+------------+
 
-: **Table 1:** Preference ordering of five debt enforcement forums
+: Preference ordering of five debt enforcement forums {#tbl-1}
 
 Table 1 contains new insights on a specific court on each attribute. For example, while the Bom HC and the ADR process are perceived to be most unbiased, they are perceived as more expensive to access. ADR is perceived to be most predictable, but less effective on actually getting the relief. The NCLT, on the other hand, is perceived to be more efficient and effective, when compared to the other forums, but less likely to also be unbiased. The DRT and the Metropolitan Magistrate courts are perceived unfavourably on all aspects, except affordability.
 
@@ -105,7 +105,9 @@ The in-person survey conducted at the DRT observed 55 persons, who were presentl
 
 Litigants at the DRT had more positive perceptions than practitioners. Litigants ranked the DRT the highest on predictability of the hearing: most litigants agreed that when a hearing for their case is scheduled at the DRT, it will be held on the scheduled date. About 67-69% of litigants perceived the DRT to be an affordable and unbiased forum to resolve their dispute. More creditors ranked it higher (85-89%) on these two metrics than debtors (58-62%). However, 52% of litigants did not think that the DRT resolves cases in a timely manner.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](01-on-sitesurvey.png)
+:::
 
 ## Discussion
 

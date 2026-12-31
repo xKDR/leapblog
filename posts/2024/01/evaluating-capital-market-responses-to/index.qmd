@@ -83,17 +83,13 @@ This methodology involves the following steps:
 
 **Event study results covering all incidents**
 
-![](01-cyber-es-mm.png)
-
-Fig 1: Event study results for all 48 incidents.
+![Event study results for all 48 incidents.](01-event-study-results-for-all-48-incidents.png){#fig-1}
 
 We observe a significant decrease in the cumulative abnormal return (CAR) after the event date. The average decrease in the first month after the event was 3.48%. At its lowest, the CAR was -8.06%. However, with a widening 95% confidence interval, there is some uncertainty about the true effect of the cybersecurity incident on the stock prices of the companies. The sample size is low and the information available regarding the nature and magnitude of the incident is limited.
 
 **Event study covering incidents of the type "exploitation of application server"**
 
-![](02-cyber-es-mm-attack-type.png)
-
-Fig 2: Event study results for 27 incidents which were of the type "exploitation of application server".
+![Event study results for 27 incidents which were of the type "exploitation of application server".](02-event-study-results-for-27-incidents-which-were.png){#fig-2}
 
 The majority of the cybersecurity incidents were of the type "exploitation of application server". We conducted another event study on this set of incidents. However, we do not see significant results. In the first month after the event, the CAR increased by an average of 9.79%.
 

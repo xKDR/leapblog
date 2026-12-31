@@ -46,19 +46,16 @@ Computing an APC can be done at different frequencies. In this article, we compu
 
 We start at the annual APC and establish basic facts. Household data is hard to measure, given difficulties in survey administration, in the interest of the household in offering information, and in the correct recollection by the household. Hence we show a robust estimator of the mean APC across the values obtained for each household. Table 1 reports this value along with other summary statistics. The big fact that we take away is that the (robust mean of the) APC was 0.64 in 2024. If (1 - APC) is the savings rate, this implies a savings rate of 0.33 percent in 2023 and 0.36 in 2024.
 
+  -----------------------------------------------------------------------------------------------
+                  25th         50th         75th         Mean         Std.Dev.      Fraction\
+                                                                                    with APC\<1
   ------------ ------------ ------------ ------------ ------------ ---------------- -------------
-                  25th         50th         75th         Mean         Std.Dev.      Fraction
-
-  \            \            \            \            \            \                with APC\<1
-
   2024         0.50         0.65         0.80         0.64         0.33             94.23
 
   2023         0.54         0.69         0.84         0.67         0.74             91.79
-  ------------ ------------ ------------ ------------ ------------ ---------------- -------------
+  -----------------------------------------------------------------------------------------------
 
 : Distribution of annual household APC in India, 2023, 2024 {#tbl-1}
-
-##  
 
 ## Going deeper into cross-sectional variation and higher frequency observation
 

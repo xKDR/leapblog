@@ -69,31 +69,43 @@ To see how these disclosure rules function in practice, we inspect audited finan
 
 Prior to GST, excise duty was reported as a gross revenue component with a transparent deduction line on the face of the Profit and Loss statement.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](01-tata-steel-14-15-revenue.png)
+:::
 
 Following GST adoption, this disclosure vanished completely as excise duty was no longer applicable. Revenue from operations is reported net of GST, with zero line items for indirect taxes on the face of the P&L.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](02-tata-steel-24-25-revenue.png)
+:::
 
 **2. Britannia Industries**
 
 In Britannia's post-GST annual report, we are able to observe the outstanding GST liabilities as of the end of the year combined with employee payroll taxes and TDS under Note 24 ("Other current liabilities").
 
+::: {.quarto-figure .quarto-figure-center}
 ![](03-britannia-gst-receivable.png)
+:::
 
 Similarly, unutilized input tax credits at the end of the year is bundled under Note 17 ("Other current assets") under the generic heading "Balance with government authorities".
 
+::: {.quarto-figure .quarto-figure-center}
 ![](04-other-current-assets.png)
+:::
 
 **3. Shriram Finance**
 
 For financial firms, the accumulation of ITC is explained by Rule 38 of the CGST Rules, which lets NBFCs choose between a detailed calculation or simply keep 50% of eligible ITC each month, letting the rest lapse. Once a firm opts for either method in a year, it cannot switch back until the next year. Shriram Finance's separate disclosure of "GST credit receivable" follows the [*ICAI guidance note on Division III of Schedule III to the Companies Act, 2013 for NBFC that is required to comply with Ind AS*](https://resource.cdn.icai.org/57407clcgc051119.pdf), which provides for such credit to be shown under "other non-financial assets." Notably, this figure is cumulative since GST's introduction in 2017, not a single year's number. However, since this detailed disclosure is not mandatory, practice varies across NBFCs - some report it as a separate line item, while others club it under "Balances with government authorities".
 
+::: {.quarto-figure .quarto-figure-center}
 ![](05-shriramfin-gst-receivable.png)
+:::
 
 Simultaneously, statutory tax liabilities are aggregated under "Statutory dues payable" in Note 29. This is a mix of TDS payable, GST payables, and other statutory dues.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](06-shriramfin-statdues-payable.png)
+:::
 
 ## What's observed in the CMIE database
 
@@ -112,8 +124,6 @@ To help fix intuition, here are numerical values seen in CMIE Prowess fields for
   **sa_sales** (Sales Revenue)                    Rs.1,32,516.66 Cr (Net of GST)    Rs.16,859.22 Cr (Net of GST)         Not applicable for a financial firm
   **exp_gst** (GST Expenses)                      Missing / Empty                   Missing / Empty                      Missing / Empty
   **sa_indirect_taxes** (Indirect Taxes in P&L)   Very Low (Local rates & cesses)   Very Low (Excludes creditable tax)   Negligible
-
-\
 
 ## A Policy Proposal
 

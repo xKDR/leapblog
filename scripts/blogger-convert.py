@@ -16,6 +16,8 @@ script only does what the conventions in MIGRATION.md call for:
   - pictures are fetched at full size into the article's folder and named
     NN-name.ext; a Blogger caption stays the picture's caption, word for word
   - the old address is kept as an alias
+  - an article converted again (--redo) keeps the header fields finished by
+    hand (see keep_header)
 
 It refuses to overwrite an article that exists, unless --redo is given: that
 rebuilds index.qmd and the numbered pictures and leaves the thumbnails. Never
@@ -135,11 +137,64 @@ def pandoc(html_, to="markdown-raw_html-native_divs-native_spans-bracketed_spans
     # "\$86 per tonne of CO$" as a formula. Carry each \$ through as a word
     # and put it back as Markdown's own escaped dollar.
     html_ = html_.replace("\\$", "LEAPMONEYDOLLAR")
+    # a header two rows deep fits only a grid table: pandoc's other tables have
+    # one header row and would put the second into the body. Such a table is
+    # converted on its own, with only grid tables allowed.
+    grids = []
+
+    def aside(m):
+        head = re.search(r"(?is)<thead\b.*?</thead>", m.group(0))
+        if not head or len(re.findall(r"(?i)<tr\b", head.group(0))) < 2 or re.search(r"(?i)(col|row)span", m.group(0)):
+            return m.group(0)
+        grids.append(m.group(0))
+        return "<p>LEAPGRID%dENDGRID</p>" % (len(grids) - 1)
+    if "-simple_tables" not in to:
+        html_ = re.sub(r"(?is)<table\b.*?</table>", aside, html_)
     # one paragraph a line: wrapped lines can begin with "2011." and be read
     # back as a numbered list (caught by blogger-verify.py)
     md = B.run_pandoc(html_, ["-f", "html+tex_math_dollars+tex_math_single_backslash",
                               "-t", to, "--wrap=none"])
+    for i, t in enumerate(grids):
+        grid = pandoc(t, to + "-simple_tables-multiline_tables-pipe_tables").strip("\n")
+        md = md.replace("LEAPGRID%dENDGRID" % i, grid)
+    md = re.sub(r"LEAPANCHOR([0-9a-f]+)ENDANCHOR", lambda m: "[]{#%s}" % bytes.fromhex(m.group(1)).decode(), md)
     return md.replace("LEAPMONEYDOLLAR", "\\$")
+
+
+def tidy(html_):
+    """Small breakages of the old editor, read as a browser shows them."""
+    # line breaks or spaces just inside the end (or start) of bold or italics
+    # (<i>words<br><br></i>): Markdown cannot close there and prints asterisks
+    gap = r"(?:\s|&nbsp;|<br\b[^>]*>)"
+    for _ in range(3):
+        html_ = re.sub(r"(?i)(%s*<br\b[^>]*>%s*)(</(?:i|em|b|strong)>)" % (gap, gap), r"\2\1", html_)
+        html_ = re.sub(r"(?i)(<(?:i|em|b|strong)>)(%s*<br\b[^>]*>%s*)" % (gap, gap), r"\2\1", html_)
+    # a footnote's asterisk set bold on its own (<b>*</b>57 cases): Markdown
+    # cannot close bold there and prints more asterisks. The mark stays.
+    html_ = re.sub(r"(?i)<(b|strong|i|em)\b[^>]*>(\s*\*+\s*)</\1>", r"\2", html_)
+    # a footnote paragraph written inside <sup> or <sub> is small text, not a
+    # superscript: as one it becomes a single line that cannot break
+    def plain(m):
+        inside = m.group(3)
+        if len(B.strip_tags(inside)) > 30 or re.search(r"(?i)<(p|br)\b", inside):
+            return inside
+        return m.group(0)
+    html_ = re.sub(r"(?is)<(su[bp])\b([^>]*)>((?:(?!<su[bp]\b).)*?)</\1>", plain, html_)
+    # a paragraph inside a heading loses the heading; a heading with nothing
+    # in it leaves a blank line in the contents
+    html_ = re.sub(r"(?is)(<h([1-6])\b[^>]*>)(.*?)(</h\2>)",
+                   lambda m: m.group(1) + re.sub(r"(?i)</?(?:p|div)\b[^>]*>", "", m.group(3)) + m.group(4), html_)
+    return re.sub(r"(?is)<h([1-6])\b[^>]*>(?:\s|&nbsp;|<br\b[^>]*>|</?(?:span|b|strong|i|em|u|a)\b[^>]*>)*</h\1>", "", html_)
+
+
+def anchors(html_):
+    """A link to a place in the same post (href="#citation1") needs the place:
+    pandoc drops the id of a paragraph. A mark is left where it stood, and
+    becomes an empty anchor, []{#citation1}, after conversion."""
+    for name in dict.fromkeys(re.findall(r"""(?i)\bhref\s*=\s*["']#([A-Za-z][\w.:-]*)["']""", html_)):
+        html_ = re.sub(r"""(?is)(<(?:p|div|li|span|sup|a|h[1-6])\b[^>]*?\b(?:id|name)\s*=\s*["']%s["'][^>]*>)""" % re.escape(name),
+                       lambda m: m.group(1) + "LEAPANCHOR" + name.encode().hex() + "ENDANCHOR", html_, count=1)
+    return html_
 
 
 def lift_headings(html_):
@@ -175,15 +230,46 @@ def pandoc_plain(md):
     return B.run_pandoc(md, ["-f", "markdown", "-t", "plain", "--wrap=none"])
 
 
+_IMAGE = r"(\[?)!\[\]\(([^)\s]+)\)(\]\([^)\s]+\))?"      # a picture, with or without a link round it
+_LABEL = {"Figure": r"(?:Figure|Fig\.?)", "Table": "Table"}
+
+
+def _indent(b):
+    """A block inside a list item is indented: (the indent, the block without it)."""
+    pad = min(len(l) - len(l.lstrip(" ")) for l in b.split("\n") if l.strip())
+    return " " * pad, "\n".join(l[pad:] for l in b.split("\n"))
+
+
+def _is_table(b):
+    """a pandoc table: pipes, a grid, or a header line over a line of dashes"""
+    d = _indent(b)[1]
+    return d.startswith(("|", "+-", "+:")) or (bool(re.search(r"(?m)^\s*-{3,}[- ]*$", d)) and len(d.split("\n")) > 1)
+
+
+def _caption_of(b, kind):
+    """(N, the words after the label) when the block reads "Table N: ..." or
+    "Figure N: ..." ("Fig 1:", "Fig. 1:"), whatever bold or italics it has."""
+    text = " ".join(b.split())
+    text = re.sub(r"\A: ", "", text)
+    m = re.fullmatch(r"(\*{0,3})%s\s*(\d+)\s*[:.](\*{0,3})\s*(.+)" % _LABEL[kind], text)
+    if not m:
+        return None
+    opened, n, closed, rest = m.groups()
+    if opened and not closed and rest.endswith(opened):       # "*Table 1: words*": the wrapping goes with the label
+        rest = rest[:-len(opened)]
+    return int(n), rest.strip()
+
+
 def captions(md, folder):
-    """A line 'Figure N: ...' next to a picture, or 'Table N: ...' next to a
-    table, becomes that figure's or table's own caption, so the site sets it
-    as one (and gives a table its card). The words stay: the site prints
-    'Figure N: ' itself, from the number in {#fig-N}. Only done when the
-    numbers run 1, 2, 3 ... in order, which is how the site will count them.
-    A captioned picture is renamed after its caption."""
+    """A line "Table N: ..." or "Figure N: ..." beside a table or a picture,
+    and a table's own <caption> that begins so, become that table's or
+    figure's numbered caption, so the site sets it in its card. The words stay:
+    the site prints "Table N: " itself, from the number in {#tbl-N}. That is
+    only done when the numbers run 1, 2, 3 ... in order, which is how the site
+    counts; otherwise the line is attached as a plain caption, word for word.
+    A numbered picture is renamed after its caption."""
     blocks = []
-    for b in re.split(r"\n\s*\n", md.strip()):
+    for b in re.split(r"\n\s*\n", md.strip("\n")):
         # a pandoc table with blank lines between its rows opens and closes
         # with a line of dashes: it is one block, or its caption lands inside it
         rule = r"\s*-{3,}[- ]*"
@@ -194,37 +280,93 @@ def captions(md, folder):
         else:
             blocks.append(b)
     notes = []
-    for kind, tag, is_it in (
-            ("Figure", "fig", lambda b: re.fullmatch(r"!\[\]\(([^)\s]+)\)", b.strip())),
-            # a pandoc table: pipes, a grid, or a header line over a line of dashes
-            ("Table", "tbl", lambda b: b.lstrip().startswith(("|", "+-")) or re.search(r"(?m)^\s*-{3,}[- ]*$", b))):
-        # "Figure 1: …", "*Figure 1: …*", "**Figure 1.** …": the label's styling is dropped, the words kept
-        cap = re.compile(r"(?s)(\*{0,2})%s (\d+)\s*[:.]\*{0,2}\s*(.+?)\*{0,2}" % kind)
-        pairs = []                                   # (index of the thing, index of its caption, N, words)
-        for i, b in enumerate(blocks):
-            m = cap.fullmatch(" ".join(b.split())) if "\n" not in b.strip() or kind == "Figure" else None
-            if not m:
+    for kind, tag in (("Figure", "fig"), ("Table", "tbl")):
+        if kind == "Figure":
+            is_it = lambda b: re.fullmatch(_IMAGE, b.strip())
+        else:
+            is_it = _is_table
+        real = [k for k, b in enumerate(blocks) if b is not None and b.strip() not in ("", "\\")]
+        pairs, used = [], set()                  # (the thing, the caption's block, N, words, a line under it)
+        for r, i in enumerate(real):
+            b = blocks[i]
+            own = _indent(b)[1].startswith(": ")             # the table's own <caption>
+            if own and kind == "Figure":
                 continue
-            for j in (i - 1, i + 1):                 # the picture or table is just above, or just below
-                if 0 <= j < len(blocks) and is_it(blocks[j]) and all(p[0] != j for p in pairs):
-                    pairs.append((j, i, int(m.group(2)), m.group(3).strip()))
+            cap = _caption_of(b, kind)
+            if not cap or (kind == "Table" and not own and "\n" in b.strip()):
+                continue
+            look = [(r - 1, None)] if own else [(r - 1, None), (r + 1, None)]
+            if kind == "Table" and not own and r + 2 < len(real):
+                between = blocks[real[r + 1]]               # one line of explanation between caption and table
+                if len(between) <= 250 and not between.lstrip().startswith(("#", "|", "+", "!", ":", "-", ">", " ")):
+                    look.append((r + 2, real[r + 1]))
+            for q, under in look:
+                if 0 <= q < len(real) and real[q] not in used and is_it(blocks[real[q]]):
+                    pairs.append((real[q], i, cap[0], cap[1], under))
+                    used.add(real[q])
                     break
         if not pairs:
             continue
-        if [p[2] for p in sorted(pairs)] != list(range(1, len(pairs) + 1)):
-            notes.append(f"{kind.lower()} captions left as text: numbers out of order")
-            continue
-        for thing, capi, n, text in pairs:
+        pairs.sort()
+        numbered = [p[2] for p in pairs] == list(range(1, len(pairs) + 1))
+        if not numbered:
+            notes.append(f"{kind.lower()} captions not numbered by the site: the post's numbers do not run 1, 2, 3")
+        for thing, capi, n, text, under in pairs:
+            pad = _indent(blocks[thing])[0]
+            if len(pad) < 3:                                 # a simple table's own indent, not a list item's
+                pad = ""
+            whole = re.sub(r"\A: ", "", " ".join(blocks[capi].split()))
+            said = text if numbered else whole
+            if under is not None:                            # kept in the caption, under its title
+                said += "\\\n" + pad + "  " + " ".join(blocks[under].split())
+                blocks[under] = None
             if kind == "Figure":
-                old = is_it(blocks[thing]).group(1)
-                new = "%s-%s%s" % (old[:2], B.slug(text)[:48].rsplit("-", 1)[0] if len(B.slug(text)) > 48 else B.slug(text), Path(old).suffix)
-                (folder / old).rename(folder / new)
-                blocks[thing] = "![%s](%s){#fig-%d}" % (text, new, n)
+                m = is_it(blocks[thing])
+                old = m.group(2)
+                new = old
+                if numbered:
+                    name = B.slug(text)[:48].rsplit("-", 1)[0] if len(B.slug(text)) > 48 else B.slug(text)
+                    new = "%s-%s%s" % (old[:2], name, Path(old).suffix)
+                    (folder / old).rename(folder / new)
+                blocks[thing] = "%s%s![%s](%s)%s%s" % (pad, m.group(1), said, new, "{#fig-%d}" % n if numbered else "",
+                                                       m.group(3) or "")
             else:
-                blocks[thing] = blocks[thing].rstrip() + "\n\n: %s {#tbl-%d}" % (text, n)
+                blocks[thing] = blocks[thing].rstrip() + "\n\n%s: %s%s" % (pad, said, " {#tbl-%d}" % n if numbered else "")
             blocks[capi] = None
         blocks = [b for b in blocks if b is not None]
     return "\n\n".join(blocks) + "\n", notes
+
+
+def frames(md):
+    """A picture with no caption is still a figure, in the journal's frame:
+    Quarto wraps only a captioned one, so the wrapper is written out."""
+    def frame(m):
+        pad = m.group(1)
+        return "%s::: {.quarto-figure .quarto-figure-center}\n%s%s\n%s:::" % (pad, pad, m.group(2), pad)
+    return re.sub(r"(?m)^([ \t]*)(%s)[ \t]*$" % _IMAGE, frame, md)
+
+
+def empty_lines(md):
+    """The old blog's empty lines come out as lines holding only a backslash,
+    which open wide gaps. A run of them is one paragraph break."""
+    out = []
+    for b in re.split(r"\n\s*\n", md.strip("\n")):
+        lines = b.split("\n")
+        while lines and lines[-1].strip() == "\\":
+            lines.pop()
+        while lines and lines[0].strip() == "\\":
+            lines.pop(0)
+        if lines and lines[-1].endswith("\\") and not lines[-1].endswith("\\\\"):
+            lines[-1] = lines[-1][:-1].rstrip()
+        if lines and "".join(lines).strip():
+            out.append("\n".join(lines))
+    return "\n\n".join(out) + "\n"
+
+
+def references_line(md):
+    """A line that reads only "References" (or "Reference", "References:")
+    just above the closing list is its heading, so the site folds the list."""
+    return re.sub(r"(?m)^\*{0,3}(References?:?)\*{0,3}[ \t]*\n(?=\n)", r"## \1\n", md)
 
 
 REPAIRS = B.ROOT / "migration" / "repairs"
@@ -305,6 +447,33 @@ def table_rules(html_):
             t = re.sub(r"(?is)<colgroup\b.*?</colgroup>", "", t)
         return t
 
+    def titled(m):
+        # a first row that is one cell across the table, reading "Table N: ...",
+        # is the table's caption
+        t = m.group(0)
+        row = re.search(r"(?is)<tr\b[^>]*>(.*?)</tr>", t)
+        if not row or re.search(r"(?i)<caption\b", t):
+            return t
+        cells = re.findall(r"(?is)<t[hd]\b([^>]*)>(.*?)</t[hd]>", row.group(1))
+        if len(cells) != 1 or not re.search(r"(?i)\bcolspan", cells[0][0]) \
+                or not re.match(r"Table\s*\d+\s*[:.]", B.strip_tags(cells[0][1])):
+            return t
+        words = re.sub(r"(?i)</?(?:p|center|div)\b[^>]*>", "", cells[0][1]).strip()
+        t = t[:row.start()] + t[row.end():]
+        under = re.compile(r"(?is)<tr\b[^>]*>(.*?)</tr>").search(t, row.start())
+        if under and not re.search(r"(?i)<th\b", t):
+            inside = re.findall(r"(?is)<td\b[^>]*>(.*?)</td>", under.group(1))
+            said = [c for c in inside if B.strip_tags(c)]
+            if said and all(re.match(r"(?is)\s*(?:<(?:p|center|span)\b[^>]*>\s*)*<(?:b|strong)\b", c) for c in said):
+                head_row = "<thead>" + re.sub(r"(?i)<(/?)td\b", r"<\1th", under.group(0)) + "</thead>"
+                t = t[:under.start()] + t[under.end():]
+                body = re.search(r"(?i)<tbody\b[^>]*>", t)
+                at = body.start() if body and body.start() < under.start() else under.start()
+                t = t[:at] + head_row + t[at:]
+        return re.sub(r"(?i)(<table\b[^>]*>)", lambda o: o.group(1) + "<caption>" + words + "</caption>", t, count=1)
+
+    html_ = re.sub(r"(?is)<table\b.*?</table>", titled, html_)
+
     def clean(m):
         t = m.group(0)
         if not re.search(r"(?i)<hr\b", t):
@@ -325,6 +494,32 @@ def tables(html_):
     table with no header cells at all has its first row taken as the header,
     which is what those rows are; the count is noted for the reviewer."""
     html_ = re.sub(r"(?is)<table([^>]*)>\s*(<p\b.*?</p>|<center\b.*?</center>)\s*(?=<thead|<tbody|<tr)", r"\2\n<table\1>", html_)
+    def heading_rows(m):
+        # rows of <th> at the top are the header. pandoc takes them for body
+        # rows when there are two, or when they stand inside <tbody>
+        t = m.group(0)
+        if re.search(r"(?i)<thead\b", t) or "tr-caption-container" in t:
+            return t
+        rows = list(re.finditer(r"(?is)<tr\b.*?</tr>", t))
+        top = 0
+        while top < len(rows) and re.search(r"(?i)<th\b", rows[top].group(0)) and not re.search(r"(?i)<td\b", rows[top].group(0)):
+            top += 1
+        if not top or top == len(rows):
+            return t
+        start, end = rows[0].start(), rows[top - 1].end()
+        # a second header row holding only the last column's second line: a
+        # pipe or simple table has one header row, so it joins the cell above
+        cells = [list(re.finditer(r"(?is)<th\b[^>]*>(.*?)</th>", r.group(0))) for r in rows[:top]]
+        if top == 2 and len(cells[0]) == len(cells[1]) and not re.search(r"(?i)(col|row)span", t[start:end]) \
+                and [bool(B.strip_tags(c.group(1))) for c in cells[1]] == [False] * (len(cells[1]) - 1) + [True]:
+            first, above = rows[0].group(0), cells[0][-1]
+            joined = first[:above.end(1)].rstrip() + "<br>" + cells[1][-1].group(1) + first[above.end(1):]
+            t = t[:start] + joined + t[end:]
+            end = start + len(joined)
+        body = re.search(r"(?i)<tbody\b[^>]*>", t[:start])
+        at = body.start() if body else start
+        return t[:at] + "<thead>" + t[start:end] + "</thead>" + t[at:start] + t[end:]
+    html_ = re.sub(r"(?is)<table\b.*?</table>", heading_rows, html_)
     n = [0]
 
     def head(m):
@@ -347,6 +542,7 @@ def tables(html_):
         at = body.start() if body and body.start() < start else start
         return rest[:at] + "<thead>" + top + "</thead>" + rest[at:]
     html_ = re.sub(r"(?is)<table\b.*?</table>", head, html_)
+
     # the <table> tag carries only the old blog's styling, sometimes mistyped
     # (style='...';width: 500px"), which pandoc would print as words
     return re.sub(r"(?i)<table\b(?![^>]*tr-caption-container)[^>]*>", "<table>", html_), n[0]
@@ -406,12 +602,62 @@ def front_matter(meta, cats, url):
     return "\n".join(out) + "\n"
 
 
+# the header keys this script writes; any other key in an article's header was
+# put there by hand
+OWN_KEYS = ("title", "author", "date", "abstract", "description", "image", "image-square", "categories", "aliases")
+
+
+def header_blocks(front):
+    """A header as [(key, its lines)], in order."""
+    out = []
+    for line in front.rstrip("\n").split("\n"):
+        m = re.match(r"([A-Za-z][\w-]*):", line)
+        if m:
+            out.append((m.group(1), [line]))
+        elif out:
+            out[-1][1].append(line)
+    return out
+
+
+def keep_header(front, old_front, has_labels):
+    """(the new header, the keys kept from the old one). An article converted
+    again keeps what was finished by hand: the journal's abstract, the
+    two-line summary (`description`), a thumbnail's credit and any other key
+    this script never writes; the title when only its capitals were changed;
+    and the topics of a post the old blog gave none."""
+    new, old = header_blocks(front), header_blocks(old_front)
+    was = dict(old)
+    a, b = yaml.safe_load(front), yaml.safe_load(old_front)
+    kept = [k for k, _ in old if k not in OWN_KEYS or k == "description"]
+    if "title" in was and a["title"] != b["title"] and str(a["title"]).casefold() == str(b["title"]).casefold():
+        kept.append("title")
+    if not has_labels and b.get("categories"):
+        kept.append("categories")
+    if "abstract-as-published" in was and "abstract" in was:     # the journal cut the authors' abstract
+        kept.append("abstract")
+    for i, (k, lines) in enumerate(old):
+        if k not in kept:
+            continue
+        names = [n for n, _ in new]
+        if k in names:
+            new[names.index(k)] = (k, lines)
+        else:                                                    # where it stood before
+            before = [n for n, _ in old[:i] if n in names]
+            new.insert(names.index(before[-1]) + 1 if before else len(new), (k, lines))
+    out = "".join("\n".join(v) + "\n" for _, v in new)
+    yaml.safe_load(out)
+    return out, kept
+
+
 def convert(post, row, reg, name=None):
     # Blogger marks a repeated address with _2, _8 ...; folder names here use hyphens only (NAMING.md)
     folder_name = name or Path(post["url"]).stem.replace("_", "-")
     folder = B.ROOT / "posts" / post["when"].strftime("%Y/%m") / folder_name
     if (folder / "index.qmd").exists() and "--redo" not in sys.argv:
         raise SystemExit(f"{folder.relative_to(B.ROOT)} exists: not overwriting")
+    old_front = ""      # read before anything is removed
+    if (folder / "index.qmd").exists():
+        old_front = (folder / "index.qmd").read_text(encoding="utf-8").split("---\n", 2)[1]
     if folder.exists() and "--redo" in sys.argv:
         for f in folder.iterdir():
             if f.name == "index.qmd" or re.match(r"\d\d-", f.name):
@@ -443,12 +689,13 @@ def convert(post, row, reg, name=None):
     body = re.sub(r"(?is)(<a\b[^>]*>\s*<(i|em|b|strong)\b[^>]*>(?:(?!</?a\b|</?\2\b).)*)</a>\s*</\2>", r"\1</\2></a>", body)
     folder.mkdir(parents=True, exist_ok=True)
     body, n_img = pictures(body, folder)
-    body = lift_headings(B.references_heading(body))
+    body = lift_headings(B.references_heading(tidy(anchors(body))))
     body, promoted = tables(table_rules(body))
     body = lists(body)
     abstract, body = abstract_of(body)
     md, notes = captions(caption_attrs(pandoc(body)), folder)
     md, noted = end_note(md)
+    md = frames(empty_lines(references_line(md)))
     if promoted:
         notes.append(f"first row of {promoted} table(s) taken as the header: check")
     if not noted:
@@ -462,7 +709,10 @@ def convert(post, row, reg, name=None):
         meta["abstract"] = abstract + "\n"
     meta["description"] = first_sentence(abstract or md)
     front = front_matter(meta, cats, post["url"])
-    if not cats:
+    kept = []
+    if old_front:
+        front, kept = keep_header(front, old_front, bool(cats))
+    if not cats and "categories" not in kept:
         notes.append("no labels on the old blog: topics to be chosen")
     for n in notes:
         if n not in row["notes"]:
@@ -475,6 +725,8 @@ def convert(post, row, reg, name=None):
     row.update(new_path=str(folder.relative_to(B.ROOT)), converted="yes",
                images_done="n-a" if not n_img else "no")
     print(f"  {row['new_path']}  ({len(md.split())} words, {n_img} pictures)")
+    if old_front:
+        print("    kept from the header: " + (", ".join(kept) or "nothing"))
 
 
 def main():

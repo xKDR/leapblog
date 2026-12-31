@@ -68,7 +68,9 @@ Balashov and Nikiforov (2019) documented the systematic nature of these mix-ups.
 
 The Parle Industries episode is the latest entry in this ledger. Parle Industries is not a confectionary giant; it is a micro-cap company involved in infrastructure development, real estate, and paper waste recycling. Prior to the viral Modi-Meloni video, its market capitalization hovered around Rs.360 million, the price of a few apartments in Bombay. It was a penny stock with a share price of about Rs.5 and an average trading volume of 20,000 to 60,000 shares daily in the 6 months prior window.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](01-google-trends-hourly.png)
+:::
 
 - **9:30 AM (IST) - The Baseline:** Market opened in India. Parle Industries opened at INR 4.95.
 - **10:00 AM (IST) - The Event:** Italian Prime Minister Giorgia Meloni uploaded a video to her official Instagram account and then her X account with the caption, *"Thank you for the gift."*
@@ -77,7 +79,9 @@ The Parle Industries episode is the latest entry in this ledger. Parle Industrie
 
 The stock hit the upper circuit for *five* consecutive trading sessions. BSE historical data shows that from May 21 through the end of the month, the stock's delivery percentage reached exactly 100%. The noise traders were taking delivery, believing it was worth holding this for multi day horizons.
 
+::: {.quarto-figure .quarto-figure-center}
 ![](02-parle-vs-nifty.png)
+:::
 
 ## Market Efficiency and the Role of Liquidity
 

@@ -40,11 +40,11 @@ This could potentially induce welfare gains in several directions.
 3.  Farmers could earn a revenue selling their surplus electricity to the grid.
 4.  Farmers could become more thoughtful in their extraction of ground water when they face an opportunity cost, in the sense that the electricity that is not used to pump water is a revenue generator for them. This would yield welfare gains by diminishing the \`tragedy of the commons' in ground water.
 
-These possibilities turn on careful calculations. Whether some or all of these gains are obtained depends on insolation, the magnitude of water required, the energy cost of extracting the water, the cost of solar panels and the price paid by the grid. There will not be one answer within a state, and therefore there will not be one optimal policy within a state. (Similarly, the economic possibilities from such pathways will vary greatly across the breadth of the country).\
+These possibilities turn on careful calculations. Whether some or all of these gains are obtained depends on insolation, the magnitude of water required, the energy cost of extracting the water, the cost of solar panels and the price paid by the grid. There will not be one answer within a state, and therefore there will not be one optimal policy within a state. (Similarly, the economic possibilities from such pathways will vary greatly across the breadth of the country).
 
 In a recent paper, *[Solarisation in agriculture in Tamil Nadu: A first principles evaluation](https://xkdr.org/paper/solarisation-in-agriculture-in-tamil-nadu-a-first-principles-evaluation)*, we try to engage in this careful calculation for one district (Erode) in Tamil Nadu. We analyse a corner solution: one where the government pays for the full cost of the solar panel. 
 
-The results turn on the price at which the surplus energy, that comes from the farmer to the discom, is sold. If the discom is able to sell this energy at the (high) prices that are charged to the commercial and industrial ("C&I") customers, then the corner solution is financially efficient for the grid. At lower prices, the proposition is less attractive.\
+The results turn on the price at which the surplus energy, that comes from the farmer to the discom, is sold. If the discom is able to sell this energy at the (high) prices that are charged to the commercial and industrial ("C&I") customers, then the corner solution is financially efficient for the grid. At lower prices, the proposition is less attractive.
 
  One important parameter that influences the results -- the price of solar panels -- is likely to decline in the future. Hence, we simulate the scenario with lower costs. We find this expands the class of situations where solarisation in agriculture is useful.
 

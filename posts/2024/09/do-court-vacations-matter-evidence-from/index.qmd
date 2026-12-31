@@ -90,7 +90,7 @@ At first glance, these findings might suggest that had the court not been on vac
 
 : Quarter-wise average of cases filed and disposed {#tbl-3}
 
-^**\***Denotes\ quarters\ affected\ by\ vacation\ days.^
+\*Denotes quarters affected by vacation days.
 
 ## Impact of vacations on case timelines
 
@@ -112,9 +112,9 @@ Similarly, we estimate the probability of a case getting disposed of within one 
 
 +----------+-----------------------------------+
 |          | Cases filed on                    |
-+==========+===============+===================+
-|          | Vacation days | Non-vacation days |
 +----------+---------------+-------------------+
+|          | Vacation days | Non-vacation days |
++==========+:=============:+:=================:+
 | 6 months | 6.95%         | 11.03%            |
 +----------+---------------+-------------------+
 | 1 year   | 11.62%        | 17.95%            |
@@ -123,8 +123,6 @@ Similarly, we estimate the probability of a case getting disposed of within one 
 +----------+---------------+-------------------+
 
 : Probability of disposal {#tbl-5}
-
-\
 
 ## Conclusion
 

@@ -125,7 +125,7 @@ These changes are summarised in Table 1, which depicts the full price schedule o
 |               | Above 500    | 6.60    | 6.60     | 6.60    | 6.60     | 11.00   |
 +---------------+--------------+---------+----------+---------+----------+---------+
 
-: Table 1: Price schedule (monthly) for electricity for residential consumers
+: Price schedule (monthly) for electricity for residential consumers {#tbl-1}
 
 What might we expect to see, in expenditure data at a per-household level, across these four events? For the purpose of this article, we bring a simplistic prior: that the short-term price elasticity of energy demand is low, so the household expenditure will just go from $qp_1$ to about $qp_2$, with adjustments in the consumption basket based on a commensurate income effect only.
 
@@ -195,7 +195,7 @@ We now examine the household survey data and assess the extent to which the pred
 | Share in total expenditure (%) | 1.15     | 1.02     | 1.16     | 1.06     |
 +--------------------------------+----------+----------+----------+----------+
 
-: Table 2: Aggregate results across all events for monthly electricity expenditure
+: Aggregate results across all events for monthly electricity expenditure {#tbl-2}
 
 - Event 1, subsidy in 2016:
 
