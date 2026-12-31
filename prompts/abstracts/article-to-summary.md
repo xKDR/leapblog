@@ -76,9 +76,9 @@ sentences, direct language. A quiet, conversational voice.
 - Also rejected, as unprofessional: One of the world's largest car plants rose
   from a field in Gujarat, and suppliers, truck yards and Japanese inns
   followed. We watch from space, by day and by night.
-- Gist: **We use satellite imagery, nighttime lights and investment records to
-  trace how farmland in Gujarat became one of the world's largest car plants,
-  and measure how far economic activity spread from it.**
+- Gist, in the owner's own words: **We measure the economic spillovers of the
+  Maruti Suzuki plant at Hansalpur, Gujarat, using satellite imagery and
+  project-level investment data.**
 
 *Supply, stress and shortfalls: How India met its high electricity demand in
 September 2026*
