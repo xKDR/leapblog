@@ -36,3 +36,9 @@ __pycache__/
 /posts/**/index.xmpdata
 /posts/**/*.xmpi
 /posts/**/index_files/
+
+# Written afresh by scripts/check-redirects.py on every run
+migration/old-addresses-without-a-page.csv
+
+# Local Netlify folder
+.netlify

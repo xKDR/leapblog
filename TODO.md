@@ -233,6 +233,13 @@ The process is in `MIGRATION.md`; the state of every post is in
 
 ### Site
 
+- [ ] **Broken links**: crawl the whole built site and list every link that
+      no longer works, both to other sites and between our own pages. For
+      each one: find the correct address, or replace it, or remove the link.
+      The old articles will have many (they link to pages from 2005 onwards).
+      This changes published text, so by the rule in `MIGRATION.md` it is
+      done afterwards and on purpose, with a list of what was changed. There
+      is no script for the crawl yet.
 - [ ] At archive scale the Articles page needs its own index file and
       full-text search (it reads the rows in the page today).
 - [ ] `_brand.yml` and `theme/_leap-tokens.scss` still name colours law,

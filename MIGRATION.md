@@ -153,6 +153,35 @@ Run everything from the repository folder, with `.venv/bin/python`.
 | `converted` … `pdf_checked` | yes, no or n-a, set by the scripts. |
 | `thumbnails`, `reviewed` | Set by a person. `reviewed` means somebody read the article on the page. |
 
+## Old addresses
+
+Other sites, papers and Google Scholar link to the old blog's addresses
+(`/2026/10/some-post.html`). Each page here lists its old address under
+`aliases:`. Quarto alone only forwards a reader's browser from it; Scholar
+and most crawlers need a real redirect ("301, moved permanently"), which
+Cloudflare gives from an uploaded list. Two scripts look after this.
+
+- **After every batch**, with the checks of step 8:
+  `scripts/check-redirects.py`. It prints how many of the 2,193 old
+  addresses have a new page, lists the rest in
+  `migration/old-addresses-without-a-page.csv`, and stops with an error if
+  the tracker says an article was moved but no page claims its old address,
+  or two pages claim the same one.
+- **Before each upload to Cloudflare**, after `quarto render` (the render
+  empties `_site`): `scripts/make-redirects.py`. It writes
+  `_site/_redirects.csv`, one line per old address, in the form Cloudflare's
+  Bulk Redirects take. Uploading the file is done by a person, in the
+  Cloudflare dashboard. The list has to be made and uploaded again whenever
+  a batch adds pages.
+- **Once Cloudflare has the list, and after every later upload**:
+  `scripts/check-redirects.py --live https://blog.theleapjournal.org`. It
+  asks the site for each old address and confirms a 301 to the new page,
+  and that the new page loads. Try `--limit 20` first. Not before the new
+  site has taken the old blog's place: until then that address is Blogger.
+
+The free Cloudflare plan holds 10,000 redirects; the old blog needs 2,196
+(2,193 posts and its three pages).
+
 ## Not moved
 
 Comments stay on the old blog for now. Announcements, the reading lists and
