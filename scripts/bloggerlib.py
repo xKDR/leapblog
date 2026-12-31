@@ -182,6 +182,14 @@ def references_heading(post_html):
     return re.sub(r"(?i)(<h[1-6][^>]*>\s*)(selected\s+)?(bibliography)(\s*</h[1-6]>)", swap, post_html)
 
 
+def table_notes(post_html):
+    """A note written between a table's caption and the table
+    (<div class="table-note">) goes under the table, where the site sets
+    notes. Used by the converter, and by the checker so that it expects the
+    words in that order."""
+    return re.sub(r'(?is)(<div class="table-note"[^>]*>(?:(?!</div>).)*</div>)(\s*)(<table\b.*?</table>)', r"\3\2\1", post_html)
+
+
 def slug(s):
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")

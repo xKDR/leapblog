@@ -114,8 +114,8 @@ Run everything from the repository folder, with `.venv/bin/python`.
   expects exactly that.
 - Converting an article again (`--redo`) keeps the header fields finished by
   hand: the journal's abstract, the two-line `description`, a thumbnail's
-  credit and any key the converter never writes; the title when only its
-  capitals were changed; and the topics of a post the old blog gave none.
+  credit and any key the converter never writes; the title, always; and the
+  topics of a post the old blog gave none.
 - Rows of header cells at the top of a table are its header. Two such rows
   where the second only finishes the last column's name are one. Any other header two rows
   deep is written as a grid table, which can hold it.
@@ -123,19 +123,21 @@ Run everything from the repository folder, with `.venv/bin/python`.
   the table's caption; a row all in bold under it is the header.
 - A table's own `<caption>`, or a "Table N:", "Figure N:", "Fig N:" or
   "Fig. N:" line beside its table or picture (in a list item too), is the
-  numbered caption. A single short line between a table's caption and the
-  table stays in the caption, under its title. Where the post's numbers do not
-  run 1, 2, 3, the line is a plain caption, word for word.
+  numbered caption. Where the post's numbers do not run 1, 2, 3, the line is a plain caption, word for word.
 - A picture with no caption is still put in a figure, so that it is framed.
 - Line breaks just inside the end of bold or italics are moved outside, and an
   asterisk set bold on its own is left plain: otherwise asterisks are printed.
-- A `<sup>` or `<sub>` holding a sentence or a paragraph is ordinary text.
+- A `<sup>`, `<sub>` or `<small>` holding a sentence or more is not a
+  superscript: it is a small note (class `leap-small-note`). So is the note the
+  old blog set between a table's caption and the table (`table-note`), which
+  goes under the table.
+- A table row with nothing in any cell (a spacer) is dropped.
 - An empty heading is dropped; a paragraph inside a heading does not undo it.
 - A place a link in the same post points to (a footnote) keeps its name.
 - A lone line reading "References", "Reference" or "References:" is the
   heading of the closing list.
-- The old blog's empty lines are not kept: a run of them is one paragraph
-  break.
+- The old blog's empty lines (and lines of non-breaking spaces) are not kept:
+  a run of them is one paragraph break.
 - On the page, every picture an author sent sits in the Leap frame with the
   logo, and its download carries the article's citation. Nothing is done to
   the picture itself.

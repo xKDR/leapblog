@@ -73,7 +73,7 @@ def check(post, folder):
     _, front, body = qmd.split("---\n", 2)
     meta = yaml.safe_load(front)
     names, src = B.byline(post["html"])
-    src = B.references_heading(src)                         # the one rename the editors asked for
+    src = B.table_notes(B.references_heading(src))          # the one rename, and a table's note under it
     # "Table 3:Average": the site prints a numbered caption's label itself, with
     # a space after the colon. The space is the only difference allowed.
     for kind, n in re.findall(r"\{#(fig|tbl)-(\d+)\}", body):

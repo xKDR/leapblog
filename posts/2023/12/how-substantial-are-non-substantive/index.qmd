@@ -81,7 +81,11 @@ One difference in how orders are uploaded on the Bombay HC versus the two tribun
 
 : Fraction of substantive hearings to total hearings in three debt dispute resolution courts {#tbl-1}
 
+::: {.leap-small-note}
+
 \*57 cases at the Bombay HC had zero hearings. The fractions reported for the Bombay HC have been adjusted to account for this.
+
+:::
 
 Table 1 shows the total number of hearings, the number of substantive hearings and the ratio of substantive to total hearings in the three courts. The number of non-substantive hearings can be calculated as (Total hearings - Substantive hearings). This table shows that the NCLT generates the lowest ratio of substantive hearings among the three courts, while the Bombay HC outputs the highest ratio.
 
@@ -107,7 +111,11 @@ Table 2 shows the summary statistics of *hearings per case* in the sample. The v
 
 : Number of hearings *per case* for three debt dispute resolution courts {#tbl-2}
 
+::: {.leap-small-note}
+
 \*Each court has a different number of cases for which substantive hearings could be observed. The counts are 79 cases in the Bombay HC, 57 cases in the DRT and 60 cases in the NCLT with no substantive hearings
+
+:::
 
 Table 2 shows two values for each court: the average number of hearings per case, and the average number of substantive hearings per case. We see that the Bombay HC has the lowest average number of hearings per case (**1.21**). The NCLT has the largest number of hearings per case (**5.68**). This indicates that NCLT has more than 3 times the hearings per case compared to the Bombay HC. It holds more than 2 times the average number of hearings at the DRT which has **2.88** hearings per case, on average.
 

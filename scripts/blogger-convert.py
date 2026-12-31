@@ -174,12 +174,14 @@ def tidy(html_):
     html_ = re.sub(r"(?i)<(b|strong|i|em)\b[^>]*>(\s*\*+\s*)</\1>", r"\2", html_)
     # a footnote paragraph written inside <sup> or <sub> is small text, not a
     # superscript: as one it becomes a single line that cannot break
+    # It is marked, and becomes a paragraph of class leap-small-note.
     def plain(m):
         inside = m.group(3)
-        if len(B.strip_tags(inside)) > 30 or re.search(r"(?i)<(p|br)\b", inside):
-            return inside
+        if len(B.strip_tags(re.sub(r"LEAPANCHOR[0-9a-f]+ENDANCHOR", "", inside))) > 30 or (m.group(1).lower() != "small" and re.search(r"(?i)<(p|br)\b", inside)):
+            return "LEAPSMALLON" + inside + "LEAPSMALLOFF"
         return m.group(0)
-    html_ = re.sub(r"(?is)<(su[bp])\b([^>]*)>((?:(?!<su[bp]\b).)*?)</\1>", plain, html_)
+    html_ = re.sub(r"(?is)<(su[bp]|small)\b([^>]*)>((?:(?!<(?:su[bp]|small)\b).)*?)</\1>", plain, html_)
+    html_ = re.sub(r'(?is)<div class="table-note"[^>]*>((?:(?!</div>).)*)</div>', r"<p>LEAPSMALLON\1LEAPSMALLOFF</p>", html_)
     # a paragraph inside a heading loses the heading; a heading with nothing
     # in it leaves a blank line in the contents
     html_ = re.sub(r"(?is)(<h([1-6])\b[^>]*>)(.*?)(</h\2>)",
@@ -195,6 +197,28 @@ def anchors(html_):
         html_ = re.sub(r"""(?is)(<(?:p|div|li|span|sup|a|h[1-6])\b[^>]*?\b(?:id|name)\s*=\s*["']%s["'][^>]*>)""" % re.escape(name),
                        lambda m: m.group(1) + "LEAPANCHOR" + name.encode().hex() + "ENDANCHOR", html_, count=1)
     return html_
+
+
+def small_notes(md):
+    """What tidy() marked as small print: a whole paragraph (or several) goes
+    into a block of class leap-small-note, a run inside a paragraph into a
+    span of that class."""
+    blocks = re.split(r"\n\s*\n", md.strip("\n"))
+    i = 0
+    while i < len(blocks):
+        if "LEAPSMALLON" in blocks[i]:
+            j = next((k for k in range(i, len(blocks)) if "LEAPSMALLOFF" in blocks[k]), i)
+            if blocks[i].lstrip().startswith("LEAPSMALLON") and re.search(r"LEAPSMALLOFF[\s\\]*$", blocks[j]):
+                pad = blocks[i][:len(blocks[i]) - len(blocks[i].lstrip(" "))]
+                blocks[i] = blocks[i].replace("LEAPSMALLON", "", 1)
+                blocks[j] = re.sub(r"LEAPSMALLOFF[\s\\]*$", "", blocks[j])
+                blocks[i:j + 1] = [pad + "::: {.leap-small-note}"] + blocks[i:j + 1] + [pad + ":::"]
+                i = j + 2
+            else:
+                for k in range(i, j + 1):
+                    blocks[k] = blocks[k].replace("LEAPSMALLON", "[").replace("LEAPSMALLOFF", "]{.leap-small-note}")
+        i += 1
+    return "\n\n".join(blocks) + "\n"
 
 
 def lift_headings(html_):
@@ -286,7 +310,7 @@ def captions(md, folder):
         else:
             is_it = _is_table
         real = [k for k, b in enumerate(blocks) if b is not None and b.strip() not in ("", "\\")]
-        pairs, used = [], set()                  # (the thing, the caption's block, N, words, a line under it)
+        pairs, used = [], set()                  # (the thing, the caption's block, N, words)
         for r, i in enumerate(real):
             b = blocks[i]
             own = _indent(b)[1].startswith(": ")             # the table's own <caption>
@@ -295,14 +319,10 @@ def captions(md, folder):
             cap = _caption_of(b, kind)
             if not cap or (kind == "Table" and not own and "\n" in b.strip()):
                 continue
-            look = [(r - 1, None)] if own else [(r - 1, None), (r + 1, None)]
-            if kind == "Table" and not own and r + 2 < len(real):
-                between = blocks[real[r + 1]]               # one line of explanation between caption and table
-                if len(between) <= 250 and not between.lstrip().startswith(("#", "|", "+", "!", ":", "-", ">", " ")):
-                    look.append((r + 2, real[r + 1]))
-            for q, under in look:
+            look = [r - 1] if own else [r - 1, r + 1]
+            for q in look:
                 if 0 <= q < len(real) and real[q] not in used and is_it(blocks[real[q]]):
-                    pairs.append((real[q], i, cap[0], cap[1], under))
+                    pairs.append((real[q], i, cap[0], cap[1]))
                     used.add(real[q])
                     break
         if not pairs:
@@ -311,15 +331,12 @@ def captions(md, folder):
         numbered = [p[2] for p in pairs] == list(range(1, len(pairs) + 1))
         if not numbered:
             notes.append(f"{kind.lower()} captions not numbered by the site: the post's numbers do not run 1, 2, 3")
-        for thing, capi, n, text, under in pairs:
+        for thing, capi, n, text in pairs:
             pad = _indent(blocks[thing])[0]
             if len(pad) < 3:                                 # a simple table's own indent, not a list item's
                 pad = ""
             whole = re.sub(r"\A: ", "", " ".join(blocks[capi].split()))
             said = text if numbered else whole
-            if under is not None:                            # kept in the caption, under its title
-                said += "\\\n" + pad + "  " + " ".join(blocks[under].split())
-                blocks[under] = None
             if kind == "Figure":
                 m = is_it(blocks[thing])
                 old = m.group(2)
@@ -352,9 +369,10 @@ def empty_lines(md):
     out = []
     for b in re.split(r"\n\s*\n", md.strip("\n")):
         lines = b.split("\n")
-        while lines and lines[-1].strip() == "\\":
+        blank = lambda l: l.strip(" \t") == "\\" or re.fullmatch(r"[ \t]*(?:(?:&nbsp;|\u00a0)[ \t]*)+\\?", l)
+        while lines and blank(lines[-1]):
             lines.pop()
-        while lines and lines[0].strip() == "\\":
+        while lines and blank(lines[0]):
             lines.pop(0)
         if lines and lines[-1].endswith("\\") and not lines[-1].endswith("\\\\"):
             lines[-1] = lines[-1][:-1].rstrip()
@@ -432,6 +450,18 @@ def table_rules(html_):
 
     def shape(m):
         t = m.group(0)
+        # a row with nothing in any cell (a spacer) shows as a doubled line: it
+        # is dropped, unless a cell from above reaches into it
+        reach, gone = 0, []
+        for r in re.finditer(r"(?is)<tr\b[^>]*>(.*?)</tr>", t):
+            cells = re.findall(r"(?is)<t[hd]\b[^>]*>", r.group(1))
+            spans = [int(x) for c in cells for x in re.findall(r"""(?i)\browspan\s*=\s*["']?(\d+)""", c)]
+            if cells and reach == 0 and not spans and not B.strip_tags(r.group(1)) \
+                    and not re.search(r"(?i)<(img|a|input|iframe)\b", r.group(1)):
+                gone.append(r.span())
+            reach = max([reach - 1, 0] + [x - 1 for x in spans])
+        for a, b in reversed(gone):
+            t = t[:a] + t[b:]
         # an empty <tr> opened just before the next one: an empty row, unseen
         t = re.sub(r"(?i)<tr\b[^>]*>\s*(?=<tr\b)", "", t)
         # a second <thead> after the body (a table with a heading half way
@@ -623,13 +653,13 @@ def keep_header(front, old_front, has_labels):
     """(the new header, the keys kept from the old one). An article converted
     again keeps what was finished by hand: the journal's abstract, the
     two-line summary (`description`), a thumbnail's credit and any other key
-    this script never writes; the title when only its capitals were changed;
-    and the topics of a post the old blog gave none."""
+    this script never writes; the title, whatever was changed in it; and the
+    topics of a post the old blog gave none."""
     new, old = header_blocks(front), header_blocks(old_front)
     was = dict(old)
     a, b = yaml.safe_load(front), yaml.safe_load(old_front)
     kept = [k for k, _ in old if k not in OWN_KEYS or k == "description"]
-    if "title" in was and a["title"] != b["title"] and str(a["title"]).casefold() == str(b["title"]).casefold():
+    if "title" in was:                       # capitals and punctuation are set by hand
         kept.append("title")
     if not has_labels and b.get("categories"):
         kept.append("categories")
@@ -689,13 +719,13 @@ def convert(post, row, reg, name=None):
     body = re.sub(r"(?is)(<a\b[^>]*>\s*<(i|em|b|strong)\b[^>]*>(?:(?!</?a\b|</?\2\b).)*)</a>\s*</\2>", r"\1</\2></a>", body)
     folder.mkdir(parents=True, exist_ok=True)
     body, n_img = pictures(body, folder)
-    body = lift_headings(B.references_heading(tidy(anchors(body))))
+    body = lift_headings(B.references_heading(tidy(anchors(B.table_notes(body)))))
     body, promoted = tables(table_rules(body))
     body = lists(body)
     abstract, body = abstract_of(body)
     md, notes = captions(caption_attrs(pandoc(body)), folder)
     md, noted = end_note(md)
-    md = frames(empty_lines(references_line(md)))
+    md = small_notes(frames(empty_lines(references_line(md))))
     if promoted:
         notes.append(f"first row of {promoted} table(s) taken as the header: check")
     if not noted:
