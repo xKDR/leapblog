@@ -740,6 +740,18 @@ Examining the performance of ERCs at APTEL
 - Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; coast from Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/; outlines of the two states from Natural Earth, public domain, https://www.naturalearthdata.com/
 - Drawn: 2026-12-31.
 
+## 2025-07-11 · households-that-live-within-their-means
+
+Households that live within their means in India
+
+- Folder: `posts/2025/07/households-that-live-within-their-means/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/households-that-live-within-their-means.py`.
+- Idea: Over a year 94 per cent of households spend less than they earn, but about half have at least one month in which they spend more.
+- Shows: A real street of old houses in Chidambaram, Tamil Nadu, with twelve drawn stacks of coins for the months of a year and a dotted line for income. The heights are illustrative, and income is drawn as steady. The street is not in the article.
+- Yellow: the one month in which spending is more than income.
+- Picture from: Chidambaram houses, photograph by Flickr user Melanie Molitor, 2008, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chidambaram_houses.jpg
+- Drawn: 2026-12-31.
+
 ## 2025-06-12 · get-them-to-court-on-time-bumps-in-road
 
 Get them to the court on time: Bumps in the road to justice
@@ -773,6 +785,66 @@ Improving legal transparency at the RBI
 - Yellow: the RBI's press release.
 - Drawn: 2026-12-31.
 
+## 2025-04-10 · be-you-ever-so-high-markets-are-always
+
+Be you ever so high, the markets are always above you
+
+- Folder: `posts/2025/04/be-you-ever-so-high-markets-are-always/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/be-you-ever-so-high-markets-are-always.py`.
+- Idea: When political checks fail, financial markets still push back on governments: after the tariffs of April 2025 the 10-year US Treasury yield went from 3.9 to 4.5 per cent.
+- Shows: The United States Capitol in a drawing of 1834, with a candlestick chart climbing above it. The shape of the chart is illustrative. The dome was lower in 1834 than it is now.
+- Yellow: the rising candles, for the yield on the 10-year US Treasury.
+- Picture from: United States Capitol, east front elevation, Alexander Jackson Davis, 1834, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:United_States_Capitol,_Washington,_D.C._East_front_elevation,_rendering_LCCN2002711965.jpg
+- Drawn: 2026-12-31.
+
+## 2025-04-02 · balancing-power-and-accountability
+
+Balancing power and accountability: An evaluation of SEBI's adjudication of insider trading
+
+- Folder: `posts/2025/04/balancing-power-and-accountability/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/balancing-power-and-accountability.py`.
+- Idea: Of 183 appeals against SEBI's insider trading orders, 97 (53 per cent) were allowed, partly allowed or sent back.
+- Shows: A gavel on its block, from a found computer image, with a drawn candlestick chart behind it. The chart is illustrative.
+- Yellow: the lower half of the gavel's head, for the half of appealed cases in which the order did not hold in full (53 per cent, rounded).
+- Picture from: 3D Judges Gavel, computer image by Chris Potter, 2012, CC BY 2.0, https://commons.wikimedia.org/wiki/File:3D_Judges_Gavel.jpg
+- Drawn: 2026-12-31.
+
+## 2025-03-20 · pumped-storage-plants-in-india
+
+Pumped storage plants in India: Assessing policies and progress
+
+- Folder: `posts/2025/03/pumped-storage-plants-in-india/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/pumped-storage-plants-in-india.py`.
+- Idea: Of 91 pumped storage projects only six are finished. They hold 3.3 GW, and 26.69 GW is needed by 2031-32.
+- Shows: The Srisailam dam on the Krishna river, with drawn arrows for water pumped up and let down, and a battery of eight cells. The dam's left bank power house is a pumped storage plant, but it is underground and not in the picture; the arrows stand for pumped storage in general. The article does not name Srisailam.
+- Yellow: one battery cell in eight, for 3.3 GW of the 26.69 GW needed (12.4 per cent).
+- Picture from: Srisailam Dam -May 2024 02, photograph by Icy-max241, 2024, CC0, https://commons.wikimedia.org/wiki/File:Srisailam_Dam_-May_2024_02.jpg
+- Drawn: 2026-12-31.
+
+## 2025-03-13 · a-guide-to-writing-good-regulatory
+
+A guide to writing good regulatory orders
+
+- Folder: `posts/2025/03/a-guide-to-writing-good-regulatory/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-guide-to-writing-good-regulatory.py`.
+- Idea: A good regulatory order meets four sets of requirements: informational, structural, substantive and stylistic.
+- Shows: A typewriter of 1890 with an order in four parts, each part ticked. In the wide picture the finished order stands beside the machine. The machine is American and is not in the article; it stands for writing.
+- Yellow: the four ticks, one for each set of requirements.
+- Picture from: Remington Standard typewriter, advertisement in the Century Magazine, June 1890, public domain, https://commons.wikimedia.org/wiki/File:Remington_Standard_Typewriter_1890.png
+- Drawn: 2026-12-31.
+
+## 2025-03-11 · evaluating-indias-customs-authority-for
+
+Evaluating India's Customs Authority for Advance Rulings (CAAR) and charting a path for reform
+
+- Folder: `posts/2025/03/evaluating-indias-customs-authority-for/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/evaluating-indias-customs-authority-for.py`.
+- Idea: Only 46.2 per cent of customs advance rulings came within the 90 days the law allows.
+- Shows: A real container ship under a port crane, with thirteen drawn containers on its deck and a calendar for the 90-day limit. The port is Savannah in the United States; it stands for customs cargo in general, not for India.
+- Yellow: seven containers of 13, the rulings that came late (six in 13 on time is 46.2 per cent), and the last day on the calendar.
+- Picture from: Port of Savannah Non-Intrusive Inspections (NII) and Cargo Operations, photograph by CBP Photography, public domain, https://commons.wikimedia.org/wiki/File:Port_of_Savannah_Non-Intrusive_Inspections_(NII)_and_Cargo_Operations_(53069306863).jpg
+- Drawn: 2026-12-31.
+
 ## 2025-03-07 · electricity-reforms-in-economic
 
 Electricity reforms in the economic strategy of Tamil Nadu
@@ -785,6 +857,30 @@ Electricity reforms in the economic strategy of Tamil Nadu
 - Picture from: NASA Black Marble 2016, through NASA GIBS, public domain, https://earthdata.nasa.gov/gibs; coast from Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/; outline of the state from Natural Earth, public domain, https://www.naturalearthdata.com/
 - Drawn: 2026-12-31.
 
+## 2025-02-27 · the-blind-spot-in-indian-arbitration
+
+The blind spot in Indian arbitration: Fees, power, and structural oversights
+
+- Folder: `posts/2025/02/the-blind-spot-in-indian-arbitration/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-blind-spot-in-indian-arbitration.py`.
+- Idea: Courts appoint retired judges as arbitrators, who set their own fees, and the judges who shape the rules often later earn from them.
+- Shows: The statue of Justice on the Old Bailey in London, cut out against plain paper, with three straps of banknotes in one pan of her scales. The notes are drawn and are not a count. The square and the wide picture use two photographs of the same statue. It took the place of the statue in the picked option, which could not be shown to be free to use.
+- Yellow: the fees.
+- Picture from: Statue of Justice, F. W. Pomeroy, 1905-1906 (the sculptor died in 1924). Square: photograph by Ronnie Macdonald, 2013, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Statue_of_Justice_-_The_Old_Bailey_-_8705733140.jpg. Wide: photograph by James Cridland, 2010, CC BY 2.0, https://commons.wikimedia.org/wiki/File:The_scales_of_justice_(4984060658).jpg
+- Drawn: 2026-12-31.
+
+## 2025-02-14 · a-relational-database-on-pit-regulations
+
+Mapping insider trading laws: A database for SEBI’s Prevention of Insider Trading Regulations
+
+- Folder: `posts/2025/02/a-relational-database-on-pit-regulations/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-relational-database-on-pit-regulations.py`.
+- Idea: The insider trading rules of 2015 were amended 12 times between 2018 and 2024, so a database now links each definition and violation to the documents that shaped it.
+- Shows: A stock ticker, the machine that once printed share prices, with a drawn paper tape carrying twelve marks. The machine is not in the article; it stands for the share market. It took the place of the photograph in the picked option, which was marked free in the United States only.
+- Yellow: the tape. Its twelve marks are the twelve amendments.
+- Picture from: Edison stock ticker, Henry Ford Museum, Dearborn, photograph by H. Zimmer, 2004, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Edison_Stock_Telegraph_Ticker.jpg
+- Drawn: 2026-12-31.
+
 ## 2025-02-09 · improving-electricity-regulation-in
 
 Improving electricity regulation in Tamil Nadu
@@ -795,6 +891,30 @@ Improving electricity regulation in Tamil Nadu
 - Shows: The state's real power lines of 220 kV and above, with a price tag joined to them, over a row of 22 squares, one for each year from 2003 to 2024. The article names only one of the four revisions, that of 2017, so the places of the other three in the row are illustrative.
 - Yellow: the tariff, and the four years in which it was revised.
 - Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; coast from Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/; outline of the state from Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2026-12-31.
+
+## 2025-01-03 · markets-in-everything-using-coasean
+
+Markets in everything: Using Coasean bargains to resolve culture conflicts
+
+- Folder: `posts/2025/01/markets-in-everything-using-coasean/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/markets-in-everything-using-coasean.py`.
+- Idea: Groups whose beliefs conflict can settle the matter by a voluntary payment, as when Jains bought goats to save them from slaughter at Eid.
+- Shows: Two old pictures side by side, a temple at Khajuraho and the Jama Masjid in Delhi, with one drawn coin lying across both. The temple is Hindu, while the buyers in the article were Jain. The two buildings are not to one scale.
+- Yellow: the coin they share, the payment both sides agreed to.
+- Picture from: Mahadeva temple, Khajuraho, engraving signed E. Therond, 1874, public domain, https://commons.wikimedia.org/wiki/File:A_very_large_scan_of_this_engraving_(1874)*.jpg. Jama Masjid, Delhi, photograph by John Murray, 1858, public domain, https://commons.wikimedia.org/wiki/File:Jumma_Masjid,_Delhi_in_1858.jpg
+- Drawn: 2026-12-31.
+
+## 2024-12-23 · digital-transformation-and-paradox-of
+
+Digital transformation and the paradox of financial inclusion in India
+
+- Folder: `posts/2024/12/digital-transformation-and-paradox-of/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/digital-transformation-and-paradox-of.py`.
+- Idea: Between 2011 and 2021 the number of Indians with a bank account surged, but the accounts were little used.
+- Shows: An open bank passbook, with a fingerprint for a signature on one page and, on the other, one entry and then five empty lines. The passbook is drawn and its lines are illustrative, since the article gives no figures. The fingerprint is Herschel's own, not a customer's.
+- Yellow: the only entry.
+- Picture from: Fingerprint of William James Herschel, taken at Arrah, Bengal, 1859, public domain, https://commons.wikimedia.org/wiki/File:Fingerprints_taken_by_William_James_Herschel_1859-1860.jpg
 - Drawn: 2026-12-31.
 
 ## 2024-12-09 · judicial-overreach-bypassing-expert
@@ -843,6 +963,30 @@ Who is "innovative"? Unpacking the process of tax exemption grants to startups
 - Yellow: the test that is failed the second time, the date of incorporation, which is behind 51.2% of refusals.
 - Drawn: 2026-12-31.
 
+## 2024-08-24 · who-lends-to-indian-state
+
+Who lends to the Indian state?
+
+- Folder: `posts/2024/08/who-lends-to-indian-state/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/who-lends-to-indian-state.py`.
+- Idea: In 2021 voluntary lenders were only 4.8 per cent of investors in government debt. The rest is mainly banks, insurers and pension funds, which are pushed by regulation to lend.
+- Shows: South Block of the Secretariat in New Delhi, standing on 21 banknotes. The article does not name the building; it stands for the central government.
+- Yellow: twenty notes in 21, the lending that is not from voluntary lenders. The black note is the 4.8 per cent.
+- Picture from: Photograph of the Ministry of Defence (South Block), David Castor, undated, public domain, https://commons.wikimedia.org/wiki/File:Indian_Ministry_of_Defence-1.jpg
+- Drawn: 2026-12-31.
+
+## 2024-07-20 · the-exercise-of-discretionary-powers
+
+The exercise of discretionary powers: The case of debarment and restraint from capital markets
+
+- Folder: `posts/2024/07/the-exercise-of-discretionary-powers/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-exercise-of-discretionary-powers.py`.
+- Idea: SEBI can shut a person out of the capital market, and gave no reasons in about 72 per cent of the cases where it ordered restraint.
+- Shows: The tower of the Bombay Stock Exchange, with a striped barrier drawn across its front. It shows the ban, not the missing reasons. The building stands for the market and is not in the article.
+- Yellow: the barrier, SEBI's power to shut a person out.
+- Picture from: Photograph of the Bombay Stock Exchange, Niyantha Shekhar, 2007, CC BY 2.0, https://commons.wikimedia.org/wiki/File:BSE_-_Bombay_Stock_Exchange_Building.jpg
+- Drawn: 2026-12-31.
+
 ## 2024-07-17 · an-evaluation-framework-for-public
 
 An evaluation framework for public procurement processes
@@ -852,6 +996,18 @@ An evaluation framework for public procurement processes
 - Idea: Eight benchmarks can show where a government buyer falls short; a trial on the National Highways Authority of India finds room to improve.
 - Shows: A highway from above with eight milestones beside it, one for each benchmark. The article does not score them; matching the areas it names to three of the eight is our reading.
 - Yellow: the heads of three milestones: transparency, timeliness and monitoring.
+- Drawn: 2026-12-31.
+
+## 2024-05-08 · the-usefulness-of-cmie-household-survey
+
+The usefulness of the CMIE household survey data for electricity research in India
+
+- Folder: `posts/2024/05/the-usefulness-of-cmie-household-survey/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-usefulness-of-cmie-household-survey.py`.
+- Idea: In the survey, average monthly spending on electricity in Tamil Nadu fell from Rs 313 to Rs 192 after the subsidy of 2016.
+- Shows: Tamil Nadu with its high-voltage lines and nine homes, and two stacks of coins in the sea, eight before the subsidy and five after, one for about Rs 40. The homes are placed by eye and are not survey points.
+- Yellow: spending after the subsidy.
+- Picture from: Terrain Tiles on AWS, open data, https://registry.opendata.aws/terrain-tiles/; Natural Earth, public domain, https://www.naturalearthdata.com/; power lines from OpenStreetMap, ODbL, https://www.openstreetmap.org/copyright
 - Drawn: 2026-12-31.
 
 ## 2024-05-06 · concerns-about-recent-developments-on
@@ -955,6 +1111,18 @@ Evaluating capital market responses to cybersecurity incidents in Indian listed 
 - Shows: The article's own line of average abnormal returns, 45 days each side of the news, with an open padlock over the day of the news. The line is read off the article's figure by eye and drawn in steps.
 - Yellow: what is lost after the news, measured from that day.
 
+## 2024-01-09 · the-difficulties-of-asset-monetisation
+
+The difficulties of asset monetisation in the transmission sector
+
+- Folder: `posts/2024/01/the-difficulties-of-asset-monetisation/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-difficulties-of-asset-monetisation.py`.
+- Idea: More than a year after a new model for handing state transmission lines to private operators was offered, no state had taken it up.
+- Shows: Transmission towers near Koradi, outside Nagpur, with a price tag hung on the line, above five coins that are only dotted outlines. Five is illustrative. The article does not name these towers.
+- Yellow: the tag, the lines on offer.
+- Picture from: Photograph of power lines near Koradi, Ganesh Dhamodkar, 2012, CC BY 3.0, https://commons.wikimedia.org/wiki/File:High-power_lines_coming_from_Koradi_near_Mahurzari_-_panoramio.jpg
+- Drawn: 2026-12-31.
+
 ## 2023-12-06 · how-substantial-are-non-substantive
 
 How substantial are non-substantive hearings in Indian courts: Some estimates from Bombay
@@ -1005,6 +1173,18 @@ Fairness and legislation for virtual courts
 - Idea: Three of the six stages of a case (summons, evidence, and statements with cross-examination) cannot be done entirely online under present law.
 - Shows: A courthouse with six columns, one for each stage. One half is turning into pixels and the other half stays solid. The columns are not in the order of the stages.
 - Yellow: the three stages that must stay physical, at least in part.
+- Drawn: 2026-12-31.
+
+## 2023-07-25 · a-conservative-path-to-get-to-fully
+
+A conservative path to get to a fully working Linux computer
+
+- Folder: `posts/2023/07/a-conservative-path-to-get-to-fully/`
+- Paper: blush. Kind: object. In code: `scripts/thumbnail-drawings/a-conservative-path-to-get-to-fully.py`.
+- Idea: Buy a laptop that came out at least a year before the Linux kernel it will run.
+- Shows: A laptop with a terminal open, showing a prompt and twelve blocks, and Tux, the Linux mascot, in front of it.
+- Yellow: the twelve blocks, one for each month of waiting. Tux's beak and feet are yellow too.
+- Picture from: Tux, OpenClipart-Vectors, after the design by Larry Ewing and The GIMP, CC0, https://commons.wikimedia.org/wiki/File:Linux_mascot_tux.png
 - Drawn: 2026-12-31.
 
 ## 2023-06-15 · helping-litigants-make-informed-choices
@@ -1062,4 +1242,52 @@ The place of short selling in the financial markets
 - Idea: Short sellers who publish what they find improve the market, because selling, like buying, pushes prices toward fair value.
 - Shows: A share price climbs far above its fair value, the dotted line, and then comes back down to it. The prices are illustrative.
 - Yellow: the fall back to fair value, the work short sellers do.
+- Drawn: 2026-12-31.
+
+## 2023-04-04 · revising-information-technology-act-2000
+
+Revising the Information Technology Act, 2000
+
+- Folder: `posts/2023/04/revising-information-technology-act-2000/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/revising-information-technology-act-2000.py`.
+- Idea: The Information Technology Act of 2000 is out of date and needs revising on four issues: censorship, intermediary liability, surveillance and cybersecurity.
+- Shows: A real mobile phone tower in Rajasthan standing on a drawn law book. The tower stands for the online world the Act has to cover; it is not in the article.
+- Yellow: four signals leaving the tower, one for each issue to revise.
+- Picture from: BSNL 4G tower, Todabhim, Rajasthan, Rahulsince93, 2025, CC BY 4.0, https://commons.wikimedia.org/wiki/File:A_BSNL_4G_Telecom_Tower_In_Todabhim.jpg
+- Drawn: 2026-12-31.
+
+## 2023-01-19 · examining-grievances-and-redress-for
+
+Examining grievances and redress for pension products
+
+- Folder: `posts/2023/01/examining-grievances-and-redress-for/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/examining-grievances-and-redress-for-2023-01.py`.
+- Idea: About one pension user in nine had a grievance in the past year (71 of 622), and most of these were about payments that came late or irregularly.
+- Shows: An old engraving of a pocket watch with drawn coins waiting on either side, a payment that is late. The watch is a sign for lateness and is not in the article. The number of coins is illustrative.
+- Yellow: 61 per cent of the dial, the share of grievances about irregular or delayed payments (43 of 71).
+- Picture from: Vintage pocket watch illustration, Rawpixel Ltd, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Vintage_pocket_watch_illustration_(46785854501).jpg
+- Drawn: 2026-12-31.
+
+## 2023-01-11 · coping-with-stress-household-borrowing
+
+Coping with stress: Household borrowing for debt repayment
+
+- Folder: `posts/2023/01/coping-with-stress-household-borrowing/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/coping-with-stress-household-borrowing.py`.
+- Idea: Households borrowing to repay an earlier debt rose from 0.75 million in 2015 to 23 million in 2022.
+- Shows: A real tiled house in Andhra Pradesh, one of the two states where this borrowing is concentrated. Drawn banknotes go in on one side and straight out on the other, a new loan that only pays an old one. The house belonged to a religious brother and not to a borrowing family; the number of notes is illustrative.
+- Yellow: the money passing through.
+- Picture from: Brother Joseph Thamby's House, Pedda Avutapally, Andhra Pradesh, Polimetla, 2009, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Brother_Joseph_Thamby%27s_House.jpg
+- Drawn: 2026-12-31.
+
+## 2022-12-28 · examining-grievances-and-redress-for
+
+Examining grievances and redress for banking products
+
+- Folder: `posts/2022/12/examining-grievances-and-redress-for/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/examining-grievances-and-redress-for-2022-12.py`.
+- Idea: Of the users who had a grievance about a bank deposit, only half complained (1,064 of 2,112).
+- Shows: A real bank, the Bank of Bengal in Calcutta, on an old postcard, with ten drawn complaints. The building stands for banks and is not in the article.
+- Yellow: five in ten, those who had a grievance about their deposit and never complained.
+- Picture from: Postcard of the Bank of Bengal, Calcutta, author unknown, about 1900 (the date given on Commons), public domain, https://commons.wikimedia.org/wiki/File:Old_Bank_Of_Bengal_building.jpg
 - Drawn: 2026-12-31.

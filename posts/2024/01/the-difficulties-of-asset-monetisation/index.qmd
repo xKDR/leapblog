@@ -25,6 +25,7 @@ editors-abstract: >
   principles argument for why the existing ones would not work.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Power lines near Koradi, Nagpur. Photograph by Ganesh Dhamodkar, 2012, CC BY 3.0, via Wikimedia Commons, changed. Tag and coins drawn by us."
 categories: [Transmission, Public Administration, State Capacity, Infrastructure, Energy]
 aliases:
   - /2024/01/the-difficulties-of-asset-monetisation.html

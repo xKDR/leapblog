@@ -17,6 +17,7 @@ editors-abstract: >
   risk.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Tux: OpenClipart-Vectors, after the design by Larry Ewing, CC0, via Wikimedia Commons, changed."
 categories: [Information Technology]
 aliases:
   - /2023/07/a-conservative-path-to-get-to-fully.html

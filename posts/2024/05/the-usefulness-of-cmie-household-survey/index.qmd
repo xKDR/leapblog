@@ -22,6 +22,7 @@ editors-abstract: >
   enough to support research in this field.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Tamil Nadu and its high-voltage grid. Power lines: OpenStreetMap contributors. Outline: Natural Earth. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data."
 categories: [Household Finance, Energy]
 aliases:
   - /2024/05/the-usefulness-of-cmie-household-survey.html

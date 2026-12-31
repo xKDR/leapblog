@@ -16,6 +16,7 @@ editors-abstract: >
   violation evolved and why SEBI changed it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Edison stock ticker, Henry Ford Museum, Dearborn: photograph by H. Zimmer, CC BY 3.0, via Wikimedia Commons, changed."
 categories: [Legal Framework, Financial Sector Regulation]
 aliases:
   - /2025/02/a-relational-database-on-pit-regulations.html

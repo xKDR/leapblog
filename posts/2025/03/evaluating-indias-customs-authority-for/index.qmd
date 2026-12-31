@@ -23,6 +23,7 @@ editors-abstract: >
   expiry.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A container ship at the Port of Savannah, United States. Photograph by CBP Photography, public domain, via Wikimedia Commons, changed."
 categories: [Court Reforms, Regulatory Governance, Trade]
 aliases:
   - /2025/03/evaluating-indias-customs-authority-for.html
