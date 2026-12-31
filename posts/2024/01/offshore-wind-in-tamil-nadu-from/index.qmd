@@ -27,6 +27,7 @@ editors-abstract: >
   the energy reaches the shore.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Terrain: Mapzen terrain tiles, from NASA SRTM and other open data. The coast of southern Tamil Nadu and the Gulf of Mannar."
 categories: [Government Contracting, Regulation, Public Administration, Infrastructure, Energy]
 aliases:
   - /2024/01/offshore-wind-in-tamil-nadu-from.html

@@ -23,6 +23,7 @@ editors-abstract: >
   not just for the energy sector.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Tamil Nadu and its neighbours at night. Night lights: NASA Black Marble, 2016. Outline: Natural Earth. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data."
 categories: [Electricity, Tamil Nadu, Climate Change]
 aliases:
   - /2025/03/electricity-reforms-in-economic.html

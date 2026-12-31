@@ -23,6 +23,7 @@ editors-abstract: >
   attractive.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Contains modified Copernicus Sentinel data 2026. Fields near Gobichettipalayam, Erode district, Tamil Nadu."
 categories: [Public Finance, Redistribution, Energy]
 aliases:
   - /2024/01/solarisation-in-agriculture-in-tamil.html

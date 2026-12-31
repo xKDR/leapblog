@@ -25,6 +25,7 @@ editors-abstract: >
   per cent. Electricity reform should be a priority in fiscal strategy.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Tamil Nadu and its high-voltage grid. Power lines: OpenStreetMap contributors. Outline: Natural Earth. Coast: Mapzen terrain tiles, from NASA SRTM and other open data."
 categories: [Public Debt Management, Public Finance, Energy]
 aliases:
   - /2024/02/the-electricity-chokepoint-in-tamil.html

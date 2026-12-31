@@ -19,6 +19,7 @@ editors-abstract: >
   technical expertise undermines the objectives of the Electricity Act.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The high-voltage grid of Telangana. Power lines: OpenStreetMap contributors. Outline: Natural Earth."
 categories: [Regulatory Governance, Legal System, Energy]
 aliases:
   - /2024/12/judicial-overreach-bypassing-expert.html

@@ -63,9 +63,10 @@ The local economic effects of the Maruti Suzuki plant at Hansalpur
 - Folder: `posts/2026/11/let-there-be-light-hansalpur/`
 - Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/let-there-be-light-hansalpur.py`.
 - Idea: Night lights rose sharply around the plant, but the gain was concentrated within about four kilometres of it.
-- Shows: The plant and the land around it from a satellite, toned to night, with dotted rings that fade with distance. The large white ring is 4 km from the middle of the built-up works; the others are not to scale. It is a daytime picture made dark, so the yellow is roofs, not measured light.
-- Yellow: the roofs of the works and the rings nearest to them.
-- Picture from: Sentinel-2 satellite picture, scene S2A_42QZM_20261227_1_L2A, 27 December 2026. Copernicus Sentinel data, free to use and change, with credit. <https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZM/2026/12/S2A_42QZM_20261227_1_L2A/TCI.tif> The wide picture uses scene S2B_42QZM_20261227_0_L2A of the same day. <https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZM/2026/12/S2B_42QZM_20261227_0_L2A/TCI.tif>
+- Shows: The factory close up from a satellite, toned to night: its long halls, the yards of finished cars beside them and the neighbouring works. Rings of dots spread outward from it, one every 250 m from 1 km out, to scale, each smaller, sparser and fainter than the last. The fading follows distance, not the measured light. The 4 km edge is not drawn, because a frame that holds it makes the factory too small to read. The roofs are traced from the picture and slightly simplified. It is a daytime picture made dark, so the yellow is roofs, not measured light.
+- Yellow: the halls of the plant and the rings, strongest nearest to them.
+- Picture from: Sentinel-2 satellite picture, scene S2A_42QZM_20261227_1_L2A, 27 December 2026. Copernicus Sentinel data, free to use and change, with credit. <https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/Q/ZM/2026/12/S2A_42QZM_20261227_1_L2A/TCI.tif>
+- Drawn: 2026-12-31, zoomed in and given more rings at the editor's request; the first version showed 10 km.
 
 ## 2026-11-21 · who-owns-frontier-technologies
 
@@ -715,3 +716,350 @@ Registration of security interest: A peculiar Indian problem
 - Shows: A mortgage deed of 1613, for a house in Blackfriars, London. Its wax seal hangs from it three times, and each time goes into another register box. The photograph shows one seal; it is repeated here. The deed is a well-known example and is not in the article.
 - Yellow: the same seal, three times.
 - Picture from: Blackfriars mortgage deed, 11 March 1613, British Library, Egerton MS 1787, CC0, https://commons.wikimedia.org/wiki/File:Signature_of_William_Shakespeare_-_Blackfriars_mortgage-deed_(1613)_-_BL_Egerton_MS_1787.jpg
+
+## 2025-08-01 · dealing-with-fraud-in-consumer-finance
+
+Dealing with fraud in consumer finance
+
+- Folder: `posts/2025/08/dealing-with-fraud-in-consumer-finance/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/dealing-with-fraud-in-consumer-finance.py`.
+- Idea: When a seller commits fraud, the loss can fall on the customer, the seller or the payment company. The Falcon case suggests that in India it now falls on the customer.
+- Shows: A wallet, a card machine and a shop with its shutter down: the three who could bear the loss. The coins stand on the wallet; over the other two there is only a dotted outline. The number of coins is illustrative.
+- Yellow: the loss, which sits on the customer.
+- Drawn: 2026-12-31.
+
+## 2025-07-27 · examining-performance-of-ercs-at-aptel
+
+Examining the performance of ERCs at APTEL
+
+- Folder: `posts/2025/07/examining-performance-of-ercs-at-aptel/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/examining-performance-of-ercs-at-aptel.py`.
+- Idea: Of 919 appeals against electricity regulators in ten states, 417, or 45 per cent, came from Maharashtra and Karnataka.
+- Shows: India's real transmission lines of 400 kV and above over the peninsula, with a dotted route from each of the two states to a courthouse, which stands for the tribunal. The courthouse and the routes are signs, not places.
+- Yellow: Maharashtra and Karnataka.
+- Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; coast from Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/; outlines of the two states from Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2026-12-31.
+
+## 2025-06-12 · get-them-to-court-on-time-bumps-in-road
+
+Get them to the court on time: Bumps in the road to justice
+
+- Folder: `posts/2025/06/get-them-to-court-on-time-bumps-in-road/`
+- Paper: sage. Kind: object. In code: `scripts/thumbnail-drawings/get-them-to-court-on-time-bumps-in-road.py`.
+- Idea: Cases wait 9.5 to 12 months for people to appear in court, and then need only about 4 months.
+- Shows: A clock and a small courthouse. In the square the courthouse stands in the clock's last quarter; in the wide picture it stands beside the clock. Three quarters is rounded: 77 per cent for cheque bouncing cases and 70 per cent for motor accident claims.
+- Yellow: the three quarters of the time that go before trial.
+- Drawn: 2026-12-31.
+
+## 2025-05-06 · prepaid-payment-instruments-how-has
+
+Prepaid payment instruments: How has regulation impacted market outcomes?
+
+- Folder: `posts/2025/05/prepaid-payment-instruments-how-has/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/prepaid-payment-instruments-how-has.py`.
+- Idea: Prepaid wallets grew fast until the RBI's rules of 2017. Then they stalled, and UPI passed them.
+- Shows: Payments a month, in number, from April 2016 to December 2018. UPI is the black line. The two dotted lines are the draft rules of March 2017 and the final rules of October 2017. The points are read by eye off the article's first figure, so they are approximate.
+- Yellow: payments made with prepaid wallets.
+- Drawn: 2026-12-31.
+
+## 2025-04-25 · improving-legal-transparency-at-rbi
+
+Improving legal transparency at the RBI
+
+- Folder: `posts/2025/04/improving-legal-transparency-at-rbi/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/improving-legal-transparency-at-rbi.py`.
+- Idea: The RBI does not publish its orders against the firms it regulates. It issues press releases, while the central banks of the United States and the euro area disclose more.
+- Shows: Three central banks, each over what it makes public. Two have a full page; the third, the RBI, has a short slip, and the rest of the page is only a dotted outline. The size of the slip is illustrative.
+- Yellow: the RBI's press release.
+- Drawn: 2026-12-31.
+
+## 2025-03-07 · electricity-reforms-in-economic
+
+Electricity reforms in the economic strategy of Tamil Nadu
+
+- Folder: `posts/2025/03/electricity-reforms-in-economic/`
+- Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/electricity-reforms-in-economic.py`.
+- Idea: Tamil Nadu used to lead in renewables investment, but this has stalled, and a lack of electricity could hold back the state's growth.
+- Shows: Lights at night over the south of the peninsula. In the empty sea one wind turbine stands and the next is only dots. The turbines stand for renewables investment and are not real sites. The lights are from 2016.
+- Yellow: the lights of Tamil Nadu, the economy that depends on the electricity.
+- Picture from: NASA Black Marble 2016, through NASA GIBS, public domain, https://earthdata.nasa.gov/gibs; coast from Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/; outline of the state from Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2026-12-31.
+
+## 2025-02-09 · improving-electricity-regulation-in
+
+Improving electricity regulation in Tamil Nadu
+
+- Folder: `posts/2025/02/improving-electricity-regulation-in/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/improving-electricity-regulation-in.py`.
+- Idea: Tamil Nadu has revised its electricity tariffs only four times since the Electricity Act of 2003.
+- Shows: The state's real power lines of 220 kV and above, with a price tag joined to them, over a row of 22 squares, one for each year from 2003 to 2024. The article names only one of the four revisions, that of 2017, so the places of the other three in the row are illustrative.
+- Yellow: the tariff, and the four years in which it was revised.
+- Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; coast from Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/; outline of the state from Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2026-12-31.
+
+## 2024-12-09 · judicial-overreach-bypassing-expert
+
+Judicial overreach: Bypassing expert tribunals in the electricity sector
+
+- Folder: `posts/2024/12/judicial-overreach-bypassing-expert/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/judicial-overreach-bypassing-expert.py`.
+- Idea: In 2021-22, 85 appeals against Telangana's electricity regulator went to the High Court and only 12 to the expert tribunal.
+- Shows: Telangana's real power lines of 220 kV and above, with a court at Hyderabad and eight electricity case files. Seven in eight is rounded from 85 of 97. The black file went to the tribunal.
+- Yellow: the High Court, and the seven files in eight that went to it.
+- Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; outline of the state from Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2026-12-31.
+
+## 2024-10-20 · early-evidence-from-personal-insolvency
+
+Early evidence from the personal insolvency framework in India
+
+- Folder: `posts/2024/10/early-evidence-from-personal-insolvency/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/early-evidence-from-personal-insolvency.py`.
+- Idea: Personal guarantees meant to hold promoters accountable recovered very little, and many guarantors failed to meet even the repayment plans that were approved.
+- Shows: One failed firm, drawn as a factory, joined to twelve homes, one for each of the people who guaranteed its debts. This is a real case from the article, Vishwa Infrastructures. A home stands for a person; the article does not say that homes were at stake.
+- Yellow: the five guarantors of the twelve who kept to their repayment plans.
+- Drawn: 2026-12-31.
+
+## 2024-09-23 · do-court-vacations-matter-evidence-from
+
+Do court vacations matter: Evidence from the Bombay High Court
+
+- Folder: `posts/2024/09/do-court-vacations-matter-evidence-from/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/do-court-vacations-matter-evidence-from.py`.
+- Idea: The Bombay High Court works with far fewer judges during its vacations, though this adds only marginally to how long a case lasts.
+- Shows: The High Court and the clock tower beside it, on an old postcard, above 27 bars, one for each courtroom that works on an ordinary day. The picture shows the slowing down, not how little it delays a case.
+- Yellow: the four courtrooms, at most, that work on a vacation day.
+- Picture from: "The High Court and Clock Tower, Bombay", old postcard, photographer unknown, undated, public domain, https://commons.wikimedia.org/wiki/File:The_High_Court_and_Clock_Tower,_Bombay_(unknown_date).jpg
+- Drawn: 2026-12-31.
+
+## 2024-09-19 · who-is-innovative-unpacking-process-of
+
+Who is "innovative"? Unpacking the process of tax exemption grants to startups
+
+- Folder: `posts/2024/09/who-is-innovative-unpacking-process-of/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/who-is-innovative-unpacking-process-of.py`.
+- Idea: The board that grants the tax exemption applies substantially the same tests as registration, yet refuses startups that have already passed them.
+- Shows: Two identical forms with the same four tests, one for registration and one for the exemption. The board refused about a third of the applications studied, not most of them.
+- Yellow: the test that is failed the second time, the date of incorporation, which is behind 51.2% of refusals.
+- Drawn: 2026-12-31.
+
+## 2024-07-17 · an-evaluation-framework-for-public
+
+An evaluation framework for public procurement processes
+
+- Folder: `posts/2024/07/an-evaluation-framework-for-public/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/an-evaluation-framework-for-public.py`.
+- Idea: Eight benchmarks can show where a government buyer falls short; a trial on the National Highways Authority of India finds room to improve.
+- Shows: A highway from above with eight milestones beside it, one for each benchmark. The article does not score them; matching the areas it names to three of the eight is our reading.
+- Yellow: the heads of three milestones: transparency, timeliness and monitoring.
+- Drawn: 2026-12-31.
+
+## 2024-05-06 · concerns-about-recent-developments-on
+
+Concerns about recent developments on SEBI's regulation-making on market rumours and insider trading
+
+- Folder: `posts/2024/05/concerns-about-recent-developments-on/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/concerns-about-recent-developments-on.py`.
+- Idea: Under the regulator's rule, news already printed in the press still counts as unpublished until the company verifies it, so its readers could not trade on the exchange.
+- Shows: A real front page about the stock market crash of 1929 under a large padlock. It is an American paper and stands for market news in general. Stories that have nothing to do with the market are partly blanked.
+- Yellow: the padlock.
+- Picture from: Santa Ana Register, front page, 28 October 1929, Orange County Archives, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Santa_Ana_Register_front_page,_Oct_28,_1929_-_Flickr_-_Orange_County_Archives.jpg
+- Drawn: 2026-12-31.
+
+## 2024-04-26 · performance-at-aptel-as-indicator-of
+
+Assessing regulatory capability in Tamil Nadu electricity regulation: Evidence from appeals
+
+- Folder: `posts/2024/04/performance-at-aptel-as-indicator-of/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/performance-at-aptel-as-indicator-of.py`.
+- Idea: Tamil Nadu's electricity regulator failed to hold its ground in 52% of the appeals against its orders between 2013 and 2023.
+- Shows: Tamil Nadu with its real power lines of 230 kV and above, a gavel, and 25 orders that were appealed. The 25 sheets are a share, not the number of appeals, and the grid is today's.
+- Yellow: 13 of the 25 orders, the 52% in which the regulator did not hold its ground.
+- Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; outline of Tamil Nadu from Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2026-12-31.
+
+## 2024-03-21 · rethinking-innovation-policy-in-india
+
+Rethinking innovation policy in India: Amplifying spillovers through contracting-out
+
+- Folder: `posts/2024/03/rethinking-innovation-policy-in-india/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/rethinking-innovation-policy-in-india.py`.
+- Idea: Public money for innovation should buy more work from outside the state, because the aim is to build capability in society. NASA is one of the paper's four case studies.
+- Shows: NASA's own diagram of the Saturn V moon rocket, its three stages apart, each joined to a works outside the agency. The rocket is not in the article. Boeing, North American and Douglas built the three stages.
+- Yellow: the three works and their lines to the rocket: the work contracted out.
+- Picture from: "Diagram of Saturn V Launch Vehicle", NASA/MSFC, 1971, public domain, https://commons.wikimedia.org/wiki/File:Diagram_of_Saturn_V_Launch_Vehicle.jpg
+- Drawn: 2026-12-31.
+
+## 2024-02-26 · the-electricity-chokepoint-in-tamil
+
+The electricity chokepoint in Tamil Nadu public finance
+
+- Folder: `posts/2024/02/the-electricity-chokepoint-in-tamil/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-electricity-chokepoint-in-tamil.py`.
+- Idea: With a complete reform of electricity, Tamil Nadu's debt in 2028 would be 32.47% of its economy; without it, 43.53%.
+- Shows: Tamil Nadu and its real power lines of 230 kV and above, filled from the south by area to the two figures, beside a pylon and a stack of twelve coins. The bands say nothing about the places they cover, and twelve coins to nine is rounded.
+- Yellow: the debt that reform would remove, as a band on the map and as three of the twelve coins.
+- Picture from: OpenStreetMap power lines, through the Overpass API, ODbL, https://www.openstreetmap.org/copyright; outline of Tamil Nadu from Natural Earth, public domain, https://www.naturalearthdata.com/; coast from Terrain Tiles on AWS, open data, https://registry.opendata.aws/terrain-tiles/
+- Drawn: 2026-12-31.
+
+## 2024-02-24 · the-consequences-of-criminalising
+
+The consequences of criminalising cheque bouncing
+
+- Folder: `posts/2024/02/the-consequences-of-criminalising/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-consequences-of-criminalising.py`.
+- Idea: Since 1988 a bounced cheque can send its writer to jail, so lenders now take cheques as security for loans.
+- Shows: A real Indian cheque from 1945 behind the five bars of a cell. It is a traveller's cheque, older than the 1988 law, and is not in the article.
+- Yellow: the bars.
+- Picture from: Traveller's cheque of the Central Bank of India for 100 rupees, 1945, public domain, https://commons.wikimedia.org/wiki/File:India_Travellers_Cheque_Central_Bank_100_Rupees_1945_F_A.jpg
+
+## 2024-01-15 · solarisation-in-agriculture-in-tamil
+
+Solarisation in agriculture in Tamil Nadu
+
+- Folder: `posts/2024/01/solarisation-in-agriculture-in-tamil/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/solarisation-in-agriculture-in-tamil.py`.
+- Idea: Solar panels for farmers, paid for by the government, make financial sense for the grid if the surplus power can be sold at the high prices charged to commercial and industrial users.
+- Shows: Real farm fields near Gobichettipalayam in Erode, the district the article studies, with three solar panels wired to a transmission tower. The panels, the wires and the tower are drawn, and none is claimed to stand there. Three is illustrative.
+- Yellow: the farmers' panels, whose surplus goes to the grid.
+- Picture from: Sentinel-2, 13 December 2026, scene S2C_43PGN_20261213_0_L2A, Copernicus Sentinel data, free to use and change, https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/GN/2026/12/S2C_43PGN_20261213_0_L2A/TCI.tif
+
+## 2024-01-13 · survey-based-measurement-of-indian
+
+Survey-based measurement of Indian courts
+
+- Folder: `posts/2024/01/survey-based-measurement-of-indian/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/survey-based-measurement-of-indian.py`.
+- Idea: Asking court users is a useful way to measure courts. 52% of the litigants surveyed at the Debt Recovery Tribunal in Bombay did not think it resolves cases in time.
+- Shows: A courthouse whose seven columns are the seven answers in the survey of litigants, drawn to the article's percentages. Black is agree and the middle shade is neutral.
+- Yellow: the share of litigants who disagree. The second column, on timeliness, has the most, at 51.9%.
+
+## 2024-01-13 · offshore-wind-in-tamil-nadu-from
+
+Offshore wind in Tamil Nadu: From potential to reality
+
+- Folder: `posts/2024/01/offshore-wind-in-tamil-nadu-from/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/offshore-wind-in-tamil-nadu-from.py`.
+- Idea: Tamil Nadu is a hot spot for offshore wind, but the authors know of no bids for the sea bed lease tender of September 2023.
+- Shows: The real coast of southern Tamil Nadu and the sea bed beside it, with three turbines at sea joined to Thoothukudi, the port the article names. The land at the right is Sri Lanka. The number and places of the turbines and the routes of the cables are illustrative. The right-hand turbine was moved from the picked option: it stood in the middle of the Gulf of Mannar, perhaps by the maritime boundary with Sri Lanka, and now stands near the coast of Tamil Nadu, which is what the article is about.
+- Yellow: the turbines that could stand in this windy water.
+- Picture from: Terrain Tiles on AWS (Mapzen), built mostly from NASA SRTM, open data, https://registry.opendata.aws/terrain-tiles/
+
+## 2024-01-10 · evaluating-capital-market-responses-to
+
+Evaluating capital market responses to cybersecurity incidents in Indian listed companies
+
+- Folder: `posts/2024/01/evaluating-capital-market-responses-to/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/evaluating-capital-market-responses-to.py`.
+- Idea: After news of a cybersecurity incident, share prices fell 3.48% on average against the market in the first month, and 8.06% at the lowest point.
+- Shows: The article's own line of average abnormal returns, 45 days each side of the news, with an open padlock over the day of the news. The line is read off the article's figure by eye and drawn in steps.
+- Yellow: what is lost after the news, measured from that day.
+
+## 2023-12-06 · how-substantial-are-non-substantive
+
+How substantial are non-substantive hearings in Indian courts: Some estimates from Bombay
+
+- Folder: `posts/2023/12/how-substantial-are-non-substantive/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/how-substantial-are-non-substantive.py`.
+- Idea: Most hearings in debt disputes at three courts in Bombay do not move the case forward. At the Debt Recovery Tribunal 80% of cases had no substantive hearing within a year of filing.
+- Shows: Ten case files on a shelf, one year after filing, with a gavel by the two that have had a substantive hearing. The count is that of the worst of the three courts: the figure was 60% at the High Court and 70% at the National Company Law Tribunal.
+- Yellow: the eight files still waiting.
+
+## 2023-10-26 · reducing-challenges-to-arbitration
+
+Reducing challenges to arbitration awards: Lessons from court data
+
+- Folder: `posts/2023/10/reducing-challenges-to-arbitration/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/reducing-challenges-to-arbitration.py`.
+- Idea: In 74 of 82 cases involving the National Highways Authority of India, the Delhi High Court refused to interfere with the arbitration award, yet the challenges continue.
+- Shows: A gavel and ten petitions, nine crossed out and one with a tick: 90.2%, rounded to nine in ten.
+- Yellow: the nine challenges that failed.
+
+## 2023-10-26 · on-usefulness-of-parliamentary-law-in
+
+On the usefulness of Parliamentary law in achieving fiscal responsibility
+
+- Folder: `posts/2023/10/on-usefulness-of-parliamentary-law-in/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/on-usefulness-of-parliamentary-law-in.py`.
+- Idea: A fiscal responsibility law cannot hold back spending, because the budget is a money bill that can amend the same law.
+- Shows: The round Parliament House in New Delhi, with a stack of coins rising from it, straight through a dotted limit line. The heights are illustrative and the building is simplified.
+- Yellow: the money that goes past the limit.
+
+## 2023-10-26 · improving-judgment-enforcement-let
+
+Improving judgment enforcement: Let judgment creditors file insolvency resolution applications
+
+- Folder: `posts/2023/10/improving-judgment-enforcement-let/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/improving-judgment-enforcement-let.py`.
+- Idea: Enforcing a judgment for money through the civil courts is slow: 1,445 days from dispute to enforcement. The article proposes that the holder of a judgment be allowed to start insolvency proceedings against the debtor who has not paid.
+- Shows: A gavel, for the judgment, and a stack of coins, for the money. A long dotted way winds between them through the civil courts, and a straight arrow takes the way the article proposes. The lengths of the two ways and the number of coins are illustrative.
+- Yellow: the straight way from judgment to money.
+- Drawn: 2026-12-31.
+
+## 2023-09-28 · fairness-and-legislation-for-virtual
+
+Fairness and legislation for virtual courts
+
+- Folder: `posts/2023/09/fairness-and-legislation-for-virtual/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/fairness-and-legislation-for-virtual.py`.
+- Idea: Three of the six stages of a case (summons, evidence, and statements with cross-examination) cannot be done entirely online under present law.
+- Shows: A courthouse with six columns, one for each stage. One half is turning into pixels and the other half stays solid. The columns are not in the order of the stages.
+- Yellow: the three stages that must stay physical, at least in part.
+- Drawn: 2026-12-31.
+
+## 2023-06-15 · helping-litigants-make-informed-choices
+
+Helping litigants make informed choices in resolving debt disputes
+
+- Folder: `posts/2023/06/helping-litigants-make-informed-choices/`
+- Paper: sage. Kind: object. In code: `scripts/thumbnail-drawings/helping-litigants-make-informed-choices.py`.
+- Idea: Court data can tell a litigant what to expect from each court. The three courts for a debt dispute differ widely in the hearings held in the first year.
+- Shows: A signpost with three arms, one for each court: the company law tribunal, the debt recovery tribunal and the Bombay High Court, from the top. Each arm has room for four hearings. The way each arm points is illustrative.
+- Yellow: the hearings to expect in the first year: 4.0, 2.7 and 0.4.
+- Drawn: 2026-12-31.
+
+## 2023-06-05 · who-is-litigating-cheque-bounce-cases
+
+Who is litigating cheque bounce cases?
+
+- Folder: `posts/2023/06/who-is-litigating-cheque-bounce-cases/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/who-is-litigating-cheque-bounce-cases.py`.
+- Idea: In Mumbai, financial firms filed 53 per cent of cheque bounce cases.
+- Shows: A pile of ten cheques of an Indian bank, five of them with a yellow tab, and a bank on the tab in front. It is one traveller's cheque of 1945, repeated ten times; it is not the ordinary cheque of these cases and is not in the article.
+- Yellow: five of the ten, rounded from 52.8 per cent.
+- Picture from: Traveller's cheque for one hundred rupees, Central Bank of India, 1945, public domain, https://commons.wikimedia.org/wiki/File:India_Travellers_Cheque_Central_Bank_100_Rupees_1945_F_A.jpg
+- Drawn: 2026-12-31.
+
+## 2023-05-07 · lost-in-translation-legislative
+
+Lost in translation: Legislative drafting and judicial discretion
+
+- Folder: `posts/2023/05/lost-in-translation-legislative/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/lost-in-translation-legislative.py`.
+- Idea: One word in the insolvency law, may, let the tribunal refuse a petition even after a debt and a default are shown.
+- Shows: A page of the law, with one short word picked out. The lines are only marks, not a copy of the section.
+- Yellow: the word may.
+- Drawn: 2026-12-31.
+
+## 2023-04-25 · are-startups-engaging-in-innovation-in
+
+Are startups engaging in innovation in India?
+
+- Folder: `posts/2023/04/are-startups-engaging-in-innovation-in/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/are-startups-engaging-in-innovation-in.py`.
+- Idea: The share of patents granted to startups peaked at 8.8 per cent in 2017-18 and has fallen since.
+- Shows: The drawing from an Indian inventor's patent, J. C. Bose's detector of 1904, above a row of eleven patents. It is a United States patent and not a startup's; it stands for patents, and is not in the article. The wide picture adds the second figure from the same sheet.
+- Yellow: one patent in eleven, the startups' best year (8.8 per cent, rounded).
+- Picture from: Sheet 1 of United States patent 755,840, Detector for Electrical Disturbances, Jagadish Chandra Bose, 1904, public domain, https://commons.wikimedia.org/wiki/File:US_Patent_755840_p1.png
+- Drawn: 2026-12-31.
+
+## 2023-04-18 · the-place-of-short-selling-in-financial
+
+The place of short selling in the financial markets
+
+- Folder: `posts/2023/04/the-place-of-short-selling-in-financial/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-place-of-short-selling-in-financial.py`.
+- Idea: Short sellers who publish what they find improve the market, because selling, like buying, pushes prices toward fair value.
+- Shows: A share price climbs far above its fair value, the dotted line, and then comes back down to it. The prices are illustrative.
+- Yellow: the fall back to fair value, the work short sellers do.
+- Drawn: 2026-12-31.

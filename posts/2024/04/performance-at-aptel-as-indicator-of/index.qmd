@@ -19,6 +19,7 @@ editors-abstract: >
   state.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Tamil Nadu and its high-voltage grid. Power lines: OpenStreetMap contributors. Outline: Natural Earth."
 categories: [Regulatory Governance, Legal System, Energy]
 aliases:
   - /2024/04/performance-at-aptel-as-indicator-of.html

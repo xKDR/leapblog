@@ -23,6 +23,7 @@ editors-abstract: >
   show where policy needs reform.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The high-voltage grid of peninsular India. Power lines: OpenStreetMap contributors. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data. Outlines of Maharashtra and Karnataka: Natural Earth."
 categories: [Regulatory Governance, Regulatory Effectiveness, Energy, Legal Framework]
 aliases:
   - /2025/07/examining-performance-of-ercs-at-aptel.html

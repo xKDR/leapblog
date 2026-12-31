@@ -31,6 +31,7 @@ editors-abstract: >
   and change how private investors view the sector.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The high-voltage grid of Tamil Nadu. Power lines: OpenStreetMap contributors. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data. Outline: Natural Earth."
 categories: [Regulatory Governance, Regulation, Public Finance, Electricity, Tamil Nadu]
 aliases:
   - /2025/02/improving-electricity-regulation-in.html
