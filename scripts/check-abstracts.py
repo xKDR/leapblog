@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the abstracts at the top of the articles.
+"""Check the abstracts at the top of the articles, and each `description`.
 
   .venv/bin/python scripts/check-abstracts.py            every article
   .venv/bin/python scripts/check-abstracts.py --list     print each abstract with its word count
@@ -24,6 +24,18 @@ It also points (LOOK, not an error) at an abstract with more than three
 numbers: the prompt asks for the one figure that carries the answer, two at
 most, so a longer string of them is usually detail that should go.
 
+Every article also has a `description`, the two-line summary shown under its
+title in lists and search results (prompts/abstracts/article-to-summary.md).
+It must pass:
+
+  length    140 to 200 characters
+  marks     ends with a full stop; no em dash or en dash
+  words     never "this article", "the author(s)", "we", "our" or "I"
+  own       not the article's first sentence
+  numbers   every number in it is also in the article
+
+and it too gets a LOOK when it carries more than three numbers.
+
 Reads only. Exit status 1 if anything fails.
 """
 import pathlib
@@ -46,6 +58,9 @@ I = r"\bI (?=[a-z])"
 PASSIVE = (r"\b(?:was|were|is|are) (?:used|examined|analysed|studied|tested|reviewed|compared|collected|"
            r"grouped|assessed|measured|surveyed|scored|coded|classified)\b")
 MANY = 3
+SHORT, LONG = 140, 200          # characters in a `description`
+NOT_IN_SUMMARY = ((r"\bthis article\b", re.I), (r"\bthe authors?\b", re.I),
+                  (r"\bwe\b", re.I), (r"\bour\b", re.I), (r"\bI\b", 0))
 
 
 def words(text):
@@ -58,9 +73,53 @@ def numbers(text):
     return {n.replace(",", "").rstrip(".") for n in found}
 
 
+def first_sentence(body):
+    """The first sentence of the first paragraph of prose, markdown taken off."""
+    body = re.sub(r"<!--.*?-->|^(```|~~~).*?^\1[^\n]*$", "", body, flags=re.S | re.M)
+    for block in re.split(r"\n\s*\n", body):
+        block = "\n".join(l for l in block.splitlines() if not l.lstrip().startswith(":::")).strip()
+        if not block or block.startswith(("#", "<", "!", "|", ">", "{", "[^", "$$")):
+            continue
+        block = re.sub(r"\[\^[^\]]*\]", "", block)                       # footnote marks
+        block = re.sub(r"\[([^\]]*)\](?:\([^)]*\)|\{[^}]*\})", r"\1", block)   # links and spans
+        return re.split(r"(?<=[.?!])[\"”’)]*\s+(?=[\"“(]?[A-Z])", " ".join(block.split()))[0]
+    return ""
+
+
+def bare(text):
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def summary_faults(meta, body):
+    """What is wrong with an article's `description`, and how many numbers it has."""
+    d = " ".join(str(meta.get("description") or "").split())
+    if not d:
+        return ["no description"], 0
+    faults = []
+    if not SHORT <= len(d) <= LONG:
+        faults.append(f"{len(d)} characters (wanted: {SHORT} to {LONG})")
+    if not d.endswith("."):
+        faults.append("does not end in a full stop")
+    for mark, name in (("—", "em dash"), ("–", "en dash")):
+        if mark in d:
+            faults.append(name)
+    for pat, flags in NOT_IN_SUMMARY:
+        m = re.search(pat, d, flags)
+        if m:
+            faults.append(f"voice: “{m.group(0)}”")
+    if bare(d) == bare(first_sentence(body)):
+        faults.append("is the article's first sentence")
+    article = " ".join([body] + [str(meta.get(k) or "") for k in ("title", "abstract", "abstract-as-published")])
+    missing = sorted(numbers(d) - numbers(article))
+    if missing:
+        faults.append("numbers not in the article: " + ", ".join(missing))
+    return faults, len(re.findall(r"\d[\d,]*(?:\.\d+)?", d))
+
+
 def main():
     show = "--list" in sys.argv
     bad = total = own = ours = none = look = 0
+    d_bad = d_fail = d_look = 0
     for qmd in sorted(ROOT.glob("posts/*/*/*/index.qmd")):
         text = qmd.read_text(encoding="utf-8")
         try:
@@ -72,6 +131,14 @@ def main():
             continue
         total += 1
         rel = qmd.parent.relative_to(ROOT)
+        faults, figures = summary_faults(meta, body)
+        for f in faults:
+            print(f"ERROR  {rel}: description: {f}")
+        d_bad += len(faults)
+        d_fail += bool(faults)
+        if figures > MANY:
+            d_look += 1
+            print(f"LOOK   {rel}: description: {figures} numbers; does each one carry the answer?")
         theirs, mine = meta.get("abstract"), meta.get("editors-abstract")
         if theirs:
             own += 1
@@ -132,7 +199,8 @@ def main():
         bad += len(faults)
     print(f"\n{total} articles: {own} with the authors' own abstract, {ours} with the journal's, {none} with none. "
           f"{bad} error(s), {look} to look at.")
-    return 1 if bad else 0
+    print(f"Descriptions: {total - d_fail} of {total} pass, {d_fail} fail. {d_bad} error(s), {d_look} to look at.")
+    return 1 if bad or d_bad else 0
 
 
 if __name__ == "__main__":

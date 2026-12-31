@@ -21,7 +21,9 @@ date: 9999-01-01
 # `editors-abstract:` in its place (prompts/abstracts/README.md).
 abstract: >
   THE ABSTRACT.
-description: "ONE LINE, UNDER 160 CHARACTERS — the search/share teaser."
+# The two lines shown under the title in lists and in search results: 140 to 200
+# characters on what the article is about and what it found (prompts/abstracts/article-to-summary.md).
+description: "THE TWO-LINE SUMMARY."
 # Two thumbnails sit beside this file, always under these names (NAMING.md):
 #   thumbnail-square.png 1600x1600 (the site shows this one, everywhere)
 #   thumbnail.png 1600x900 (only for link-preview cards in chat and social apps)

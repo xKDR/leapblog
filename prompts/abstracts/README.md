@@ -6,6 +6,7 @@ article takes up and its answer, with no detail the answer does not need.
 | File | What it is |
 |---|---|
 | `article-to-abstract.md` | The prompt. This is the stable version: change the wording here and nowhere else. |
+| `article-to-summary.md` | The rule for the two-line summary (`description`), below. |
 
 ## Two kinds of abstract
 
@@ -47,3 +48,13 @@ so that anyone can tell which abstracts the authors have not yet seen.
    whether each one carries the answer.
 5. Send it to the authors with the proof. If they rewrite it, their version
    goes in `abstract:` and the `editors-abstract:` line is deleted.
+
+## The two-line summary
+
+Every article also has a `description`: the two lines under its title in the
+lists on the site, and the text search engines and shared links show. It is
+not the abstract and never part of the article's text. How to write it is in
+`article-to-summary.md`. Write it with the abstract, at step 7 of
+`MIGRATION.md`. `scripts/check-abstracts.py` checks it: 140 to 200 characters,
+a full stop at the end, no dashes, not the article's first sentence, and no
+number the article does not have.

@@ -2916,8 +2916,17 @@ $row-thumb: 200px;
 @media (min-width: 576px) {
   .leap-row-card .leap-row-image { flex: 0 0 clamp(140px, 24vw, #{$row-thumb}); width: auto; align-self: flex-start; margin: 0; }
 }
-// a line or two of what the article says: computers only (hidden where a search match is shown instead)
+// two lines on what the article is about and what it found, under the names, where the text sits
+// beside the picture (576px and wider). On a phone the row is stacked under a full-width picture and
+// is tall already, so it stays off (Figma's mobile row). Hidden where a search match is shown instead.
+// 992px and wider takes its type in 16e. Announcements keep theirs for computers only.
 .leap-row-desc { display: none; }
+@media (min-width: 576px) and (max-width: 991.98px) {
+  main.content :is(#listing-all-articles, #listing-author-articles) .leap-row-card .leap-row-desc {
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    font-family: $font-body; font-weight: 300; font-size: 14px; line-height: 20px; color: $ink-soft; margin: 8px 0 0 0; max-width: none; }
+  main.content :is(#listing-all-articles, #listing-author-articles) .leap-row-card .leap-row-match ~ .leap-row-desc { display: none; }
+}
 // on a phone the home page lists four articles, not six
 @media (max-width: 575.98px) { #listing-latest-articles .leap-card:nth-child(n + 5) { display: none; } }
 
@@ -3029,18 +3038,26 @@ $row-thumb: 200px;
   // a row is three things on one line: the picture, what the article is, and when
   .leap-row-card {
     .leap-row-link { position: relative; gap: $s2; padding: $s2; align-items: flex-start; }
-    // the text keeps a reading measure: it does not run the width of the row
-    .leap-row-body { flex: 0 1 600px; padding: 0;
-      .leap-card-title { font-size: clamp(22px, 2.2vw, 26px); line-height: 1.2; margin: 0 0 $s1 0; padding-right: 0; }
-      .leap-card-authors { font-size: 16px; line-height: 1.3; letter-spacing: 0; }
+    // the text keeps a reading measure: it does not run the width of the row.
+    // The title and names stop at 600px (the title sooner, to clear the date); the summary under
+    // them runs to 760px, which is what two lines of 200 characters need.
+    .leap-row-body { flex: 0 1 760px; padding: 0;
+      .leap-card-title { font-size: clamp(22px, 2.2vw, 26px); line-height: 1.2; margin: 0 0 $s1 0; padding-right: 0; max-width: unquote("min(600px, 100% - 150px)"); }
+      .leap-card-authors { font-size: 16px; line-height: 1.3; letter-spacing: 0; max-width: 600px; }
       .leap-card-date { position: absolute; top: $s2; right: $s2; margin: 0; padding: 0;
         font-size: 12px; line-height: 31px; letter-spacing: 0.04em; }      // 31: the title's first line
     }
   }
   main.content .leap-row-card .leap-row-match { font-size: 17px; line-height: 1.45; margin-top: $s1; max-width: none; }
-  main.content .leap-row-card .leap-row-desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  // two lines: an article's summary is written to fill them (prompts/abstracts/article-to-summary.md)
+  // The summary is written to fit two lines here (prompts/abstracts/article-to-summary.md).
+  // The limit is one line more, so a long one runs on instead of being cut mid-sentence;
+  // on narrower screens (the rule in section 16's 576px band) the limit is four for the same reason.
+  main.content .leap-row-card .leap-row-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     font-family: $font-body; font-weight: 300; font-size: 17px; line-height: 1.45; color: $ink-soft; margin: $s1 0 0 0; max-width: none; }
   main.content .leap-row-card .leap-row-match ~ .leap-row-desc { display: none; }
+  // an announcement's note is longer than a summary and keeps its four lines
+  main.content #listing-all-announcements .leap-row-card .leap-row-desc { -webkit-line-clamp: 4; }
   .leap-author-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: $s2;
     .leap-author-card { padding: $s2;
       img { height: auto; aspect-ratio: 1 / 1; margin-bottom: $s2; }
