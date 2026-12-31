@@ -12,6 +12,8 @@ project:
     - scripts/make-picture-credits.py   # one page of credits, from the articles' headers
   post-render:
     - scripts/localize-plotly.py   # self-host plotly.js — no CDN dependency
+    - scripts/open-home.py         # home page: the newest article's opening, the author box, linked names
+    - scripts/relate-articles.py   # after each article: recommended, more by, more on
     - scripts/optimize-site.py     # load only what each page needs, when it needs it
     - scripts/label-articles.py    # structured data and the Scholar tags Quarto leaves out
 

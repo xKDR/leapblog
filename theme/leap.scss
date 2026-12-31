@@ -3408,3 +3408,222 @@ $row-thumb: 200px;
 @media (min-width: 1280px) { .leap-rail { display: flex; } }
 @media (prefers-reduced-motion: reduce) { .leap-rail-card { transition: none; transform: none; } }
 @media print { .leap-rail { display: none !important; } }
+
+// =====================================================================
+// 17. One article beside another (2026-12-31, chosen by the owner)
+// =====================================================================
+// ---- 17a. Shared: topic tags and the names on a card -----------------
+// (ejs/article-cards.ejs, scripts/articlelib.py)
+.leap-tags, main.content .leap-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; max-width: none; }
+.leap-tag, main.content .leap-tag { display: inline-block; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
+  padding: 6px 10px; background: rgba($leap-black, 0.09); color: $leap-black; text-decoration: none; transition: background 0.15s;
+  &:hover, &:focus-visible { background: $leap-yellow; color: $ink; text-decoration: none; } }
+.leap-card { .leap-tags { margin-top: auto; padding-top: 16px; }
+  .leap-tags + .leap-card-date { margin-top: 16px; padding-top: 0; } }
+.leap-card-authors a, main.content .leap-card-authors a { color: inherit; text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; } }
+
+// ---- 17b. Home: it opens on the newest article -----------------------
+// (index.qmd, ejs/newest-article.ejs, ejs/announcement-band.ejs; the opening
+// and the author box are written by scripts/open-home.py)
+// The welcome text is the page's h1: kept for search and screen readers
+.leap-home-welcome { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+// the newest article: square picture, ink panel, from one screen edge to the other
+#quarto-content .leap-newest { margin: 0; padding: 0; max-width: none; }
+.leap-newest-inner { display: grid; grid-template-columns: minmax(0, 1fr); background: $ink; }
+.leap-newest-pic { display: block; align-self: start; background: $leap-panel;
+  .leap-thumb, img { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 1 / 1; margin: 0; }
+  .leap-thumb img { height: 100%; } }
+.leap-newest-text { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: $s1; min-width: 0; padding: $s2;
+  h2.leap-newest-title { font-family: $font-heading; font-weight: 500; font-size: clamp(28px, 8.4vw, 42px); line-height: 1.15;
+    letter-spacing: 0; margin: 0; padding: 0; border: 0; max-width: 20em; color: $paper; overflow-wrap: break-word; }
+  p { margin: 0; }
+  p.leap-newest-summary { font-family: $font-body; font-weight: 300; font-size: clamp(16px, 4vw, 20px); line-height: 1.4; max-width: 34em;
+    letter-spacing: 0; color: rgba($paper, 0.82); }
+  p.leap-newest-authors { font-family: $font-body; font-weight: 400; font-size: clamp(16px, 3.6vw, 18px); line-height: 23px; color: $paper; }
+  h2 a, p.leap-newest-authors a { color: $paper; text-decoration: none;
+    &:hover, &:focus-visible { color: $paper; text-decoration: underline; text-decoration-color: $leap-yellow;
+      text-decoration-thickness: 2px; text-underline-offset: 3px; } }
+  .leap-tag { background: rgba($paper, 0.14); color: $paper;
+    &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
+  a:focus-visible { outline: 2px solid $leap-yellow; outline-offset: 2px; } }
+@media (min-width: 576px) {
+  .leap-newest-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .leap-newest-pic { align-self: center; }
+  .leap-newest-text { padding: $s2; h2.leap-newest-title { font-size: clamp(28px, 3.6vw, 36px); }
+    p.leap-newest-summary { font-size: 16px; } p.leap-newest-authors { font-size: 17px; } }
+}
+@media (min-width: 992px) {
+  .leap-newest-pic { align-self: start; }
+  .leap-newest-inner { grid-template-columns: unquote("min(44%, 560px)") minmax(0, 1fr); }
+  .leap-newest-text { padding: 32px $s3;
+    h2.leap-newest-title { font-size: clamp(30px, 3.4vw, 42px); }
+    p.leap-newest-summary { font-size: 17px; line-height: 24px; }
+    p.leap-newest-authors { font-size: 18px; } }
+}
+@media (min-width: 1100px) {
+  .leap-newest-text { padding: $s3; p.leap-newest-summary { font-size: 20px; line-height: 28px; } }
+}
+
+// how it begins, with the author box to its left
+#quarto-content .leap-open { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: $s2; row-gap: 36px;
+  box-sizing: content-box; max-width: $frame; margin: 0 auto; padding: $s2 $m-pad 0 $m-pad; }
+.leap-about { box-sizing: border-box; flex: 0 1 357px; min-width: unquote("min(240px, 100%)"); border: 1px solid $leap-hairline;
+  h2.leap-about-head { font-family: $font-ui; font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: 0.04em; text-transform: uppercase;
+    margin: 0; padding: $s1 $s2; border: 0; border-bottom: 1px solid $leap-hairline; background: $leap-panel; color: $leap-black; }
+  .leap-about-body { padding: $s2; }
+  p { margin: 0; max-width: none; }
+  .leap-about-person + .leap-about-person { margin-top: $s2; }
+  p.leap-about-name { font-family: $font-heading; font-weight: 500; font-size: 20px; line-height: 24px; letter-spacing: 0; }
+  p.leap-about-role { margin-top: 4px; font-family: $font-ui; font-size: 12px; line-height: 16px; letter-spacing: 0; color: $ink-soft; }
+  .leap-about-also { margin-top: 20px; padding-top: $s1; border-top: 1px solid $leap-hairline;
+    p { font-family: $font-ui; font-size: 12px; line-height: 16px; letter-spacing: 0; color: $ink-soft; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 10px 0 0 0; font-family: $font-body; font-weight: 400; font-size: 15px; line-height: 20px; letter-spacing: 0; } }
+  a { color: $leap-black; text-decoration: none;
+    &:hover, &:focus-visible { color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow;
+      text-decoration-thickness: 2px; text-underline-offset: 3px; } } }
+// the paragraphs are set as the article page sets them (sections 11 and 16)
+.leap-opening { flex: 1 1 480px; max-width: $m-measure; min-width: 0;
+  > p { font-family: $font-body; font-weight: 300; font-size: 16px; line-height: 24px; letter-spacing: -0.02em;
+    margin: 0 0 20px 0; max-width: none; color: $leap-black; hyphens: manual; overflow-wrap: break-word; }
+  > p a { color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  // the last paragraph runs out; a long one is also cut. A link in it reached
+  // by keyboard brings the whole paragraph back, so focus is never out of sight
+  > p.leap-opening-fade { max-height: 432px; overflow: clip;
+    -webkit-mask-image: linear-gradient(to bottom, #000 unquote("max(40px, 100% - 190px)"), transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 unquote("max(40px, 100% - 190px)"), transparent 96%); }
+  > p.leap-opening-fade:has(:focus-visible) { max-height: none; -webkit-mask-image: none; mask-image: none; }
+  a.leap-continue { display: inline-flex; align-items: center; min-height: 44px; font-family: $font-ui; font-weight: 400; font-size: 15px;
+    letter-spacing: 0; color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow;
+    text-decoration-thickness: 2px; text-underline-offset: 5px;
+    &:hover, &:focus-visible { color: $leap-black; text-decoration-thickness: 4px; } } }
+@media (min-width: 992px) {
+  #quarto-content .leap-open { padding: $s3 $frame-pad 0 $frame-pad; }
+  .leap-opening { max-width: 739px;
+    > p { font-size: $d-text; line-height: $d-text-lh; letter-spacing: 0; }
+    > p.leap-opening-fade { max-height: 544px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 unquote("max(40px, 100% - 260px)"), transparent 96%);
+      mask-image: linear-gradient(to bottom, #000 unquote("max(40px, 100% - 260px)"), transparent 96%); } }
+}
+@media print { .leap-opening > p.leap-opening-fade { max-height: none; -webkit-mask-image: none; mask-image: none; } }
+
+// the whole article, unfolded in place (js/unfold-article.js). Its text is
+// main.content, so the article page's own rules set it
+.leap-opening > p[hidden], .leap-rest[hidden] { display: none; }
+.leap-rest { min-width: 0; }
+.leap-opening main.leap-unfolded { margin: 0; padding: 0; min-width: 0; max-width: none;
+  [id] { scroll-margin-top: 105px; }
+  a.leap-continue { display: flex; width: fit-content; margin: 0 0 20px 0; } }
+.leap-rest-end { font-family: $font-ui; font-size: 15px; margin: $s3 0 $s1 0;
+  a { color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+.leap-fold { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent;
+  font-family: $font-ui; font-size: 15px; color: $leap-black; cursor: pointer;
+  text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  &:hover { text-decoration-thickness: 4px; } }
+.leap-opening .leap-loading { min-height: 90px; }
+.leap-opening { scroll-margin-top: 105px; }
+@media (min-width: 992px) {
+  .leap-opening, .leap-opening main.leap-unfolded [id] { scroll-margin-top: 96px; }
+  // the box keeps the reader company down the article
+  .leap-about { position: sticky; top: 88px; }
+}
+
+// all six cards on a phone too (section 16 showed four)
+@media (max-width: 575.98px) { #listing-latest-articles .leap-card:nth-child(n + 5) { display: flex; } }
+
+// the announcement, with its picture: picture, words, details; wrapping as
+// the room runs out
+#quarto-content .leap-announcement-band .leap-announcement-inner { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 36px; row-gap: $s2;
+  > * { min-width: 0; }
+  .leap-announcement-picture { flex: 0 0 240px; max-width: 100%;
+    .leap-thumb, img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; margin: 0; }
+    .leap-thumb img { height: 100%; } }
+  .leap-announcement-text { flex: 1 1 420px; max-width: $m-measure; }
+  .leap-announcement-meta { display: block; flex: 0 0 150px; min-width: 0; } }
+@media (max-width: 991.98px) {
+  #quarto-content .leap-announcement-band .leap-announcement-inner .leap-announcement-body { font-size: 16px; line-height: 24px; letter-spacing: -0.02em; }
+}
+@media (min-width: 992px) {
+  #quarto-content .leap-announcement-band .leap-announcement-inner .leap-announcement-text { max-width: none; }
+}
+
+// ---- 17c. After an article: recommended, more by, more on ------------
+// (scripts/relate-articles.py). The block stands after <main>, in Quarto's page
+// grid beside the footer: it spans the screen and pads itself to the frame.
+// The cards are the home page's own (.leap-card-grid); only the grey line
+// above each picture and the two half-width columns are new.
+#quarto-content > .leap-after, #quarto-content.page-columns > .leap-after {
+  grid-column: screen-start / screen-end; box-sizing: border-box; width: auto; min-width: 0;
+  margin: 0; padding: $s2 $m-pad $s3 $m-pad; text-align: left; }
+.leap-after {
+  .leap-after-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    align-content: flex-end; gap: $s1 $s2; padding-bottom: $s1; border-bottom: 2px solid $leap-black; }
+  // (!important: Quarto's `#quarto-content section:first-of-type h2:first-of-type` gives it a top margin)
+  .leap-after-head > h2.leap-after-title { min-width: 0; margin: 0 !important; padding: 0; border: 0;
+    font-family: $font-heading; font-weight: 500; font-size: 24px; line-height: 1.2; color: $leap-black; }
+  .leap-after-all { flex: none; font-family: $font-ui; font-weight: 400; font-size: $d-ui; line-height: 20px; color: $leap-black;
+    text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 4px;
+    &:hover { color: $leap-black; text-decoration-thickness: 4px; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
+
+  .leap-card-why { margin: 0 0 $s1 0; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 16px;
+    letter-spacing: 0; color: $ink-soft; }
+  // the grey lines of a row of cards share one height, so a long one that takes
+  // two lines does not push its own picture below its neighbours'
+  .leap-card-grid .leap-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0;
+    grid-template-columns: minmax(0, 1fr); }
+  .leap-card-body { display: flex; flex-direction: column; min-width: 0; }
+
+  .leap-after-more { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: $s2; margin-top: $s3; }
+  .leap-after-recommended + .leap-after-more { margin-top: $s3; }
+  .leap-after-col { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: 16px; min-width: 0; }
+  .leap-after-col + .leap-after-col { margin-top: $s3; }
+  .leap-after-head + .leap-after-box { margin-top: $s2 - 16px; }
+
+  .leap-after-box { display: flex; gap: 16px; min-width: 0; padding: 20px; border: $m-rule; background: $leap-white; }
+  .leap-after-pic { flex: none; display: block; align-self: flex-start; width: 72px; height: 72px;
+    img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; } }
+  .leap-after-text { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; overflow-wrap: break-word; }
+  .leap-after-text > h3.leap-after-name { margin: 0 0 6px 0; padding: 0; font-family: $font-heading; font-weight: 500;
+    font-size: 16px; line-height: 21px; letter-spacing: 0; }
+  .leap-after-authors { margin: 0 0 8px 0; font-family: $font-body; font-weight: 300; font-size: 13px; line-height: 18px;
+    color: $leap-black; }
+  .leap-after-name a, .leap-after-authors a { color: inherit; text-decoration: none;
+    &:hover, &:focus-visible { color: inherit; text-decoration: underline; text-decoration-color: $leap-yellow;
+      text-decoration-thickness: 2px; text-underline-offset: 3px; } }
+  .leap-after-date { margin: auto 0 0 0; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 16px;
+    letter-spacing: 0.04em; text-transform: uppercase; color: $ink-soft; }
+}
+@media (min-width: 400px) {
+  .leap-after {
+    .leap-after-box { gap: 20px; }
+    .leap-after-pic { width: 96px; height: 96px; }
+    .leap-after-text > h3.leap-after-name { font-size: 18px; line-height: 23px; }
+    .leap-after-authors { font-size: 14px; line-height: 19px; }
+  }
+}
+@media (min-width: 992px) {
+  #quarto-content > .leap-after, #quarto-content.page-columns > .leap-after { padding: $s2 $frame-edge 72px $frame-edge; }
+  .leap-after {
+    .leap-after-more, .leap-after-recommended + .leap-after-more { margin-top: 72px; }
+    .leap-after-head > h2.leap-after-title { font-size: $d-section; }
+    // a long heading takes a second line, and "See all" stays at its end
+    .leap-after-head { flex-wrap: nowrap; align-items: last baseline; }
+    // two columns of a half each; their heads share a row, so the two rules
+    // stay level when one heading takes a second line
+    .leap-after-more:not(.is-one) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto;
+      .leap-after-col { grid-row: span 4; grid-template-rows: subgrid; }
+      .leap-after-col + .leap-after-col { margin-top: 0; } }
+  }
+}
+// "More by" or "More on" alone takes the full width, three across
+@media (min-width: 1100px) {
+  .leap-after .leap-after-more.is-one .leap-after-col { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: $s2; row-gap: $s2;
+    .leap-after-head { grid-column: 1 / -1; }
+    .leap-after-head + .leap-after-box, .leap-after-box { margin-top: 0; } }
+}
+// two cards to a row on a tablet: a third would stand alone under them
+@media (min-width: 576px) and (max-width: 991.98px) { .leap-after-recommended .leap-card:nth-child(3) { display: none; } }
+@media print { #quarto-content > .leap-after, .leap-after { display: none !important; } }

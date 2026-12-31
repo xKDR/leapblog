@@ -197,6 +197,7 @@ SIZES = [   # (class or marker in the tag, sizes) — first match wins
     ("leap-article-image", "(max-width: 991px) min(100vw, 476px), 360px"),
     ("hx-slide", "(max-width: 767px) 100vw, 560px"),       # carousel: height-capped
     ("leap-hero", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 560px"),
+    ("leap-after-pic", "96px"),                           # the small boxes after an article
     ("leap-card", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 340px"),
     ("leap-row", "(max-width: 575px) 100vw, 200px"),
 ]

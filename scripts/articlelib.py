@@ -1,0 +1,193 @@
+"""Shared by the scripts that put articles beside one another
+(open-home.py, relate-articles.py): every article with its authors, topics and
+addresses, which other articles go with it, and the markup of a card.
+
+Everything comes from the articles' headers and from authors/_authors.yml, when
+the site is built. Nothing is worked out in the reader's browser, and nothing
+about the reader is used.
+
+    .venv/bin/python scripts/articlelib.py            # what follows each article, as text
+    .venv/bin/python scripts/articlelib.py some-slug  # one article
+"""
+import collections
+import datetime
+import functools
+import html
+import pathlib
+import re
+import sys
+import unicodedata
+
+try:
+    import yaml
+except ImportError:
+    sys.exit("This script needs PyYAML. Run it with the project's Python: .venv/bin/python " + " ".join(sys.argv))
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+esc = functools.partial(html.escape, quote=True)
+
+# the page that shows what the platform can do: published, but never offered as reading
+DEMO = "posts/2026/12/platform-capabilities-demonstration"
+
+Author = collections.namedtuple("Author", "name role url")          # url: "" without an author page
+Topic = collections.namedtuple("Topic", "name url")
+Article = collections.namedtuple("Article", "folder url title date summary authors topics image")
+
+
+def topic_slug(name):
+    """As leapSlug() in js/listing-controls.js: a topic's name in an address."""
+    name = "".join(c for c in unicodedata.normalize("NFD", name.lower()) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", name).strip("-")
+
+
+def topic_url(name):
+    return "/articles/index.html?topic=" + topic_slug(name)
+
+
+@functools.lru_cache(None)
+def registry():
+    """Every known author, by the name printed in a byline."""
+    data = yaml.safe_load((ROOT / "authors/_authors.yml").read_text(encoding="utf-8"))["authors"]
+    out = {}
+    for key, e in data.items():
+        name = e.get("literal") or f"{e['given']} {e['family']}"
+        page = e.get("page") or key
+        url = f"/authors/{page}.html" if (ROOT / f"authors/{page}.qmd").exists() else ""
+        out[name] = Author(name, e.get("role") or "", url)
+    return out
+
+
+def byline(meta):
+    out = []
+    for a in meta.get("author") or []:
+        n = a.get("name") if isinstance(a, dict) else a
+        if isinstance(n, dict):
+            n = n.get("literal") or f"{n.get('given', '')} {n.get('family', '')}".strip()
+        out.append(registry().get(n) or Author(n, "", ""))
+    return out
+
+
+@functools.lru_cache(None)
+def articles():
+    """Every published article, newest first (as the site's own lists sort them)."""
+    out = []
+    for qmd in ROOT.glob("posts/*/*/*/index.qmd"):
+        meta = yaml.safe_load(qmd.read_text(encoding="utf-8").split("---\n", 2)[1]) or {}
+        if meta.get("draft"):
+            continue
+        folder = qmd.parent.relative_to(ROOT).as_posix()
+        day = meta["date"]
+        day = day if isinstance(day, datetime.date) else datetime.date.fromisoformat(str(day)[:10])
+        out.append(Article(folder, f"/{folder}/index.html", " ".join(str(meta["title"]).split()), day,
+                           " ".join(str(meta.get("description") or "").split()), tuple(byline(meta)),
+                           tuple(Topic(str(t), topic_url(str(t))) for t in meta.get("categories") or []),
+                           f"/{folder}/{meta.get('image-square') or meta.get('image')}"))
+    return sorted(out, key=lambda a: (a.date, a.folder), reverse=True)
+
+
+@functools.lru_cache(None)
+def count():
+    """How many articles carry each topic."""
+    return collections.Counter(t.name for a in articles() for t in a.topics)
+
+
+def by(author, but=()):
+    return [a for a in articles() if a not in but and any(x.name == author.name for x in a.authors)]
+
+
+def on(topic, but=()):
+    return [a for a in articles() if a not in but and any(t.name == topic.name for t in a.topics)]
+
+
+Related = collections.namedtuple("Related", "author by_author topic on_topic recommended")
+
+
+def related(art, each=3):
+    """What follows an article. No article appears twice, and never its own.
+
+    by_author    others by the first author in the byline who has any
+    on_topic     others on its rarest topic with three others to show; if no
+                 topic has three, the one with the most
+    recommended  [(article, why)]: ranked by the topics they share, a rare topic
+                 counting for more, newest first when equal; gaps filled with
+                 the newest articles
+    """
+    used = [art] + [a for a in articles() if a.folder == DEMO]
+    author, mine = None, []
+    for x in art.authors:
+        mine = by(x, used)
+        if mine:
+            author = x
+            break
+    mine = mine[:each]
+    used += mine
+
+    topic, same = None, []
+    left = [(t, on(t, used)) for t in art.topics]
+    full = [p for p in left if len(p[1]) >= each]
+    if full:
+        topic, same = min(full, key=lambda p: (count()[p[0].name], art.topics.index(p[0])))
+    elif any(p[1] for p in left):
+        topic, same = max(left, key=lambda p: (len(p[1]), -art.topics.index(p[0])))
+    same = same[:each]
+    used += same
+
+    names = [t.name for t in art.topics]
+    scored = []
+    for a in articles():
+        shared = [t.name for t in a.topics if t.name in names]
+        if a not in used and shared:
+            shared.sort(key=lambda n: (count()[n], n))
+            scored.append((sum(1 / count()[n] for n in shared), a.date, a, shared))
+    scored.sort(key=lambda s: (s[0], s[1]), reverse=True)
+    picks = [(a, "Also on " + " and ".join(shared[:2])) for _, _, a, shared in scored[:each]]
+    used += [a for a, _ in picks]
+    picks += [(a, "New") for a in articles() if a not in used][:each - len(picks)]
+    return Related(author, mine, topic, same, picks)
+
+
+# ---- markup -----------------------------------------------------------------
+def day(date):
+    return date.strftime("%B %d, %Y")          # as date-format in _quarto.yml
+
+
+def names(authors, link=True):
+    """The names as a byline: "A, B and C", each linked where there is a page."""
+    each = [f'<a href="{esc(a.url)}">{esc(a.name)}</a>' if link and a.url else esc(a.name) for a in authors]
+    return each[0] if len(each) == 1 else ", ".join(each[:-1]) + " and " + each[-1] if each else ""
+
+
+def tags(topics, most=3):
+    if not topics:
+        return ""
+    return '<p class="leap-tags">' + "".join(
+        f'<a class="leap-tag" href="{esc(t.url)}">{esc(t.name)}</a>' for t in topics[:most]) + "</p>"
+
+
+def card(a, why=""):
+    """A full card: the same markup as ejs/article-cards.ejs. Keep the two alike."""
+    return ('<article class="leap-card">'
+            + (f'<p class="leap-card-why">{esc(why)}</p>' if why else "")
+            + f'<a class="leap-card-link" href="{esc(a.url)}"><div class="leap-card-image">'
+              f'<img src="{esc(a.image)}" alt=""></div><h3 class="leap-card-title">{esc(a.title)}</h3></a>'
+            + (f'<p class="leap-card-authors">{names(a.authors)}</p>' if a.authors else "")
+            + (f'<p class="leap-card-summary">{esc(a.summary)}</p>' if a.summary else "")
+            + tags(a.topics)
+            + f'<p class="leap-card-date">{day(a.date)}</p></article>')
+
+
+def main():
+    want = sys.argv[1] if len(sys.argv) > 1 else ""
+    for a in articles():
+        if want not in a.folder:
+            continue
+        r = related(a)
+        print(f"\n{a.title}\n  {', '.join(x.name for x in a.authors)} | {', '.join(t.name for t in a.topics) or 'no topics'}")
+        print(f"  more by {r.author.name if r.author else '(nobody)'}: " + "; ".join(x.title[:50] for x in r.by_author))
+        print(f"  more on {r.topic.name if r.topic else '(nothing)'}: " + "; ".join(x.title[:50] for x in r.on_topic))
+        for x, why in r.recommended:
+            print(f"  recommended: {x.title[:60]}  [{why}]")
+
+
+if __name__ == "__main__":
+    main()

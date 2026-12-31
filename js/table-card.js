@@ -23,8 +23,12 @@
 // and get the same treatment. A word is never broken to make a table fit, a
 // short figure or year range is not wrapped, and the caption of a table that
 // scrolls stands still above it.
-document.addEventListener("DOMContentLoaded", function () {
-  var main = document.querySelector("main.content");
+// Set up at load, and again for an article unfolded on the home page
+// (js/unfold-article.js): inside the element given, nothing else.
+(function (setUp) {
+  document.addEventListener("DOMContentLoaded", function () { setUp(document.querySelector("main.content")); });
+  document.addEventListener("leap:content", function (e) { setUp(e.detail.root); });
+})(function (main) {
   if (!main) return;
 
   var cards = [];

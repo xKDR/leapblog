@@ -94,3 +94,6 @@ main.content :not(pre) > code { background: rgba($paper, 0.1); color: $leap-blac
 // (written in the article, in ink: the one you are on was ink on ink)
 main.content .hx-carousel .hx-dot { border-color: $paper; background: transparent; }
 main.content .hx-carousel .hx-dot.is-on { background: $leap-yellow; }
+
+// ---- Home: the newest article's panel stays dark ------------------------
+.leap-newest-inner { background: $deep; }

@@ -17,10 +17,21 @@ then what lets other people publish without help (3, 4, 14), then the rest.
 Show authors better, and make the home page more useful.
 
 - Now: 86 author pages and an Authors grid; many have no photograph, role or
-  bio. The home page has the featured articles and the latest six.
-- [ ] Decide what a reader should be able to do from the home page: browse by
-      topic, find an author, see what is most read, search, subscribe.
-- [ ] Draw two or three versions of the home page and pick one.
+  bio.
+- Built (2026-12-31), home page: it opens on the newest article (picture,
+  title, summary, authors, topics), then its first paragraphs with an "About
+  the author" box; "Continue reading" unfolds the whole article in place. Then
+  six latest articles with topic tags, and the announcement with its picture.
+  `scripts/open-home.py` and `js/unfold-article.js`. The carousel is gone.
+- Built (2026-12-31), after an article: recommended articles, more by the
+  author and more on a topic. `scripts/relate-articles.py`, with
+  `scripts/articlelib.py` choosing the articles.
+- [ ] Look over the choices made without you on the home page: the article is
+      fetched on the click; the unfolded text ends after the author note and
+      footnotes; a second "Fold the article" sits at the end; folding returns
+      to the start of the text.
+- [ ] Decide what else a reader should be able to do from the home page: browse
+      by topic, find an author, see what is most read, search, subscribe.
 - [ ] Redesign the author page and the Authors grid; collect photographs and
       bios.
 

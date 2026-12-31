@@ -3,18 +3,18 @@ pagetitle: "The Leap Journal"
 page-layout: custom
 toc: false
 listing:
-  - id: hero-carousel
+  - id: newest-article
     contents: posts/*/*/*/index.qmd
     sort: "date desc"
     type: custom
-    template: ejs/hero-carousel.ejs
-    max-items: 4
+    template: ejs/newest-article.ejs
+    max-items: 1
   - id: latest-articles
     contents: posts/*/*/*/index.qmd
     sort: "date desc"
     type: custom
     template: ejs/article-cards.ejs
-    max-items: 6      # two rows of three on a computer
+    max-items: 8      # the template shows six: it leaves out the newest and the demonstration page
     feed: true
   - id: announcement-band
     contents: announcements/*/*/*/index.qmd
@@ -24,14 +24,8 @@ listing:
     max-items: 1
 ---
 
-::::: {.leap-hero}
-
-:::: {#hero-carousel .leap-hero-media}
-Loading featured articles…
-::::
-
 ```{=html}
-<div class="leap-hero-panel">
+<div class="leap-home-welcome">
   <h1>The Leap Journal</h1>
   <p>A place for original work in law, economics and policy. Articles here
   are novel, and reflect curiosity about the world with an interest in
@@ -39,7 +33,15 @@ Loading featured articles…
 </div>
 ```
 
-:::::
+::: {#newest-article .leap-newest}
+Loading the newest article…
+:::
+
+```{=html}
+<!-- leap:opening -->
+<!-- /leap:opening -->
+<script defer src="js/unfold-article.js"></script>
+```
 
 ```{=html}
 <div class="leap-section">

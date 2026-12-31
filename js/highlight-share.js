@@ -12,10 +12,15 @@
 //
 // The link carries a text fragment (#:~:text=...), so browsers that support
 // it open the article scrolled to the passage, highlighted.
-document.addEventListener("DOMContentLoaded", function () {
-  var content = document.querySelector("main.content");
+// Set up at load, and again for an article unfolded on the home page
+// (js/unfold-article.js): inside the element given, nothing else.
+(function (setUp) {
+  document.addEventListener("DOMContentLoaded", function () { setUp(document.querySelector("main.content")); });
+  document.addEventListener("leap:content", function (e) { setUp(e.detail.root); });
+})(function (main) {
+  var content = main;
   var header = document.querySelector(".leap-article-header");
-  if (!content || !header || !window.getSelection) return;
+  if (!content || !(header || content.dataset.leapUrl) || !window.getSelection) return;
   document.body.classList.add("leap-can-highlight");
 
   var bar = document.createElement("div");
@@ -57,6 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---- the link back to the passage ---------------------------------------
   function pageUrl() {
+    if (content.dataset.leapUrl) return content.dataset.leapUrl;
     var c = document.querySelector('link[rel="canonical"]');
     return (c && c.href) || location.href.split("#")[0];
   }
@@ -70,6 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return pageUrl() + "#:~:text=" + frag;
   }
   function articleTitle() {
+    if (content.dataset.leapTitle) return content.dataset.leapTitle;
     var h = header.querySelector("h1");
     return h ? h.textContent.trim() : document.title;
   }

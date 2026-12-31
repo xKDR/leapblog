@@ -54,7 +54,7 @@ by-hand route: the same prompt, pasted into Claude, and the same two files.
 
 ```
 _quarto.yml        site config (nav, theme, formats)
-index.qmd          homepage (hero + latest articles + announcement band)
+index.qmd          homepage (the newest article opens on it, latest articles, announcement band)
 posts/             articles — one folder per article (see NAMING.md)
 announcements/     events and calls for papers
 articles/ authors/ authoring/ about.qmd subscribe.qmd    section pages

@@ -53,9 +53,9 @@
   ]).catch(function () {});
 
   // the chart div belonging to each inert script (it sits right before it)
-  function pairs() {
+  function pairs(root) {
     var out = [];
-    document.querySelectorAll('script[type="text/plain"][data-leap-plot]').forEach(function (s) {
+    root.querySelectorAll('script[type="text/plain"][data-leap-plot]').forEach(function (s) {
       var m = /getElementById\("([^"]+)"\)/.exec(s.textContent);
       var div = m && document.getElementById(m[1]);
       if (div) out.push({ div: div, script: s });
@@ -79,8 +79,7 @@
   if (document.querySelector("main .math")) typesetPage();
 
   // ---- charts -------------------------------------------------------------
-  var all = pairs();
-  if (!all.length) { window.leapCharts = { ensure: function () { return Promise.resolve(); } }; return; }
+  var all = [], io = null;
 
   function drawn(div) { return !!div._fullLayout; }
   function ensure(div) {
@@ -114,14 +113,42 @@
   }
   window.leapCharts = { ensure: ensure };
 
-  if (!("IntersectionObserver" in window)) { all.forEach(function (p) { ensure(p.div); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      ensure(e.target);
+  // draw each chart found under root as it comes near the screen
+  function watch(root) {
+    var found = pairs(root).filter(function (p) {
+      return !all.some(function (q) { return q.div === p.div; });
     });
-  }, { rootMargin: "150% 0px" });
-  all.forEach(function (p) { io.observe(p.div); });
+    if (!found.length) return;
+    all = all.concat(found);
+    if (!("IntersectionObserver" in window)) { found.forEach(function (p) { ensure(p.div); }); return; }
+    io = io || new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        ensure(e.target);
+      });
+    }, { rootMargin: "150% 0px" });
+    found.forEach(function (p) { io.observe(p.div); });
+  }
+  watch(document);
+
+  // an article unfolded on the home page (js/unfold-article.js): its formulas
+  // and its charts, the same way
+  document.addEventListener("leap:content", function (e) {
+    var root = e.detail.root;
+    if (root.querySelector(".math")) {
+      var had = window.MathJax && window.MathJax.version;     // else it typesets the whole page on arrival
+      document.documentElement.classList.add("leap-math-wait");
+      needMath().then(function () {
+        return window.MathJax.startup && window.MathJax.startup.promise;
+      }).then(function () {
+        return had ? window.MathJax.typesetPromise([root]) : null;
+      }).then(showMath, function (err) {
+        showMath();
+        console.error("Formulas failed to load:", err);
+      });
+    }
+    watch(root);
+  });
 
 })();
