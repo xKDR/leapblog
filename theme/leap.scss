@@ -918,12 +918,43 @@ html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
   .leap-viewer-hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; }
 }
 
+// The inside of a table (2187:115): cells 8/10 padding, Public Sans 16/19
+// (header Bold, body Regular); 1px grey-at-50% rules above every body row
+// (2187:83) and to the right of every column but the last (2187:91). Cards use
+// it, and so does a table with no card, which only lacks the title band.
+@mixin leap-table-type {
+  display: table; margin: 0; border: none; border-collapse: collapse;
+  font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 19px;
+  font-variant-numeric: normal; color: $leap-black; background: none;
+  thead, tbody, tfoot, tr { border: none; }
+  th, td {
+    padding: 8px 10px; border: none; background: none; box-shadow: none;
+    text-align: left; vertical-align: middle; font-weight: 400; color: $leap-black;
+    // Figma sets the figures as the face draws them (proportional): "1968"
+    // is 37px wide, not the 44.8px of tabular figures. The plain-table
+    // rule in section 9 asks for tabular figures on every td; not here.
+    font-variant-numeric: normal; font-feature-settings: normal;
+    letter-spacing: 0; word-spacing: 0;
+  }
+  thead th { font-weight: 600; }
+  // the rules are drawn inside the cells (as Figma strokes are), so a row
+  // stays 35px: 8 + 19 + 8
+  $rule: rgba($leap-grey, 0.5);
+  tbody tr > *, tfoot tr > * { box-shadow: inset 0 1px 0 $rule; }
+  thead tr > *:not(:last-child) { box-shadow: inset -1px 0 0 $rule; }
+  tbody tr > *:not(:last-child), tfoot tr > *:not(:last-child) {
+    box-shadow: inset 0 1px 0 $rule, inset -1px 0 0 $rule; }
+  // the column rule has its own pixel beside the cell's 10px (2187:103 is
+  // 115 wide: 10 + 94 + 10 + the 1px rule)
+  tr > *:not(:last-child) { padding-right: 11px; }
+}
+
 // =====================================================================
 // 6g. Table card (js/table-card.js) — Figma "Table" 2184:276
 // =====================================================================
 // Every captioned table is a card in three bands, like the chart card:
 // title band, the table, sources band. Each value below is the Figma one,
-// tagged with its node. Uncaptioned tables keep the plain style (section 9).
+// tagged with its node. A table with no card takes the same type inside (section 9).
 main.content .leap-table-card {
   max-width: 60rem; margin: 48px auto;            // 48px between body blocks (2095:133)
   figure { margin: 0; display: block; text-align: left; }
@@ -954,38 +985,11 @@ main.content .leap-table-card {
     border-left: 0.5px solid rgba($leap-grey, 0.5); border-right: 0.5px solid rgba($leap-grey, 0.5);
   }
   &:not(.has-notes) .leap-table-body { border-bottom: 0.5px solid rgba($leap-grey, 0.5); }
-  .leap-scroll::before { left: 0.5px; }
-  .leap-scroll::after { right: 0.5px; }
-  // The table — 2187:115: fills the band; cells 8/10 padding, Public Sans
-  // 16/19 (header Bold, body Regular); 1px grey-at-50% rules above every
-  // body row (2187:83) and to the right of every column but the last (2187:91)
-  table, table.table {
-    display: table; width: 100%; margin: 0; border: none; border-collapse: collapse;
-    font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 19px;
-    font-variant-numeric: normal; color: $leap-black; background: none;
-    caption { display: none; }
-    thead, tbody, tfoot, tr { border: none; }
-    th, td {
-      padding: 8px 10px; border: none; background: none; box-shadow: none;
-      text-align: left; vertical-align: middle; font-weight: 400; color: $leap-black;
-      // Figma sets the figures as the face draws them (proportional): "1968"
-      // is 37px wide, not the 44.8px of tabular figures. The plain-table
-      // rule in section 9 asks for tabular figures on every td; not here.
-      font-variant-numeric: normal; font-feature-settings: normal;
-      letter-spacing: 0; word-spacing: 0;
-    }
-    thead th { font-weight: 600; }
-    // the rules are drawn inside the cells (as Figma strokes are), so a row
-    // stays 35px: 8 + 19 + 8
-    $rule: rgba($leap-grey, 0.5);
-    tbody tr > *, tfoot tr > * { box-shadow: inset 0 1px 0 $rule; }
-    thead tr > *:not(:last-child) { box-shadow: inset -1px 0 0 $rule; }
-    tbody tr > *:not(:last-child), tfoot tr > *:not(:last-child) {
-      box-shadow: inset 0 1px 0 $rule, inset -1px 0 0 $rule; }
-    // the column rule has its own pixel beside the cell's 10px (2187:103 is
-    // 115 wide: 10 + 94 + 10 + the 1px rule)
-    tr > *:not(:last-child) { padding-right: 11px; }
-  }
+  .leap-scroll::before, .leap-scroll::after { bottom: 1px; }
+  .leap-scroll::before { left: 1px; }
+  .leap-scroll::after { right: 1px; }
+  // The table (2187:115) fills the band
+  table, table.table { @include leap-table-type; width: 100%; caption { display: none; } }
   // Column widths — 2187:115: the short columns hug their text (Land 2187:103,
   // Built up since 2187:136) and the table still fills the band. When every
   // cell fits on one line (js/table-card.js checks), all columns hug and
@@ -1277,6 +1281,26 @@ main.content .leap-scroll-view > table {
   display: table; width: auto; max-width: none; overflow: visible; margin-bottom: 0;
   > caption { text-align: left; }
 }
+// a table with no card: the card's type inside, and its own caption, which
+// stands above the box when the table scrolls (.leap-caption)
+main.content .leap-scroll.is-plain table { @include leap-table-type; }
+main.content .leap-scroll.is-plain table > caption, main.content .leap-caption {
+  font-family: $font-body; font-weight: 300; font-style: normal; font-size: 15px; line-height: 20px;
+  letter-spacing: 0; text-align: left; color: $leap-black; padding: 8px 0; margin: 0; }
+
+// A word in a table is never broken: the type steps down, and then the table
+// scrolls. (Bootstrap breaks linked words, and prose here may break anywhere.)
+// A short token stays whole, and a long web address alone may break.
+main.content table { &, th, td, a, strong, em, span { word-break: normal; overflow-wrap: normal; hyphens: manual; } }
+main.content table .leap-token { white-space: nowrap; }
+main.content table a.leap-address, main.content table a.uri {
+  display: inline-block; min-width: 14ch; overflow-wrap: anywhere; }
+
+// A long note under a table, set small as the old post had it
+main.content p.leap-small-note { font-family: $font-ui; font-weight: 400; font-size: 13px; line-height: 1.5;
+  letter-spacing: 0; color: rgba($leap-black, 0.64); margin-top: 8px; overflow-wrap: break-word;   // secondary grey
+  a { color: inherit; } }
+
 // the narrower cell padding of a table being fitted; the size is set inline
 main.content table.leap-fit { th, td { padding-left: var(--fit-pad) !important; padding-right: var(--fit-pad) !important; } }
 @media print { .leap-scroll::before, .leap-scroll::after { display: none; } }
@@ -2073,6 +2097,8 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
     .leap-table-head, .leap-table-notes { padding: 23.5px; }
     .leap-table-body { padding: 24px; }
     table, table.table { width: max-content; min-width: 100%; }
+    // a few columns of sentences wrap to the screen (js/table-card.js)
+    &.leap-wrap table, &.leap-wrap table.table { width: 100%; }
   }
 
   // other wide things in prose wrap or scroll instead of spilling
@@ -2399,7 +2425,8 @@ $mh-burst:  if($mh-on-dark, $burst-on-ink, $burst-on-paper);
   .leap-masthead-text { min-width: 0; padding-bottom: clamp(32px, 6.40vw, 64px); }
   .leap-masthead-kicker { font-family: $font-ui; font-weight: 500; font-size: 14px; line-height: 1.2;
     letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px 0;
-    @if $mh-on-dark { color: $leap-yellow; }
+    // (the dark sheet is read over the light one, so it has to undo the bar)
+    @if $mh-on-dark { color: $leap-yellow; display: block; padding: 0; margin-left: 0; background: none; }
     // on paper yellow cannot be text, so it is the highlighter behind it
     @else { display: table; color: $leap-black; padding: 0 3px; margin-left: -3px;
       background: linear-gradient(transparent 52%, $leap-yellow 52%); } }
@@ -2778,21 +2805,21 @@ main.content .leap-plate {
   .leap-figure-foot { display: flex; justify-content: space-between; align-items: center;
     padding: 16px 0; background: transparent; border: 0; }
   .leap-figure-actions { display: flex; align-items: center; gap: 8px; }
-  // the viewer's enlarge button keeps its corner, inside the frame
-  .leap-fig-expand { top: 34px; right: 34px; }
 }
+// one gap from any frame to its caption, whichever way the figure was written
+// (one kind frames a paragraph, which brought its own margin with it)
+main.content figure .leap-plate { margin-bottom: 0; }
+main.content figure:has(.leap-plate) > figcaption { margin: 0; padding-top: 12px; }
 @media (max-width: 991.98px) {
   main.content .leap-plate { padding: 12px 12px 0 12px;
-    .leap-figure-foot { padding: 10px 0; }
-    .leap-fig-expand { top: 20px; right: 20px; } }
+    .leap-figure-foot { padding: 10px 0; } }
 }
 @media print { main.content .leap-plate .leap-figure-actions { display: none !important; } }
-// in the frame, the viewer's enlarge button joins the other two in the strip
-main.content .leap-plate .leap-fig-expand { top: auto; bottom: 16px; right: 102px; width: 32px; height: 32px;
+// in a frame or a chart card, the viewer's enlarge button joins the other two
+// in the strip (js/figure-download.js moves it there), clear of the picture
+main.content .leap-figure-actions .leap-fig-expand { position: static; width: 32px; height: 32px;
   border: 0; background: transparent; opacity: 1; font-size: 18px;
   &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
-@media (max-width: 991.98px) {
-  main.content .leap-plate .leap-fig-expand { top: auto; bottom: 10px; right: 90px; } }
 
 // ---- 15m. Articles: search, topics, year, pages (js/listing-controls.js)
 // The search field sits where the count used to, with the yellow line of the
@@ -3230,19 +3257,19 @@ $row-thumb: 200px;
       &::after { left: 30.5px; } }
     .leap-toc-item.is-open.has-sub > .leap-toc-link { padding-bottom: $s1; }
   }
-  // Too tall for the window: the heading stays, the list scrolls, cut between
-  // rows (js/article-toc.js), with a fade and a chevron where there is more
+  // Too tall for the window: the heading stays and the list scrolls, cut
+  // between rows (js/article-toc.js). The chevrons have their own room, so no
+  // row is ever under one: "more below" in a strip under the list, "more
+  // above" in the foot of the heading.
   .leap-rail .leap-toc { display: flex; flex-direction: column; overflow: hidden;
     .leap-toc-title { flex: none; } }
   .leap-toc-view { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
-    &::before, &::after { position: absolute; left: 0; right: 0; height: 22px; display: flex; justify-content: center;
-      font-family: bootstrap-icons; font-size: 10px; line-height: 12px; color: $leap-black;
-      pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
-    &::before { content: "\F286"; top: 0; align-items: flex-start;
-      background: linear-gradient(to bottom, $leap-white 30%, rgba($leap-white, 0)); }
-    &::after { content: "\F282"; bottom: 0; align-items: flex-end;
-      background: linear-gradient(to top, $leap-white 30%, rgba($leap-white, 0)); }
-    &.can-up::before, &.can-down::after { opacity: 1; }
+    &::before, &.is-long::after { display: block; height: 12px; text-align: center; font-family: bootstrap-icons;
+      font-size: 10px; line-height: 12px; color: transparent; pointer-events: none; }
+    &::before { content: "\F286"; position: absolute; left: 0; right: 0; bottom: 100%; }
+    &.is-long::after { content: "\F282"; flex: none; height: 16px; line-height: 16px;
+      border-top: 0.5px solid rgba($leap-grey, 0.5); }
+    &.can-up::before, &.can-down::after { color: $leap-black; }
   }
   .leap-toc-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   // the card: there from the start, seen only once the header has scrolled away
@@ -3274,6 +3301,14 @@ $row-thumb: 200px;
     &:hover, &:focus-visible { color: $leap-black;
       text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
+}
+// A short window: the tall card would leave the contents under five rows, so
+// the card takes its compact form, a small square picture beside the title.
+// It turns on the window's height only, so nothing moves while reading.
+@media (min-width: 1280px) and (max-height: 820px) {
+  .leap-rail-head { flex-direction: row; align-items: center; }
+  .leap-rail-thumb { width: 72px; }
+  .leap-rail-title { flex: 1; min-width: 0; font-size: 16px; line-height: 20px; }
 }
 // below 1280px there is no rail; the old fixed box is not used at any width
 .leap-rail { display: none; }

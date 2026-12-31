@@ -20,7 +20,9 @@
 // until it fits, to a floor of 12px. If it still does not fit it scrolls
 // sideways, shows a fade on the side that has more, and takes the keyboard's
 // focus so the arrow keys can scroll it. Tables with no caption have no card
-// and get the same treatment.
+// and get the same treatment. A word is never broken to make a table fit, a
+// short figure or year range is not wrapped, and the caption of a table that
+// scrolls stands still above it.
 document.addEventListener("DOMContentLoaded", function () {
   var main = document.querySelector("main.content");
   if (!main) return;
@@ -107,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var name = Array.prototype.map.call(parts, function (el) { return el.textContent; }).join(": ");
     c.item = wrapUp(c.body, table, name);
   });
-  // tables with no card (no caption). Chart cards, code line numbers and
+  // tables with no card (no caption, or one written by hand). Chart cards, code line numbers and
   // tables within tables look after themselves.
   main.querySelectorAll("table").forEach(function (table) {
     if (table.closest(".leap-table-card, .leap-figure, div.sourceCode, pre, .dataTables_wrapper") ||
@@ -116,9 +118,35 @@ document.addEventListener("DOMContentLoaded", function () {
     view.className = "leap-scroll-view";
     table.parentNode.insertBefore(view, table);
     view.appendChild(table);
-    var cap = table.querySelector("caption");
-    wrapUp(view, table, cap ? cap.textContent : "");
+    var cap = table.querySelector(":scope > caption");
+    var item = wrapUp(view, table, cap ? cap.textContent : "");
+    item.box.classList.add("is-plain");       // set in the cards' type
+    item.cap = cap;
   });
+
+  // ---- what may wrap in a cell ----------------------------------------------
+  // a cell that is one short token ("2015-16", "12.5%") stays on one line; a
+  // long web address is the one thing that may break anywhere
+  boxes.forEach(function (item) {
+    item.table.querySelectorAll("th, td").forEach(function (cell) {
+      if (/^\S{1,12}$/.test(cell.textContent.trim())) cell.classList.add("leap-token");
+    });
+    item.table.querySelectorAll("a").forEach(function (a) {
+      if (/^\s*(https?:\/\/|www\.)\S+\s*$/.test(a.textContent)) a.classList.add("leap-address");
+    });
+  });
+  // up to four columns, some of them sentences: on a phone such a table wraps
+  // to the screen rather than keep every cell on one line
+  function isProse(table) {
+    var columns = Math.max.apply(null, Array.prototype.map.call(table.rows, function (row) {
+      return Array.prototype.reduce.call(row.cells, function (n, c) { return n + c.colSpan; }, 0);
+    }));
+    return columns <= 4 && Array.prototype.some.call(table.querySelectorAll("tbody td"), function (td) {
+      return td.textContent.trim().length > 25;
+    });
+  }
+  var narrow = window.matchMedia("(max-width: 991.98px)");
+
 
   // ---- column widths --------------------------------------------------------
   // In the design the short columns hug their text and the first column
@@ -129,6 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
     cards.forEach(function (c) {
       var table = c.body && c.body.querySelector("table");
       if (!table) return;
+      c.card.classList.toggle("leap-wrap", narrow.matches && isProse(table));
       c.card.classList.add("is-hug");
       var cs = getComputedStyle(c.body);
       var room = c.body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -174,12 +203,33 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
       ["tabindex", "role", "aria-label"].forEach(function (a) { item.view.removeAttribute(a); });
     }
+    if (scrolls && item.cap) lift(item);
     edges(item);
+  }
+  // A caption inside a scrolling table is as wide as the table and scrolls
+  // away with it: its words move to a line of their own above the box.
+  var captions = 0;
+  function lift(item) {
+    var line = document.createElement("div");
+    line.className = "leap-caption";
+    line.id = "leap-caption-" + (++captions);
+    while (item.cap.firstChild) line.appendChild(item.cap.firstChild);
+    item.cap.hidden = true;
+    item.box.parentNode.insertBefore(line, item.box);
+    item.table.setAttribute("aria-labelledby", line.id);
+    item.line = line;
   }
   shrink.reset = function (item) {
     item.table.classList.remove("leap-fit");
     item.table.style.fontSize = item.table.style.lineHeight = item.table.style.width = "";
     item.table.style.removeProperty("--fit-pad");
+    if (item.line) {                           // the caption goes back first
+      while (item.line.firstChild) item.cap.appendChild(item.line.firstChild);
+      item.cap.hidden = false;
+      item.table.removeAttribute("aria-labelledby");
+      item.line.remove();
+      item.line = null;
+    }
   };
   // which sides have more to see
   function edges(item) {

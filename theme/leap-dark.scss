@@ -45,12 +45,12 @@ $deep: #0E0E0D;
 .leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
 
 // ---- Line icons drawn in ink -----------------------------------------
-// (image files and data-URI carets with a #161615 stroke)
-.leap-copy-btn img, .leap-arrow,
+// (image files and data-URI carets with a #161615 stroke; the buttons' arrow
+// is painted in the text's own colour and needs nothing)
+.leap-copy-btn img,
 .navbar .aa-DetachedSearchButton, .navbar-toggler .navbar-toggler-icon,
 .navbar .dropdown-toggle::after, main.content .leap-refs summary::after,
 .leap-toc-mobile summary::after { filter: invert(1) hue-rotate(180deg); }
-.btn-leap-yellow .leap-arrow { filter: none; }
 .leap-page-banner.leap-masthead .leap-masthead-tools select,
 .leap-page-banner.leap-masthead .leap-masthead-tools .leap-select-btn {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F3F1E9' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); }

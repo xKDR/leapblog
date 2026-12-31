@@ -94,6 +94,17 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.addEventListener("click", function () { downloadImage(f, n, btn); });
   });
 
+  // The viewer (js/figure-viewer.js) adds its enlarge button after this
+  // script has run. In a framed figure it joins the other two in the strip,
+  // so that it never covers what is in the picture.
+  setTimeout(function () {
+    seen.forEach(function (f) {
+      var expand = f.root.querySelector(".leap-fig-expand");
+      var actions = f.root.querySelector(".leap-figure-actions");
+      if (expand && actions) actions.insertBefore(expand, actions.firstChild);
+    });
+  }, 0);
+
   // ---- pictures an author sent in: the Leap frame --------------------------
   // A chart or photograph that arrives as an image file is not redrawn. It is
   // set, untouched, on the same panel as the journal's own charts, with the

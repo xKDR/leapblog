@@ -37,18 +37,14 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   var hasToc = sections.length >= 2;
 
-  // Acknowledgments written after the references are moved above them on the
-  // page (js/article-cite.js): list them in the order the reader meets them
+  // Whatever an article has after its references is moved above them on the
+  // page (js/article-cite.js): list the sections in the order the reader
+  // meets them, the references last
   var refsAt = -1;
   sections.forEach(function (s, i) {
     if (/^(selected )?(references?|bibliography)\s*:?$/i.test(s.text)) refsAt = i;
   });
-  if (refsAt > -1) {
-    sections.slice(refsAt + 1).forEach(function (s) {
-      if (/^acknowledge?ments?\s*:?$/i.test(s.text))
-        sections.splice(refsAt++, 0, sections.splice(sections.indexOf(s), 1)[0]);
-    });
-  }
+  if (refsAt > -1) sections.push(sections.splice(refsAt, 1)[0]);
 
   // Text before the first heading gets the design's "Introduction" row
   var lead = null;
@@ -276,14 +272,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     return ends;
   }
-  // its list scrolls, and is cut between two rows rather than through one
+  // its list scrolls, and is cut between two rows rather than through one.
+  // A list that scrolls has a strip under it for the chevron, so that nothing
+  // is drawn over a row.
   var from = 0;       // the row end the list was last scrolled to (keepInView)
   function size(room) {
     // everything in the rail that is not the list: the card, the gap, the heading
     var rest = card.offsetHeight + (parseFloat(getComputedStyle(rail).rowGap) || 0) +
-               toc.offsetHeight - list.offsetHeight;
+               toc.offsetHeight - view.offsetHeight;
     var most = room - rest, cut = "";
-    if (list.scrollHeight > most) {
+    var long = list.scrollHeight > most;
+    view.classList.toggle("is-long", long);
+    if (long) {
+      most -= view.offsetHeight - list.offsetHeight;          // the strip
       var ends = rowEnds();
       if (ends.indexOf(from) < 0) from = 0;        // a section opened or closed
       var fits = ends.filter(function (y) { return y > from && y - from <= most; });

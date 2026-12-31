@@ -11,7 +11,7 @@
 //
 // Author notes that follow the references in the source are marked
 // `::: {.leap-author-note}` so they stay visible when the list is folded.
-// A closing "Acknowledgments" section is moved above the list in the same way.
+// Sections that follow the references are moved above the list in the same way.
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   if (!content || !document.querySelector(".leap-article-header")) return;
@@ -33,13 +33,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }).pop();
     if (!h) return null;
     var section = h.parentElement;
-    // Acknowledgments written after the references belong to the text too:
-    // they go above the list, set as the closing author note is.
-    Array.prototype.forEach.call(content.querySelectorAll("section > h2"), function (a) {
-      if (a.closest("#quarto-appendix") || !/^acknowledge?ments?\s*:?$/i.test(a.textContent.trim()) ||
-          !(section.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-      a.parentElement.classList.add("leap-author-note");
-      section.insertAdjacentElement("beforebegin", a.parentElement);
+    // Whatever the article has after its references (an appendix, a note on
+    // the authors, acknowledgments) belongs to the text too: it goes above the
+    // list, in the article's own order. Acknowledgments and the like are set
+    // as the closing author note is.
+    var rest = [];
+    for (var el = section.nextElementSibling; el && el.id !== "quarto-appendix"; el = el.nextElementSibling) {
+      if (!/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName)) rest.push(el);
+    }
+    rest.forEach(function (el) {
+      var title = el.querySelector(":scope > h2");
+      if (title && /^acknowledge?ments?\s*:?$/i.test(title.textContent.trim())) el.classList.add("leap-author-note");
+      section.insertAdjacentElement("beforebegin", el);
     });
     // The author note is written after the references in some articles. It
     // belongs to the text: it goes above the list (and so above the citation
