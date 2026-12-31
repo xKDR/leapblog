@@ -15,6 +15,12 @@
 // caption), the table, and a sources band. This script marks up those
 // bands; theme/leap.scss (section 6g) styles them. Without it the table
 // still reads: caption, table, sources line.
+//
+// A table too wide for its place has its type and cell padding stepped down
+// until it fits, to a floor of 12px. If it still does not fit it scrolls
+// sideways, shows a fade on the side that has more, and takes the keyboard's
+// focus so the arrow keys can scroll it. Tables with no caption have no card
+// and get the same treatment.
 document.addEventListener("DOMContentLoaded", function () {
   var main = document.querySelector("main.content");
   if (!main) return;
@@ -79,11 +85,47 @@ document.addEventListener("DOMContentLoaded", function () {
     cards.push({ card: card, body: body });
   });
 
+  // ---- every table gets a box that can say it scrolls --------------------
+  // The fades sit on the outer box, which stays still; the inner one scrolls.
+  // A card's scroller is its table band.
+  var boxes = [];
+  function wrapUp(view, table, name) {
+    var box = document.createElement("div");
+    box.className = "leap-scroll";
+    view.parentNode.insertBefore(box, view);
+    box.appendChild(view);
+    var item = { box: box, view: view, table: table, name: name, width: -1 };
+    view.addEventListener("scroll", function () { edges(item); }, { passive: true });
+    boxes.push(item);
+    return item;
+  }
+  cards.forEach(function (c) {
+    var table = c.body && c.body.querySelector("table");
+    if (!table) return;
+    // the label and the title, with a space between them
+    var parts = c.card.querySelectorAll(".leap-table-label, .leap-table-title");
+    var name = Array.prototype.map.call(parts, function (el) { return el.textContent; }).join(": ");
+    c.item = wrapUp(c.body, table, name);
+  });
+  // tables with no card (no caption). Chart cards, code line numbers and
+  // tables within tables look after themselves.
+  main.querySelectorAll("table").forEach(function (table) {
+    if (table.closest(".leap-table-card, .leap-figure, div.sourceCode, pre, .dataTables_wrapper") ||
+        table.parentElement.closest("table")) return;
+    var view = document.createElement("div");
+    view.className = "leap-scroll-view";
+    table.parentNode.insertBefore(view, table);
+    view.appendChild(table);
+    var cap = table.querySelector("caption");
+    wrapUp(view, table, cap ? cap.textContent : "");
+  });
+
   // ---- column widths --------------------------------------------------------
   // In the design the short columns hug their text and the first column
   // takes what is left. That only works when every cell fits on one line:
   // try it, and fall back to wrapped cells when the table would overflow.
   function fit() {
+    boxes.forEach(shrink.reset);
     cards.forEach(function (c) {
       var table = c.body && c.body.querySelector("table");
       if (!table) return;
@@ -92,12 +134,85 @@ document.addEventListener("DOMContentLoaded", function () {
       var room = c.body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (table.scrollWidth > Math.ceil(room) + 1) c.card.classList.remove("is-hug");
     });
+    boxes.forEach(shrink);
   }
+
+  // ---- fit first ------------------------------------------------------------
+  var FLOOR = 12;
+  function over(item) { return item.view.scrollWidth - item.view.clientWidth > 1; }
+  function room(item) {
+    var cs = getComputedStyle(item.view);
+    return item.view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  }
+  // real measurement at each half pixel of type; the side padding of the
+  // cells narrows with it, from the design's 10px towards 6px
+  function shrink(item) {
+    if (!item.view.clientWidth) return;           // hidden: measured when shown
+    var table = item.table;
+    if (over(item)) {
+      // on phones a card's cells never wrap, so one long sentence can make a
+      // table many screens wide: hold it to two screens and let cells wrap
+      if (table.getBoundingClientRect().width > 2 * room(item)) table.style.width = 2 * room(item) + "px";
+      var from = parseFloat(getComputedStyle(table).fontSize);
+      for (var size = from; over(item) && size > FLOOR; ) {
+        size = Math.max(FLOOR, size - 0.5);
+        var k = from > FLOOR ? (size - FLOOR) / (from - FLOOR) : 0;
+        table.classList.add("leap-fit");
+        table.style.fontSize = size + "px";
+        table.style.lineHeight = "1.25";
+        table.style.setProperty("--fit-pad", (6 + 4 * k).toFixed(1) + "px");
+      }
+      // a few pixels short at the floor: take the last of them from the padding
+      if (over(item)) table.style.setProperty("--fit-pad", "4px");
+    }
+    var scrolls = over(item);
+    if (scrolls) {
+      item.view.tabIndex = 0;
+      item.view.setAttribute("role", "region");
+      var name = item.name.replace(/\s+/g, " ").trim();
+      item.view.setAttribute("aria-label", (name || "Table") + " (scrolls sideways)");
+    } else {
+      ["tabindex", "role", "aria-label"].forEach(function (a) { item.view.removeAttribute(a); });
+    }
+    edges(item);
+  }
+  shrink.reset = function (item) {
+    item.table.classList.remove("leap-fit");
+    item.table.style.fontSize = item.table.style.lineHeight = item.table.style.width = "";
+    item.table.style.removeProperty("--fit-pad");
+  };
+  // which sides have more to see
+  function edges(item) {
+    var v = item.view, more = v.scrollWidth - v.clientWidth;
+    item.box.classList.toggle("can-left", more > 1 && v.scrollLeft > 1);
+    item.box.classList.toggle("can-right", more > 1 && v.scrollLeft < more - 1);
+  }
+
   fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   var timer;
-  window.addEventListener("resize", function () {
+  function later() {
     clearTimeout(timer);
     timer = setTimeout(fit, 150);
-  });
+  }
+  window.addEventListener("resize", later);
+  // a weight or face can arrive after the first measurement
+  if (document.fonts) {
+    if (document.fonts.ready) document.fonts.ready.then(fit);
+    if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", later);
+  }
+  // a table's place can change without the window: a fold opening, the
+  // contents column arriving. Only a change of width counts.
+  if (window.ResizeObserver) {
+    var seen = new ResizeObserver(function (list) {
+      list.forEach(function (e) {
+        var item = boxes.filter(function (b) { return b.box === e.target; })[0];
+        var w = Math.round(e.contentRect.width);
+        if (item && item.width !== w) {
+          if (item.width !== -1) later();
+          item.width = w;
+        }
+      });
+    });
+    boxes.forEach(function (b) { seen.observe(b.box); });
+  }
 });

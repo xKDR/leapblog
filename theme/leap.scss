@@ -954,6 +954,8 @@ main.content .leap-table-card {
     border-left: 0.5px solid rgba($leap-grey, 0.5); border-right: 0.5px solid rgba($leap-grey, 0.5);
   }
   &:not(.has-notes) .leap-table-body { border-bottom: 0.5px solid rgba($leap-grey, 0.5); }
+  .leap-scroll::before { left: 0.5px; }
+  .leap-scroll::after { right: 0.5px; }
   // The table — 2187:115: fills the band; cells 8/10 padding, Public Sans
   // 16/19 (header Bold, body Regular); 1px grey-at-50% rules above every
   // body row (2187:83) and to the right of every column but the last (2187:91)
@@ -1240,9 +1242,51 @@ main.content table {
   tbody td { font-variant-numeric: tabular-nums; }
 }
 // a plain table the author centred (migrated posts: Blogger's <center>)
-main.content .text-center > table {
+main.content .text-center > table,
+main.content .text-center > .leap-scroll > .leap-scroll-view > table {
   display: table; width: auto; margin-left: auto; margin-right: auto;
 }
+// A heading over several columns sits centred over them. Quarto writes each
+// cell's alignment inline, from its column, so this has to insist. In the
+// body only a row with two or more such cells is a heading row (periods over
+// their pairs); a single one is a note or a panel title and stays put.
+main.content table {
+  th[colspan]:not([colspan="1"]), thead td[colspan]:not([colspan="1"]),
+  tbody tr:has(> td[colspan]:not([colspan="1"]) ~ td[colspan]:not([colspan="1"])) > td[colspan]:not([colspan="1"]) {
+    text-align: center !important; }
+}
+
+// Wide tables (js/table-card.js). The script first steps the type down until
+// the table fits; one that still does not scrolls inside this box, which
+// fades the side that has more. A table without a card keeps its own width
+// here, so its caption and rules end where it does.
+.leap-scroll {
+  position: relative; min-width: 0;
+  &::before, &::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 2;
+    pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
+  &::before { left: 0; background: linear-gradient(to left, rgba($leap-white, 0), $leap-white 90%); }
+  &::after { right: 0; background: linear-gradient(to right, rgba($leap-white, 0), $leap-white 90%); }
+  &.can-left::before, &.can-right::after { opacity: 1; }
+  // the ring goes round the whole box, outside the fades
+  &:has(> :focus-visible) { outline: 2px solid $leap-black; outline-offset: 2px; }
+  > :focus-visible { outline: none; }
+}
+.leap-scroll-view { overflow-x: auto; }
+main.content .leap-scroll:has(> .leap-scroll-view) { margin-bottom: 1rem; }
+main.content .leap-scroll-view > table {
+  display: table; width: auto; max-width: none; overflow: visible; margin-bottom: 0;
+  > caption { text-align: left; }
+}
+// the narrower cell padding of a table being fitted; the size is set inline
+main.content table.leap-fit { th, td { padding-left: var(--fit-pad) !important; padding-right: var(--fit-pad) !important; } }
+@media print { .leap-scroll::before, .leap-scroll::after { display: none; } }
+
+// One line that cannot break (words joined by hard spaces, a long address)
+// must never widen the page: prose may break anywhere rather than spill, and
+// the article column keeps to itself whatever still does.
+main.content:has(> header.leap-article-header) { min-width: 0; overflow-x: clip; }
+main.content :is(p, li, dd, figcaption, blockquote, h2, h3, h4) { overflow-wrap: anywhere; }
+main.content table :is(p, li) { overflow-wrap: normal; }
 main.content pre   { overflow-x: auto; }
 img { max-width: 100%; height: auto; }
 
@@ -2680,6 +2724,13 @@ main.content .leap-menu .leap-menu-item.is-hot[aria-selected="true"] { border-le
 // The author note: who wrote it and whom they thank. Always italic.
 main.content .leap-author-note { font-style: italic; margin-top: 48px;
   p:last-child { margin-bottom: 0; } }
+// closing acknowledgments are set the same way, under their upright heading
+main.content section.leap-author-note > h2 { font-style: normal; }
+
+// A second paragraph in a list item gets a gap, or it reads as run on. Lists
+// of one paragraph an item are not touched.
+main.content li > p + p { margin-top: 14px; }
+main.content li:has(> p + p) { margin-bottom: 14px; }
 
 // Copy buttons on the citation boxes: a size nearer the text, yellow under the pointer
 .leap-copy-btn { padding: 4px; margin: -4px;
@@ -2720,7 +2771,9 @@ main.content .leap-figure-credit > span { position: relative; top: 1.5px; white-
 // journal's own charts sit on, over the same strip: credit left, buttons right.
 main.content .leap-plate {
   background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5); padding: 24px 24px 0 24px;
-  > img, > a > img, > p > img { display: block; width: 100%; height: auto; margin: 0; background: $paper;
+  // (a small picture is held near its own size by js/figure-download.js and
+  // stands in the middle of the frame)
+  > img, > a > img, > p > img { display: block; width: 100%; height: auto; margin: 0 auto; background: $paper;
     border: 0.5px solid rgba($leap-grey, 0.5); }
   .leap-figure-foot { display: flex; justify-content: space-between; align-items: center;
     padding: 16px 0; background: transparent; border: 0; }
@@ -3177,6 +3230,21 @@ $row-thumb: 200px;
       &::after { left: 30.5px; } }
     .leap-toc-item.is-open.has-sub > .leap-toc-link { padding-bottom: $s1; }
   }
+  // Too tall for the window: the heading stays, the list scrolls, cut between
+  // rows (js/article-toc.js), with a fade and a chevron where there is more
+  .leap-rail .leap-toc { display: flex; flex-direction: column; overflow: hidden;
+    .leap-toc-title { flex: none; } }
+  .leap-toc-view { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
+    &::before, &::after { position: absolute; left: 0; right: 0; height: 22px; display: flex; justify-content: center;
+      font-family: bootstrap-icons; font-size: 10px; line-height: 12px; color: $leap-black;
+      pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
+    &::before { content: "\F286"; top: 0; align-items: flex-start;
+      background: linear-gradient(to bottom, $leap-white 30%, rgba($leap-white, 0)); }
+    &::after { content: "\F282"; bottom: 0; align-items: flex-end;
+      background: linear-gradient(to top, $leap-white 30%, rgba($leap-white, 0)); }
+    &.can-up::before, &.can-down::after { opacity: 1; }
+  }
+  .leap-toc-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   // the card: there from the start, seen only once the header has scrolled away
   .leap-rail-card { flex: none; display: flex; flex-direction: column; gap: 10px; padding: $s1;
     border: 0.5px solid rgba($leap-grey, 0.5); background: $leap-white;

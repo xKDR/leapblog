@@ -30,12 +30,25 @@ document.addEventListener("DOMContentLoaded", function () {
     if (h.closest(".leap-figure, #quarto-appendix, .leap-toc, .leap-toc-mobile")) return;
     var sec = h.closest("section");
     var id = h.id || (sec ? sec.id : "");
-    if (!id) return;
+    if (!id || !h.textContent.trim()) return;    // an empty heading gets no row
     var entry = { id: id, text: h.textContent.trim(), el: h, subs: [] };
     if (h.tagName === "H2") sections.push(entry);
     else if (sections.length) sections[sections.length - 1].subs.push(entry);
   });
   var hasToc = sections.length >= 2;
+
+  // Acknowledgments written after the references are moved above them on the
+  // page (js/article-cite.js): list them in the order the reader meets them
+  var refsAt = -1;
+  sections.forEach(function (s, i) {
+    if (/^(selected )?(references?|bibliography)\s*:?$/i.test(s.text)) refsAt = i;
+  });
+  if (refsAt > -1) {
+    sections.slice(refsAt + 1).forEach(function (s) {
+      if (/^acknowledge?ments?\s*:?$/i.test(s.text))
+        sections.splice(refsAt++, 0, sections.splice(sections.indexOf(s), 1)[0]);
+    });
+  }
 
   // Text before the first heading gets the design's "Introduction" row
   var lead = null;
@@ -43,7 +56,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (n.tagName === "SECTION" || /^H[23]$/.test(n.tagName)) break;
     if (n.tagName === "P" && n.textContent.trim()) { lead = n; break; }
   }
-  if (lead && hasToc) {
+  // ...unless the first heading says "Introduction" itself: one row of that
+  // name is enough, and the card's "Back to top" still reaches the lead
+  var named = sections.length && /^([\divx]+[.)]\s*)?introduction\b/i.test(sections[0].text);
+  if (lead && hasToc && !named) {
     if (!lead.id) lead.id = "introduction";
     sections.unshift({ id: lead.id, text: "Introduction", el: lead, subs: [] });
   }
@@ -193,14 +209,22 @@ document.addEventListener("DOMContentLoaded", function () {
   card.appendChild(head); card.appendChild(row); card.appendChild(said);
   rail.appendChild(card);
 
-  var toc = null, disc = null;
+  var toc = null, disc = null, view = null, list = null;
   if (hasToc) {
     toc = document.createElement("nav");
     toc.className = "leap-toc";
     toc.setAttribute("aria-label", "On this page");
     toc.innerHTML = '<p class="leap-toc-title">On this page</p>';
-    toc.appendChild(buildList());
+    // the heading stays; the list under it scrolls, between two fades
+    view = document.createElement("div");
+    view.className = "leap-toc-view";
+    list = document.createElement("div");
+    list.className = "leap-toc-scroll";
+    list.appendChild(buildList());
+    view.appendChild(list);
+    toc.appendChild(view);
     rail.appendChild(toc);
+    list.addEventListener("scroll", fades, { passive: true });
     document.body.classList.add("leap-has-toc");
 
     // Narrower screens: the same box as a disclosure above the body, behind
@@ -229,7 +253,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // the card's place is above the contents; until the header has gone it
     // is empty, and lies over the foot of the header
     var top = toc ? Math.max(PIN, headBottom + LEAD - toc.offsetTop) : PIN;
-    rail.style.maxHeight = Math.max(200, window.innerHeight - PIN - GAP) + "px";
+    // the room is from where the rail stands now: lower than PIN while the
+    // header is still in the window
+    // header is still in the window; the contents always keeps a few rows
+    var room = Math.max(toc ? toc.offsetTop + 170 : 200, window.innerHeight - Math.max(PIN, top) - GAP);
+    rail.style.maxHeight = room + "px";
+    if (toc) size(room);
     var end = content.getBoundingClientRect().bottom - GAP;
     top = Math.min(top, end - rail.offsetHeight);
     rail.style.top = Math.round(top) + "px";
@@ -237,15 +266,57 @@ document.addEventListener("DOMContentLoaded", function () {
     card.classList.toggle("is-on", headBottom < top && end - top > card.offsetHeight + GAP);
   }
 
-  // A contents box too tall for the window scrolls inside itself; keep the
-  // row being read in sight there. Only the box moves, never the page.
+  // ---- a contents box too tall for the window -----------------------------
+  // where each shown row of the list ends, from the top of the list
+  function rowEnds() {
+    var from = list.getBoundingClientRect().top - list.scrollTop, ends = [];
+    list.querySelectorAll(".leap-toc-link, .leap-toc-sub li").forEach(function (row) {
+      var r = row.getBoundingClientRect();
+      if (r.height) ends.push(Math.round(r.bottom - from));
+    });
+    return ends;
+  }
+  // its list scrolls, and is cut between two rows rather than through one
+  var from = 0;       // the row end the list was last scrolled to (keepInView)
+  function size(room) {
+    // everything in the rail that is not the list: the card, the gap, the heading
+    var rest = card.offsetHeight + (parseFloat(getComputedStyle(rail).rowGap) || 0) +
+               toc.offsetHeight - list.offsetHeight;
+    var most = room - rest, cut = "";
+    if (list.scrollHeight > most) {
+      var ends = rowEnds();
+      if (ends.indexOf(from) < 0) from = 0;        // a section opened or closed
+      var fits = ends.filter(function (y) { return y > from && y - from <= most; });
+      cut = Math.max(0, fits.length ? fits[fits.length - 1] - from : most) + "px";
+    }
+    if (list.style.maxHeight !== cut) list.style.maxHeight = cut;
+    fades();
+  }
+  function fades() {
+    var more = list.scrollHeight - list.clientHeight;
+    view.classList.toggle("can-up", more > 1 && list.scrollTop > 1);
+    view.classList.toggle("can-down", more > 1 && list.scrollTop < more - 1);
+  }
+
+  // Keep the row being read in sight. Only the list moves, never the page.
   function keepInView() {
     var row = toc.querySelector(".leap-toc-sublink.is-active") ||
               toc.querySelector(".leap-toc-item.is-active > .leap-toc-link");
-    if (!row || toc.scrollHeight <= toc.clientHeight) return;
-    var r = row.getBoundingClientRect(), view = toc.getBoundingClientRect(), room = 40;
-    if (r.top < view.top + room) toc.scrollTop -= view.top + room - r.top;
-    else if (r.bottom > view.bottom - room) toc.scrollTop += r.bottom - view.bottom + room;
+    if (!row || list.scrollHeight <= list.clientHeight) return;
+    var r = row.getBoundingClientRect(), box = list.getBoundingClientRect();
+    var room = Math.min(40, Math.max(0, (box.height - r.height) / 2));
+    var to = list.scrollTop;
+    if (r.top < box.top + room) to -= box.top + room - r.top;
+    else if (r.bottom > box.bottom - room) to += r.bottom - box.bottom + room;
+    else return;
+    // start the view at the top of a row, when that keeps this row in sight
+    var mine = list.scrollTop + r.bottom - box.top;
+    var starts = [0].concat(rowEnds()).filter(function (y) { return y >= to && mine - y <= box.height; });
+    if (starts.length) {
+      to = from = starts[0];
+      place();                 // cut the foot between rows as seen from here
+    }
+    list.scrollTop = to;
   }
 
   // ---- highlight where the reader is --------------------------------------

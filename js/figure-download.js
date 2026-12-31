@@ -61,6 +61,25 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   var closers = [];              // one per card: closes its download menu
+  // ---- small pictures are not blown up -------------------------------------
+  // In a figure's frame a picture is never drawn much wider than its own
+  // pixels: up to a quarter more, so that it does not look lost, then centred
+  // (theme/leap.scss). The width attribute is the file's real width; with a
+  // srcset, naturalWidth is not. Drawings (SVG) have no pixels to run out of.
+  function holdSize(img) {
+    if (/\.svg(\?|#|$)/i.test(img.getAttribute("src") || "")) return;
+    function cap() {
+      var w = +img.getAttribute("width") || img.naturalWidth;
+      if (w) img.style.maxWidth = "min(100%, " + Math.round(w * 1.25) + "px)";
+    }
+    if (+img.getAttribute("width") || img.complete) cap();
+    else img.addEventListener("load", cap);
+  }
+  seen.forEach(function (f) {
+    if (f.kind === "card" || f.root.querySelector(".hx-stage")) return;
+    f.root.querySelectorAll("img").forEach(holdSize);
+  });
+
   seen.forEach(function (f, n) {
     if (f.kind === "card") { strip(f, n); return; }
     if (isPicture(f)) { plate(f, n); return; }
