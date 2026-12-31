@@ -767,14 +767,51 @@ main.content a.uri, main.content .csl-entry a { overflow-wrap: anywhere; }
 // the tooltip is placed against the chart's own box
 main.content .plotly-graph-div { position: relative; }
 
-// A chart waiting for js/lazy-load.js: its box is already the right size
-// (Quarto sets the height), so nothing jumps; a quiet label says why it's empty
-.plotly-graph-div:not(.js-plotly-plot) { position: relative; }
-.plotly-graph-div.leap-plot-loading::after {
-  content: "Loading chart…"; position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-family: $font-ui; font-size: 13px; color: $leap-grey;
+// ---- The loading mark ------------------------------------------------
+// The journal's mark, drawn afresh each time round: six spokes leave the
+// corner one after another, each carrying its black tip, wait, and fold back.
+// It is one small SVG written into the stylesheet (under 2 KB, no request, no
+// script), so it is there before whatever it is waiting for. The shapes are
+// those of assets/logo/leap-logomark.svg. A reader who has asked for less
+// motion sees the mark standing still.
+// Anywhere else it is wanted:  <div class="leap-loading">Loading</div>
+// Off the site (a slide, another page): assets/logo/leap-loading.svg, the same drawing.
+@function leap-loading-mark($tip) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48.83 53.53' fill='%23FFCE00'%3E%3Cstyle%3Erect{animation:b 2.4s var(--d) infinite both}.t rect{animation-name:t}@keyframes b{0%25,100%25{transform:scaleY(0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}30%25,74%25{transform:none;animation-timing-function:cubic-bezier(.6,0,.8,.3)}95%25{transform:scaleY(0)}}@keyframes t{0%25,100%25{transform:none;animation-timing-function:cubic-bezier(.2,.8,.2,1)}30%25,74%25{transform:var(--v);animation-timing-function:cubic-bezier(.6,0,.8,.3)}95%25{transform:none}}@media(prefers-reduced-motion:reduce){rect{animation:none}.t rect{transform:var(--v)}}%3C/style%3E%3Cpath d='M0 48.66h4.88v4.87H0z'/%3E%3Cg transform='matrix(4.88 0 0 -44.66 0 53.52)'%3E%3Crect width='1' height='1' style='--d:0s'/%3E%3C/g%3E%3Cg transform='matrix(4.88 4.87 7.32 -26.76 0 48.66)'%3E%3Crect width='1' height='1' style='--d:0.07s'/%3E%3C/g%3E%3Cg transform='matrix(4.88 4.87 29.29 -48.66 0 48.66)'%3E%3Crect width='1' height='1' style='--d:0.14s'/%3E%3C/g%3E%3Cg transform='matrix(4.88 4.87 34.17 -29.19 0 48.66)'%3E%3Crect width='1' height='1' style='--d:0.21s'/%3E%3C/g%3E%3Cg transform='matrix(4.88 4.87 29.29 -9.73 0 48.66)'%3E%3Crect width='1' height='1' style='--d:0.28s'/%3E%3C/g%3E%3Cg transform='matrix(0 4.87 44.82 0 0 48.66)'%3E%3Crect width='1' height='1' style='--d:0.35s'/%3E%3C/g%3E%3Cg class='t' fill='%23#{$tip}'%3E%3Crect y='48.66' width='4.88' height='4.87' style='--d:0s;--v:translate(0px,-43.79px)'/%3E%3Crect y='48.66' width='4.88' height='4.87' style='--d:0.07s;--v:translate(7.32px,-26.76px)'/%3E%3Crect y='48.66' width='4.88' height='4.87' style='--d:0.14s;--v:translate(29.29px,-48.66px)'/%3E%3Crect y='48.66' width='4.88' height='4.87' style='--d:0.21s;--v:translate(34.17px,-29.19px)'/%3E%3Crect y='48.66' width='4.88' height='4.87' style='--d:0.28s;--v:translate(29.29px,-9.73px)'/%3E%3Crect y='48.66' width='4.88' height='4.87' style='--d:0.35s;--v:translate(43.95px,0px)'/%3E%3C/g%3E%3C/svg%3E");
 }
+:root {
+  --leap-loading-ink: #{leap-loading-mark("161615")};                              // on paper
+  --leap-loading: #{if($leap-dark, leap-loading-mark("F3F1E9"), var(--leap-loading-ink))};   // on the page's own ground
+  @media (prefers-reduced-motion: reduce) {
+    --leap-loading-ink: url("/assets/logo/leap-logomark.svg");
+    --leap-loading: var(--leap-loading-ink); }
+}
+@keyframes leap-loading-in { from { opacity: 0; } }
+@mixin leap-loading($mark, $w: 44px) {
+  background: $mark center calc(50% - 13px) / #{$w} auto no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  padding-top: calc(#{$w} * 1.1 + 12px); box-sizing: border-box;
+  font-family: $font-ui; font-size: 13px; font-weight: 400; line-height: 1.2; color: $leap-grey;
+  animation: leap-loading-in 0.2s 0.3s both;              // a quick load never flashes it
+}
+.leap-loading { @include leap-loading(var(--leap-loading)); min-height: 140px; }
+
+// A chart waiting for js/lazy-load.js: its box is already the right size
+// (Quarto sets the height), so nothing jumps; the mark says it is on its way.
+// Charts sit on paper in both themes, so the tips are always ink.
+.plotly-graph-div:not(.js-plotly-plot) { position: relative; }
+.plotly-graph-div.leap-plot-loading { background: $paper;
+  &::after { content: "Loading"; position: absolute; inset: 0; @include leap-loading(var(--leap-loading-ink)); } }
+
+// A picture opened full screen, until its large file arrives (js/figure-viewer.js)
+.leap-viewer-canvas.is-loading::after { content: "Loading"; position: absolute; inset: 0; pointer-events: none;
+  @include leap-loading(var(--leap-loading)); }
+
+// A formula on its own line, until it is typeset (html.leap-math-wait hides its source)
+html.leap-math-wait main .math.display { position: relative; display: inline-block; min-width: 60px; min-height: 40px;
+  &::after { content: ""; visibility: visible; position: absolute; inset: 0;
+    background: var(--leap-loading) center / auto 32px no-repeat;
+    animation: leap-loading-in 0.2s 0.3s both; } }
 
 // =====================================================================
 // 6f. Figure viewer (js/figure-viewer.js)

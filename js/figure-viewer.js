@@ -215,6 +215,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---- images: zoom and pan ------------------------------------------------
   function showImage(it) {
     pic = document.createElement("img");
+    // the loading mark (theme/leap.scss) shows until this picture has arrived
+    var mine = pic, done = function () { if (pic === mine) canvas.classList.remove("is-loading"); };
+    canvas.classList.add("is-loading");
+    pic.onload = pic.onerror = done;
     // the largest WebP the build made (js: scripts/optimize-site.py), else the file
     pic.src = it.img.dataset.large || it.img.currentSrc || it.img.src;
     pic.alt = it.img.alt || it.title || "";
