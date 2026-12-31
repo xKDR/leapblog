@@ -76,11 +76,24 @@ Run everything from the repository folder, with `.venv/bin/python`.
   in the tracker, to be looked at).
 - The closing lines about the authors become the author note, at the end of
   the post or set off by empty lines just above the references.
-- Styling the old blog put on a table (`style="font-size: 90%"`) is dropped:
-  it is not the article's, and the site would print it as words.
+- Styling the old blog put on a table (`style="font-size: 90%"`, `<style>`
+  blocks, even when mistyped) is dropped: it is not the article's, and the
+  site would print it as words.
+- The lines the old blog drew in a table with `<hr>` are dropped, with any row
+  that held nothing but a line: left in, the whole table is lost.
+- Other table HTML is read as a browser reads it: a column list shorter than
+  the table, an empty row left open, a second heading block half way down,
+  and a centred line written inside the table (moved above it). Where the
+  first row is taken as the header and one of its cells reaches down, the
+  header is that many rows.
+- What the author commented out was never published and is left out.
 - HTML that is broken the way the old blog often broke it is read as a
   browser reads it: a stray `<p>` around a list item or inside a table is
-  dropped.
+  dropped, as are `<span>`s between list items; paragraphs written between two
+  items go with the item above; a link and its italics closed in the wrong
+  order are closed in the right one.
+- A line break or tab inside a link's address is taken out, as a browser does.
+  A space stays and is written `%20`; the checker reads both sides that way.
 - A post broken in a way no rule mends has a file in `migration/repairs/`:
   the broken piece of HTML and what it should have been, tags only, with
   the reason. The converter applies it first; the checker still compares

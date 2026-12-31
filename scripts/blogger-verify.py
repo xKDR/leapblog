@@ -59,7 +59,9 @@ def hrefs(h):
     out = []
     # href="…", href='…' or href=… : old posts use all three
     for u in (a or b or c for a, b, c in re.findall(r"""<a\b[^>]*\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""", h, re.I)):
-        u = attr_text(u).strip()
+        # as a browser reads an address: line breaks and tabs inside it are
+        # taken out, and a space is sent as %20. Both sides are read this way.
+        u = re.sub(r"[\t\r\n]", "", attr_text(u)).strip().replace(" ", "%20")
         if u.startswith("#") or "#fn" in u:
             continue
         out.append(re.sub(r"#gsc\.tab=0.*$", "", u))      # Blogger's search widget adds this

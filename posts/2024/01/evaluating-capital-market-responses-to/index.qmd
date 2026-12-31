@@ -1,0 +1,119 @@
+---
+title: "Evaluating capital market responses to cybersecurity incidents in Indian listed companies"
+author:
+  - name:
+      given: Sayan
+      family: Dasgupta
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Karthik
+      family: Suresh
+date: 2024-01-10
+description: "In a previous report on the Information Technology Act, 2000 we described the infirmities in the laws and institutions that govern cybersecurity threat detection and response in India."
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Information Technology, Privacy, Technology Policy, Securities Regulation, Financial Sector Regulation]
+aliases:
+  - /2024/01/evaluating-capital-market-responses-to.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In a previous [report](https://xkdr.org/paper/revising-the-information-technology-act-2000) on the Information Technology Act, 2000 we described the infirmities in the laws and institutions that govern cybersecurity threat detection and response in India. However, two questions persist. Firstly, what is the true scale of the cybersecurity problem among Indian firms? Secondly, what are the financial and reputational consequences of a cybersecurity breach at an Indian firm?
+
+It is difficult to find answers to the first question in the public domain. But when it comes to the second question, we can gain some insights by looking at how investors respond to the news of cybersecurity incidents whenever such details are made public. In the United States, the results of these studies range from a slightly negative effect on stock prices following the announcement of an incident (e.g. Cavusoglu et al, 2004 estimated an average 2.1% loss in the first two days after disclosure) to no significant effects (e.g. Kannan et al, 2007). Amir et al (2018) however observed that there is a significant difference between the fall in stock prices for firms that disclosed the cybersecurity incident (0.7% decline in one month) vs. firms that withheld this information (3.6% decline in one month).
+
+It is important and interesting to understand the current state of play. How many Indian listed companies made public disclosures of cybersecurity incidents? How did investors in these companies respond to this news *given* the limited information they had? We attempt to provide some insights into this question by conducting an event study of stock price movements that follow cybersecurity incidents in Indian listed companies. We found that there was a significant negative effect on stock prices given the prior system of disclosures.
+
+## Why is it important to make disclosures of cybersecurity incidents?
+
+A cybersecurity incident can be a costly negative externality. In 2022, IBM surveyed 49 Indian companies and [estimated](https://www.ibm.com/downloads/cas/3R8N1DZJ) the loss they suffered from a single data breach to be USD 2.32 million (INR 184.5 million). A firm suffers direct costs (e.g. costs of data recovery) as well as indirect costs (e.g. loss of trust and goodwill) due to a cybersecurity incident. These costs, along with the reluctance to divulge details about its vulnerabilities to competitors, mean that firms are not incentivized to share information on their cybersecurity incidents.
+
+There are two reasons why firms should make disclosures about cybersecurity incidents. Firstly, consumers have a reasonable expectation of privacy. In India, the Supreme Court in the [*Puttaswamy*](https://indiankanoon.org/doc/127517806/) decision traced this expectation of privacy to one's right to life and personal liberty. On these grounds, data privacy legislations, such as [Article 34](https://gdpr-info.eu/art-34-gdpr/) of the EU General Data Protection Regulation and Section 8 of the [Digital Personal Data Protection Act, 2023](https://www.meity.gov.in/writereaddata/files/Digital%20Personal%20Data%20Protection%20Act%202023.pdf) require firms to disclose details of data breaches to their users. Secondly, securities laws are concerned with whether cybersecurity risks are "material information" that should be disclosed to investors. The concept originated in the United States --- the US Supreme Court in *TSC Industries v. Northway* held that a given piece of information is "material" if there is "*a substantial likelihood that a reasonable shareholder would consider it important in deciding how to vote*".
+
+Specifically on materiality, the US Securities and Exchanges Commission (SEC) issued non-binding guidance in [2011](https://www.sec.gov/divisions/corpfin/guidance/cfguidance-topic2.htm) and [2018](https://www.sec.gov/rules/interp/2018/33-10459.pdf) which provided the format in which a listed entity or market participant should report on cybersecurity risks. However, in March 2023, the SEC [proposed](https://www.sec.gov/rules/proposed/2022/33-11038.pdf) a framework for compulsory disclosures of cybersecurity risk and preparedness. In India, SEBI's general disclosure requirements on materiality are found in Regulation 30 read with Schedule III of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 ("LODR Regulations"). Sub-part B, no. 6 requires the listed entity to report "*disruption of operations of any one or more units or division ... due to natural calamity (earthquake, flood, fire etc.), force majeure or events such as strikes, lockouts etc.*" While it was not explicitly mentioned that cybersecurity risks are to be reported, many listed companies ([example](https://archives.nseindia.com/corporate/TATAPOWER_14102022190039_SELetter.pdf)) made such disclosures anyway. In June 2023, specific reporting requirements for cybersecurity incidents were added to the LODR regulations which we describe in the discussion section.
+
+## Data
+
+Our list of cybersecurity incidents comes from two datasets that provide firm-specific incident information. The first dataset --- the "CISSM Cyber Attacks Database" --- is based on the work of Harry and Gallagher (2018). It is hosted by the [University of Maryland](https://cissm.liquifiedapps.com/) (UoM). It has a set of 285 incidents that took place in India between 2014 and 2023. Of these, 45 incidents took place in companies listed in India. This dataset includes detailed information on the type of data that was compromised, the method of attack, and the responses of the affected companies. This data was collected by [deploying](https://cissm.umd.edu/sites/default/files/2023-03/Cyber%20Events%20Database%20Codebook.pdf) a customised script that queries a list of news websites for articles or news items on cybersecurity incidents which are collected, sorted and stored. Another script then categorizes these incidents into various types.
+
+The other dataset, called the Data Breach Investigations Report (DBIR), is hosted by [Verizon](https://github.com/vz-risk/VCDB). It has information on the type of breach (e.g., malware, hacking, social engineering), the target of the breach (e.g., government, enterprise, small business), the method of attack (e.g., phishing, spear phishing, watering hole attack) and the impact of the breach (e.g., data loss, financial loss, reputational damage). The DBIR dataset [accepts information](https://verisframework.org/index.html) from a broad set of user-reported sources which are manually sorted by varying levels of confidence. The dataset has 83 incidents that took place in India between 2009 and 2017, of which 11 incidents took place in Indian-listed companies. 8 of the 11 incidents are already mentioned in the UoM database, so we are left with 3 unique entries in the DBIR. We manually categorized these three incidents based on the typology provided by Harry and Gallagher (2018).
+
+The distribution of the different types of cybersecurity incidents is as follows:
+
+  Type                                     [Description](https://cissm.umd.edu/cyber-events-database)                                                                                                 No. of incidents
+  ---------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------
+  Data attack                              This type of attack covers the manipulation, destruction, or encryption of data in the target network.                                                     7
+  Exploitation of application server       This type of attack uses a misconfiguration or vulnerability to gain access to data in a server-side application (e.g. a database) or the server itself.   27
+  Exploitation of network infrastructure   This type of attack covers the theft of data through direct access to network infrastructure such as routers, switches and modems.                         1
+  Denial of service                        This type of attack is meant to degrade or deny access to other parts of the firm's network.                                                               3
+  Message manipulation                     This type of attack covers interferences with the target's ability to accurately communicate information to its customers.                                 3
+  Combination of methods                                                                                                                                                                              5
+  Undetermined                                                                                                                                                                                        2
+  Total                                                                                                                                                                                               48
+
+In total, our dataset has 40 unique companies and 48 incidents that took place between June 2013 and March 2023.
+
+For stock prices, we retrieved the NSE daily closing prices for all the affected companies from CMIE Prowess for the period between 1 March 2013 to 31 July 2023.
+
+## Methodology
+
+The event study methodology (ESM) is commonly used to measure stock price reactions to certain events (Fama et al, 969). We use the ESM to analyze the stock price consequences of cybersecurity incidents. Price reactions are represented by abnormal returns, which are stock returns adjusted for the normal daily stock price and market. We use the *eventstudies* package developed by Anand et al (2014) for our analysis.
+
+This methodology involves the following steps:
+
+1.  Identifying the event date: The event dates are the dates on which each of the cybersecurity incidents were made public i.e. the date of the news article.
+2.  Calculating the abnormal returns: The abnormal returns for the affected companies are calculated on the event date and 45 days before and after the event. Abnormal returns are the difference between the actual returns of the affected companies and the expected returns of the market. The expected returns are calculated using [the market model](https://github.com/xKDR/eventstudies/blob/master/man/marketModel.Rd).
+3.  Statistical tests: They help us determine whether the abnormal returns are statistically significant. The abnormal returns are used to test whether the cybersecurity incidents had a significant impact on the stock prices of the affected companies. The statistical tests are conducted using a variety of methods such as the t-test and the Wilcoxon signed-rank test.
+4.  Analyzing the results: The results of the event study are analyzed to determine (i) the magnitude of the impact of cybersecurity incidents on stock prices, (ii) the factors that influence the impact of cybersecurity incidents on stock prices, and (iii) the implications of the results for investors, companies, and regulators.
+
+## Results
+
+**Event study results covering all incidents**
+
+![](01-cyber-es-mm.png)
+
+Fig 1: Event study results for all 48 incidents.
+
+We observe a significant decrease in the cumulative abnormal return (CAR) after the event date. The average decrease in the first month after the event was 3.48%. At its lowest, the CAR was -8.06%. However, with a widening 95% confidence interval, there is some uncertainty about the true effect of the cybersecurity incident on the stock prices of the companies. The sample size is low and the information available regarding the nature and magnitude of the incident is limited.
+
+**Event study covering incidents of the type "exploitation of application server"**
+
+![](02-cyber-es-mm-attack-type.png)
+
+Fig 2: Event study results for 27 incidents which were of the type "exploitation of application server".
+
+The majority of the cybersecurity incidents were of the type "exploitation of application server". We conducted another event study on this set of incidents. However, we do not see significant results. In the first month after the event, the CAR increased by an average of 9.79%.
+
+## Limitations
+
+Our list of 48 incidents is certainly not exhaustive. Many cybersecurity incidents may not have been reported. Given that the majority of our data comes from news sources, some disclosures may have been made long past the incident date.
+
+## Discussion
+
+We began by asking about the financial and reputational consequences of a cybersecurity breach in a listed Indian firm. The trends in our analysis show that investors do tend to react negatively to the news of a cybersecurity incident.
+
+As time progresses, we may be able to find more conclusive answers to both questions. This is thanks to some recent changes in the disclosure regime which will give us the true picture of cybersecurity incidents at Indian listed companies. In November 2022, SEBI in its [consultation paper](https://www.sebi.gov.in/reports-and-statistics/reports/nov-2022/review-of-disclosure-requirements-for-material-events-or-information-under-sebi-listing-obligations-and-disclosure-requirements-regulations-2015_64962.html) proposed amendments to these regulations. The consultation paper notes that cybersecurity incidents "may impact the operations and/or performance of the listed entity" but also recognizes that the "immediate disclosure of such events may not be desired since the entity may be vulnerable to further attacks". SEBI therefore proposed that the disclosures be made on a quarterly basis in the corporate governance report where the listed entity mentions the root cause of the incident as well as the remedial measures that they undertook. In June 2023, these proposals were adopted [by amending](https://www.sebi.gov.in/legal/regulations/jun-2023/securities-and-exchange-board-of-india-listing-obligations-and-disclosure-requirements-second-amendment-regulations-2023_72609.html) Regulation 27(2) of the LODR regulations. Given the recent amendments to the SEBI LODR regulations, the quality of information on cybersecurity incidents could become richer. This could inform further studies which could deploy more sophisticated methodologies that control for other factors that could affect stock prices and remove the variation caused by them before performing the event study.
+
+## References
+
+Chirag Anand, Vimal Balasubramaniam, Vikram Bahure and Ajay Shah, [eventstudies: an R package for conducting event studies and a platform for methodological research on event studies](https://CRAN.R-project.org/package=eventstudies), NIPFP Macro/Finance group, 2014.
+
+Hassan Cavusoglu, B. K. Mishra, and S. Raghunathan, [The Effect of Internet Security Breach Announcements on Market Value: Capital Market Reactions for Breached Firms and Internet Security Developers](https://personal.utdallas.edu/~huseyin/paper/market.pdf), *International Journal of Electronic Commerce*, Vol. 9 (2004), no. 104, pp. 70--104.
+
+Karthik Kannan, Jackie Rees and Sanjay Sridhar, [Market Reactions to Information Security Breach Announcements: An Empirical Analysis](http://www.jstor.org/stable/27751241), *International Journal of Electronic Commerce*, Vol. 12 (2007), no. 1, pp. 69--91.
+
+Eli Amir, Shai Levi and Tsafrir Livne, [Do Firms Underreport Information on Cyber-Attacks? Evidence from Capital Markets](https://ssrn.com/abstract=3136193), *Review of Accounting Studies*, Vol. 23 (2018), issue 3, no. 11, pp. 1177-1206.
+
+Charles Harry and Nancy Gallagher, [Classifying cyber events: a proposed taxonomy](https://cissm.umd.edu/sites/default/files/2019-07/Cyber-Taxonomy-101918.pdf), *Journal of Information Warfare*, Vol. 17 (Summer 2018), no. 3, pp. 17-31.
+
+Eugene F. Fama, Lawrence Fisher, Michael C. Jensen and Richard Roll, [The Adjustment of Stock Prices to New Information](https://doi.org/10.2307/2525569), *International Economic Review*, Vol. 10, no. 1, pp. 1--21.
+
+::: {.leap-author-note}
+
+Sayan Dasgupta and Karthik Suresh are researchers at XKDR Forum. Renuka Sane is a researcher at TrustBridge. We thank Ajay Shah, Geetika Palta and Siddhant Bharti for their useful comments.
+
+:::

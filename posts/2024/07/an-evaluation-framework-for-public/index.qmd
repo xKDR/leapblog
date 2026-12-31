@@ -1,0 +1,66 @@
+---
+title: "An evaluation framework for public procurement processes"
+author:
+  - name:
+      given: Karan
+      family: Gulati
+  - name:
+      given: Anjali
+      family: Sharma
+date: 2024-07-17
+description: "Governments require and use goods and services to operate their machinery and deliver schemes and programs to their constituents."
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Government Contracting, Public Procurement, Public Administration, Public Finance, Infrastructure]
+aliases:
+  - /2024/07/an-evaluation-framework-for-public.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Governments require and use goods and services to operate their machinery and deliver schemes and programs to their constituents. However, self-production cannot meet this need for goods and services. As a result, governments [rely on public procurement](https://www.thakur-foundation.org/upload/grant_applicants_outcome/1652819352_2021SharmaThomas_publicprocurementestimation.pdf). However, India does not have an optimal public procurement system. Tenders often [undergo modifications](https://blog.theleapjournal.org/2020/11/what-ails-public-procurement-analysis.html#gsc.tab=0), the government incurs significant debt due to [payment delays](https://www.financialexpress.com/policy/economy-forget-stimulus-clear-your-dues-rs-7-lakh-crore-unpaid-dues-to-industry-by-central-govt-depts-and-psus-2077404/), [competition is limited](https://blog.theleapjournal.org/2022/03/how-competitive-is-bidding-in.html#gsc.tab=0), and contract execution is [frequently delayed](https://blog.theleapjournal.org/2022/12/delays-in-government-contracting-tale.html#gsc.tab=0). Procuring entities also tend to favour large private companies by setting eligibility criteria that [exclude small and medium-sized enterprises](https://onlinelibrary.wiley.com/doi/abs/10.1111/ajes.12300) or providing them with private information that offers a competitive advantage.
+
+Given this experience and the limitations of existing literature, integrating international and best practices can facilitate strategic evolution and ensure that the Indian public procurement system is conducive to achieving broader objectives of efficiency and effectiveness in public resource allocation. By methodically aligning with these practices, India can foster a competitive market environment, attract better vendors, and achieve effective and sustainable procurement outcomes. Specifically, such methodological alignment can help establish an evaluation framework with clear benchmarks and indicators that enable the measurement of procurement processes across departments, identify systematic weaknesses, and explore opportunities for reform.
+
+In a new TrustBridge Rule of Law Foundation Working Paper, we propose *["An evaluation framework for public procurement processes"](https://trustbridge.in/RePEc/papers/2024Gulatietal_evaluatingProcurement.pdf)* that recognises the government's dual role as the state and a market participant throughout the procurement life cycle and can be deployed to evaluate public procurement across sectors and procuring entities. It contributes to India's growing field of evidence-based literature and policy interventions. Based on the [UNCITRAL Model Law](https://uncitral.un.org/sites/uncitral.un.org/files/media-documents/uncitral/en/2011-model-law-on-public-procurement-e.pdf) on Public Procurement, [OECD Recommendations](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0411) of the Council on Public Procurement, the [World Bank's Benchmarking](https://documents1.worldbank.org/curated/en/121001523554026106/Benchmarking-Public-Procurement-2017-Assessing-Public-Procurement-Regulatory-Systems-in-180-Economies.pdf) of Procurement, FIDIC, ADB, and NEC standard contracts, and relevant literature, the evaluation framework includes the following benchmark:
+
+- Transparency
+- Integrity
+- Documentation
+- Capacity
+
+- Timeliness
+- Negotiation
+- Monitoring
+- Dispute resolution
+
+It divides these benchmarks along two axes. The first pertains to the role of the procuring entities, either as (i) the state or (ii) a market participant. The second pertains to procurement stages: (i) pre-award to award, (ii) award to completion, and (iii) completion to payment. For instance, as the state, procuring entities must ensure transparency before awarding a tender. To evaluate transparency, the framework assesses whether procuring entities publish procurement plans, which aids in planning and reduces the need for emergency procurement. It also evaluates whether the entity conducts pre-bid consultations, which are beneficial for identifying suppliers early in the process.
+
+To assess the effectiveness of the framework, we evaluate the procurement processes of the National Highways Authority of India (NHAI), India's largest public procuring entity, with tenders worth over [3,70,000 crore rupees](https://eprocure.gov.in/cppp/sites/default/files/eproc/wsppts2019/11.NHAI_AKSRIVASTAV.pptx) (USD 44.5 billion). Its parent ministry, the Ministry of Road Transport and Highways, accounts for [over half of India's capital expenditure](https://www.thakur-foundation.org/upload/grant_applicants_outcome/1652819352_2021SharmaThomas_publicprocurementestimation.pdf) on procurement. This operational experience should have endowed NHAI with expertise that reflects a spectrum of procurement processes and methodologies. Furthermore, the government's focus on infrastructure development, especially in road transport, underscores the NHAI's role as a driver of public procurement by the Indian state. Thus, evaluating NHAI can provide insights into public procurement processes in large-scale procuring entities and the efficacy of our framework.
+
+Through this first-of-its-kind and illustrative evaluation, we identify several areas for improving India's public procurement system, thus optimising the allocation of public resources, curtailing opportunities for rent-seeking, and fortifying public trust. This includes better estimation of project timelines, improving the role of independent monitoring, and conducting performance evaluations. It also highlights that procuring entities need to enhance transparency not just in their operational processes but also in their data collection and reporting practices. These results validate the efficacy of our evaluation framework. Its comprehensive nature, encompassing a range of benchmarks, allows for a detailed evaluation of public procurement processes. Its application to NHAI demonstrates its potential to evaluate and improve procurement processes across procuring entities.
+
+Extending this evaluation framework is essential to building on this foundational work. The task now involves evaluating other large-scale procuring entities. This endeavour is about identifying areas for improvement and understanding the patterns that define public procurement processes. The insights from this work can inform policy-making and catalyse systemic improvements, contributing to enhancing and refining the public procurement system.
+
+## References
+
+Anirudh Burman and Pavithra Manivannan, *[Delays in government contracting: A tale of two metros](https://blog.theleapjournal.org/2022/12/delays-in-government-contracting-tale.html#gsc.tab=0)*, Leap Blog, 23 December 2022.
+
+Anjali Sharma and Susan Thomas, *[The footprint of union government procurement in India](https://www.thakur-foundation.org/upload/grant_applicants_outcome/1652819352_2021SharmaThomas_publicprocurementestimation.pdf)*, XKDR Working Paper No 10 of 2021.
+
+Charmi Mehta and Diya Uday, *[How competitive is bidding in infrastructure public procurement? A study of road and water projects in five Indian states](https://blog.theleapjournal.org/2022/03/how-competitive-is-bidding-in.html#gsc.tab=0)*, Leap Blog, 29 March 2022.
+
+Karan Gulati and Anjali Sharma, *[An evaluation framework for public procurement processes](https://trustbridge.in/RePEc/papers/2024Gulatietal_evaluatingProcurement.pdf)*, TrustBridge Rule of Law Foundation Working Paper No 4 of 2024.
+
+Prasanta Sahu, *[Forget stimulus, clear your dues: Rs 7 lakh crore unpaid dues to industry by central govt depts and PSUs](https://www.financialexpress.com/policy/economy-forget-stimulus-clear-your-dues-rs-7-lakh-crore-unpaid-dues-to-industry-by-central-govt-depts-and-psus-2077404/)*, Financial Express, 8 September 2020.
+
+Shubho Roy and Anjali Sharma, *[What ails public procurement: an analysis of tender modifications in the pre-award process](https://blog.theleapjournal.org/2020/11/what-ails-public-procurement-analysis.html#gsc.tab=0)*, Leap Blog, 26 November 2020.
+
+Yugank Goyal, *[How Governments Promote Monopolies: Public Procurement in India](https://onlinelibrary.wiley.com/doi/abs/10.1111/ajes.12300)*, The American Journal of Economics and Sociology, 26 November 2019.
+
+::: {.leap-author-note}
+
+The authors are researchers at the TrustBridge Rule of Law Foundation. We are grateful to Akshay Jaitly, Renuka Sane, Charmi Mehta, and participants at the Joint Field Workshop on Public Procurement for their valuable comments. Views are personal.
+
+:::

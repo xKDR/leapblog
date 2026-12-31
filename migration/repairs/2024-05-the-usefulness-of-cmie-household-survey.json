@@ -1,0 +1,8 @@
+{
+  "old_url": "/2024/05/the-usefulness-of-cmie-household-survey.html",
+  "why": "Two quantities are written as maths, $qp<sub>1</sub>$ and $qp<sub>2</sub>$, with an HTML subscript between the dollar signs. The tag stops the dollar signs being read as maths, and they would be printed. Written as TeX subscripts they are the maths the author meant.",
+  "replace": [
+    ["$qp<sub>1</sub>$", "$qp_1$"],
+    ["$qp<sub>2</sub>$", "$qp_2$"]
+  ]
+}

@@ -8,7 +8,7 @@ author:
       given: Renuka
       family: Sane
 date: 2025-12-06
-description: "In a previous article, A review of outage reporting by Indian DISCOMs, we examined the state of outage data reporting across India."
+description: "In a previous article, A Review of Outage Reporting by Indian DISCOMs, we examined the state of outage data reporting across India."
 editors-abstract: >
   Improving the reliability of electricity supply requires knowing where, when
   and why outages occur. Delhi's three private distribution companies each
@@ -31,7 +31,7 @@ aliases:
 
 ## Introduction
 
-In a previous article, *[A review of outage reporting by Indian DISCOMs](https://blog.theleapjournal.org/2025/09/a-review-of-outage-reporting-by-indian.html#gsc.tab=0)*, we examined the state of outage data reporting across India. We studied which distribution companies (DISCOMs) report such data and the variations in the way they do so. A natural next step is to thus look more closely at the available data to understand the kinds of analyses they enable.
+In a previous article, *[A Review of Outage Reporting by Indian DISCOMs](https://blog.theleapjournal.org/2025/09/a-review-of-outage-reporting-by-indian.html#gsc.tab=0)*, we examined the state of outage data reporting across India. We studied which distribution companies (DISCOMs) report such data and the variations in the way they do so. A natural next step is to thus look more closely at the available data to understand the kinds of analyses they enable.
 
 This article focuses on the three privately owned DISCOMs operating in Delhi. Delhi's DISCOMs rank below the top 20 in the Ministry of Power's annual ranking of DISCOMs, all three graded B minus in the [13th Ranking exercise in 2025](https://jmkresearch.com/wp-content/uploads/2025/02/13th-Annual-Integrated-Rating-and-Ranking-of-Power-Distribution-Utilities-1.pdf). They are similarly situated in terms of their billing and collection efficiency, power procurement portfolios and costs. There are, however, notable differences in the availability, structure and clarity of their reported outage data.
 

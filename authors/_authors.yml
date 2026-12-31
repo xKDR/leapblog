@@ -544,6 +544,10 @@ authors:
   rishika-r:
     literal: "Rishika R."
     confirm: "an initial, not a family name: cited as written; is this Rishika Rangarajan?"
+  rishika-ranga:
+    given: "Rishika"
+    family: "Ranga"
+    confirm: "cited as written; her CSTEP page and the PEAK Urban page for Rishika Rangarajan show the same degree (NUJS, 2016) and earlier posts, so probably one person: if so, share one author page"
   rishika-rangarajan:
     given: "Rishika"
     family: "Rangarajan"

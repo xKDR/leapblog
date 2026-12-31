@@ -182,7 +182,17 @@ def captions(md, folder):
     'Figure N: ' itself, from the number in {#fig-N}. Only done when the
     numbers run 1, 2, 3 ... in order, which is how the site will count them.
     A captioned picture is renamed after its caption."""
-    blocks = re.split(r"\n\s*\n", md.strip())
+    blocks = []
+    for b in re.split(r"\n\s*\n", md.strip()):
+        # a pandoc table with blank lines between its rows opens and closes
+        # with a line of dashes: it is one block, or its caption lands inside it
+        rule = r"\s*-{3,}[- ]*"
+        last = blocks[-1].split("\n") if blocks else [""]
+        if blocks and re.fullmatch(rule, last[0]) and len(last) > 1 and not re.fullmatch(rule, last[-1]) \
+                and last[0].startswith("  "):
+            blocks[-1] += "\n\n" + b
+        else:
+            blocks.append(b)
     notes = []
     for kind, tag, is_it in (
             ("Figure", "fig", lambda b: re.fullmatch(r"!\[\]\(([^)\s]+)\)", b.strip())),
@@ -245,7 +255,19 @@ def lists(html_):
     every real item comes out one number too high. The stray tags are dropped,
     as the browser drops them."""
     html_ = re.sub(r"(?i)<p>\s*(?=<li\b)", "", html_)
-    return re.sub(r"(?i)(<li\b[^>]*>(?:(?!<p\b|</li>).)*?)</p>(\s*</li>)", r"\1\2", html_, flags=re.S)
+    html_ = re.sub(r"(?i)(<li\b[^>]*>(?:(?!<p\b|</li>).)*?)</p>(\s*</li>)", r"\1\2", html_, flags=re.S)
+    # paragraphs written between two items, outside both: a browser shows them
+    # in line with the item above and goes on numbering; pandoc loses the
+    # list. They go into the item above.
+    html_ = re.sub(r"(?is)</li>(?:\s*</p>)?((?:\s*<p\b[^>]*>(?:(?!<p\b|</p>|<li\b|</?[ou]l\b).)*</p>)+)(?=\s*(?:<li\b|</[ou]l>))",
+                   r"\1</li>", html_)
+    # the other half of the same wrapping: <li>...</li></p> before the next
+    # item or the end of the list
+    html_ = re.sub(r"(?i)(</li>)\s*</p>(?=\s*(?:<p>\s*)?(?:<li\b|</[ou]l>))", r"\1", html_)
+    # text pasted from an e-mail wraps items in <span>s inside the list
+    # (<ol><span><li>...</li></span><li>): a browser still shows a list of
+    # items, pandoc loses it. The spans between items are dropped.
+    return re.sub(r"(?i)(<[ou]l\b[^>]*>|</li>)((?:\s*</?span\b[^>]*>)+)(?=\s*(?:<li\b|</[ou]l>))", r"\1", html_)
 
 
 def caption_attrs(md):
@@ -253,15 +275,56 @@ def caption_attrs(md):
     the table's caption, in braces. Neither pandoc nor Quarto reads it back
     there: it would be printed as words that were never in the article. The
     styling is the old blog's, not the article's, and is dropped."""
-    return re.sub(r'(?m)^(\s*: .*?)[ \t]*\{(?:[\w-]+="[^"\n]*"[ \t]*)+\}[ \t]*$', r"\1", md)
+    # <table class="tg", align="center"> (a stray comma) comes out as
+    # {.tg ,="" align="center"}: the same styling, in a third form
+    return re.sub(r'(?m)^(\s*: .*?)[ \t]*\{(?:(?:[\w-]+="[^"\n]*"|\.[\w-]+|,="")[ \t]*)+\}[ \t]*$', r"\1", md)
+
+
+def table_rules(html_):
+    """The old blog drew a table's lines with <hr> in the cells, sometimes in
+    a row of their own, and put <style> blocks in or before the table. pandoc
+    cannot write such a table and prints its cells as loose paragraphs. The
+    lines and the styling are dropped (the site draws its own); a row that
+    held nothing but a line goes with it. No words are in either."""
+    html_ = re.sub(r"(?is)<style\b[^>]*>.*?</style>", "", html_)
+
+    def shape(m):
+        t = m.group(0)
+        # an empty <tr> opened just before the next one: an empty row, unseen
+        t = re.sub(r"(?i)<tr\b[^>]*>\s*(?=<tr\b)", "", t)
+        # a second <thead> after the body (a table with a heading half way
+        # down): pandoc gives the whole table up
+        t = re.sub(r"(?is)(</tbody>.*?)<thead\b[^>]*>(.*?)</thead>", r"\1<tbody>\2</tbody>", t)
+        # a <colgroup> listing fewer columns than the table has: pandoc trusts
+        # it and gives the table up; a browser does not
+        cols = len(re.findall(r"(?i)<col\b", t))
+        wide = max((sum(int((re.search(r"""(?i)\bcolspan\s*=\s*["']?(\d+)""", c) or [0, 1])[1])
+                        for c in re.findall(r"(?i)<t[hd]\b[^>]*>", r))
+                    for r in re.split(r"(?i)<tr\b", t)), default=0)
+        if 0 < cols < wide:
+            t = re.sub(r"(?is)<colgroup\b.*?</colgroup>", "", t)
+        return t
+
+    def clean(m):
+        t = m.group(0)
+        if not re.search(r"(?i)<hr\b", t):
+            return t
+        cell = r"<t[hd]\b[^>]*>\s*<hr\b[^>]*>\s*(?:</t[hd]>)?\s*"
+        t = re.sub(r"(?i)<tr\b[^>]*>\s*(?:%s)+</tr>" % cell, "", t)
+        t = re.sub(r"(?i)%s(?=<tr\b|</thead>|</tbody>|</table>)" % cell, "", t)    # a line with no <tr> of its own
+        t = re.sub(r"(?i)<hr\b[^>]*>", "", t)
+        return re.sub(r"(?i)<tr\b[^>]*>\s*</tr>", "", t)
+    html_ = re.sub(r"(?is)<table\b.*?</table>", clean, html_)
+    return re.sub(r"(?is)<table\b.*?</table>", shape, html_)
 
 
 def tables(html_):
-    """Two repairs before pandoc reads a table. A paragraph written straight
-    inside <table> (browsers show it above the table) is moved above it. A
+    """Two repairs before pandoc reads a table. A paragraph or a centred line
+    written straight inside <table> (browsers show it above the table) is
+    moved above it. A
     table with no header cells at all has its first row taken as the header,
     which is what those rows are; the count is noted for the reviewer."""
-    html_ = re.sub(r"(?is)<table([^>]*)>\s*(<p\b.*?</p>)\s*(?=<thead|<tbody|<tr)", r"\2\n<table\1>", html_)
+    html_ = re.sub(r"(?is)<table([^>]*)>\s*(<p\b.*?</p>|<center\b.*?</center>)\s*(?=<thead|<tbody|<tr)", r"\2\n<table\1>", html_)
     n = [0]
 
     def head(m):
@@ -269,10 +332,24 @@ def tables(html_):
         if re.search(r"<th\b", t, re.I) or "tr-caption-container" in t:
             return t
         n[0] += 1
-        first = re.search(r"(?is)<tr\b.*?</tr>", t)
-        row = re.sub(r"(?i)<(/?)td\b", r"<\1th", first.group(0))
-        return t[:first.start()] + row + t[first.end():]
-    return re.sub(r"(?is)<table\b.*?</table>", head, html_), n[0]
+        rows = list(re.finditer(r"(?is)<tr\b.*?</tr>", t))
+        # a cell of the first row that reaches down (rowspan="2") makes the
+        # header that many rows deep; a shorter one shifts the row below
+        deep = max([int(x) for x in re.findall(r"""(?i)\browspan\s*=\s*["']?(\d+)""", rows[0].group(0))] + [1])
+        start, end = rows[0].start(), rows[min(deep, len(rows)) - 1].end()
+        top = re.sub(r"(?i)<(/?)td\b", r"<\1th", t[start:end])
+        if deep == 1:
+            return t[:start] + top + t[end:]
+        # pandoc keeps only one row in a header it has to guess, and breaks the
+        # rowspan: say which rows are the header
+        rest = t[:start] + t[end:]
+        body = re.search(r"(?i)<tbody\b", rest)
+        at = body.start() if body and body.start() < start else start
+        return rest[:at] + "<thead>" + top + "</thead>" + rest[at:]
+    html_ = re.sub(r"(?is)<table\b.*?</table>", head, html_)
+    # the <table> tag carries only the old blog's styling, sometimes mistyped
+    # (style='...';width: 500px"), which pandoc would print as words
+    return re.sub(r"(?i)<table\b(?![^>]*tr-caption-container)[^>]*>", "<table>", html_), n[0]
 
 
 def end_note(md):
@@ -283,6 +360,9 @@ def end_note(md):
     cut = max((i for i, b in enumerate(blocks) if b.strip() in ("\\", "------------------------------------------------------------------------") or re.fullmatch(r"-{5,}", b.strip())), default=-1)
     tail = blocks[cut + 1:]
     # no rule or blank line before it: the last paragraph, when it plainly is about the authors
+    # (an empty line pasted above it in the same paragraph is not part of it)
+    if blocks[-1].startswith("\\\n"):
+        blocks[-1] = re.sub(r"\A(?:\\\n)+", "", blocks[-1])
     if cut < 0 and re.match(r"(The authors? (is|are|thanks?|would)\b|[A-Z][\w.\- ]{2,60}? (is|are) (a|an|the|researchers?|with|at)\b)", blocks[-1]) \
             and len(blocks[-1]) <= 900:
         return "\n\n".join(blocks[:-1] + ["::: {.leap-author-note}", blocks[-1], ":::"]) + "\n", True
@@ -331,6 +411,9 @@ def convert(post, row, reg, name=None):
                 f.unlink()
     names, body = B.byline(post["html"])
     body = repaired(body, row["old_url"])
+    # what the author commented out was never published; taken out first, so
+    # that a <table> inside a comment is not repaired as if it were one
+    body = re.sub(r"(?s)<!--.*?-->", "", body)
     if not names:
         names = [n for n in row["authors"].split("; ") if n]
     if not names:
@@ -339,15 +422,22 @@ def convert(post, row, reg, name=None):
     # an address typed with a space at either end (href="https://… "): browsers
     # ignore the space, pandoc would keep it as %20 and break the link
     body = re.sub(r'(?i)(\bhref\s*=\s*")\s*([^"]*?)\s*(")', r"\1\2\3", body)
+    # a line break or tab inside an address: a browser takes it out; pandoc
+    # would keep it as %0A and break the link
+    body = re.sub(r'(?i)(\b(?:href|src)\s*=\s*")([^"]*)(")',
+                  lambda m: m.group(1) + re.sub(r"[\t\r\n]", "", m.group(2)) + m.group(3), body)
     # a bare & in an address (…?id=1&reg=3): a browser leaves "&reg" alone
     # inside an attribute, pandoc reads it as the ® sign. Spell the & out.
     body = re.sub(r'(?i)(\b(?:href|src)\s*=\s*")([^"]*)(")',
                   lambda m: m.group(1) + re.sub(r"&(?!(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)", "&amp;", m.group(2)) + m.group(3),
                   body)
+    # <a ...><i>Title</a></i>: closed in the wrong order. A browser still
+    # makes the link; pandoc drops it
+    body = re.sub(r"(?is)(<a\b[^>]*>\s*<(i|em|b|strong)\b[^>]*>(?:(?!</?a\b|</?\2\b).)*)</a>\s*</\2>", r"\1</\2></a>", body)
     folder.mkdir(parents=True, exist_ok=True)
     body, n_img = pictures(body, folder)
     body = lift_headings(B.references_heading(body))
-    body, promoted = tables(body)
+    body, promoted = tables(table_rules(body))
     body = lists(body)
     abstract, body = abstract_of(body)
     md, notes = captions(caption_attrs(pandoc(body)), folder)
