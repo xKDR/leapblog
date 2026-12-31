@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site options</title>
+<meta name="claude:search" content="A page for choosing between design options for a research journal website: the article's left column, share buttons, a text size control, the credit under figures and the header on a phone. Picks and notes are saved as they are made. Pale paper, ink outlines and yellow.">
+<style>
+/* Layout idea: one sticky count, then one question per band with its options as cards, two across. */
+:root { --paper: #FFFEFA; --ink: #161615; --soft: #5c5b57; --rule: #d9d5ca; --yellow: #FFCE00; --sand: #F1E9D6; --field: #fff; --on-yellow: #161615;
+  --display: Georgia, "Times New Roman", serif; --ui: system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #161615; --ink: #F3F1E9; --soft: #b4b1a7; --rule: #45443f; --sand: #2b2a25; --field: #1f1f1d; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #161615; --ink: #F3F1E9; --soft: #b4b1a7; --rule: #45443f; --sand: #2b2a25; --field: #1f1f1d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--ui); }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+header.top { padding: 36px 0 20px; }
+h1 { font: 500 36px/1.15 var(--display); margin: 0 0 10px; }
+.lede { font: 400 17px/1.5 var(--display); max-width: 44em; margin: 0; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-top: 10px; padding-bottom: 10px; }
+.count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter { flex: 1 1 140px; min-width: 100px; height: 8px; background: var(--sand); }
+.meter i { display: block; height: 100%; width: 0; background: var(--yellow); }
+.save { font-size: 13px; color: var(--soft); }
+.save.bad { color: var(--ink); background: var(--sand); padding: 3px 8px; }
+section.q { padding: 34px 0 40px; border-bottom: 2px solid var(--ink); scroll-margin-top: 56px; }
+h2 { font: 500 27px/1.2 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.context { max-width: 46em; margin: 0 0 22px; color: var(--soft); }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.opt { border: 1px solid var(--rule); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.opt.picked { border-color: var(--yellow); box-shadow: 0 0 0 4px var(--yellow); }
+.shot { display: block; width: 100%; padding: 0; border: 0; background: var(--sand); cursor: zoom-in; }
+.shot img { margin: 0 auto; max-height: 520px; width: auto; height: auto; outline: 1px solid var(--rule); }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.letter { background: var(--ink); color: var(--paper); padding: 1px 8px; font-weight: 700; }
+h3 { font: 600 19px/1.3 var(--display); margin: 0; }
+.rec { background: var(--yellow); color: var(--on-yellow); font-size: 12px; font-weight: 600; padding: 2px 7px; }
+.opt p { margin: 0; }
+.opt .trade { color: var(--soft); font-size: 14px; }
+.pick { align-self: flex-start; margin-top: auto; border: 1.5px solid var(--ink); background: var(--paper); padding: 7px 18px; font-weight: 600; cursor: pointer; }
+.pick:hover { box-shadow: inset 0 -3px 0 var(--yellow); }
+.pick[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
+label { display: block; font-weight: 600; font-size: 13px; margin: 24px 0 6px; }
+textarea { width: 100%; max-width: 46em; min-height: 70px; resize: vertical; border: 1.5px solid var(--rule); background: var(--field); color: var(--ink); padding: 8px 10px; font: 400 14px/1.45 var(--ui); }
+.tail { padding: 30px 0 60px; display: grid; gap: 10px; justify-items: start; color: var(--soft); }
+.tail p { margin: 0; }
+dialog { border: 1px solid var(--ink); padding: 0; background: var(--paper); color: var(--ink); width: min(96vw, 1600px); max-width: 96vw; max-height: 94vh; }
+dialog::backdrop { background: rgba(10, 10, 10, .82); }
+dialog img { margin: 0 auto; }
+dialog form { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 8px; background: var(--paper); }
+dialog .pick { margin: 0; }
+@media (max-width: 800px) { .opts { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 28px; } h2 { font-size: 23px; } .wrap { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap"><header class="top">
+  <h1>Pick how the site should look</h1>
+  <p class="lede">Each question has a few options, shown as pictures of the real site. Tap a picture to see it full size. Pick one for each question, and add a note if you want something changed.</p>
+</header></div>
+<div class="bar"><div class="wrap">
+  <span class="count" id="count">Loading</span>
+  <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+  <span class="save" id="save" role="status"></span>
+</div></div>
+<main class="wrap" id="list"></main>
+<div class="wrap"><section class="tail">
+  <p>If the page says your picks could not be saved, press this and paste the text to Claude.</p>
+  <button class="pick" id="copy">Copy my picks as text</button>
+  <textarea id="copytext" hidden readonly aria-label="Your picks as text"></textarea>
+</section></div>
+<dialog id="big" aria-label="Full size picture">
+  <form method="dialog"><button class="pick">Close</button></form>
+  <img id="bigimg" alt="">
+</dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const KEY = "leap-site-options-v1";
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const questions = JSON.parse($("data").textContent);
+let picks = {}, db = null, dbReady = false;
+const writing = {}, again = {};
+
+function readLocal() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} }
+function say(text, bad) { const s = $("save"); s.textContent = text; s.classList.toggle("bad", !!bad); }
+
+async function store(id) {
+  writeLocal();
+  if (window.claude && claude.hot) claude.hot.snapshot(() => picks);
+  if (!db || !dbReady) { say(db ? "Waiting for the saved picks" : "Saved in this browser only", !db); return; }
+  if (writing[id]) { again[id] = true; return; }
+  writing[id] = true;
+  say("Saving");
+  try {
+    const p = picks[id] || {};
+    if (!p.pick && !p.note) await db.doc("picks/" + id).delete();
+    else await db.doc("picks/" + id).set({ pick: p.pick || "", note: p.note || "", at: new Date().toISOString() });
+    say("Saved");
+  } catch (e) {
+    say("Could not save. Use the copy button below.", true);
+  }
+  writing[id] = false;
+  if (again[id]) { again[id] = false; store(id); }
+}
+
+function refresh() {
+  let done = 0;
+  for (const q of questions) {
+    const p = picks[q.id] || {};
+    const sec = $("q-" + q.id);
+    if (p.pick) done++;
+    sec.querySelectorAll(".opt").forEach(o => {
+      const on = o.dataset.key === p.pick;
+      o.classList.toggle("picked", on);
+      const b = o.querySelector(".pick[aria-pressed]");
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Picked" : "Pick this";
+    });
+    const t = sec.querySelector("textarea");
+    if (document.activeElement !== t && t.value !== (p.note || "")) t.value = p.note || "";
+  }
+  $("count").textContent = done + " of " + questions.length + " picked";
+  $("meter").style.width = (questions.length ? 100 * done / questions.length : 0) + "%";
+}
+
+function build() {
+  const list = $("list");
+  for (const q of questions) {
+    const sec = el("section", "q"); sec.id = "q-" + q.id;
+    sec.append(el("h2", "", q.question), el("p", "context", q.context));
+    const opts = el("div", "opts");
+    for (const o of q.options) {
+      const box = el("article", "opt"); box.dataset.key = o.key;
+      for (const src of o.images) {
+        const shot = el("button", "shot"); shot.type = "button";
+        shot.setAttribute("aria-label", "See " + o.name + " full size");
+        const im = el("img"); im.src = src; im.alt = o.name; im.loading = "lazy";
+        shot.append(im);
+        shot.addEventListener("click", () => { $("bigimg").src = src; $("bigimg").alt = o.name; $("big").showModal(); });
+        box.append(shot);
+      }
+      const head = el("div", "head");
+      head.append(el("span", "letter", o.key.toUpperCase()), el("h3", "", o.name));
+      if (q.recommended === o.key) head.append(el("span", "rec", "Recommended"));
+      const btn = el("button", "pick", "Pick this"); btn.type = "button"; btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        const cur = picks[q.id] || {};
+        picks[q.id] = Object.assign({}, cur, { pick: cur.pick === o.key ? "" : o.key });
+        refresh(); store(q.id);
+      });
+      box.append(head, el("p", "", o.what), el("p", "trade", o.tradeoff), btn);
+      opts.append(box);
+    }
+    const lab = el("label", "", "Note on this question"); lab.htmlFor = "n-" + q.id;
+    const note = el("textarea"); note.id = "n-" + q.id;
+    note.addEventListener("change", () => { picks[q.id] = Object.assign({}, picks[q.id], { note: note.value.trim() }); store(q.id); });
+    sec.append(opts, lab, note);
+    list.append(sec);
+  }
+  refresh();
+}
+
+function asText() {
+  return questions.filter(q => (picks[q.id] || {}).pick || (picks[q.id] || {}).note)
+    .map(q => q.id + ": " + ((picks[q.id].pick || "no pick").toUpperCase()) + (picks[q.id].note ? " | " + picks[q.id].note : "")).join("\n");
+}
+$("copy").addEventListener("click", async () => {
+  const text = asText() || "No picks yet.";
+  try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy my picks as text", 1500); }
+  catch (e) { const t = $("copytext"); t.hidden = false; t.value = text; t.select(); }
+});
+$("big").addEventListener("click", e => { if (e.target === $("big")) $("big").close(); });
+
+async function start(saved) {
+  picks = Object.assign({}, readLocal(), saved && typeof saved === "object" ? saved : {});
+  build();
+  if (window.claude && claude.hot) claude.hot.snapshot(() => picks);
+  say("Looking for saved picks");
+  const timer = setTimeout(() => { if (!dbReady) say("Saved picks could not be reached yet. New picks stay in this browser.", true); }, 10000);
+  try {
+    db = window.claude && claude.use ? await claude.use("db") : null;
+    if (!db) { clearTimeout(timer); say("Saved in this browser only", true); return; }
+    const snap = await db.collection("picks").limit(1000).get();
+    clearTimeout(timer);
+    const local = picks; picks = {};
+    for (const d of snap.docs) { const v = d.data() || {}; picks[d.id] = { pick: typeof v.pick === "string" ? v.pick : "", note: typeof v.note === "string" ? v.note : "" }; }
+    dbReady = true;
+    // anything picked in this browser while the store could not be reached is sent now
+    for (const id of Object.keys(local)) {
+      const l = local[id] || {}, s = picks[id];
+      if (!s && (l.pick || l.note)) { picks[id] = l; store(id); }
+    }
+    writeLocal(); refresh(); say("Saved picks loaded");
+  } catch (e) { clearTimeout(timer); say("Saved in this browser only", true); }
+}
+if (window.claude && claude.hot && claude.hot.ready) claude.hot.ready(start); else start(window.claude && claude.hot ? claude.hot.data : {});
+</script>
+</body>
+</html>
