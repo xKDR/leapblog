@@ -3628,3 +3628,13 @@ $row-thumb: 200px;
 // two cards to a row on a tablet: a third would stand alone under them
 @media (min-width: 576px) and (max-width: 991.98px) { .leap-after-recommended .leap-card:nth-child(3) { display: none; } }
 @media print { #quarto-content > .leap-after, .leap-after { display: none !important; } }
+
+// ---- 17d. Article header: "Download PDF" and "Cite" side by side ------
+// Cite copies the citation (js/article-cite.js); its width is held, so that
+// "Copied" does not move anything.
+.leap-article-header .leap-article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: $s1; margin: 0;
+  .btn-leap { margin: 0; }
+  button.leap-cite-btn { cursor: pointer; justify-content: center; min-width: 5.6em; color: inherit; border-radius: 0; appearance: none;
+    &[hidden] { display: none; }
+    &:focus-visible { outline: 2px solid $leap-yellow; outline-offset: 2px; } } }
+.leap-gist, .leap-cite { scroll-margin-top: 96px; }

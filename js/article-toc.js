@@ -15,8 +15,8 @@
 // with the text, follows the reader down the page, comes to rest a fixed
 // distance below the top of the window, and stops at the end of the
 // article. The card appears once the article's own header has scrolled
-// away, so the picture stays with the reader. An article with no sections
-// has the card alone.
+// away, so the picture stays with the reader. Every article has the
+// contents: "Abstract" and "Cite this article" are always in it.
 // Narrower screens: the contents box, collapsed into a disclosure above the body.
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
@@ -35,8 +35,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (h.tagName === "H2") sections.push(entry);
     else if (sections.length) sections[sections.length - 1].subs.push(entry);
   });
-  var hasToc = sections.length >= 2;
-
   // Whatever an article has after its references is moved above them on the
   // page (js/article-cite.js): list the sections in the order the reader
   // meets them, the references last
@@ -44,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
   sections.forEach(function (s, i) {
     if (/^(selected )?(references?|bibliography)\s*:?$/i.test(s.text)) refsAt = i;
   });
-  if (refsAt > -1) sections.push(sections.splice(refsAt, 1)[0]);
+  var refs = refsAt > -1 ? sections.splice(refsAt, 1)[0] : null;
 
   // Text before the first heading gets the design's "Introduction" row
   var lead = null;
@@ -55,10 +53,29 @@ document.addEventListener("DOMContentLoaded", function () {
   // ...unless the first heading says "Introduction" itself: one row of that
   // name is enough, and the card's "Back to top" still reaches the lead
   var named = sections.length && /^([\divx]+[.)]\s*)?introduction\b/i.test(sections[0].text);
-  if (lead && hasToc && !named) {
+  if (lead && !named) {
     if (!lead.id) lead.id = "introduction";
-    sections.unshift({ id: lead.id, text: "Introduction", el: lead, subs: [] });
+    // an article with no headings of its own is one row
+    sections.unshift({ id: lead.id, text: sections.length ? "Introduction" : "Article", el: lead, subs: [] });
   }
+
+  // Two rows are the same on every article, whatever else it has: "Abstract"
+  // first, and "Cite this article" where its box stands, before the references
+  var gist = header.querySelector(".leap-gist");
+  if (gist) {
+    if (!gist.id) gist.id = document.getElementById("abstract") ? "article-abstract" : "abstract";
+    sections.unshift({ id: gist.id, text: "Abstract", el: gist, subs: [] });
+  }
+  if (document.getElementById("quarto-citation") || document.getElementById("cite-this-article")) {
+    sections.push({ id: "cite-this-article", text: "Cite this article", subs: [], el: {
+      // js/article-cite.js makes the box, and may not have run yet
+      getBoundingClientRect: function () {
+        var box = document.getElementById("cite-this-article");
+        return box ? box.getBoundingClientRect() : { top: Infinity };
+      } } });
+  }
+  if (refs) sections.push(refs);
+  var hasToc = sections.length > 0;
 
   // ---- build --------------------------------------------------------------
   function buildList() {

@@ -82,6 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // the boxes go before the references, or at the end of the text
   var cite = document.createElement("div");
   cite.className = "leap-cite";
+  cite.id = "cite-this-article";        // the contents box links here (js/article-toc.js)
   function place() {
     var end = refs || document.getElementById("quarto-appendix");
     if (end) end.insertAdjacentElement("beforebegin", cite);
@@ -144,9 +145,26 @@ document.addEventListener("DOMContentLoaded", function () {
     var p = document.createElement("p");
     p.className = "leap-cite-text";
     p.innerHTML = citeAs.innerHTML;
-    box.appendChild(head("Cite this article", "citation", function () {
-      return p.textContent.replace(/\s+/g, " ").trim();
-    }));
+    var citation = function () { return p.textContent.replace(/\s+/g, " ").trim(); };
+    box.appendChild(head("Cite this article", "citation", citation));
+    // the "Cite" button beside "Download PDF" copies the same citation
+    var quick = document.querySelector(".leap-article-header .leap-cite-btn");
+    if (quick) {
+      var quickTimer = null;
+      quick.hidden = false;
+      quick.title = "Copy the citation";
+      quick.innerHTML = '<span role="status">Cite</span>';
+      quick.addEventListener("click", function () {
+        copyText(citation()).then(function () {
+          quick.firstChild.textContent = "Copied";
+        }, function () {                          // could not copy: show it instead
+          cite.scrollIntoView();
+        }).then(function () {
+          clearTimeout(quickTimer);
+          quickTimer = setTimeout(function () { quick.firstChild.textContent = "Cite"; }, 1800);
+        });
+      });
+    }
     box.appendChild(p);
     cite.appendChild(box);
     // it has moved: drop the appendix copy and its label

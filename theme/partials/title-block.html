@@ -42,9 +42,12 @@ $elseif(editors-abstract)$
       <div class="leap-gist-body">$editors-abstract$</div>
     </div>
 $endif$
+    <div class="leap-article-actions">
 $if(pdf-url)$
-    <a class="btn-leap btn-leap-outline" href="$pdf-url$">Download PDF</a>
+      <a class="btn-leap btn-leap-outline" href="$pdf-url$">Download PDF</a>
 $endif$
+      <button type="button" class="btn-leap btn-leap-outline leap-cite-btn" hidden>Cite</button>
+    </div>
 $if(categories)$
     <div class="leap-chips">
 $for(categories)$
