@@ -924,6 +924,11 @@ def end_note(md, names=()):
             del blocks[k - 1]
             k -= 1
         return note(k, len(blocks)), True
+    # one more short paragraph after it (an invitation to write in): both close the article
+    if len(blocks) > 3 and len(blocks[-1]) < 400 and blocks[-1][:1].isalpha() and len(blocks[-2]) < 400 \
+            and _about_authors(blocks[-2], names) and any(
+                blocks[-2].startswith(w) for a in names for w in (a.get("given", ""), a.get("literal", "")) if w):
+        return note(len(blocks) - 2, len(blocks)), True
     # set off by a rule or an empty line, in other words: who they are is said
     cut = max((i for i, b in enumerate(blocks) if rule(b)), default=-1)
     tail = blocks[cut + 1:]
