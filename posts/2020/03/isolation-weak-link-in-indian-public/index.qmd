@@ -16,6 +16,7 @@ editors-abstract: >
   with those who test positive.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A ward in the Hôpital Saint-Louis, Paris, drawn by René Maurice Fath, 1886, Musée Carnavalet, CC0, via Wikimedia Commons, changed."
 categories: [Health Policy, Covid-19, Public Health]
 aliases:
   - /2020/03/isolation-weak-link-in-indian-public.html

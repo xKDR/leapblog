@@ -2057,6 +2057,18 @@ Comments on the draft Personal Data Protection Bill, 2019
 - Picture from: Drawing by Al Curry, about 1936, National Gallery of Art (Index of American Design), CC0, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Al_Curry,_Wrought_and_Cast_Iron_Gates,_c._1936,_NGA_23986.jpg
 - Drawn: 2027-01-02.
 
+## 2020-03-29 · isolation-weak-link-in-indian-public
+
+Isolation: A weak link in Indian public health
+
+- Folder: `posts/2020/03/isolation-weak-link-in-indian-public/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/isolation-weak-link-in-indian-public.py`.
+- Idea: Telling a sick person to stay in a separate room assumes there is one, and in crowded homes there often is not.
+- Shows: A real hospital ward drawn in 1886, one open hall of beds, with a dotted outline of the room that is not there. The ward is in Paris and stands for isolation in a shared space.
+- Yellow: the bed of the person who is ill, and the missing room around it.
+- Picture from: A ward in the Hôpital Saint-Louis, Paris, René Maurice Fath, 1886, Musée Carnavalet, CC0, https://commons.wikimedia.org/wiki/File:L%27h%C3%B4pital_Saint-Louis._Une_salle_du_rez-de-chauss%C3%A9e_(hommes)._D.12596.jpg
+- Drawn: 2027-01-02.
+
 ## 2020-03-14 · linking-welfare-distribution-to-land
 
 Linking welfare distribution to land records in India: Part 1
@@ -2067,6 +2079,64 @@ Linking welfare distribution to land records in India: Part 1
 - Shows: A drawn land passbook with a plan, one banknote and an empty dotted place, beside a real ear of rice; the book lies open in the wide picture.
 - Yellow: The one payment, which goes to the owner on the record.
 - Picture from: Rice from Franz Eugen Köhler, Köhler's Medizinal-Pflanzen, 1897, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Oryza_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-232.jpg
+- Drawn: 2027-01-02.
+
+## 2020-03-11 · indias-low-interest-rate-regime-in
+
+India’s low interest rate regime in litigation
+
+- Folder: `posts/2020/03/indias-low-interest-rate-regime-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/indias-low-interest-rate-regime-in.py`.
+- Idea: When courts award less interest than borrowing costs, a losing defendant gains from each year of delay.
+- Shows: A real hourglass beside a short stack of coins, what the court awards, and a tall one, what borrowing would have cost. The four and ten coins are illustrative.
+- Yellow: the sand, which is time, and the six coins that the losing side keeps by waiting.
+- Picture from: Hourglass with sand, John Morgan, 2008, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Hourglass_with_sand.jpg
+- Drawn: 2027-01-02.
+
+## 2020-02-28 · income-tax-scorecardcan-there-be
+
+Income tax scorecard: Can there be a holistic view of the Budget proposals?
+
+- Folder: `posts/2020/02/income-tax-scorecardcan-there-be/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/income-tax-scorecardcan-there-be.py`.
+- Idea: Scored against principles of a good tax system, the direct tax provisions of the 2017 Finance Bill do worst on transparency.
+- Shows: A real leather briefcase, the sign of Budget day, with the seven scores of the article as bars. A dotted outline shows how far the first falls short of the best. The case is Finnish, from 1939.
+- Yellow: the lowest score, transparency.
+- Picture from: A briefcase manufactured by Veljekset Åström Oy 1939, photographer not named, JOKA Press Photo Archive, Finnish Heritage Agency, CC BY 4.0, https://commons.wikimedia.org/wiki/File:A_briefcase_manufactured_by_Veljekset_%C3%85str%C3%B6m_Oy_1939_(JOKAKAL3B-5158).tif
+- Drawn: 2027-01-02.
+
+## 2020-02-27 · does-synchronization-of-elections
+
+Does synchronization of elections matter? Evidence from India
+
+- Folder: `posts/2020/02/does-synchronization-of-elections/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/does-synchronization-of-elections.py`.
+- Idea: When national and state polls fall on one day, one party is more likely to win both seats in a constituency.
+- Shows: A real glass ballot box with two ballots that carry the same mark. The box is American, of about 1884, and the ballots are invented.
+- Yellow: the two ballots, two votes cast at once for the same party.
+- Picture from: Glass ballot box - Smithsonian, National Museum of American History, about 1884, public domain, https://commons.wikimedia.org/wiki/File:Glass_ballot_box_-_Smithsonian.jpg
+- Drawn: 2027-01-02.
+
+## 2020-02-27 · base-and-superstructure-ideological
+
+Base and superstructure: Ideological constraints affecting India’s land markets
+
+- Folder: `posts/2020/02/base-and-superstructure-ideological/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/base-and-superstructure-ideological.py`.
+- Idea: India's land is costly and contested because the legal framework gives the state wide control over who may own, use, lease and transfer it.
+- Shows: A plot of farmland cut out like a block, with crops, taped off on all four sides. No real place.
+- Yellow: the tape, the rules on who may own, lease or sell the plot.
+- Drawn: 2027-01-02.
+
+## 2020-02-19 · executive-discretion-in-regulating
+
+Executive discretion in regulating private schools in India: Evidence from Delhi
+
+- Folder: `posts/2020/02/executive-discretion-in-regulating/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/executive-discretion-in-regulating.py`.
+- Idea: Officials in Delhi judge private schools on measures that cannot be assessed objectively.
+- Shows: A school, and under it a ruler that bends. No real school or measure.
+- Yellow: the ruler, the measure that changes with the person who holds it.
 - Drawn: 2027-01-02.
 
 ## 2020-01-03 · facial-recognition-technologies-in

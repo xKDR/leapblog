@@ -22,6 +22,7 @@ editors-abstract: >
   against voters judging each government separately.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Glass ballot box, about 1884. Photograph by the National Museum of American History, Smithsonian Institution, public domain, via Wikimedia Commons, changed."
 categories: [Politics, Incentives, Public Administration, Policy Process, Media, World of Ideas, Democracy]
 aliases:
   - /2020/02/does-synchronization-of-elections.html

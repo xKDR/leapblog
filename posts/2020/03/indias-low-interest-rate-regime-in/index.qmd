@@ -19,6 +19,7 @@ editors-abstract: >
   case.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An hourglass. Photograph by John Morgan, 2008, CC BY 2.0, via Wikimedia Commons, changed."
 categories: [Incentives, Legal Framework, Drafting of Law, Legal System]
 aliases:
   - /2020/03/indias-low-interest-rate-regime-in.html
