@@ -47,6 +47,10 @@ Loading the newest article…
 <div class="leap-section">
   <div class="leap-section-head">
     <h2>Latest Articles</h2>
+    <div class="leap-slide-nav leap-slide-latest" hidden>
+      <button type="button" class="leap-slide-btn" aria-label="Previous article"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 9H3M8 4L3 9l5 5"/></svg></button>
+      <button type="button" class="leap-slide-btn" aria-label="Next article"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+    </div>
   </div>
 </div>
 ```
@@ -58,8 +62,12 @@ Loading articles…
 ```{=html}
 <div class="leap-button-row">
   <a class="btn-leap btn-leap-yellow" href="/articles/index.html">Read all articles<span class="leap-arrow" aria-hidden="true"></span></a>
-  <a class="btn-leap btn-leap-grey" href="/authors/index.html">See all authors<span class="leap-arrow" aria-hidden="true"></span></a>
 </div>
+```
+
+```{=html}
+<!-- leap:authors -->
+<!-- /leap:authors -->
 ```
 
 ::: {#announcement-band}

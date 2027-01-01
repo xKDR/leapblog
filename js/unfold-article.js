@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function dropReferences(main) {
     var h = Array.prototype.filter.call(main.querySelectorAll("section > h2"), function (h) {
       return !h.closest("#quarto-appendix") &&
-             /^(selected )?(references?|bibliography)\s*:?$/i.test(h.textContent.trim());
+             /^(selected )?(references?|bibliography|sources)\s*:?$/i.test(h.textContent.trim());
     }).pop();
     main.querySelectorAll("#refs").forEach(function (el) { el.remove(); });
     if (!h) return;

@@ -26,6 +26,13 @@ except ImportError:
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 esc = functools.partial(html.escape, quote=True)
 
+
+def typeset(text):
+    """Text for a page, with the quotation marks Quarto would print: curly."""
+    text = re.sub(r"(^|[\s(\[\u2018\u201c])\"", "\\1\u201c", text).replace('"', "\u201d")
+    text = re.sub(r"(^|[\s(\[\u201c])'", "\\1\u2018", text).replace("'", "\u2019")
+    return esc(text)
+
 # the page that shows what the platform can do: published, but never offered as reading
 DEMO = "posts/2026/12/platform-capabilities-demonstration"
 
@@ -206,9 +213,9 @@ def card(a, why=""):
     return ('<article class="leap-card">'
             + (f'<p class="leap-card-why">{esc(why)}</p>' if why else "")
             + f'<a class="leap-card-link" href="{esc(a.url)}"><div class="leap-card-image">'
-              f'<img src="{esc(a.image)}" alt=""></div><h3 class="leap-card-title">{esc(a.title)}</h3></a>'
+              f'<img src="{esc(a.image)}" alt=""></div><h3 class="leap-card-title">{typeset(a.title)}</h3></a>'
             + (f'<p class="leap-card-authors">{names(a.authors)}</p>' if a.authors else "")
-            + (f'<p class="leap-card-summary">{esc(a.summary)}</p>' if a.summary else "")
+            + (f'<p class="leap-card-summary">{typeset(a.summary)}</p>' if a.summary else "")
             + tags(a.topics)
             + f'<p class="leap-card-date">{day(a.date)}</p></article>')
 
@@ -218,10 +225,10 @@ def author_card(author, mine, show=3, say=False):
     The home page shows three articles and no more than the name; the Authors
     page shows two, with a line about the author and a photograph where there is one."""
     rows = "".join(
-        f'<li><a href="{esc(a.url)}"><span class="leap-writer-title">{esc(a.title)}</span>'
+        f'<li><a href="{esc(a.url)}"><span class="leap-writer-title">{typeset(a.title)}</span>'
         f'<span class="leap-writer-date">{day(a.date)}</span></a></li>' for a in mine[:show])
     pic = f'<img class="leap-writer-photo" src="{esc(author.photo)}" alt="">' if say and author.photo else ""
-    line = f'<p class="leap-writer-say">{esc(author.say)}</p>' if say and author.say else ""
+    line = f'<p class="leap-writer-say">{typeset(author.say)}</p>' if say and author.say else ""
     return (f'<article class="leap-writer{" is-listed" if say else ""}" data-name="{esc(author.name)}" data-say="{esc(author.say)}">'
             f'<div class="leap-writer-head">{pic}<div><h3><a href="{esc(author.url)}">{esc(author.name)}</a></h3>{line}</div></div>'
             f'<ul>{rows}</ul><p class="leap-writer-all"><a href="{esc(author.url)}" '

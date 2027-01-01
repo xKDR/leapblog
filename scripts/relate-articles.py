@@ -58,7 +58,7 @@ def box(a, authors=False):
             f'<a class="leap-after-pic" href="{url}" tabindex="-1" aria-hidden="true">'
             f'<img src="{A.esc(picture(a))}" alt=""></a>'
             '<div class="leap-after-text">'
-            f'<h3 class="leap-after-name"><a href="{url}">{A.esc(a.title)}</a></h3>'
+            f'<h3 class="leap-after-name"><a href="{url}">{A.typeset(a.title)}</a></h3>'
             + (f'<p class="leap-after-authors">{A.names(a.authors)}</p>' if authors and a.authors else "")
             + f'<p class="leap-after-date">{A.day(a.date)}</p></div></article>')
 

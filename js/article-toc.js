@@ -11,13 +11,13 @@
 // Wide screens (>= 1280px, see .leap-rail in theme/leap.scss): a rail in the
 // left column. It holds a tall card (the article's square picture, its title,
 // share boxes) over the contents box, with "Back to top" under both. The
-// contents starts level
-// with the text, follows the reader down the page, comes to rest a fixed
-// distance below the top of the window, and stops at the end of the
-// article. The card appears once the article's own header has scrolled
-// away, so the picture stays with the reader. Every article has the
-// contents: "Abstract" and "Cite this article" are always in it.
-// Narrower screens: the contents box, collapsed into a disclosure above the body.
+// contents starts level with the text. The rail moves with the reader: going
+// down it travels up until its foot is in view, going up it comes back until
+// its head is, and it never goes past the end of the article.
+//
+// Narrower screens: a bar above the text that stays at the top of the window.
+// It names the part being read, with a yellow line for how far along; tapped,
+// the list of parts drops down over the text.
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   var header = document.querySelector(".leap-article-header");
@@ -35,13 +35,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (h.tagName === "H2") sections.push(entry);
     else if (sections.length) sections[sections.length - 1].subs.push(entry);
   });
-  // Whatever an article has after its references is moved above them on the
-  // page (js/article-cite.js): list the sections in the order the reader
-  // meets them, the references last
+  // The references are the last thing in the text (js/article-cite.js moves
+  // whatever follows them): list them last
+  var REFS = /^(selected )?(references?|bibliography|sources)\s*:?$/i;
   var refsAt = -1;
-  sections.forEach(function (s, i) {
-    if (/^(selected )?(references?|bibliography)\s*:?$/i.test(s.text)) refsAt = i;
-  });
+  sections.forEach(function (s, i) { if (REFS.test(s.text)) refsAt = i; });
   var refs = refsAt > -1 ? sections.splice(refsAt, 1)[0] : null;
 
   // Text before the first heading gets the design's "Introduction" row
@@ -60,21 +58,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Two rows are the same on every article, whatever else it has: "Abstract"
-  // first, and "Cite this article" where its box stands, before the references
+  // first, and "Citation" last, where the citation boxes stand
   var gist = header.querySelector(".leap-gist");
   if (gist) {
     if (!gist.id) gist.id = document.getElementById("abstract") ? "article-abstract" : "abstract";
     sections.unshift({ id: gist.id, text: "Abstract", el: gist, subs: [] });
   }
+  if (refs) sections.push(refs);
   if (document.getElementById("quarto-citation") || document.getElementById("cite-this-article")) {
-    sections.push({ id: "cite-this-article", text: "Cite this article", subs: [], el: {
-      // js/article-cite.js makes the box, and may not have run yet
+    // js/article-cite.js makes the box, and may not have run yet
+    var citeBox = function () { return document.getElementById("cite-this-article"); };
+    sections.push({ id: "cite-this-article", text: "Citation", subs: [], el: {
       getBoundingClientRect: function () {
-        var box = document.getElementById("cite-this-article");
+        var box = citeBox();
         return box ? box.getBoundingClientRect() : { top: Infinity };
       } } });
   }
-  if (refs) sections.push(refs);
   var hasToc = sections.length > 0;
 
   // ---- build --------------------------------------------------------------
@@ -223,175 +222,152 @@ document.addEventListener("DOMContentLoaded", function () {
   card.appendChild(head); card.appendChild(row); card.appendChild(said);
   rail.appendChild(card);
 
-  var toc = null, disc = null, view = null, list = null;
+  var toc = null;
   if (hasToc) {
     toc = document.createElement("nav");
     toc.className = "leap-toc";
     toc.setAttribute("aria-label", "On this page");
     toc.innerHTML = '<p class="leap-toc-title">On this page</p>';
-    // the heading stays; the list under it scrolls, between two fades
-    view = document.createElement("div");
-    view.className = "leap-toc-view";
-    list = document.createElement("div");
-    list.className = "leap-toc-scroll";
-    list.appendChild(buildList());
-    view.appendChild(list);
-    toc.appendChild(view);
+    toc.appendChild(buildList());
     rail.appendChild(toc);
-    list.addEventListener("scroll", function () { turned(); }, { passive: true });
     document.body.classList.add("leap-has-toc");
-
-    // Narrower screens: the same box as a disclosure above the body, behind
-    // a CONTENTS button (Figma mobile 2096:748)
-    disc = document.createElement("details");
-    disc.className = "leap-toc-mobile";
-    disc.innerHTML = '<summary class="leap-toc-title">Contents</summary>';
-    disc.appendChild(buildList());
-    header.insertAdjacentElement("afterend", disc);
-    disc.addEventListener("click", function (e) {
-      if (e.target.closest("a")) disc.open = false;   // jump, then fold away
-    });
   }
   rail.appendChild(up);          // plain words under the contents, outside both boxes
-  document.body.appendChild(rail);
+  // before the text, so that the keyboard meets the contents before the article
+  content.parentElement.insertBefore(rail, content);
+
+  // ---- the bar (narrower screens) -----------------------------------------
+  var bar = null, barButton, barName, barDone, barList;
+  if (hasToc) {
+    bar = document.createElement("nav");
+    bar.className = "leap-bar";
+    bar.setAttribute("aria-label", "On this page");
+    bar.innerHTML =
+      '<div class="leap-bar-box">' +
+      '<button type="button" class="leap-bar-button" aria-expanded="false" aria-controls="leap-bar-list">' +
+      '<span class="leap-bar-words"><span class="leap-bar-label">On this page</span>' +
+      '<span class="leap-bar-name"></span></span>' +
+      '<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"/></svg>' +
+      '</button><div class="leap-bar-track" aria-hidden="true"><div class="leap-bar-done"></div></div></div>';
+    barButton = bar.querySelector("button");
+    barName = bar.querySelector(".leap-bar-name");
+    barDone = bar.querySelector(".leap-bar-done");
+    barList = buildList();
+    barList.id = "leap-bar-list";
+    barList.hidden = true;
+    bar.firstChild.appendChild(barList);
+    header.insertAdjacentElement("afterend", bar);
+
+    barButton.addEventListener("click", function () { shut(!barList.hidden); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || barList.hidden) return;
+      shut(true);
+      barButton.focus({ preventScroll: true });
+    });
+    // a tap or a click anywhere else, or the keyboard moving on, closes it
+    document.addEventListener("click", function (e) {
+      if (!barList.hidden && !bar.contains(e.target)) shut(true);
+    });
+    bar.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !bar.contains(e.relatedTarget)) shut(true);
+    });
+  }
+  function shut(yes) {
+    barList.hidden = yes;
+    barButton.setAttribute("aria-expanded", yes ? "false" : "true");
+    if (!yes) fit();
+  }
+  // the list is never taller than the room under the bar
+  function fit() {
+    var top = barList.getBoundingClientRect().top;
+    barList.style.maxHeight = Math.max(176, window.innerHeight - top - 12) + "px";
+  }
+
+  // ---- the site's own header ----------------------------------------------
+  // Quarto slides it away on the way down and back on the way up (headroom);
+  // the bar keeps just under it
+  var masthead = document.getElementById("quarto-header");
+  function mastheadHeight() { return masthead ? masthead.offsetHeight : 0; }
+  function underMasthead() {
+    if (bar) bar.style.top = (masthead && !masthead.classList.contains("headroom--unpinned") ? mastheadHeight() : 0) + "px";
+  }
+  if (masthead && window.MutationObserver) {
+    new MutationObserver(underMasthead).observe(masthead, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // ---- going to a part ----------------------------------------------------
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function go(id, how) {
+    var target = document.getElementById(id);
+    if (!target) return false;
+    var at = target.getBoundingClientRect().top;
+    // on the way up the header comes back, and needs its room
+    var clear = at < 0 ? mastheadHeight() : 0;
+    if (bar && getComputedStyle(bar).display !== "none") {
+      // below the bar's own place in the page, the bar will be standing over it
+      if (target.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_PRECEDING)
+        clear += barButton.parentElement.offsetHeight + 8 + 24;
+      else clear += 16;
+    } else clear = 96;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.classList.add("leap-arrived");
+    target.focus({ preventScroll: true });       // the keyboard goes on from there
+    window.scrollTo({ top: Math.max(0, at + window.scrollY - clear),
+                      behavior: how || (still.matches ? "instant" : "smooth") });
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".leap-toc-list a");
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var id = a.getAttribute("href").slice(1);
+    if (bar && bar.contains(a)) shut(true);
+    // js/article-cite.js has by now opened a folded list that was asked for
+    if (!go(id)) return;
+    e.preventDefault();
+    history.pushState(null, "", "#" + id);
+  });
 
   // ---- place the rail (wide screens) --------------------------------------
-  // It is position:fixed and steered from here, which behaves like `sticky`
-  // without needing a wrapper element inside Quarto's page grid.
-  //   PIN   where the rail rests: clear of the top bar when it slides back
-  //         in (64px), so the rail never moves when the bar comes and goes
-  //   LEAD  the contents starts this far under the header, level with the text
-  var PIN = 96, LEAD = 48, GAP = 24, STRIP = 17;    // STRIP: theme's "more below" line
-  var lastRoom = 0;
-  function place() {
-    if (getComputedStyle(rail).display === "none") return;
+  // It is position:fixed and steered from here. It moves with the page until
+  // the end of it that the reader is moving towards is in view, and then rests.
+  //   PIN   where its head rests: clear of the header when that slides back
+  //   LEAD  the contents starts this far under the article header
+  var PIN = 96, LEAD = 46, GAP = 24;
+  var held = PIN, lastY = window.scrollY;
+  function shown(el) { return getComputedStyle(el).display !== "none"; }
+  function startTop() {
     var headBottom = header.getBoundingClientRect().bottom;
-    // the card's place is above the contents; until the header has gone it
-    // is empty, and lies over the foot of the header
-    var top = toc ? Math.max(PIN, headBottom + LEAD - toc.offsetTop) : PIN;
-    // the room is from where the rail stands now: lower than PIN while the
-    // header is still in the window
-    // header is still in the window; the contents always keeps a few rows
-    var room = Math.max(toc ? toc.offsetTop + 170 : 200, window.innerHeight - Math.max(PIN, top) - GAP);
-    rail.style.maxHeight = room + "px";
-    if (toc) size(lastRoom = room);
+    return toc ? headBottom + LEAD - toc.offsetTop : PIN;
+  }
+  function place() {
+    var y = window.scrollY, moved = y - lastY;
+    lastY = y;
+    if (!shown(rail)) return;
+    var high = rail.offsetHeight;
+    var floor = Math.min(PIN, window.innerHeight - GAP - high);   // its foot in view
+    if (moved > 0) held = held > floor ? Math.max(floor, held - moved) : Math.min(floor, held + moved);
+    else if (moved < 0) held = Math.min(PIN, held - moved);
     var end = content.getBoundingClientRect().bottom - GAP;
-    top = Math.min(top, end - rail.offsetHeight);
+    // never above its first place, level with the text; never past the article
+    var top = Math.min(Math.max(held, startTop()), end - high);
     rail.style.top = Math.round(top) + "px";
-    // the card shows once the header is above it, and goes when the article ends
-    var on = headBottom < top && end - top > card.offsetHeight + GAP;
+    // the card shows once the header is above it
+    var on = header.getBoundingClientRect().bottom <= Math.max(top, 0);
     card.classList.toggle("is-on", on);
     up.classList.toggle("is-on", on);
   }
-
-  // ---- a contents box too tall for the window -----------------------------
-  // where each shown row of the list starts and ends, from the top of the list
-  function rows() {
-    var zero = list.getBoundingClientRect().top - list.scrollTop, out = [];
-    list.querySelectorAll(".leap-toc-link, .leap-toc-sub li").forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.height) out.push({ el: el, top: r.top - zero, end: r.bottom - zero });
-    });
-    if (out.length) out[0].top = 0;
-    return out;
-  }
-  // how much of the list shows when it starts at `top`: down to the foot of
-  // the last row that fits whole
-  function cutAt(all, top, most) {
-    var end = 0;
-    all.forEach(function (r) { if (r.end - top <= most + 0.5) end = r.end; });
-    return end > top ? end - top : most;
-  }
-  // the first row to start from that already reaches the end of the list
-  function lastStart(all, most) {
-    var foot = all[all.length - 1].end;
-    for (var i = 0; i < all.length; i++) if (foot - all[i].top <= most + 0.5) return all[i].top;
-    return all[all.length - 1].top;
-  }
-  function nearest(all, y) {
-    return all.reduce(function (best, r) {
-      return Math.abs(r.top - y) < Math.abs(best - y) ? r.top : best;
-    }, 0);
-  }
-
-  // The list scrolls, and always rests with a whole row at its head and a
-  // whole row at its foot: whatever changes (a section opening, the window,
-  // the reader's own scrolling), both are worked out again from the row it
-  // starts at. A list that scrolls has a strip under it for the chevron, so
-  // that nothing is drawn over a row.
-  var from = 0;            // where the row at the head of the list starts
-  var most = 0;            // the room the list has
-  var turning = null;      // set while the reader is scrolling the list
-  function size(room) {
-    if (turning) return;                // not under the reader's fingers
-    // everything in the rail that is not the list: the card, the gap, the heading
-    var gap = parseFloat(getComputedStyle(rail).rowGap) || 0;
-    var rest = card.offsetHeight + gap + toc.offsetHeight - view.offsetHeight +
-               gap + up.offsetHeight;
-    var long = list.scrollHeight > room - rest + 0.5, cut = "";
-    view.classList.toggle("is-long", long);
-    var all = rows();
-    if (long && all.length) {
-      most = room - rest - (view.offsetHeight - list.offsetHeight);          // the strip
-      from = Math.min(nearest(all, from), lastStart(all, most));
-      cut = cutAt(all, from, most) + "px";
-    } else from = 0;
-    if (list.style.maxHeight !== cut) list.style.maxHeight = cut;
-    if (Math.abs(list.scrollTop - from) > 0.5) list.scrollTop = from;
-    fades();
-  }
-  function fades() {
-    var more = list.scrollHeight - list.clientHeight;
-    view.classList.toggle("can-up", more > 1 && list.scrollTop > 1);
-    view.classList.toggle("can-down", more > 1 && list.scrollTop < more - 1);
-  }
-  // the reader's own scrolling comes to rest on the next row the way it went
-  function turned() {
-    fades();
-    if (!turning && Math.abs(list.scrollTop - from) <= 1) return;    // ours
-    clearTimeout(turning);
-    turning = setTimeout(function () {
-      turning = null;
-      var y = list.scrollTop, all = rows();
-      var tops = all.map(function (r) { return r.top; });
-      var next = y > from
-        ? tops.filter(function (t) { return t >= y - 2; })[0]
-        : tops.filter(function (t) { return t <= y + 2; }).pop();
-      from = next === undefined ? nearest(all, y) : next;
-      size(lastRoom);
-    }, 160);
-  }
-
-  // Keep the row being read in sight. Only the list moves, never the page.
-  function keepInView() {
-    var row = toc.querySelector(".leap-toc-sublink.is-active") ||
-              toc.querySelector(".leap-toc-item.is-active > .leap-toc-link");
-    if (!row || !view.classList.contains("is-long")) return;
-    if (row.classList.contains("leap-toc-sublink")) row = row.parentElement;
-    var all = rows();
-    var me = all.filter(function (r) { return r.el === row; })[0];
-    if (!me) return;
-    // a row's worth of neighbours stays in view on either side, if there is room
-    var spare = Math.min(40, Math.max(0, (most - (me.end - me.top)) / 2));
-    var tops = all.map(function (r) { return r.top; });
-    if (me.top < from + spare) {
-      from = tops.filter(function (t) { return t <= me.top - spare; }).pop() || 0;
-    } else if (me.end > from + cutAt(all, from, most) - spare) {
-      var foot = Math.min(me.end + spare, all[all.length - 1].end);
-      from = tops.filter(function (t) { return t <= me.top && foot - t <= most; })[0];
-      if (from === undefined) from = me.top;
-    } else return;
-    size(lastRoom);
-  }
-
-  // ---- the tall card or the small one -------------------------------------
-  // The card stands tall, on every article alike. Only a window too short to
-  // hold it and a line or two of the contents gets the small one. Set on
-  // loading and when the window changes, never while scrolling.
-  var SHORT = 680;
-  function chooseCard() {
-    if (toc) rail.classList.toggle("is-compact", window.innerHeight < SHORT);
-  }
+  // A fixed rail is not scrolled into view by the browser: bring a row the
+  // keyboard has reached into the window
+  rail.addEventListener("focusin", function (e) {
+    var r = e.target.getBoundingClientRect(), top = rail.getBoundingClientRect().top;
+    var over = r.bottom - (window.innerHeight - GAP), under = 72 - r.top;
+    if (over > 0) {
+      var want = top - over, start = startTop();
+      if (want < start) window.scrollBy({ top: start - want, behavior: "instant" });
+      held = want;
+    } else if (under > 0) held = top + under;
+    place();
+  });
 
   // ---- highlight where the reader is --------------------------------------
   var LINE = 200;   // a heading counts as "reached" once it passes this line
@@ -399,51 +375,61 @@ document.addEventListener("DOMContentLoaded", function () {
   function spy() {
     place();
     if (!toc) return;
+    var line = LINE, onBar = bar && shown(bar);
+    if (onBar) line = Math.min(180, bar.firstChild.getBoundingClientRect().bottom + 32);
     var sec = sections[0], sub = null;
     sections.forEach(function (s) {
-      if (s.el.getBoundingClientRect().top < LINE) sec = s;
+      if (s.el.getBoundingClientRect().top < line) sec = s;
     });
     sec.subs.forEach(function (p) {
-      if (p.el.getBoundingClientRect().top < LINE) sub = p;
+      if (p.el.getBoundingClientRect().top < line) sub = p;
     });
+    if (onBar) progress(line);
     var key = sec.id + "|" + (sub ? sub.id : "");
     if (key === lastKey) return;
     lastKey = key;
-    [toc, disc].forEach(function (root) {
+    if (barName) barName.textContent = (sub || sec).text;
+    [toc, bar].forEach(function (root) {
+      if (!root) return;
       Array.prototype.forEach.call(root.querySelectorAll(".leap-toc-item"), function (li) {
         var on = li.dataset.target === sec.id;
         li.classList.toggle("is-open", on);
         // the section title itself is highlighted only until one of its
         // sub-points takes over
         li.classList.toggle("is-active", on && !sub);
-        var marker = null;
+        var link = li.querySelector(".leap-toc-link");
+        if (on && !sub) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
         Array.prototype.forEach.call(li.querySelectorAll(".leap-toc-sublink"), function (a) {
           var hit = on && sub && a.dataset.target === sub.id;
           a.classList.toggle("is-active", !!hit);
           if (hit) a.setAttribute("aria-current", "location");
           else a.removeAttribute("aria-current");
-          if (hit) marker = a;
         });
-        var list = li.querySelector(".leap-toc-sub");
-        if (list) {
-          // the peach marker rides the grey rule, level with the active point
-          list.style.setProperty("--marker-y", marker ? marker.parentElement.offsetTop + "px" : "0px");
-          list.style.setProperty("--marker-h", marker ? marker.parentElement.offsetHeight + 6 + "px" : "0px");
-        }
       });
     });
     place();          // the box changes height when a section opens
-    keepInView();
+  }
+  // how far through the text, as a share of the bar's width
+  function progress(line) {
+    var first = bar.nextElementSibling || content;
+    var from = first.getBoundingClientRect().top, end = content.getBoundingClientRect().bottom;
+    var all = end - from - (window.innerHeight - line);
+    var done = all > 0 ? (line - from) / all : 0;
+    barDone.style.width = Math.round(Math.max(0.01, Math.min(1, done)) * 100) + "%";
   }
   document.addEventListener("scroll", spy, { passive: true });
-  window.addEventListener("resize", function () { chooseCard(); lastKey = null; spy(); });
+  window.addEventListener("resize", function () {
+    lastKey = null; underMasthead(); spy();
+    if (bar && !barList.hidden) fit();
+  });
   // heartbeat fallback: scroll events are suppressed in some embedded /
   // virtualised contexts; a twice-a-second geometry check costs nothing
   setInterval(spy, 500);
-  chooseCard();
+  underMasthead();
   spy();
   // a title can take a line more or less once its face has arrived
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-    chooseCard(); lastKey = null; spy();
+    lastKey = null; spy();
   });
 });

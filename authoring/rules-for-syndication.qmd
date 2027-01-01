@@ -3,7 +3,8 @@ title: "Rules for Syndication"
 toc: false
 leap-banner: true   # section masthead (theme/partials/title-block.html)
 banner-kicker: "For authors"
-banner-authoring: true
+banner-authoring:
+  syndication: true   # the box beside the text marks this page
 ---
 
 <!-- The text is the "Rules of syndication" section of The Leap Blog's About page (Blogger export of 2026-12-21), converted mechanically. -->

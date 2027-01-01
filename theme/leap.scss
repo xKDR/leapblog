@@ -3346,21 +3346,6 @@ $row-thumb: 200px;
       &::after { left: 30.5px; } }
     .leap-toc-item.is-open.has-sub > .leap-toc-link { padding-bottom: $s1; }
   }
-  // Too tall for the window: the heading stays and the list scrolls, cut
-  // between rows (js/article-toc.js). The chevrons have their own room, so no
-  // row is ever under one: "more below" in a strip under the list, "more
-  // above" in the foot of the heading.
-  .leap-rail .leap-toc { display: flex; flex-direction: column; overflow: hidden;
-    .leap-toc-title { flex: none; } }
-  .leap-toc-view { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
-    &::before, &.is-long::after { display: block; height: 12px; text-align: center; font-family: bootstrap-icons;
-      font-size: 10px; line-height: 12px; color: transparent; pointer-events: none; }
-    &::before { content: "\F286"; position: absolute; left: 0; right: 0; bottom: 100%; }
-    &.is-long::after { content: "\F282"; flex: none; height: 16px; line-height: 16px;
-      border-top: 0.5px solid rgba($leap-grey, 0.5); }
-    &.can-up::before, &.can-down::after { color: $leap-black; }
-  }
-  .leap-toc-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   // the card: there from the start, seen only once the header has scrolled away
   .leap-rail-card { flex: none; display: flex; flex-direction: column; gap: 10px; padding: $s1;
     border: 0.5px solid rgba($leap-grey, 0.5); background: $leap-white;
@@ -3394,15 +3379,6 @@ $row-thumb: 200px;
     &.is-on:hover, &.is-on:focus-visible { opacity: 1; color: $leap-black;
       text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
-}
-// The tall card is the rule, on every article alike. Only a window under 680px
-// high (js/article-toc.js) gets a compact one, a small picture beside the title.
-@media (min-width: 1280px) {
-  .leap-rail.is-compact {
-    .leap-rail-head { flex-direction: row; align-items: center; }
-    .leap-rail-thumb { width: 72px; }
-    .leap-rail-title { flex: 1; min-width: 0; font-size: 16px; line-height: 20px; -webkit-line-clamp: 4; }
-  }
 }
 // the one link in the footer's last line: "Picture credits"
 .leap-footer .leap-footer-credit a, .leap-footer .leap-footer-credit a:visited { color: inherit; text-decoration: none; }
@@ -3667,7 +3643,7 @@ $aside:  if($leap-dark, #B5B3A9, #5f5f59);             // a line about somebody
     > div { flex: 1 1 0; min-width: 0; } }
   .leap-writer-photo { flex: none; display: block; width: 72px; height: 72px; margin: 0; object-fit: cover; }
   h3 { margin: 0; padding: 0; font-family: $font-heading; font-weight: 500; font-size: 24px; line-height: 1.25; letter-spacing: normal; }
-  a { color: $leap-black; text-decoration: none;
+  a { color: $leap-black; text-decoration: none; font-weight: inherit;
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
   .leap-writer-say { margin: 6px 0 0; padding: 0; max-width: none; font-family: $font-ui; font-weight: 400; font-size: 14px; line-height: 20px; letter-spacing: normal;
     color: $aside; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -3690,12 +3666,839 @@ $aside:  if($leap-dark, #B5B3A9, #5f5f59);             // a line about somebody
 @media (max-width: 991.98px) { .leap-writers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575.98px) { .leap-writers { grid-template-columns: minmax(0, 1fr); } }
 
+// The logo on computers (the owner, 2027-01-01: "i like 3. raise and enlarge"):
+// 34px high, and raised so the letters of "Leap Journal" stand on the same line
+// as the words of the menu. The letters end 53.52/61 of the way down the drawing.
+// Measured in the built bar: the letters ended at 44.33px, the words stand on 37.00px.
+$logo-drop: -7.33px;
+@media (min-width: 992px) {
+  #quarto-header > nav.navbar .navbar-brand { overflow: visible; }
+  #quarto-header > nav.navbar img.navbar-logo { height: 34px; position: relative; top: $logo-drop; }
+}
+
 // ---- 18b. Home ----------------------------------------------------------
+// Boards "Main" and "PhoneHome". index.qmd, scripts/open-home.py,
+// js/home-slides.js. The phone layout is below 576px, as the cards' columns are.
+
+// the "About the author" box: a row each for the other articles
+.leap-about { border-color: $line;
+  h2.leap-about-head { border-bottom-color: $line; }
+  p.leap-about-by { padding: 12px 24px; border-top: 1px solid $line; font-family: $font-ui; font-weight: 500; font-size: 13px;
+    line-height: 18px; letter-spacing: normal; color: $leap-black; }
+  ul.leap-about-rows { list-style: none; margin: 0; padding: 0;
+    li { margin: 0; padding: 0; border-top: 1px solid $line; }
+    a { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 14px 24px; color: $leap-black;
+      &:hover, &:focus-visible { text-decoration: none; }
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; }
+      &:active { background: $leap-yellow; color: $ink; .leap-about-date { color: $ink; } }
+      > span { min-width: 0; }
+      svg { flex: none; margin-top: 3px; } } }
+  .leap-about-title { display: block; font-family: $font-body; font-weight: 400; font-size: 17px; line-height: 1.3; letter-spacing: normal;
+    overflow-wrap: break-word; }
+  .leap-about-date { display: block; margin-top: 6px; font-family: $font-ui; font-weight: 300; font-size: 12px; line-height: 16px;
+    letter-spacing: 0.48px; text-transform: uppercase; color: $quiet; }
+  p.leap-about-all { padding: 6px 24px; border-top: 1px solid $line; font-family: $font-ui; font-size: 15px; line-height: 18px; letter-spacing: normal;
+    a { display: inline-block; padding: 13px 0; text-decoration: underline; text-decoration-color: $leap-yellow;
+      text-decoration-thickness: 2px; text-underline-offset: 5px;
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } } } }
+@media (hover: hover) { .leap-about ul.leap-about-rows a:hover:not(:active) { background: $point; } }
+// Computers only (the owner, 2027-01-01): a phone or a tablet shows the
+// article's text alone. A tablet on its side is as wide as a laptop, so it is
+// told apart by touch, not by width.
+@media (max-width: 991.98px), (hover: none) and (pointer: coarse) { .leap-about { display: none; } }
+// a window too short to hold the whole box lets it scroll away
+@media (min-width: 992px) and (max-height: 699.98px) { .leap-about { position: static; } }
+
+// the keyboard's outline, as the boards draw it
+#quarto-content .leap-open, #quarto-content #listing-latest-articles, #quarto-content .leap-announcement-band,
+#quarto-content .leap-button-row {
+  a:not(.leap-tag):focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
+#quarto-content .leap-open ul.leap-about-rows a:focus-visible { outline-offset: -2px; }
+
+// arrow buttons
+.leap-slide-nav { display: flex; flex: none; align-items: center; gap: 8px;
+  &[hidden] { display: none; }
+  .leap-slide-where { margin-right: 8px; font-family: $font-ui; font-size: 14px; line-height: 18px; letter-spacing: normal; color: $leap-black; } }
+.leap-slide-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid $line; border-radius: 0; background: transparent; color: $leap-black; cursor: pointer; appearance: none;
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+  &[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+  &:active:not([aria-disabled="true"]) { background: $leap-yellow; color: $ink; } }
+// (out-ranks the old phone rule that sizes pictures in a section head)
+.leap-slide-nav .leap-slide-btn svg { flex: none; width: 18px; height: 18px; order: 0; }
+@media (hover: hover) { .leap-slide-btn:hover:not(:active):not([aria-disabled="true"]) { background: $point; } }
+.leap-slide-latest { display: none; }
+
+// the Authors section
+#quarto-content .leap-home-authors { box-sizing: content-box; max-width: $frame; margin: 0 auto; padding: 0 $frame-pad;
+  .leap-home-authors-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 12px;
+    border-bottom: 2px solid $leap-black;
+    // (the id out-ranks Quarto's margin on a section's first heading)
+    h2#leap-home-authors-head { margin: 0; padding: 0; border: 0; font-family: $font-heading; font-weight: 500; font-size: 28px; line-height: 1.2;
+      letter-spacing: normal; color: $leap-black; } }
+  .leap-writers { margin-top: 24px; }
+  .leap-writer p, .leap-writer h3 { max-width: none; }
+  .leap-writer h3 a { font-weight: 500; } }
+#quarto-content .leap-home-authors-row { a:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
+#quarto-content .leap-home-authors-row .btn-leap-grey:active { background: $leap-yellow; color: $ink; }
+@media (hover: hover) { #quarto-content .leap-home-authors-row .btn-leap-grey:hover:not(:active) { background: $point; color: $leap-black; } }
+
+// the announcement: label, picture and words as before; the details as a list
+#quarto-content .leap-announcement-band { border-top: 1px solid $line; border-bottom: 1px solid $line;
+  dl.leap-announcement-meta { margin: 0; padding: 0;
+    > div { margin: 0; }
+    dt { text-transform: uppercase; }
+    dd { margin: 0 0 12px; font-family: $font-ui; font-weight: 300; font-size: 15px; line-height: 18px; letter-spacing: normal; } } }
+@media (min-width: 992px) {
+  #quarto-content .leap-announcement-band dl.leap-announcement-meta dt { margin: 0 0 4px; font-weight: 600; font-size: 12px;
+    line-height: 14.4px; letter-spacing: 0.72px; color: $leap-black; } }
+
+@media (max-width: 575.98px) {
+  #quarto-content > .leap-section-head, #quarto-content .leap-section-head { justify-content: space-between; gap: 12px; padding: 12px 0;
+    border-bottom: 2px solid $leap-black; h2 { margin: 0; } }
+  .leap-slide-nav.leap-slide-latest:not([hidden]) { display: flex; gap: 4px; }
+
+  // Latest Articles: a row to swipe, five cards
+  #quarto-content #listing-latest-articles .leap-card-grid { display: flex; align-items: stretch; gap: 12px; margin: 0 (-$m-pad);
+    padding: 24px $m-pad 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 $m-pad; scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; }
+    > .leap-card { flex: 0 0 unquote("min(290px, calc(100% - 16px))"); scroll-snap-align: start; border: 1px solid $line; padding: 15.5px;
+      .leap-card-image { aspect-ratio: 1 / 1; margin-bottom: 12px; }
+      .leap-card-summary { margin-top: 8px; }
+      .leap-tags + .leap-card-date { margin-top: 16px; } }
+    > .leap-card:nth-child(n + 6) { display: none; } }
+
+  // Authors: one card
+  #quarto-content .leap-home-authors { padding: 4px $m-pad 0;
+    .leap-home-authors-head h2#leap-home-authors-head { font-size: 24px; }
+    .leap-writers { margin-top: 16px; }
+    .leap-writer { padding: 15.5px;
+      .leap-writer-head { padding-bottom: 12px; }
+      h3 { font-size: 20px; }
+      .leap-writer-title { font-size: 16px; } } }
+  #quarto-content .leap-home-authors-row .btn-leap-grey { padding: 10px; }
+
+  // the announcement: label above its picture, details in one row
+  #quarto-content .leap-announcement-band {
+    .leap-announcement-inner { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; padding: 36px $m-pad;
+      .leap-announcement-text { display: contents; }
+      .leap-kicker { letter-spacing: 0.72px; }
+      p.leap-kicker { order: -2; margin: 0 0 16px; font-size: 12px; line-height: 14.4px; font-weight: 500; text-transform: uppercase; }
+      .leap-announcement-picture { order: -1; flex: none; }
+      .leap-announcement-text h2 { margin: 20px 0 12px; font-size: 24px; line-height: 28.8px; letter-spacing: normal;
+        a { font-size: 24px; line-height: 28.8px; } }
+      .leap-announcement-body { margin: 0; p { margin: 0 0 12px; } p:last-child { margin: 0; } }
+      dl.leap-announcement-meta { display: flex; flex: none; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid $line;
+        dt { margin: 0 0 6px; font-weight: 600; font-size: 12px; line-height: 14.4px; color: $leap-black; }
+        dd { margin: 0; font-weight: 400; font-size: 14px; line-height: 18px; } } } } }
+
+// The first section stands on the page's own columns (the owner, 2027-01-01;
+// the board drew it edge to edge): the picture over the author box, the title
+// over the article's text, both ends on the frame.
+$lead-col: unquote("min(41.1%, 460px)");
+@media (min-width: 768px) {
+  #quarto-content .leap-newest { padding: $s2 $s2 0 $s2; }
+  .leap-newest-inner { box-sizing: border-box; max-width: $frame; margin: 0 auto; grid-template-columns: $lead-col minmax(0, 1fr); }
+  // Square, as everywhere; only where the words beside it stand taller than
+  // the square (a tablet) does it grow with them, so no strip shows below it.
+  // (!important: section 14 holds every picture to the square that way.)
+  .leap-newest-pic { position: relative; align-self: stretch; justify-self: stretch; aspect-ratio: 1;
+    .leap-thumb { position: absolute; inset: 0; height: 100% !important; aspect-ratio: auto !important; } }
+  .leap-newest-text { padding: $s2;
+    h2.leap-newest-title { font-size: clamp(24px, 2.95vw, 42px); &.is-long { font-size: clamp(20px, 2.15vw, 30px); } }
+    p.leap-newest-summary { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.4; } }
+  #quarto-content .leap-open { > .leap-about { flex: 0 0 $lead-col; width: $lead-col; max-width: none; }
+    > .leap-opening { flex: 1 1 0; max-width: none; } }
+}
+@media (min-width: 992px) {
+  #quarto-content .leap-newest { padding: $s3 $frame-pad 0 $frame-pad; }
+  .leap-newest-text { padding: 36px 36px 36px $s2; }
+}
 
 // ---- 18c. Article -------------------------------------------------------
+// Boards: Article, PhoneArticle, PhoneContents. The id in the selectors is
+// there to outrank sections 10 to 17, which set the same things.
+
+// the two buttons under the abstract, and the topic tags
+#quarto-content main.content > header#title-block-header.leap-article-header {
+  .leap-article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
+  .leap-act { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0;
+    padding: 0 18px; border: 1px solid $leap-black; border-radius: 0; appearance: none; background: transparent; cursor: pointer;
+    font-family: $font-ui; font-weight: 500; font-size: 15px; line-height: 18px; letter-spacing: normal; color: $leap-black; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    svg { flex: none; display: block; }
+    @media (hover: hover) { &:hover { background: $point; color: $leap-black; text-decoration: none; } }
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: 3px; } }
+  // "Copied" stands where the words stood, so the button keeps its width
+  .leap-cite-words { display: grid; justify-items: center;
+    > span { grid-area: 1 / 1; }
+    .leap-cite-done { visibility: hidden; } }
+  .is-copied .leap-cite-words { > span { visibility: hidden; } > .leap-cite-done { visibility: visible; } }
+  .leap-chip { font-family: $font-ui; font-weight: 300; line-height: normal; margin: 0; background: rgba($leap-grey, 0.2); border-radius: 0;
+    color: $leap-black; text-decoration: none;
+    @media (hover: hover) { &:hover { background: rgba($leap-grey, 0.36); filter: none; } }
+    &:active { background: $leap-yellow; color: $ink; } }
+}
+.leap-gist, .leap-cite, main.content section[id] { scroll-margin-top: 96px; }
+main.content .leap-arrived:focus { outline: none; }
+
+// ---- the end of the text: references, the note on the author, citation ----
+#quarto-content main.content {
+  .leap-refs .leap-refs-list { p, li { font-weight: 300; font-size: 16px; line-height: 22px; }
+    ol, ul { padding-left: 36px; margin: 0; }
+    li { margin: 0 0 12px; } li > p { margin: 0; }
+    .csl-entry { font-size: 16px; line-height: 22px; } }
+  .leap-refs { margin: 48px 0;
+    summary { border-bottom: 0.5px solid $line;
+      &::after { content: ""; width: 24px; height: 24px; background: currentColor; transform: none;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center / 24px no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center / 24px no-repeat; } }
+    &[open] summary::after { transform: rotate(180deg); } }
+  .leap-author-note { margin: 48px 0 0; }
+  .leap-cite { margin: 48px 0 0; gap: 24px; max-width: none;
+    .leap-cite-box, .leap-bibtex { border: 1px solid $line; }
+    .leap-bib-open { display: none; } }
+  // footnotes belong to the text: they stand right after it
+  #quarto-appendix { margin-top: 48px; }
+}
+
+// ---- after the article ----------------------------------------------------
+#quarto-content > .leap-after {
+  .leap-after-head { gap: 12px 24px; padding-bottom: 12px; }
+  .leap-after-head > h2.leap-after-title { line-height: 1.2; letter-spacing: normal; }
+  .leap-after-box { border: 1px solid $line; }
+  .leap-card-grid .leap-card { border: 1px solid $line; border-radius: 0; background: $leap-white; }
+}
+
+// ---- the contents beside the text (1280px and wider) ----------------------
+@media (min-width: 1280px) {
+  .leap-rail .leap-toc { display: block; overflow: visible; flex: none; border: 1px solid $line;
+    font-size: 15px; line-height: 18px;
+    .leap-toc-title { padding: 12px 24px; font-size: 12px; line-height: 14.4px; letter-spacing: 0.72px; background: $strip;
+      border-bottom: 1px solid $line; }
+    .leap-toc-item { border-bottom: 1px solid $line;
+      &:last-child { border-bottom: none; } }
+    .leap-toc-link, .leap-toc-item.is-open.has-sub > .leap-toc-link { padding: 12px 24px; font-weight: 400; }
+    .leap-toc-sub { padding: 0 0 8px; font-size: 14px;
+      li + li { margin: 0; }
+      &::before, &::after { content: none; } }
+    .leap-toc-sublink { padding: 6px 24px 6px 40px; font-weight: 400; }
+    a { -webkit-tap-highlight-color: transparent;
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+    .leap-toc-item.is-active > .leap-toc-link, .leap-toc-sublink.is-active { font-weight: 500; box-shadow: inset 4px 0 0 $leap-yellow; }
+    @media (hover: hover) { a:hover { background: $point; } }
+    a:active { background: $leap-yellow; color: $ink; }
+  }
+  // the rail moves as one, so nothing in it scrolls or shrinks
+  .leap-rail > * { flex: none; }
+  .leap-rail .leap-rail-card { border: 1px solid $line; }
+  .leap-rail .leap-rail-share {
+    &:hover { background: transparent; color: $leap-black; }
+    @media (hover: hover) { &:hover { background: $point; } }
+    &:active { background: $leap-yellow; color: $ink; } }
+}
+
+// ---- the bar that stays with the reader (narrower screens) ----------------
+.leap-bar { display: none; }
+@media (max-width: 1279.98px) {
+  #quarto-content main.content > nav.leap-bar { display: block; position: sticky; top: 0; z-index: 900; align-self: start; box-sizing: border-box;
+    width: 100%; max-width: $measure; margin: 16px auto; padding: 8px 0; background: $leap-white; letter-spacing: normal;
+    transition: top 0.2s ease-in-out; -webkit-user-select: none; user-select: none; }
+  .leap-bar-box { position: relative; border: 1px solid $line; background: $leap-white; font-family: $font-ui; color: $leap-black; }
+  .leap-bar-button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; margin: 0;
+    padding: 10px 15.5px 11px; border: 0; border-radius: 0; appearance: none; background: $strip; color: $leap-black; cursor: pointer;
+    font-family: $font-ui; text-align: left; letter-spacing: normal;
+    svg { flex: none; }
+    &[aria-expanded="true"] svg { transform: rotate(180deg); }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+  .leap-bar-words { flex: 1 1 0; min-width: 0; }
+  .leap-bar-label { display: block; font-weight: 400; font-size: 11px; line-height: 14px; letter-spacing: 0.66px; text-transform: uppercase; }
+  .leap-bar-name { display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-weight: 500; font-size: 15px; line-height: 20px; }
+  .leap-bar-track { height: 3px; background: $strip; }
+  .leap-bar-done { height: 3px; width: 1%; background: $leap-yellow; }
+  // the list drops over the text
+  #quarto-content main.content .leap-bar ul { list-style: none; margin: 0; padding: 0; max-width: none;
+    font-family: $font-ui; font-size: 15px; line-height: 20px; letter-spacing: normal; }
+  #quarto-content main.content .leap-bar .leap-bar-box > ul { position: absolute; top: 100%; left: -1px; right: -1px; z-index: 2;
+    overflow-y: auto; overscroll-behavior: contain; background: $leap-white; border: 1px solid $line; border-top: 0;
+    &[hidden] { display: none; } }
+  #quarto-content main.content .leap-bar li { margin: 0; padding: 0; font-size: 15px; line-height: 20px; }
+  #quarto-content main.content .leap-bar .leap-toc-item { border-top: 1px solid $line; }
+  #quarto-content main.content .leap-bar a { display: block; padding: 12px 15.5px; color: $leap-black; text-decoration: none; overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+    @media (hover: hover) { &:hover { background: $point; } }
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+  .leap-bar .leap-toc-sub { display: none; }
+  .leap-bar .leap-toc-item.is-open > .leap-toc-sub { display: block; }
+  #quarto-content main.content .leap-bar a.leap-toc-sublink { padding: 12px 15.5px 12px 31px; }
+  #quarto-content main.content .leap-bar .leap-toc-item.is-active > a.leap-toc-link,
+  #quarto-content main.content .leap-bar a.leap-toc-sublink.is-active { font-weight: 500; box-shadow: inset 4px 0 0 $leap-yellow; }
+  .leap-gist, .leap-cite, main.content section[id] { scroll-margin-top: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { #quarto-content main.content > nav.leap-bar { transition: none; } }
+
+// ---- phones ----------------------------------------------------------------
+@media (max-width: 991.98px) {
+  #quarto-content main.content > header#title-block-header.leap-article-header {
+    .leap-article-actions { width: 100%; gap: 8px; align-self: stretch; }
+    .leap-act { flex: 1 1 0; padding: 0 10px; font-size: 13px; line-height: 16px; letter-spacing: -0.32px; white-space: nowrap; }
+    .leap-chip { line-height: 13px; }
+    border-bottom: 1px solid $line;
+    .leap-article-header-media { border-bottom: 1px solid $line; }
+    .leap-authors { border-bottom: 1px solid $line; }
+  }
+  #quarto-content main.content {
+    .leap-refs { margin: 24px 0;
+      .leap-refs-list { padding-top: 16px; ol, ul { padding-left: 24px; } } }
+    .leap-author-note { margin-top: 48px; }
+    .leap-cite { margin: 24px 0; gap: 16px;
+      // drawn as the board, with a full finger's room around it
+      .leap-copy-btn { position: relative; &::after { content: ""; position: absolute; inset: -8px; } } }
+  }
+}
+@media (max-width: 767.98px) {
+  // BibTeX is folded, and its name opens it
+  #quarto-content main.content .leap-cite .leap-bibtex {
+    .leap-cite-head .leap-kicker { display: none; }
+    .leap-bib-open { display: flex; flex: 1 1 0; align-items: center; gap: 10px; min-height: 48px; margin: -15px 0 -15px -16px; padding: 0 0 0 16px;
+      border: 0; border-radius: 0; appearance: none; background: transparent; cursor: pointer; text-align: left; text-transform: uppercase;
+      font-family: $font-mono; font-weight: 400; font-size: 12px; line-height: 18px; letter-spacing: normal; color: $quiet;
+      &[aria-expanded="true"] svg { transform: rotate(180deg); }
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+    &:not(.is-open) > pre { display: none !important; }
+  }
+  // Recommended articles: a row to swipe
+  #quarto-content > .leap-after {
+    .leap-after-recommended .leap-after-head { flex-wrap: nowrap; align-items: center; gap: 8px; }
+    // on the narrowest phones the heading takes a second line beside the buttons
+    .leap-after-recommended .leap-after-head > h2.leap-after-title { flex: 1 1 0; letter-spacing: -0.32px; font-size: 24px; }
+    .leap-after-recommended .leap-card-grid { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-padding: 0 24px; scrollbar-width: none; margin: 0 -24px; padding: 24px 24px 0;
+      &::-webkit-scrollbar { display: none; } }
+    .leap-after-recommended .leap-card-grid .leap-card { display: flex; flex-direction: column; flex: 0 0 unquote("min(290px, 100% - 40px)");
+      box-sizing: border-box; scroll-snap-align: start; padding: 15.5px; }
+    .leap-card-body { flex: 1 1 auto; }
+    .leap-card-image { margin-bottom: 12px; }
+    .leap-card-title { margin: 0 0 8px; font-size: 18px; line-height: 21px; }
+    .leap-card-authors { margin: 0; font-size: 12px; line-height: 18px; letter-spacing: -0.24px; }
+    .leap-card-date { font-size: 11px; line-height: normal; letter-spacing: normal; }
+  }
+  .leap-swipe-buttons { display: flex; flex: none; gap: 4px; }
+  .leap-swipe-button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0;
+    border: 1px solid $line; border-radius: 0; appearance: none; background: transparent; color: $leap-black; cursor: pointer;
+    @media (hover: hover) { &:hover { background: $point; } }
+    &:active { background: $leap-yellow; color: $ink; }
+    &[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
+}
+@media (min-width: 768px) { .leap-swipe-buttons { display: none; } }
+@media (min-width: 576px) and (max-width: 767.98px) { #quarto-content > .leap-after .leap-after-recommended .leap-card:nth-child(3) { display: flex; } }
+// the small boxes on a phone: the picture centred against the words
+@media (max-width: 991.98px) {
+  #quarto-content > .leap-after {
+    .leap-after-box { align-items: center; gap: 16px; padding: 16px; }
+    .leap-after-pic { align-self: center; width: 88px; height: 88px; }
+    .leap-after-text > h3.leap-after-name { font-size: 16px; line-height: 21px; }
+    .leap-after-authors { font-size: 13px; line-height: 18px; }
+    .leap-after-date { margin: 0; }
+  }
+}
+@media (max-width: 359.98px) { #quarto-content > .leap-after { .leap-after-box { gap: 12px; padding: 12px; } .leap-after-pic { width: 72px; height: 72px; } } }
+@media print {
+  .leap-bar, .leap-swipe-buttons { display: none !important; }
+  #quarto-content main.content .leap-cite .leap-bibtex > pre { display: block !important; }
+}
+
+// Tools: soft grey when pointed at, yellow only while pressed. These undo the
+// older yellow hover and focus of sections 6, 15 and 16; the focus outline stays.
+body .leap-copy-btn { &:hover, &:focus-visible { background: transparent; color: inherit; }
+  &:hover img { background: transparent; } }
+body .leap-fig-download, body .leap-fig-expand,
+body main.content .leap-figure-actions .leap-fig-expand,
+body main.content .hx-carousel .hx-foot .leap-fig-download {
+  &:hover, &:focus-visible { background: rgba($leap-white, 0.92); color: $leap-black; border-color: rgba($leap-grey, 0.5); } }
+// in the chart's foot strip these two have no fill or rule at rest
+body main.content .leap-figure-actions .leap-fig-expand,
+body main.content .leap-figure-foot .leap-fig-download,
+body main.content .hx-carousel .hx-foot .leap-fig-download {
+  &:hover, &:focus-visible { background: transparent; border-color: transparent; } }
+body .leap-viewer .leap-viewer-tools button { &:hover, &:focus-visible { background: transparent; border-color: transparent; }
+  &.leap-viewer-zoom:hover, &.leap-viewer-zoom:focus-visible { border-color: rgba($leap-grey, 0.5); } }
+body .leap-viewer .leap-viewer-nav { &:hover, &:focus-visible { background: rgba($leap-white, 0.92); border-color: rgba($leap-grey, 0.5); } }
+body .leap-highlight-bar button:hover { background: $leap-black; }
+.leap-rail .leap-rail-share:focus-visible { background: transparent; color: $leap-black; }
+@media (hover: hover) {
+  body .leap-copy-btn:hover { background: $point; }
+  body .leap-fig-btn:hover, body .leap-viewer .leap-viewer-tools button:hover,
+  body main.content .leap-figure-actions .leap-fig-expand:hover,
+  body main.content .leap-figure-foot .leap-fig-download:hover,
+  body main.content .hx-carousel .hx-foot .leap-fig-download:hover { background: $point; }
+  // buttons that sit over a picture keep their own ground under the grey
+  body .leap-figure > .leap-fig-expand:hover, body .leap-fig-anchor > .leap-fig-expand:hover,
+  body .leap-fig-anchor > .leap-fig-download:hover,
+  body .leap-viewer .leap-viewer-nav:hover { background: linear-gradient($point, $point), rgba($leap-white, 0.92); }
+  body .leap-highlight-bar button:hover { background: linear-gradient($point, $point), $leap-black; }
+  .leap-rail .leap-rail-share:hover { background: $point; }
+}
+body .leap-copy-btn:active, body .leap-fig-btn:active,
+body .leap-fig-download:active, body .leap-fig-expand:active,
+body main.content .leap-figure-actions .leap-fig-expand:active,
+body main.content .leap-figure-foot .leap-fig-download:active,
+body main.content .hx-carousel .hx-foot .leap-fig-download:active,
+body .leap-figure > .leap-fig-expand:active, body .leap-fig-anchor > .leap-fig-expand:active,
+body .leap-fig-anchor > .leap-fig-download:active,
+body .leap-viewer .leap-viewer-tools button:active, body .leap-viewer .leap-viewer-nav:active,
+body .leap-highlight-bar button:active,
+.leap-rail .leap-rail-share:active { background: $leap-yellow; color: $ink; }
+
+// the Hansalpur carousel's arrows, whose own style is in that article
+main.content .hx-carousel .hx-btn:focus-visible { background: #FFFEFA; color: $ink; }
+@media (hover: hover) { main.content .hx-carousel .hx-btn:hover { background: #E3E2DD; color: $ink; } }
+main.content .hx-carousel .hx-btn:active { background: $leap-yellow; color: $ink; }
 
 // ---- 18d. Articles, Authors, an author ----------------------------------
+// D. The board's sizes are written as they are drawn; `main.content` is there
+// to out-rank the article and list rules of the earlier sections.
+// Quarto's own listing pager and "no matches" line: this page has its own
+.leap-results .listing-pagination, .leap-results .listing-no-matching { display: none; }
+main.content .leap-results .quarto-listing { padding-bottom: 0; }
+.leap-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+// ---- Articles: the frame --------------------------------------------------
+// (Quarto adds its own page grid to this div, with long selectors: hence the !important)
+main.content div.leap-browse { display: grid; grid-template-columns: 280px minmax(0, 1fr) !important; gap: 32px; align-items: start;
+  max-width: 1120px; margin: 48px auto 0; padding-bottom: 70px; }
+main.content div.leap-browse > * { grid-column: auto !important; min-width: 0; }
+.leap-browse { font-family: $font-ui; letter-spacing: normal;
+  button, input { appearance: none; -webkit-appearance: none; border: 0; border-radius: 0; margin: 0; background: transparent;
+    color: $leap-black; font-family: $font-ui; letter-spacing: normal; }
+  button { cursor: pointer; }
+  button:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; }
+  input { outline: 0; min-width: 0; flex: 1 1 0;
+    &::placeholder { color: rgba($leap-black, 0.64); opacity: 1; }
+    &::-webkit-search-cancel-button { display: none; } }
+  svg { flex: none; color: $leap-black; }
+}
+.leap-browse label { margin: 0; cursor: text;
+  &:focus-within { box-shadow: inset 0 -2px 0 $leap-black; } }
+
+// ---- the topics down the side ---------------------------------------------
+.leap-side { font-size: 15px; line-height: 18px; border: 1px solid $line; background: $leap-white; padding-bottom: 6px; min-width: 0;
+  .leap-side-find { display: flex; align-items: center; gap: 10px; height: 47px; border-bottom: 1px solid $line; padding: 0 20px;
+    input { font-size: 15px; font-weight: 400; line-height: 18px; padding: 13px 0; } }
+  .leap-side-list { padding: 10px 8px 0; overflow-y: auto; overscroll-behavior: contain;
+    &.is-open { max-height: 472px; border-bottom: 1px solid $line; } }
+  .leap-side-topic { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%;
+    padding: 8px 12px; text-align: left; font-size: 15px; font-weight: 400; line-height: 20px;
+    .leap-n { font-size: 13px; color: rgba($leap-black, 0.64); white-space: nowrap; }
+    &[aria-pressed="true"] { background: $leap-yellow; color: $ink; font-weight: 500;
+      .leap-n { color: $ink; } } }
+  .leap-side-more { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; text-align: left;
+    font-size: 14px; font-weight: 500; line-height: 18px;
+    &[aria-expanded="true"] .leap-caret { transform: rotate(180deg); } }
+  main.content & p.leap-topics-none, .leap-topics-none { margin: 0; padding: 8px 12px 12px; font-size: 14px; line-height: 20px; color: $aside; }
+}
+
+// ---- search, order, and what is narrowing the list -------------------------
+.leap-find { display: flex; flex-wrap: wrap; align-items: stretch; border: 1px solid $line;
+  .leap-find-search { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 24px;
+    input { font-size: 15px; font-weight: 400; line-height: 18px; padding: 14px 0; } }
+  .leap-find-topics { display: none; }
+  .leap-find-order { display: flex; align-items: stretch; border-left: 1px solid $line; padding: 0 12px;
+    button { padding: 0 12px; font-size: 15px; font-weight: 400; line-height: 18px;
+      &[hidden] { display: none; }
+      &[aria-pressed="true"] { font-weight: 600; box-shadow: inset 0 -3px 0 $leap-yellow; } }
+    button span { white-space: pre; } }
+  .leap-find-panel { display: none; }
+}
+.leap-find-state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 16px;
+  font-family: $font-ui; font-size: 14px; line-height: 16px; color: $leap-black;
+  &[hidden] { display: none; } }
+.leap-find-state, .leap-person .leap-masthead-state {
+  .leap-state-count { font-weight: 600; margin-right: 6px; }
+  .leap-pick { appearance: none; border: 0; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 10px; background: $leap-yellow; color: $ink; font-family: $font-ui; font-weight: 400; font-size: 13px;
+    line-height: 16px; letter-spacing: normal; text-align: left;
+    span { font-size: 15px; line-height: 1; }
+    &:hover { background: $leap-yellow; color: $ink; }     // at rest it is chosen, so yellow
+    &:focus-visible { background: $leap-yellow; color: $ink; outline: 2px solid $leap-black; outline-offset: 2px; } }
+  // what is in the field, offered as a tag to keep: not chosen yet, so not yellow
+  .leap-pick.leap-pick-keep { background: transparent; color: $leap-black; box-shadow: inset 0 0 0 1px $line;
+    span { font-size: 12px; color: $aside; }
+    &:hover { background: transparent; color: $leap-black; box-shadow: inset 0 0 0 1px $line; span { color: $aside; } } }
+  .leap-state-note { color: $aside; font-style: italic; }
+  .leap-state-clear { appearance: none; border: 0; border-radius: 0; background: transparent; cursor: pointer; padding: 7px 2px;
+    color: $leap-black; font-family: $font-ui; font-weight: 400; font-size: 14px; line-height: 16px; letter-spacing: normal;
+    text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px;
+    &:hover { background: transparent; color: $leap-black; }
+    &:focus-visible { background: transparent; color: $leap-black; outline: 2px solid $leap-black; } }
+}
+
+// ---- an article's box (Articles and an author's page) ----------------------
+main.content .leap-stories { display: flex; flex-direction: column; gap: 24px; max-width: 1120px; margin: 24px auto 0; }
+main.content .leap-story { display: flex; position: relative; align-items: flex-start; gap: 24px; padding: 24px; margin: 0;
+  border: 1px solid $line; background: $leap-white; overflow-wrap: anywhere;
+  .leap-row-pic { flex: 0 0 160px; width: 160px; height: 160px; overflow: hidden;
+    .leap-thumb, img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; aspect-ratio: 1 / 1; object-fit: cover; } }
+  .leap-story-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 0; }
+  h3, p { padding: 0; letter-spacing: normal; }
+  h3 { margin: 0 0 12px; max-width: calc(100% - 140px); font-family: $font-heading; font-weight: 500; font-size: 24px;
+    line-height: 1.2; opacity: 0.9; }
+  h3 a, .leap-story-title { font-weight: inherit; }
+  h3 a { color: $leap-black; text-decoration: none;
+    // the whole box leads to the article; the topics stand above this
+    &::after { content: ""; position: absolute; inset: 0; }
+    &:focus-visible { outline: 0; }
+    &:focus-visible::after { outline: 2px solid $leap-black; outline-offset: -2px; } }
+  .leap-story-who { margin: 0; max-width: 600px; font-family: $font-body; font-weight: 300; font-size: 16px; line-height: 20.8px; }
+  .leap-story-say { margin: 12px 0 0; max-width: none; font-family: $font-body; font-weight: 300; font-size: 17px; line-height: 24.65px;
+    color: rgba($leap-black, 0.64); }
+  .leap-story-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; max-width: none;
+    a { position: relative; z-index: 1; display: block; padding: 6px 10px; background: rgba($leap-black, 0.09); color: $leap-black;
+      font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px; text-decoration: none;
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+      &:active, &[aria-current] { background: $leap-yellow; color: $ink;
+        mark { color: $ink; background: transparent; } } } }
+  .leap-story-date { position: absolute; top: 24px; right: 24px; margin: 0; font-family: $font-ui; font-weight: 300; font-size: 12px;
+    line-height: 31px; letter-spacing: 0.48px; text-transform: uppercase; color: $leap-grey; }
+}
+@media (hover: hover) {
+  main.content .leap-story {
+    h3 a:hover { text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .leap-story-tags a:hover:not([aria-current]):not(:active) { background: rgba($leap-black, 0.18); } }
+  .leap-side .leap-side-topic:hover:not([aria-pressed="true"]), .leap-side .leap-side-more:hover,
+  .leap-find .leap-find-order button:hover, .leap-find .leap-find-topics:hover,
+  .leap-find .leap-panel-topic:hover:not([aria-pressed="true"]) { background: $point; }
+}
+.leap-side .leap-side-topic:active, .leap-side .leap-side-more:active, .leap-find button:active { background: $leap-yellow; color: $ink; }
+
+// nothing found, and the pages
+main.content .leap-browse, main.content {
+  .leap-empty { max-width: 1120px; margin: 24px auto 0;
+    p.leap-empty-say { font-family: $font-heading; font-weight: 500; font-size: 26px; line-height: 1.2; letter-spacing: normal;
+      margin: 0 0 20px; padding: 0; max-width: none; } }
+}
+main.content .leap-empty .leap-empty-way { border: 1px solid $line; color: $leap-black;
+  &:hover { background: transparent; color: $leap-black; }
+  &:focus-visible { background: transparent; color: $leap-black; outline: 2px solid $leap-black; } }
+// these three: soft grey under a pointer, yellow while pressed (over the yellow hovers of 15m)
+@media (hover: hover) {
+  .leap-find-state, .leap-person .leap-masthead-state {
+    .leap-pick:hover, .leap-pick.leap-pick-keep:hover, .leap-state-clear:hover { background: $point; color: $leap-black; } }
+  main.content .leap-empty .leap-empty-way:hover { background: $point; }
+}
+.leap-find-state, .leap-person .leap-masthead-state {
+  .leap-pick:active, .leap-pick.leap-pick-keep:active, .leap-state-clear:active { background: $leap-yellow; color: $ink; } }
+main.content .leap-empty .leap-empty-way:active { background: $leap-yellow; color: $ink; }
+main.content .leap-pager { max-width: 1120px; margin: 24px auto 0; padding-top: 12px; border-top: 1px solid $line;
+  font-family: $font-ui; font-size: 15px; line-height: 18px; letter-spacing: normal;
+  button { border: 0; padding: 9px 10px 12px; font-weight: 300; line-height: 18px; color: $leap-black;
+    &:hover:not(:disabled), &:focus-visible { background: transparent; color: $leap-black; }
+    &:active:not(:disabled) { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; }
+    &:disabled { color: $leap-grey; } }
+  .leap-pager-step { padding: 9px 10px; &:first-child { padding-left: 0; } &:last-child { padding-right: 0; } }
+  .leap-pager-page { min-width: 38px;
+    &[aria-current] { font-weight: 600; box-shadow: inset 0 -3px 0 $leap-yellow; } }
+  .leap-pager-gap { min-width: 38px; padding: 9px 10px 12px; font-weight: 300; text-align: center; color: $leap-black; }
+}
+@media (hover: hover) { main.content .leap-pager button:hover:not(:disabled):not(:active) { background: $point; } }
+
+// ---- Authors ---------------------------------------------------------------
+main.content .leap-writers { max-width: 1120px; margin: 48px auto 0; }
+// (18a's card, against the article rules of main.content that out-rank it)
+main.content .leap-writer { margin: 0;
+  h3 { margin: 0; padding: 0; border: 0; font-family: $font-heading; font-weight: 500; font-size: 24px; line-height: 1.25; letter-spacing: normal; opacity: 1; }
+  h3 a { font-weight: inherit; }
+  ul { margin-bottom: 0; padding-left: 0; }
+  li { margin: 0; max-width: none; } }
+main.content .leap-writer.is-listed ul { margin-top: auto; }
+main.content .leap-writer[hidden] { display: none; }
+main.content p.leap-writers-none { max-width: 1120px; margin: 24px auto; padding: 0; font-family: $font-heading; font-weight: 500;
+  font-size: 26px; line-height: 1.2; letter-spacing: normal; &[hidden] { display: none; } }
+main.content .leap-writers ~ .leap-pager[hidden] { display: none; }
+
+// ---- an author ---------------------------------------------------------------
+.leap-page-banner.leap-masthead.leap-person {
+  .leap-person-head { display: flex; align-items: flex-start; gap: 56px; max-width: 1120px; margin: 0 auto; box-sizing: content-box;
+    padding: 48px 48px; border-bottom: 0; }
+  border-bottom: 0;
+  .leap-person-head ~ .leap-masthead-bar { border-top: 2px solid $leap-black; }
+  .leap-person-photo { flex: none; width: 280px; height: 280px; margin: 0; object-fit: cover; }
+  .leap-person-text { flex: 1 1 0; min-width: 0; }
+  .leap-person-kicker { display: table; margin: 0 0 12px; padding: 0 3px; font-family: $font-ui; font-weight: 500; font-size: 12px;
+    line-height: 14.4px; letter-spacing: 0.96px; text-transform: uppercase; color: $leap-black;
+    background: if($leap-dark, none, linear-gradient(transparent 52%, $leap-yellow 52%)); }
+  h1.leap-person-name { margin: 0; padding: 0; border: 0; font-family: $font-heading; font-weight: 500; font-size: 44px; line-height: 50.6px;
+    letter-spacing: normal; color: $leap-black; overflow-wrap: anywhere; }
+  p.leap-person-line { margin: 16px 0 0; padding: 0; max-width: 644px; font-family: $font-body; font-weight: 300; font-size: 18px;
+    line-height: 27px; letter-spacing: normal; color: $leap-black; }
+  p.leap-person-count { margin: 24px 0 0; padding: 16px 0 0; max-width: none; border-top: 1px solid $line; font-family: $font-ui;
+    font-weight: 400; font-size: 15px; line-height: 20px; letter-spacing: normal; color: $aside; }
+}
+main.content #listing-author-articles { padding-bottom: 22px;
+  .leap-stories { margin-top: 48px; }
+  .leap-story { .leap-row-pic { flex-basis: 200px; width: 200px; height: 200px; }
+    .leap-story-text { flex: 0 1 760px; }
+    h3 { font-size: 26px; line-height: 31.2px; max-width: unquote("min(600px, 100% - 150px)"); } }
+}
+
+// ---- below the width for a side column --------------------------------------
+@media (max-width: 991.98px) {
+  main.content div.leap-browse { display: block; margin-top: 24px; padding: 0 24px 16px; }
+  .leap-side { display: none; }
+  .leap-find { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .leap-find-search { grid-column: 1 / -1; height: 48px; padding: 0 15.5px;
+      input { font-size: 16px; line-height: 20px; height: 46px; padding: 0; } }
+    .leap-find-topics { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 15.5px;
+      border-top: 1px solid $line; font-size: 14px; font-weight: 500; line-height: 18px; text-align: left;
+      &[aria-expanded="true"] { background: $strip; .leap-caret { transform: rotate(180deg); } } }
+    .leap-find-order { border-top: 1px solid $line; padding: 0; min-height: 48px;
+      button { flex: 1 1 0; padding: 0; font-size: 14px; } }
+    // a third word while searching: the order takes the room it needs
+    &.has-best { grid-template-columns: minmax(0, 1fr) auto;
+      .leap-find-order button { flex: 1 0 auto; padding: 0 12px; } }
+    .leap-find-panel:not([hidden]) { display: block; grid-column: 1 / -1; border-top: 1px solid $line; background: $strip; padding: 15.5px; }
+    .leap-panel-find { display: flex; border-bottom: 2px solid $leap-yellow; margin-bottom: 16px;
+      input { font-size: 16px; line-height: 20px; padding: 12px 0; } }
+    p.leap-panel-name { margin: 0 0 12px; padding: 0; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14.4px;
+      letter-spacing: 0.72px; text-transform: uppercase; }
+    .leap-panel-tags { display: flex; flex-wrap: wrap; gap: 8px;
+      p { margin: 0; font-family: $font-ui; font-size: 14px; color: $aside; } }
+    .leap-panel-topic { display: inline-flex; align-items: baseline; gap: 4px; padding: 9px 10px; background: rgba($leap-black, 0.09);
+      font-size: 13px; font-weight: 400; line-height: 16px; text-align: left;
+      .leap-n { font-size: 12px; color: rgba($leap-black, 0.64); }
+      &[aria-pressed="true"] { background: $leap-yellow; color: $ink; .leap-n { color: $ink; } } }
+  }
+  // the state joins the box above it
+  .leap-find-state { margin-top: -1px; border: 1px solid $line; padding: 12px 15.5px; }
+}
+@media (min-width: 576px) { .leap-find .leap-find-order button span { display: inline; } }
+@media (max-width: 767.98px) {
+  .leap-page-banner.leap-masthead.leap-person {
+    .leap-person-head { flex-direction: column; gap: 20px; padding: 32px 24px; }
+    .leap-person-photo { width: 160px; height: 160px; }
+    .leap-person-text { flex: none; width: 100%; }
+    h1.leap-person-name { font-size: 28px; line-height: 36px; }
+    p.leap-person-line { font-size: 15px; line-height: 23px; margin-top: 10px; }
+    p.leap-person-count { margin-top: 16px; padding-top: 12px; font-size: 14px; }
+    .leap-masthead-tools .leap-select-btn { min-height: 44px; }
+  }
+}
+@media (max-width: 575.98px) {
+  .leap-find .leap-find-order button span { display: none; }
+  main.content .leap-story, main.content #listing-author-articles .leap-story { flex-direction: column; align-items: stretch; gap: 0; padding: 15.5px;
+    .leap-row-pic { flex: none; width: 100%; height: auto; aspect-ratio: 1 / 1; margin-bottom: 12px; }
+    .leap-story-text { flex: none; }
+    h3 { max-width: none; margin-bottom: 8px; font-size: 18px; line-height: 21px; letter-spacing: -0.32px; }
+    .leap-story-who { font-weight: 400; font-size: 12px; line-height: 18px; letter-spacing: -0.24px; }
+    .leap-story-say { margin-top: 8px; font-size: 14px; line-height: 20px; }
+    .leap-story-tags { margin-top: 16px; }
+    .leap-story-date { position: static; margin-top: 16px; font-size: 11px; line-height: normal; letter-spacing: normal; }
+  }
+  main.content .leap-empty p.leap-empty-say, main.content p.leap-writers-none { font-size: 20px; }
+  main.content .leap-pager { font-size: 14px; .leap-pager-page, .leap-pager-gap { min-width: 30px; padding: 9px 6px 12px; } }
+}
+
+// the author's head keeps the gutter of the list under it
+@media (min-width: 768px) and (max-width: 1199.98px) { .leap-page-banner.leap-masthead.leap-person .leap-person-head { padding-left: 4vw; padding-right: 4vw; } }
+@media (min-width: 768px) and (max-width: 991.98px) { .leap-page-banner.leap-masthead.leap-person .leap-person-head { padding-left: 24px; padding-right: 24px; } }
+// fingers get 44px where the drawing is smaller: the target grows, not the look
+@media (max-width: 575.98px) {
+  .leap-pager button { position: relative; &::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); } }
+  #leap-author-search { min-height: 44px; }
+}
+@media (max-width: 575.98px) {
+  .leap-find-state, .leap-person .leap-masthead-state { .leap-pick, .leap-state-clear { position: relative;
+    &::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); } } }
+}
 
 // ---- 18e. The header, announcements, authoring pages, Subscribe ---------
+
+// The light / night switch (15h): square, a thin grey outline; yellow marks the
+// side that is on, in both.
+#quarto-header .navbar .quarto-color-scheme-toggle { border: 1px solid $line; border-radius: 0;
+  .bi::before { border-radius: 0; }
+  &.alternate .bi::before { background-color: $leap-yellow; }
+  &::after { inset: -12px -2px; }                      // 46px to touch
+}
+@media (hover: hover) { #quarto-header .navbar .quarto-color-scheme-toggle:hover { background: $point; } }
+
+// Without JavaScript the night stylesheet is loaded too, with the day one again
+// after it: that last copy has to say that the logo is the dark one.
+@if not $leap-dark { #quarto-header .navbar img.navbar-logo { content: normal; } }
+.navbar .navbar-brand:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+
+// ---- Pointed at, pressed, focused: the header -------------------------
+// The yellow line under a nav item means "you are here", so pointing at
+// another shows soft grey instead.
+#quarto-header .navbar .navbar-nav .nav-link:not(.active):hover,
+#quarto-header .navbar .navbar-nav .nav-link:not(.active):focus-visible { border-bottom-color: transparent; }
+#quarto-header .navbar .navbar-nav .nav-link:focus-visible { outline: 2px solid $leap-black; outline-offset: 4px; }
+@media (hover: hover) {
+  #quarto-header .navbar .navbar-nav .nav-link:hover { background-color: $point; box-shadow: 0 0 0 6px $point; }
+  #quarto-header .navbar .navbar-nav .nav-link[href*="/subscribe"]:hover { background-color: $leap-yellow; box-shadow: inset 0 0 0 99px $point; }
+}
+#quarto-header .navbar .navbar-nav .nav-link:active { background-color: $leap-yellow; box-shadow: none; color: $ink;
+  .menu-text { color: $ink; } }
+#quarto-header .navbar .navbar-nav .nav-link[href*="/subscribe"]:active { filter: brightness(0.92); }
+
+// the Authoring menu (the selectors match 15j, and come after it)
+#quarto-header .navbar .navbar-nav .dropdown-menu .dropdown-item {
+  &:hover, &:focus, &:focus-visible, &.active:hover, &.active:focus { background: transparent; color: $leap-black; text-decoration: none; }
+  &.active:hover, &.active:focus { border-left-color: $leap-yellow; }
+  &:focus-visible { background: $point; outline: 2px solid $leap-black; outline-offset: -2px; }
+  @media (hover: hover) { &:hover, &.active:hover { background: $point; } }
+  &:active, &.active:active { background: $leap-yellow; color: $ink; }
+}
+
+// ---- The footer, on its ink ground ------------------------------------
+.leap-footer .leap-footer-links a, .leap-footer .leap-footer-credit a {
+  &:hover { color: $paper; }
+  @media (hover: hover) { &:hover { background: $point; box-shadow: 0 0 0 4px $point; } }
+  &:active { background: $leap-yellow; color: $ink; box-shadow: 0 0 0 4px $leap-yellow; }
+  &:focus-visible { outline: 2px solid $leap-yellow; outline-offset: 4px; }
+}
+.leap-footer .leap-footer-credit a { &:hover { color: inherit; } &:focus-visible { color: inherit; } &:active { color: $ink; } }
+
+// ---- Buttons ----------------------------------------------------------
+.btn-leap:hover { filter: none; }
+.btn-leap-grey:hover, .btn-leap-outline:hover { background-color: transparent; color: $leap-black; }
+@media (hover: hover) { .btn-leap:hover:not(:disabled) { background-image: linear-gradient($point, $point); } }
+.btn-leap:active:not(:disabled) { background-color: $leap-yellow; background-image: none; color: $ink; }
+.btn-leap-yellow:active:not(:disabled) { filter: brightness(0.92); }
+.btn-leap:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+
+// ---- Topic tags and chips ---------------------------------------------
+.leap-tag, main.content .leap-tag {
+  &:hover, &:focus-visible { background: rgba($leap-black, 0.09); color: $leap-black; }
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
+  @media (hover: hover) { &:hover { box-shadow: inset 0 0 0 99px $point; } }
+  &:active { background: $leap-yellow; color: $ink; box-shadow: none; } }
+.leap-newest-text .leap-tag {                          // on the home page's ink panel
+  &:hover, &:focus-visible { background: rgba($paper, 0.14); color: $paper; }
+  &:focus-visible { outline-color: $leap-yellow; }
+  &:active { background: $leap-yellow; color: $ink; } }
+a.leap-chip, main.content a.leap-chip {
+  @media (hover: hover) { &:hover { box-shadow: inset 0 0 0 99px $point; } }
+  &:active { background: $leap-yellow; color: $ink; box-shadow: none; } }
+
+// ---- Menu rows (Sort, Topic) ------------------------------------------
+// .is-hot is the row under the pointer or the arrow keys: grey, with an ink
+// bar so that the keyboard's place is plain.
+main.content .leap-menu .leap-menu-item.is-hot, main.content .leap-menu .leap-menu-item.is-hot[aria-selected="true"] {
+  background: $point; color: $leap-black; border-left-color: $leap-black; }
+.leap-topics-panel .leap-menu-item, main.content .leap-topics-panel .leap-menu-item {
+  &:hover { background: transparent; color: $leap-black; }
+  &:hover .leap-topics-n, &.is-hot .leap-topics-n { color: $leap-black; }
+  &.is-hot { background: $point; }
+  @media (hover: hover) { &:hover { background: $point; } }
+  &:active { background: $leap-yellow; color: $ink; .leap-topics-n { color: $ink; } } }
+main.content .leap-menu .leap-menu-item:active { background: $leap-yellow; color: $ink; }
+
+// ---- Pager -------------------------------------------------------------
+.leap-pager button {
+  &:hover:not(:disabled), &:focus-visible { background: transparent; color: $leap-black; }
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: 1px; }
+  @media (hover: hover) { &:hover:not(:disabled) { background: $point; } }
+  &:active:not(:disabled) { background: $leap-yellow; color: $ink; } }
+
+// ---- Links in running text --------------------------------------------
+// the yellow underline is what a link looks like; the fill is for the press
+@media (hover: none) { main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hover { background: transparent; color: $leap-black; } }
+@media (hover: hover) { main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hover { background: $point; color: $leap-black; } }
+main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):active { background: $leap-yellow; color: $ink; }
+
+// ---- An announcement: its picture beside the title --------------------
+$ann-pic: 280px;
+$ann-gap: 56px;
+.leap-masthead-picture { flex: none; width: $ann-pic; max-width: 100%;
+  > img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; } }
+@media (min-width: 768px) {
+  header#title-block-header.leap-page-banner.leap-masthead.has-picture {
+    .leap-masthead-inner { align-items: flex-start; gap: $ann-gap; padding-top: $s3; padding-bottom: $s3; }
+    .leap-masthead-text { flex: 1 1 0; padding-bottom: 0; } }
+  // the text below lines up with the title
+  #quarto-content > main.content:has(> header.leap-masthead.has-picture) > :not(header) { margin-left: $ann-pic + $ann-gap; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .leap-masthead-picture { width: 220px; }
+  header#title-block-header.leap-page-banner.leap-masthead.has-picture .leap-masthead-inner { gap: 32px; }
+  #quarto-content > main.content:has(> header.leap-masthead.has-picture) > :not(header) { margin-left: 252px; }
+}
+// a phone: the picture first, as wide as the text, then the title
+@media (max-width: 767.98px) {
+  header#title-block-header.leap-page-banner.leap-masthead.has-picture {
+    .leap-masthead-inner { flex-direction: column; align-items: stretch; gap: 24px; padding-top: 24px; }
+    .leap-masthead-picture { width: 100%; max-width: $m-measure; } }
+}
+
+// ---- The pages for authors: the box of links --------------------------
+// Beside the text, and staying in view, from 1100px; before it, above that
+// width's text, on anything narrower.
+$authoring: 304px;
+.leap-authoring-box { font-family: $font-ui; font-weight: 400; font-size: 15px; line-height: 18px; letter-spacing: 0;
+  background: $leap-white; border: 1px solid $line; margin: 0 0 32px 0;
+  .leap-authoring-head { font-size: 12px; letter-spacing: 0.96px; text-transform: uppercase;
+    background: $leap-panel; border-bottom: 1px solid $line; padding: 10px 24px; }
+  ul, main.content & ul { list-style: none; margin: 0; padding: 0; line-height: 18px; }
+  li, main.content & li { margin: 0; padding: 0; max-width: none; font: inherit; letter-spacing: 0; }
+  li + li { border-top: 1px solid $line; }
+  li a, main.content & li a { display: flex; align-items: center; min-height: 48px; padding: 12px 24px; color: $leap-black; text-decoration: none; font-family: $font-ui; font-size: 15px; line-height: 18px;
+    &:hover { background: transparent; color: $leap-black; }
+    @media (hover: hover) { &:hover { background: $point; } }
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; }
+    &[aria-current] { font-weight: 500; box-shadow: inset 4px 0 0 $leap-yellow; } } }
+@media (min-width: 1100px) {
+  #quarto-content > main.content:has(> nav.leap-authoring-box) {
+    > nav.leap-authoring-box { float: right; position: sticky; top: 24px; width: $authoring; max-width: $authoring;
+      margin: 0; transition: top 0.2s ease; }
+    > :not(header):not(nav) { max-width: unquote("min(#{$measure}, 100% - #{$authoring + $s3})"); } }
+  // the top bar comes back when the reader scrolls up: stay below it
+  body:has(#quarto-header.headroom--pinned:not(.headroom--top)) #quarto-content > main.content > nav.leap-authoring-box { top: 88px; }
+}
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  #quarto-content > main.content > nav.leap-authoring-box { max-width: $measure; margin-left: 0; }
+}
+@media (max-width: 767.98px) { main.content > nav.leap-authoring-box { max-width: $m-measure; } }
+@media (prefers-reduced-motion: reduce) { #quarto-content > main.content > nav.leap-authoring-box { transition: none; } }
+@media print { .leap-authoring-box { display: none; } }
+
+
+// the boards write the prompts in the fields as ordinary words, not capitals
+.leap-form input::placeholder { text-transform: none; color: $quiet; }
+
+// ---- A file field (Submit a manuscript), in the forms above ------------
+// A placeholder for now: the input is disabled. .is-over (a file dragged over
+// it) and .leap-upload-file (a chosen file) are for the script to come.
+.leap-upload { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0;
+  padding: 15px 24px 15px 15px; border: 1px solid $line; font-family: $font-ui; font-size: 14px; line-height: 18px;
+  letter-spacing: 0; color: $leap-black; cursor: pointer;
+  .leap-form & input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+  &:has(input:disabled), .leap-form & input:disabled { cursor: not-allowed; }
+  &:focus-within { outline: 2px solid $leap-black; outline-offset: 2px; }
+  &.is-over { background: rgba($leap-yellow, 0.24); }
+  @media (hover: hover) { &:not(:has(input:disabled)):hover .leap-upload-btn { background: $point; } }
+  &:not(:has(input:disabled)):active .leap-upload-btn { background: $leap-yellow; color: $ink; } }
+.leap-upload-btn { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid $leap-black; font-weight: 500;
+  svg { display: block; flex: none; } }
+.leap-upload-hint, .leap-upload-what { color: $quiet; }
+.leap-upload-what { font-family: $font-ui; font-weight: 400; font-size: 14px; line-height: 18px; letter-spacing: 0; }
+@media (max-width: 991.98px) {                        // the phone form's smaller type (section 11)
+  .leap-upload { padding: 8px 12px 8px 8px; font-size: 11px; }
+  .leap-upload-what { font-size: 11px; } }
+.leap-upload-file { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: -12px; min-height: 48px;
+  padding: 0 8px 0 24px; border: 1px solid $line; border-top: 0; font-family: $font-ui; font-size: 14px; line-height: 18px; overflow-wrap: anywhere;
+  button { flex: none; min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: $leap-black; cursor: pointer;
+    text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px;
+    @media (hover: hover) { &:hover { background: $point; } }
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } } }
 
 // ---- 18 end -------------------------------------------------------------

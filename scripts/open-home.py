@@ -10,6 +10,8 @@ cards after it, the announcement. This adds what a listing template cannot:
    reading". That is a plain link to the article; with JavaScript a click on it
    unfolds the whole article in place instead (js/unfold-article.js).
 3. The "About the author" box beside them.
+4. The "Authors" section under Latest Articles: a card for everyone who writes
+   often, three shown (js/home-slides.js turns them over).
 
 Safe to run twice. Does nothing if the home page has not been built.
 
@@ -33,7 +35,8 @@ HOME = OUT / "index.html"
 esc = A.esc
 
 OPENING = re.compile(r"(<!-- leap:opening -->).*?(<!-- /leap:opening -->)", re.S)
-TOP = re.compile(r'class="leap-newest-title"[^>]*>\s*<a href="([^"]+)"')
+AUTHORS = re.compile(r"(<!-- leap:authors -->).*?(<!-- /leap:authors -->)", re.S)
+TOP = re.compile(r'class="leap-newest-title(?: is-long)?"[^>]*>\s*<a href="([^"]+)"')
 NOTE_START = re.compile(r"^(sources?|notes?|table notes?|figure notes?)\s*:", re.I)
 KEEP = {"a", "em", "i", "strong", "b", "sup", "sub", "code"}
 LONG = 1300        # characters: two paragraphs this long are enough, a third is not added
@@ -127,13 +130,56 @@ def about(art):
         name = f'<a href="{esc(x.url)}">{esc(x.name)}</a>' if x.url else esc(x.name)
         out += f'<div class="leap-about-person"><p class="leap-about-name">{name}</p>'
         out += (f'<p class="leap-about-role">{esc(x.role)}</p>' if x.role else "") + "</div>"
+    out += "</div>"
     if one:
-        demo = tuple(a for a in A.articles() if a.folder == A.DEMO)
-        also = A.by(art.authors[0], (art,) + demo)[:3]
-        if also:
-            out += (f'<div class="leap-about-also"><p>Also by {esc(art.authors[0].name)}</p><ul>'
-                    + "".join(f'<li><a href="{esc(a.url)}">{esc(a.title)}</a></li>' for a in also) + "</ul></div>")
-    return out + "</div></aside>"
+        out += also_by(art, art.authors[0])
+    return out + "</aside>"
+
+
+ARROW = ('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" '
+         'stroke-width="1.2"><path d="%s"/></svg>')
+TURN = ARROW.replace('"16"', '"18"').replace('"1.2"', '"1.3"')      # in the arrow buttons
+LEFT, RIGHT = "M15 9H3M8 4L3 9l5 5", "M3 9h12M10 4l5 5-5 5"
+
+
+def also_by(art, author):
+    """The foot of the box: three other articles, a row each, and the way to all."""
+    out = ""
+    demo = tuple(a for a in A.articles() if a.folder == A.DEMO)
+    also = A.by(author, (art,) + demo)[:3]
+    if also:
+        out += f'<p class="leap-about-by">Also by {esc(author.name)}</p><ul class="leap-about-rows">'
+        out += "".join(f'<li><a href="{esc(a.url)}"><span><span class="leap-about-title">{A.typeset(a.title)}</span>'
+                       f'<span class="leap-about-date">{A.day(a.date)}</span></span>{ARROW % RIGHT}</a></li>' for a in also) + "</ul>"
+    if author.url:
+        total = len(A.by(author))          # as on the author's card
+        words = f"All {total} articles" if total > 1 else "Author page"
+        label = f"All {total} articles by {author.name}" if total > 1 else f"Author page of {author.name}"
+        out += f'<p class="leap-about-all"><a href="{esc(author.url)}" aria-label="{esc(label)}">{words}</a></p>'
+    return out
+
+
+def authors():
+    """The Authors section and its button. Everyone is in the page; all but the
+    first three are hidden until js/home-slides.js turns to them."""
+    people = A.regulars()
+    button = ('<div class="leap-button-row leap-home-authors-row"><a class="btn-leap btn-leap-grey" href="/authors/index.html">'
+              'See all authors<span class="leap-arrow" aria-hidden="true"></span></a></div>')
+    if not people:
+        return button
+    cards = ""
+    for i, (author, mine) in enumerate(people):
+        card = A.author_card(author, mine, show=3)
+        cards += card if i < 3 else card.replace("<article ", "<article hidden ", 1)
+    nav = ""
+    if len(people) > 1:
+        turn = "".join(f'<button type="button" class="leap-slide-btn" aria-label="{say} authors">'
+                       + (TURN % path) + "</button>"
+                       for say, path in (("Previous", LEFT), ("Next", RIGHT)))
+        nav = ('<div class="leap-slide-nav" hidden><span class="leap-slide-where" aria-live="polite">'
+               f'1 to {min(3, len(people))} of {len(people)}</span>{turn}</div>')
+    return ('<section class="leap-home-authors" aria-labelledby="leap-home-authors-head"><div class="leap-home-authors-head">'
+            f'<h2 id="leap-home-authors-head">Authors</h2>{nav}</div><div class="leap-writers">{cards}</div></section>' + button)
 
 
 def opening(art):
@@ -172,6 +218,10 @@ def main():
     page, linked = link_names(page)
     block, n = opening(art)
     page = OPENING.sub(lambda m: m.group(1) + block + m.group(2), page)
+    if not AUTHORS.search(page):
+        sys.exit("open-home: the home page has no place for its authors; check index.qmd")
+    section = authors()
+    page = AUTHORS.sub(lambda m: m.group(1) + section + m.group(2), page)
     HOME.write_text(page, encoding="utf-8")
     print(f"open-home: opened on {art.folder} ({n} paragraphs), linked names in {linked} places")
 

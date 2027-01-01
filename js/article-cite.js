@@ -15,9 +15,17 @@
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   if (!content || !document.querySelector(".leap-article-header")) return;
+  var notes = [];                      // on the author, and acknowledgments
   var refs = foldReferences();
   var block = document.getElementById("quarto-citation");
   if (!block) return;
+
+  // a note on the author, or a section of acknowledgments (set the same way)
+  function isNote(el) {
+    var title = el.querySelector(":scope > h2");
+    if (title && /^acknowledge?ments?\s*:?$/i.test(title.textContent.trim())) el.classList.add("leap-author-note");
+    return el.classList.contains("leap-author-note");
+  }
 
   // ---- the reference list -------------------------------------------------
   // Its section keeps its id (the contents box links to it); the heading
@@ -25,28 +33,26 @@ document.addEventListener("DOMContentLoaded", function () {
   function foldReferences() {
     var h = Array.prototype.filter.call(content.querySelectorAll("section > h2"), function (h) {
       return !h.closest("#quarto-appendix") &&
-             /^(selected )?(references?|bibliography)\s*:?$/i.test(h.textContent.trim());
+             /^(selected )?(references?|bibliography|sources)\s*:?$/i.test(h.textContent.trim());
     }).pop();
     if (!h) return null;
     var section = h.parentElement;
-    // Whatever the article has after its references (an appendix, a note on
-    // the authors, acknowledgments) belongs to the text too: it goes above the
-    // list, in the article's own order. Acknowledgments and the like are set
-    // as the closing author note is.
+    // Whatever the article has after its references (an appendix, say) belongs
+    // to the text: it goes above the list, in the article's own order. A note
+    // on the author, or acknowledgments, is left for endOfArticle to place
+    // under the list.
     var rest = [];
     for (var el = section.nextElementSibling; el && el.id !== "quarto-appendix"; el = el.nextElementSibling) {
       if (!/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName)) rest.push(el);
     }
     rest.forEach(function (el) {
-      var title = el.querySelector(":scope > h2");
-      if (title && /^acknowledge?ments?\s*:?$/i.test(title.textContent.trim())) el.classList.add("leap-author-note");
-      section.insertAdjacentElement("beforebegin", el);
+      if (isNote(el)) notes.push(el);
+      else section.insertAdjacentElement("beforebegin", el);
     });
-    // The author note is written after the references in some articles. It
-    // belongs to the text: it goes above the list (and so above the citation
-    // boxes, which are placed just before the list), never after or inside it.
-    var note = section.querySelector(".leap-author-note");
-    if (note) section.insertAdjacentElement("beforebegin", note);
+    // the author note is written after the references in some articles
+    var inside = section.querySelector(".leap-author-note");
+    if (inside) notes.unshift(inside);
+    notes.forEach(function (el) { el.remove(); });
     var fold = document.createElement("details");
     fold.className = "leap-refs";
     var summary = document.createElement("summary");
@@ -58,17 +64,18 @@ document.addEventListener("DOMContentLoaded", function () {
     section.appendChild(fold);
 
     // a link to the list, or to an entry in it, opens it
-    function openFor(hash) {
+    function openFor(hash, clicked) {
       var id = "";
       try { id = decodeURIComponent((hash || "").slice(1)); } catch (e) { return; }
       var target = id && document.getElementById(id);
       if (!target || !section.contains(target)) return;
       fold.open = true;
-      target.scrollIntoView();
+      // a contents link has scrolled there itself (js/article-toc.js)
+      if (!clicked) target.scrollIntoView();
     }
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (a) openFor(a.getAttribute("href"));
+      if (a) openFor(a.getAttribute("href"), e.defaultPrevented);
     });
     window.addEventListener("hashchange", function () { openFor(location.hash); });
     openFor(location.hash);
@@ -79,17 +86,33 @@ document.addEventListener("DOMContentLoaded", function () {
     return section;
   }
 
-  // the boxes go before the references, or at the end of the text
+  // The end of the article, in this order: the text and its footnotes, the
+  // references, the note on the author, then the citation boxes
   var cite = document.createElement("div");
   cite.className = "leap-cite";
   cite.id = "cite-this-article";        // the contents box links here (js/article-toc.js)
   function place() {
-    var end = refs || document.getElementById("quarto-appendix");
-    if (end) end.insertAdjacentElement("beforebegin", cite);
-    else content.appendChild(cite);
-    // nothing else in the appendix (no footnotes): drop the empty block
     var appendix = document.getElementById("quarto-appendix");
+    // a note written before the references, at the very end of the text
+    var end = refs ? refs.previousElementSibling : content.lastElementChild;
+    while (end && (end === appendix || /^(SCRIPT|STYLE|TEMPLATE)$/.test(end.tagName))) end = end.previousElementSibling;
+    while (end) {
+      var before = end.previousElementSibling;
+      if (isNote(end)) { end.remove(); notes.unshift(end); }
+      else {
+        // ... or closing the last section
+        var last = end.tagName === "SECTION" && end.lastElementChild;
+        if (last && isNote(last)) { last.remove(); notes.unshift(last); }
+        break;
+      }
+      end = before;
+    }
+    // nothing else in the appendix (no footnotes): drop the empty block
     if (appendix && !appendix.children.length) appendix.remove();
+    else if (appendix) content.appendChild(appendix);
+    if (refs) content.appendChild(refs);
+    notes.forEach(function (el) { content.appendChild(el); });
+    content.appendChild(cite);
   }
 
   function copyText(text) {
@@ -147,21 +170,36 @@ document.addEventListener("DOMContentLoaded", function () {
     p.innerHTML = citeAs.innerHTML;
     var citation = function () { return p.textContent.replace(/\s+/g, " ").trim(); };
     box.appendChild(head("Cite this article", "citation", citation));
-    // the "Cite" button beside "Download PDF" copies the same citation
-    var quick = document.querySelector(".leap-article-header .leap-cite-btn");
-    if (quick) {
-      var quickTimer = null;
-      quick.hidden = false;
+    // "Cite this Article" beside "Download PDF" copies the same citation.
+    // Without this script it is a plain link to the citation.
+    var link = document.querySelector(".leap-article-header .leap-cite-btn");
+    if (link) {
+      var quick = document.createElement("button");
+      quick.type = "button";
+      quick.className = link.className;
       quick.title = "Copy the citation";
-      quick.innerHTML = '<span role="status">Cite</span>';
+      quick.innerHTML = link.innerHTML;
+      // both words stand in one place, so the button keeps its width
+      var words = quick.querySelector(".leap-cite-words");
+      words.insertAdjacentHTML("beforeend", '<span class="leap-cite-done" aria-hidden="true">Copied</span>');
+      var status = document.createElement("span");
+      status.className = "visually-hidden";
+      status.setAttribute("role", "status");
+      link.replaceWith(quick);
+      quick.insertAdjacentElement("afterend", status);
+      var quickTimer = null;
       quick.addEventListener("click", function () {
         copyText(citation()).then(function () {
-          quick.firstChild.textContent = "Copied";
+          quick.classList.add("is-copied");
+          status.textContent = "Copied";
         }, function () {                          // could not copy: show it instead
           cite.scrollIntoView();
         }).then(function () {
           clearTimeout(quickTimer);
-          quickTimer = setTimeout(function () { quick.firstChild.textContent = "Cite"; }, 1800);
+          quickTimer = setTimeout(function () {
+            quick.classList.remove("is-copied");
+            status.textContent = "";
+          }, 1800);
         });
       });
     }
@@ -195,7 +233,21 @@ document.addEventListener("DOMContentLoaded", function () {
   card.className = "leap-bibtex";
   card.id = "cite-bibtex";
   card.setAttribute("aria-label", "BibTeX entry for this article");
-  card.appendChild(head("BibTeX", "BibTeX entry", function () { return entry + "\n"; }));
+  var row = head("BibTeX", "BibTeX entry", function () { return entry + "\n"; });
+  card.appendChild(row);
+  // On a phone the entry is folded, and its name opens it (the stylesheet
+  // shows the button there and the plain label on a computer)
+  var open = document.createElement("button");
+  open.type = "button";
+  open.className = "leap-bib-open";
+  open.setAttribute("aria-expanded", "false");
+  open.setAttribute("aria-controls", "leap-bib-entry");
+  open.innerHTML = 'BibTeX<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"/></svg>';
+  open.addEventListener("click", function () {
+    open.setAttribute("aria-expanded", card.classList.toggle("is-open") ? "true" : "false");
+  });
+  row.insertBefore(open, row.firstChild);
+  pre.id = "leap-bib-entry";
   var quartoBtn = pre.querySelector(".code-copy-button");
   if (quartoBtn) quartoBtn.remove();              // one Copy button, ours
   pre.classList.remove("code-with-copy");

@@ -97,3 +97,8 @@ main.content .hx-carousel .hx-dot.is-on { background: $leap-yellow; }
 
 // ---- Home: the newest article's panel stays dark ------------------------
 .leap-newest-inner { background: $deep; }
+
+// ---- C. Article ---------------------------------------------------------
+// the copy icon stays light under the grey hover; ink only on the pressed yellow
+.leap-copy-btn:hover img, .leap-copy-btn:focus-visible img { filter: invert(1) hue-rotate(180deg); }
+.leap-copy-btn:active img, body .leap-fig-btn:active img { filter: none; }

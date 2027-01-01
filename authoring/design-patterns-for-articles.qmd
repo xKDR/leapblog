@@ -3,7 +3,8 @@ title: "Design patterns for articles here"
 toc: false
 leap-banner: true   # section masthead (theme/partials/title-block.html)
 banner-kicker: "For authors"
-banner-authoring: true
+banner-authoring:
+  patterns: true   # the box beside the text marks this page
 aliases:
   - /p/design-patterns-for-articles-here.html
 ---

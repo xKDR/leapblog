@@ -69,7 +69,7 @@ and, if it has a picture, both thumbnails.
 | Article URL | `/posts/YYYY/MM/slug/` | derived from the folder |
 | Author page | `authors/firstname-lastname.qmd`: the name as bylined, lower case, hyphens; initials keep their letters (`k-p-krishnan`). Written by `scripts/make-authors.py`. | `authors/ajay-shah.qmd` |
 | Author photograph | `authors/photos/firstname-lastname.jpg` (or `.jpeg`, `.png`): the same name as the page. Any size from 600 px on the short side, face near the middle. This is the file a person supplies. | `authors/photos/ajay-shah.jpg` |
-| Author picture on the site | `authors/img/firstname-lastname.png`, 600 x 600. Made by `scripts/make-authors.py` from the photograph, or from the initials when there is none. Never supplied by hand. | `authors/img/ajay-shah.png` |
+| Author picture on the site | `authors/img/firstname-lastname.png`, 600 x 600. Made by `scripts/make-authors.py` from the photograph, when there is one. Never supplied by hand. | `authors/img/ajay-shah.png` |
 | Author registry | `authors/_authors.yml`: everyone's name and how it is cited | see `CITATIONS.md` |
 | Migration tracker | `migration/tracker.csv`; later posts as `migration/additions/YYYY-MM-DD-slug.json` | see `MIGRATION.md` |
 | Site page | flat at root or in its section folder | `about.qmd`, `authoring/submit-a-manuscript.qmd` |

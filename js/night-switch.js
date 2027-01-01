@@ -1,7 +1,7 @@
 // The light / night switch in the header.
 //
-// Quarto draws the switch and remembers the reader's choice; its look (a pill
-// with a sun or a moon on the knob) is in theme/leap.scss, section 15h. This
+// Quarto draws the switch and remembers the reader's choice; its look (a square
+// box, the sun or the moon on yellow) is in theme/leap.scss, sections 15h and 18e. This
 // file only tells a screen reader what it is: a switch called "Night mode"
 // that is on or off. Quarto marks the dark state with the class "alternate".
 document.addEventListener("DOMContentLoaded", function () {

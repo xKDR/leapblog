@@ -17,7 +17,6 @@ hide-title: true
   </div>
   <div class="leap-masthead-bar">
     <div class="leap-masthead-bar-inner">
-      <div class="leap-masthead-count" data-leap-count="author|authors"></div>
       <div class="leap-masthead-tools">
         <label class="leap-masthead-search"><i class="bi bi-search" aria-hidden="true"></i>
           <input id="leap-author-search" type="search" placeholder="Search by name or affiliation" aria-label="Search authors" autocomplete="off" /></label>
@@ -25,268 +24,26 @@ hide-title: true
     </div>
   </div>
 </div>
-<p class="leap-search-empty" hidden>No authors match that search.</p>
-<div class="leap-author-grid">
-  <a class="leap-author-card" href="/authors/aakriti-narang.html">
-    <img class="leap-initials" src="/authors/img/aakriti-narang.png" alt="" />
-    <h3>Aakriti Narang</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/abhilash-s.html">
-    <img class="leap-initials" src="/authors/img/abhilash-s.png" alt="" />
-    <h3>Abhilash S.</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/aditi-mascarenhas.html">
-    <img class="leap-initials" src="/authors/img/aditi-mascarenhas.png" alt="" />
-    <h3>Aditi Mascarenhas</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/aishwarya-gawali.html">
-    <img class="leap-initials" src="/authors/img/aishwarya-gawali.png" alt="" />
-    <h3>Aishwarya Gawali</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/ajay-shah.html">
-    <img class="leap-initials" src="/authors/img/ajay-shah.png" alt="" />
-    <h3>Ajay Shah</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/ajit-ranade.html">
-    <img class="leap-initials" src="/authors/img/ajit-ranade.png" alt="" />
-    <h3>Ajit Ranade</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/akshay-jaitly.html">
-    <img class="leap-initials" src="/authors/img/akshay-jaitly.png" alt="" />
-    <h3>Akshay Jaitly</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/amol-kulkarni.html">
-    <img class="leap-initials" src="/authors/img/amol-kulkarni.png" alt="" />
-    <h3>Amol Kulkarni</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/amol-phadke.html">
-    <img class="leap-initials" src="/authors/img/amol-phadke.png" alt="" />
-    <h3>Amol Phadke</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/amrita-agarwal.html">
-    <img class="leap-initials" src="/authors/img/amrita-agarwal.png" alt="" />
-    <h3>Amrita Agarwal</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/aneesha-chitgupi.html">
-    <img class="leap-initials" src="/authors/img/aneesha-chitgupi.png" alt="" />
-    <h3>Aneesha Chitgupi</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/animesh-bordoloi.html">
-    <img class="leap-initials" src="/authors/img/animesh-bordoloi.png" alt="" />
-    <h3>Animesh Bordoloi</h3><p>Senior International Case Counsel, Asian International Arbitration Centre, Malaysia</p></a>
-  <a class="leap-author-card" href="/authors/anirudh-burman.html">
-    <img class="leap-initials" src="/authors/img/anirudh-burman.png" alt="" />
-    <h3>Anirudh Burman</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/anjali-sharma.html">
-    <img class="leap-initials" src="/authors/img/anjali-sharma.png" alt="" />
-    <h3>Anjali Sharma</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/antaraa-vasudev.html">
-    <img class="leap-initials" src="/authors/img/antaraa-vasudev.png" alt="" />
-    <h3>Antaraa Vasudev</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/arbind-modi.html">
-    <img class="leap-initials" src="/authors/img/arbind-modi.png" alt="" />
-    <h3>Arbind Modi</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/arjun-gupta.html">
-    <img class="leap-initials" src="/authors/img/arjun-gupta.png" alt="" />
-    <h3>Arjun Gupta</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/arjun-krishnan.html">
-    <img class="leap-initials" src="/authors/img/arjun-krishnan.png" alt="" />
-    <h3>Arjun Krishnan</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/aryan-pandey.html">
-    <img class="leap-initials" src="/authors/img/aryan-pandey.png" alt="" />
-    <h3>Aryan Pandey</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/ashok-pal-singh.html">
-    <img class="leap-initials" src="/authors/img/ashok-pal-singh.png" alt="" />
-    <h3>Ashok Pal Singh</h3><p>Retired civil servant; former Deputy Director General, Unique Identification Authority of India</p></a>
-  <a class="leap-author-card" href="/authors/atibhi-sharma.html">
-    <img class="leap-initials" src="/authors/img/atibhi-sharma.png" alt="" />
-    <h3>Atibhi Sharma</h3><p>Research associate, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/ayush-patnaik.html">
-    <img class="leap-initials" src="/authors/img/ayush-patnaik.png" alt="" />
-    <h3>Ayush Patnaik</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/bhargavi-zaveri-shah.html">
-    <img class="leap-initials" src="/authors/img/bhargavi-zaveri-shah.png" alt="" />
-    <h3>Bhargavi Zaveri-Shah</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/bhavin-patel.html">
-    <img class="leap-initials" src="/authors/img/bhavin-patel.png" alt="" />
-    <h3>Bhavin Patel</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/charmi-mehta.html">
-    <img class="leap-initials" src="/authors/img/charmi-mehta.png" alt="" />
-    <h3>Charmi Mehta</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/chitrakshi-jain.html">
-    <img class="leap-initials" src="/authors/img/chitrakshi-jain.png" alt="" />
-    <h3>Chitrakshi Jain</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/diya-uday.html">
-    <img class="leap-initials" src="/authors/img/diya-uday.png" alt="" />
-    <h3>Diya Uday</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/g-padmanabhan.html">
-    <img class="leap-initials" src="/authors/img/g-padmanabhan.png" alt="" />
-    <h3>G. Padmanabhan</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/harsh-vardhan.html">
-    <img class="leap-initials" src="/authors/img/harsh-vardhan.png" alt="" />
-    <h3>Harsh Vardhan</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/hasita-pattipaty.html">
-    <img class="leap-initials" src="/authors/img/hasita-pattipaty.png" alt="" />
-    <h3>Hasita Pattipaty</h3><p>Research assistant, IIM Ahmedabad</p></a>
-  <a class="leap-author-card" href="/authors/ila-patnaik.html">
-    <img class="leap-initials" src="/authors/img/ila-patnaik.png" alt="" />
-    <h3>Ila Patnaik</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/indira-unninayar.html">
-    <img class="leap-initials" src="/authors/img/indira-unninayar.png" alt="" />
-    <h3>Indira Unninayar</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/jay-kulkarni.html">
-    <img class="leap-initials" src="/authors/img/jay-kulkarni.png" alt="" />
-    <h3>Jay Kulkarni</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/k-p-krishnan.html">
-    <img class="leap-initials" src="/authors/img/k-p-krishnan.png" alt="" />
-    <h3>K. P. Krishnan</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/kapilan-mahalingam.html">
-    <img class="leap-initials" src="/authors/img/kapilan-mahalingam.png" alt="" />
-    <h3>Kapilan Mahalingam</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/karan-gulati.html">
-    <img class="leap-initials" src="/authors/img/karan-gulati.png" alt="" />
-    <h3>Karan Gulati</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/karan-singh.html">
-    <img class="leap-initials" src="/authors/img/karan-singh.png" alt="" />
-    <h3>Karan Singh</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/karthik-suresh.html">
-    <img class="leap-initials" src="/authors/img/karthik-suresh.png" alt="" />
-    <h3>Karthik Suresh</h3><p>Assistant Professor, National Law School, Bengaluru</p></a>
-  <a class="leap-author-card" href="/authors/laveesh-bhandari.html">
-    <img class="leap-initials" src="/authors/img/laveesh-bhandari.png" alt="" />
-    <h3>Laveesh Bhandari</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/leap-journal-editors.html">
-    <img class="leap-initials" src="/authors/img/leap-journal-editors.png" alt="" />
-    <h3>The Leap Journal Editors</h3><p>Editorial desk</p></a>
-  <a class="leap-author-card" href="/authors/m-s-sahoo.html">
-    <img class="leap-initials" src="/authors/img/m-s-sahoo.png" alt="" />
-    <h3>M. S. Sahoo</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/madhav-goel.html">
-    <img class="leap-initials" src="/authors/img/madhav-goel.png" alt="" />
-    <h3>Madhav Goel</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/mallika-dandekar.html">
-    <img class="leap-initials" src="/authors/img/mallika-dandekar.png" alt="" />
-    <h3>Mallika Dandekar</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/maninder-singh-juneja.html">
-    <img class="leap-initials" src="/authors/img/maninder-singh-juneja.png" alt="" />
-    <h3>Maninder Singh Juneja</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/manish-kumar-singh.html">
-    <img class="leap-initials" src="/authors/img/manish-kumar-singh.png" alt="" />
-    <h3>Manish Kumar Singh</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/maya-ramesh.html">
-    <img class="leap-initials" src="/authors/img/maya-ramesh.png" alt="" />
-    <h3>Maya Ramesh</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/megha-patnaik.html">
-    <img class="leap-initials" src="/authors/img/megha-patnaik.png" alt="" />
-    <h3>Megha Patnaik</h3><p>LUISS University and CEPR; cofounder, LEAP Insights and India Productivity Lab</p></a>
-  <a class="leap-author-card" href="/authors/mohd-shadab-danish.html">
-    <img class="leap-initials" src="/authors/img/mohd-shadab-danish.png" alt="" />
-    <h3>Mohd Shadab Danish</h3><p>Faculty, Indian Institute of Management Raipur</p></a>
-  <a class="leap-author-card" href="/authors/monika-yadav.html">
-    <img class="leap-initials" src="/authors/img/monika-yadav.png" alt="" />
-    <h3>Monika Yadav</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/mugdha-mohapatra.html">
-    <img class="leap-initials" src="/authors/img/mugdha-mohapatra.png" alt="" />
-    <h3>Mugdha Mohapatra</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/nancy-gupta.html">
-    <img class="leap-initials" src="/authors/img/nancy-gupta.png" alt="" />
-    <h3>Nancy Gupta</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/natasha-aggarwal.html">
-    <img class="leap-initials" src="/authors/img/natasha-aggarwal.png" alt="" />
-    <h3>Natasha Aggarwal</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/niharika-yadav.html">
-    <img class="leap-initials" src="/authors/img/niharika-yadav.png" alt="" />
-    <h3>Niharika Yadav</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/nikit-abhyankar.html">
-    <img class="leap-initials" src="/authors/img/nikit-abhyankar.png" alt="" />
-    <h3>Nikit Abhyankar</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/nitin-pai.html">
-    <img class="leap-initials" src="/authors/img/nitin-pai.png" alt="" />
-    <h3>Nitin Pai</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/pavithra-manivannan.html">
-    <img class="leap-initials" src="/authors/img/pavithra-manivannan.png" alt="" />
-    <h3>Pavithra Manivannan</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/prashant-narang.html">
-    <img class="leap-initials" src="/authors/img/prashant-narang.png" alt="" />
-    <h3>Prashant Narang</h3><p>Researcher, TrustBridge Rule of Law Foundation, New Delhi</p></a>
-  <a class="leap-author-card" href="/authors/pratik-datta.html">
-    <img class="leap-initials" src="/authors/img/pratik-datta.png" alt="" />
-    <h3>Pratik Datta</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/radhika-pandey.html">
-    <img class="leap-initials" src="/authors/img/radhika-pandey.png" alt="" />
-    <h3>Radhika Pandey</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/raghunath-mashelkar.html">
-    <img class="leap-initials" src="/authors/img/raghunath-mashelkar.png" alt="" />
-    <h3>Raghunath Mashelkar</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/rajeswari-sengupta.html">
-    <img class="leap-initials" src="/authors/img/rajeswari-sengupta.png" alt="" />
-    <h3>Rajeswari Sengupta</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/renuka-sane.html">
-    <img class="leap-initials" src="/authors/img/renuka-sane.png" alt="" />
-    <h3>Renuka Sane</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/rishab-bailey.html">
-    <img class="leap-initials" src="/authors/img/rishab-bailey.png" alt="" />
-    <h3>Rishab Bailey</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/rishika-r.html">
-    <img class="leap-initials" src="/authors/img/rishika-r.png" alt="" />
-    <h3>Rishika R.</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/rishika-ranga.html">
-    <img class="leap-initials" src="/authors/img/rishika-ranga.png" alt="" />
-    <h3>Rishika Ranga</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/rounak-hande.html">
-    <img class="leap-initials" src="/authors/img/rounak-hande.png" alt="" />
-    <h3>Rounak Hande</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/samrudha-surana.html">
-    <img class="leap-initials" src="/authors/img/samrudha-surana.png" alt="" />
-    <h3>Samrudha Surana</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/sanjuktha-athreya.html">
-    <img class="leap-initials" src="/authors/img/sanjuktha-athreya.png" alt="" />
-    <h3>Sanjuktha Athreya</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/sayan-dasgupta.html">
-    <img class="leap-initials" src="/authors/img/sayan-dasgupta.png" alt="" />
-    <h3>Sayan Dasgupta</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/shruti-aji-murali.html">
-    <img class="leap-initials" src="/authors/img/shruti-aji-murali.png" alt="" />
-    <h3>Shruti Aji Murali</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/shubho-roy.html">
-    <img class="leap-initials" src="/authors/img/shubho-roy.png" alt="" />
-    <h3>Shubho Roy</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/siddarth-raman.html">
-    <img class="leap-initials" src="/authors/img/siddarth-raman.png" alt="" />
-    <h3>Siddarth Raman</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/sonam-patel.html">
-    <img class="leap-initials" src="/authors/img/sonam-patel.png" alt="" />
-    <h3>Sonam Patel</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/srishti-sharma.html">
-    <img class="leap-initials" src="/authors/img/srishti-sharma.png" alt="" />
-    <h3>Srishti Sharma</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/susan-das.html">
-    <img class="leap-initials" src="/authors/img/susan-das.png" alt="" />
-    <h3>Susan Das</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/susan-thomas.html">
-    <img class="leap-initials" src="/authors/img/susan-thomas.png" alt="" />
-    <h3>Susan Thomas</h3><p>Co-founder and Senior Research Fellow, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/suyash-rai.html">
-    <img class="leap-initials" src="/authors/img/suyash-rai.png" alt="" />
-    <h3>Suyash Rai</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/tushar-anand.html">
-    <img class="leap-initials" src="/authors/img/tushar-anand.png" alt="" />
-    <h3>Tushar Anand</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/umed-paliwal.html">
-    <img class="leap-initials" src="/authors/img/umed-paliwal.png" alt="" />
-    <h3>Umed Paliwal</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/upasa-borah.html">
-    <img class="leap-initials" src="/authors/img/upasa-borah.png" alt="" />
-    <h3>Upasa Borah</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/utkarsh-narain.html">
-    <img class="leap-initials" src="/authors/img/utkarsh-narain.png" alt="" />
-    <h3>Utkarsh Narain</h3><p>Researcher, XKDR Forum</p></a>
-  <a class="leap-author-card" href="/authors/vijay-kelkar.html">
-    <img class="leap-initials" src="/authors/img/vijay-kelkar.png" alt="" />
-    <h3>Vijay Kelkar</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/vijay-singh-chauhan.html">
-    <img class="leap-initials" src="/authors/img/vijay-singh-chauhan.png" alt="" />
-    <h3>Vijay Singh Chauhan</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/vimal-balasubramaniam.html">
-    <img class="leap-initials" src="/authors/img/vimal-balasubramaniam.png" alt="" />
-    <h3>Vimal Balasubramaniam</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/vishnu-suresh.html">
-    <img class="leap-initials" src="/authors/img/vishnu-suresh.png" alt="" />
-    <h3>Vishnu Suresh</h3><p></p></a>
-  <a class="leap-author-card" href="/authors/vrinda-bhandari.html">
-    <img class="leap-initials" src="/authors/img/vrinda-bhandari.png" alt="" />
-    <h3>Vrinda Bhandari</h3><p></p></a>
+<noscript><style>.leap-masthead-bar { display: none !important; }</style></noscript>
+<p class="leap-sr" role="status" data-leap-said></p>
+<div class="leap-writers">
+<!-- cards -->
+<article class="leap-writer is-listed" data-name="Ajay Shah" data-say="Researcher, XKDR Forum"><div class="leap-writer-head"><div><h3><a href="/authors/ajay-shah.html">Ajay Shah</a></h3><p class="leap-writer-say">Researcher, XKDR Forum</p></div></div><ul><li><a href="/posts/2026/12/renewable-energy-capacity-india/index.html"><span class="leap-writer-title">How much renewable energy capacity does India have?</span><span class="leap-writer-date">December 01, 2026</span></a></li><li><a href="/posts/2026/10/solar-and-batteries-have-beaten-coal/index.html"><span class="leap-writer-title">Solar and batteries have beaten coal pricing in coal’s game: Frequently asked questions</span><span class="leap-writer-date">October 16, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/ajay-shah.html" aria-label="All 29 articles by Ajay Shah">All 29 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Akshay Jaitly" data-say="Co founder Trilegal and Co founder Trustbridge Rule of Law Foundation"><div class="leap-writer-head"><div><h3><a href="/authors/akshay-jaitly.html">Akshay Jaitly</a></h3><p class="leap-writer-say">Co founder Trilegal and Co founder Trustbridge Rule of Law Foundation</p></div></div><ul><li><a href="/posts/2026/04/evaluating-indias-energy-ambitions/index.html"><span class="leap-writer-title">Evaluating India’s energy ambitions: Evidence from electricity generation project-level data</span><span class="leap-writer-date">April 01, 2026</span></a></li><li><a href="/posts/2025/03/electricity-reforms-in-economic/index.html"><span class="leap-writer-title">Electricity reforms in the economic strategy of Tamil Nadu</span><span class="leap-writer-date">March 07, 2025</span></a></li></ul><p class="leap-writer-all"><a href="/authors/akshay-jaitly.html" aria-label="All 6 articles by Akshay Jaitly">All 6 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Amol Kulkarni" data-say=""><div class="leap-writer-head"><div><h3><a href="/authors/amol-kulkarni.html">Amol Kulkarni</a></h3></div></div><ul><li><a href="/posts/2026/09/the-curious-case-of-definition-and/index.html"><span class="leap-writer-title">The curious case of definition and adjudication of front running in India</span><span class="leap-writer-date">September 02, 2026</span></a></li><li><a href="/posts/2026/08/what-happens-when-cci-decides-not-to/index.html"><span class="leap-writer-title">What happens when the CCI decides not to investigate?</span><span class="leap-writer-date">August 16, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/amol-kulkarni.html" aria-label="All 5 articles by Amol Kulkarni">All 5 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Anirudh Burman" data-say="Researcher at the XKDR Forum"><div class="leap-writer-head"><div><h3><a href="/authors/anirudh-burman.html">Anirudh Burman</a></h3><p class="leap-writer-say">Researcher at the XKDR Forum</p></div></div><ul><li><a href="/posts/2026/12/why-and-when-governments-should-lease-land/index.html"><span class="leap-writer-title">Why and when governments should lease land</span><span class="leap-writer-date">December 24, 2026</span></a></li><li><a href="/posts/2026/11/financing-public-parks-indian-cities/index.html"><span class="leap-writer-title">Financing better public parks in Indian cities</span><span class="leap-writer-date">November 18, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/anirudh-burman.html" aria-label="All 6 articles by Anirudh Burman">All 6 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Anjali Sharma" data-say="Research Director at TrustBridge"><div class="leap-writer-head"><div><h3><a href="/authors/anjali-sharma.html">Anjali Sharma</a></h3><p class="leap-writer-say">Research Director at TrustBridge</p></div></div><ul><li><a href="/posts/2024/10/early-evidence-from-personal-insolvency/index.html"><span class="leap-writer-title">Early evidence from the personal insolvency framework in India</span><span class="leap-writer-date">October 20, 2024</span></a></li><li><a href="/posts/2024/07/an-evaluation-framework-for-public/index.html"><span class="leap-writer-title">An evaluation framework for public procurement processes</span><span class="leap-writer-date">July 17, 2024</span></a></li></ul><p class="leap-writer-all"><a href="/authors/anjali-sharma.html" aria-label="All 5 articles by Anjali Sharma">All 5 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Bhargavi Zaveri-Shah" data-say=""><div class="leap-writer-head"><div><h3><a href="/authors/bhargavi-zaveri-shah.html">Bhargavi Zaveri-Shah</a></h3></div></div><ul><li><a href="/posts/2026/04/comments-on-securities-market-code-bill/index.html"><span class="leap-writer-title">Comments on the Securities Market Code Bill, 2025</span><span class="leap-writer-date">April 01, 2026</span></a></li><li><a href="/posts/2025/10/beyond-pendency-counting-cases-correctly/index.html"><span class="leap-writer-title">Beyond pendency: Counting cases correctly</span><span class="leap-writer-date">October 05, 2025</span></a></li></ul><p class="leap-writer-all"><a href="/authors/bhargavi-zaveri-shah.html" aria-label="All 8 articles by Bhargavi Zaveri-Shah">All 8 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Bhavin Patel" data-say="Researcher at TrustBridge Rule of Law Foundation, New Delhi"><div class="leap-writer-head"><div><h3><a href="/authors/bhavin-patel.html">Bhavin Patel</a></h3><p class="leap-writer-say">Researcher at TrustBridge Rule of Law Foundation, New Delhi</p></div></div><ul><li><a href="/posts/2026/09/the-curious-case-of-definition-and/index.html"><span class="leap-writer-title">The curious case of definition and adjudication of front running in India</span><span class="leap-writer-date">September 02, 2026</span></a></li><li><a href="/posts/2026/08/what-happens-when-cci-decides-not-to/index.html"><span class="leap-writer-title">What happens when the CCI decides not to investigate?</span><span class="leap-writer-date">August 16, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/bhavin-patel.html" aria-label="All 12 articles by Bhavin Patel">All 12 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Karthik Suresh" data-say="Researcher at XKDR Forum, Mumbai"><div class="leap-writer-head"><div><h3><a href="/authors/karthik-suresh.html">Karthik Suresh</a></h3><p class="leap-writer-say">Researcher at XKDR Forum, Mumbai</p></div></div><ul><li><a href="/posts/2026/10/better-public-procurement-for-it-in/index.html"><span class="leap-writer-title">Better public procurement for IT in India</span><span class="leap-writer-date">October 21, 2026</span></a></li><li><a href="/posts/2025/02/improving-electricity-regulation-in/index.html"><span class="leap-writer-title">Improving electricity regulation in Tamil Nadu</span><span class="leap-writer-date">February 09, 2025</span></a></li></ul><p class="leap-writer-all"><a href="/authors/karthik-suresh.html" aria-label="All 7 articles by Karthik Suresh">All 7 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Natasha Aggarwal" data-say="Researcher at TrustBridge Rule of Law Foundation"><div class="leap-writer-head"><div><h3><a href="/authors/natasha-aggarwal.html">Natasha Aggarwal</a></h3><p class="leap-writer-say">Researcher at TrustBridge Rule of Law Foundation</p></div></div><ul><li><a href="/posts/2026/09/regulating-regulators-assessing/index.html"><span class="leap-writer-title">Regulating the regulators: Assessing regulation-making frameworks in India’s financial sector</span><span class="leap-writer-date">September 04, 2026</span></a></li><li><a href="/posts/2026/09/the-curious-case-of-definition-and/index.html"><span class="leap-writer-title">The curious case of definition and adjudication of front running in India</span><span class="leap-writer-date">September 02, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/natasha-aggarwal.html" aria-label="All 10 articles by Natasha Aggarwal">All 10 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Pavithra Manivannan" data-say="Senior Research Associate at XKDR Forum and Chennai Mathematical Institute"><div class="leap-writer-head"><div><h3><a href="/authors/pavithra-manivannan.html">Pavithra Manivannan</a></h3><p class="leap-writer-say">Senior Research Associate at XKDR Forum and Chennai Mathematical Institute</p></div></div><ul><li><a href="/posts/2026/10/spending-as-planned-efficiency-of-drug/index.html"><span class="leap-writer-title">Spending as planned: Efficiency of drug procurement in Tamil Nadu</span><span class="leap-writer-date">October 20, 2026</span></a></li><li><a href="/posts/2025/10/beyond-pendency-counting-cases-correctly/index.html"><span class="leap-writer-title">Beyond pendency: Counting cases correctly</span><span class="leap-writer-date">October 05, 2025</span></a></li></ul><p class="leap-writer-all"><a href="/authors/pavithra-manivannan.html" aria-label="All 6 articles by Pavithra Manivannan">All 6 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Prashant Narang" data-say="Researcher at TrustBridge Rule of Law Foundation"><div class="leap-writer-head"><div><h3><a href="/authors/prashant-narang.html">Prashant Narang</a></h3><p class="leap-writer-say">Researcher at TrustBridge Rule of Law Foundation</p></div></div><ul><li><a href="/posts/2026/11/how-courts-choose-arbitrators/index.html"><span class="leap-writer-title">How courts choose arbitrators</span><span class="leap-writer-date">November 03, 2026</span></a></li><li><a href="/posts/2026/08/reassessment-after-finance-act-2021/index.html"><span class="leap-writer-title">Reassessment after the Finance Act, 2021: From “reason to believe” to jurisdictional gates</span><span class="leap-writer-date">August 26, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/prashant-narang.html" aria-label="All 8 articles by Prashant Narang">All 8 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Renuka Sane" data-say=""><div class="leap-writer-head"><div><h3><a href="/authors/renuka-sane.html">Renuka Sane</a></h3></div></div><ul><li><a href="/posts/2026/10/supply-stress-and-shortfalls-how-india/index.html"><span class="leap-writer-title">Supply, stress and shortfalls: How India met its high electricity demand in September 2026</span><span class="leap-writer-date">October 20, 2026</span></a></li><li><a href="/posts/2026/09/regulating-regulators-assessing/index.html"><span class="leap-writer-title">Regulating the regulators: Assessing regulation-making frameworks in India’s financial sector</span><span class="leap-writer-date">September 04, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/renuka-sane.html" aria-label="All 34 articles by Renuka Sane">All 34 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Siddarth Raman" data-say="Senior research lead at XKDR Forum"><div class="leap-writer-head"><div><h3><a href="/authors/siddarth-raman.html">Siddarth Raman</a></h3><p class="leap-writer-say">Senior research lead at XKDR Forum</p></div></div><ul><li><a href="/posts/2026/02/the-mact-litigation-overload-how-indias/index.html"><span class="leap-writer-title">The MACT litigation overload: How India’s regulatory trifecta forces cases into court</span><span class="leap-writer-date">February 08, 2026</span></a></li><li><a href="/posts/2025/12/high-voltage-treatment-for-comatose/index.html"><span class="leap-writer-title">High-voltage treatment for a comatose elephant</span><span class="leap-writer-date">December 28, 2025</span></a></li></ul><p class="leap-writer-all"><a href="/authors/siddarth-raman.html" aria-label="All 6 articles by Siddarth Raman">All 6 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Susan Thomas" data-say="Co-founder and Senior Research Fellow, XKDR Forum"><div class="leap-writer-head"><div><h3><a href="/authors/susan-thomas.html">Susan Thomas</a></h3><p class="leap-writer-say">Co-founder and Senior Research Fellow, XKDR Forum</p></div></div><ul><li><a href="/posts/2026/11/concentration-in-market-liquidity-of/index.html"><span class="leap-writer-title">Concentration in the market liquidity of Indian equities</span><span class="leap-writer-date">November 20, 2026</span></a></li><li><a href="/posts/2026/10/better-public-procurement-for-it-in/index.html"><span class="leap-writer-title">Better public procurement for IT in India</span><span class="leap-writer-date">October 21, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/susan-thomas.html" aria-label="All 12 articles by Susan Thomas">All 12 articles</a></p></article>
+<article class="leap-writer is-listed" data-name="Upasa Borah" data-say=""><div class="leap-writer-head"><div><h3><a href="/authors/upasa-borah.html">Upasa Borah</a></h3></div></div><ul><li><a href="/posts/2026/10/supply-stress-and-shortfalls-how-india/index.html"><span class="leap-writer-title">Supply, stress and shortfalls: How India met its high electricity demand in September 2026</span><span class="leap-writer-date">October 20, 2026</span></a></li><li><a href="/posts/2026/04/evaluating-indias-energy-ambitions/index.html"><span class="leap-writer-title">Evaluating India’s energy ambitions: Evidence from electricity generation project-level data</span><span class="leap-writer-date">April 01, 2026</span></a></li></ul><p class="leap-writer-all"><a href="/authors/upasa-borah.html" aria-label="All 5 articles by Upasa Borah">All 5 articles</a></p></article>
+<!-- /cards -->
 </div>
+<p class="leap-writers-none" hidden>No author matches that. Try part of a name.</p>
 ```
-
-*Placeholder headshots — real photographs go in `authors/img/`, same
-filenames, when available.*

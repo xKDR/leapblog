@@ -17,16 +17,15 @@ listing:
      change the registry and run the script again. -->
 
 ```{=html}
-<div class="leap-page-banner leap-masthead leap-masthead-author">
-  <div class="leap-masthead-band">
-    <div class="leap-masthead-inner">
-      <div class="leap-masthead-text">
-        <div class="leap-masthead-kicker">Author</div>
-        <span class="leap-masthead-title" role="heading" aria-level="1">Vimal Balasubramaniam</span>
-      </div>
-      <img class="leap-masthead-photo leap-initials" src="/authors/img/vimal-balasubramaniam.png" alt="Vimal Balasubramaniam" />
+<div class="leap-page-banner leap-masthead leap-person">
+  <div class="leap-person-head">
+    <div class="leap-person-text">
+      <div class="leap-person-kicker">Author</div>
+      <h1 class="leap-person-name">Vimal Balasubramaniam</h1>
+      <p class="leap-person-count">2 articles</p>
     </div>
   </div>
+  <noscript><style>.leap-person .leap-masthead-tools { visibility: hidden; }</style></noscript>
   <div class="leap-masthead-bar">
     <div class="leap-masthead-bar-inner">
       <div class="leap-masthead-tools">

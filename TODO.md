@@ -16,8 +16,12 @@ then what lets other people publish without help (3, 4, 14), then the rest.
 
 Show authors better, and make the home page more useful.
 
-- Now: 86 author pages and an Authors grid; many have no photograph, role or
-  bio.
+- Now: 86 author pages. The Authors page lists the 15 people with five or
+  more articles; everyone else's page is still there and linked from their
+  articles. No one has a photograph yet, and some have no role or bio.
+- Built (2027-01-01): the final design from the design canvas, on every page:
+  home, article, Articles list, Authors, author, announcements, authoring, and
+  the phone pages. Section 18 of `theme/leap.scss`.
 - Built (2026-12-31), home page: it opens on the newest article (picture,
   title, summary, authors, topics), then its first paragraphs with an "About
   the author" box; "Continue reading" unfolds the whole article in place. Then
@@ -32,8 +36,8 @@ Show authors better, and make the home page more useful.
       stands only at the end: the owner, 2027-01-01.)
 - [ ] Decide what else a reader should be able to do from the home page: browse
       by topic, find an author, see what is most read, search, subscribe.
-- [ ] Redesign the author page and the Authors grid; collect photographs and
-      bios.
+- [ ] Collect photographs and bios. The author page already has a place for
+      both.
 
 ### 2. Being found: search engines and AI answers (SEO and AEO)
 
@@ -186,8 +190,9 @@ the PDF is made and before it is published.
 - Now: `scripts/check-article.sh` checks one article from end to end (file
   names, authors, citation, abstract, summary, page, PDF, search labels) and
   ends READY or NOT READY. Drafts arrive by email and are converted by hand.
-- [ ] **Submission**: a form, or email? If a form: what it asks for, where the
-      files go, who is told.
+- [ ] **Submission**: the owner chose a form with a file upload on Submit a
+      Manuscript (2027-01-01). It is a placeholder until this is settled: where
+      the files go, who is told, size limits, and spam.
 - [ ] **Draft to QMD**: a converter for Word, Google Docs, LaTeX and Markdown,
       with a prompt for what a script cannot do. The words must not change;
       check them as the migration does.

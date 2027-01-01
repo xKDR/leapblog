@@ -17,18 +17,16 @@ listing:
      change the registry and run the script again. -->
 
 ```{=html}
-<div class="leap-page-banner leap-masthead leap-masthead-author">
-  <div class="leap-masthead-band">
-    <div class="leap-masthead-inner">
-      <div class="leap-masthead-text">
-        <div class="leap-masthead-kicker">Author</div>
-        <span class="leap-masthead-title" role="heading" aria-level="1">Prashant Narang</span>
-        <div class="leap-masthead-role">Researcher, TrustBridge Rule of Law Foundation, New Delhi</div>
-        <div class="leap-masthead-dek">Prashant Narang is a researcher at TrustBridge Rule of Law Foundation.</div>
-      </div>
-      <img class="leap-masthead-photo leap-initials" src="/authors/img/prashant-narang.png" alt="Prashant Narang" />
+<div class="leap-page-banner leap-masthead leap-person">
+  <div class="leap-person-head">
+    <div class="leap-person-text">
+      <div class="leap-person-kicker">Author</div>
+      <h1 class="leap-person-name">Prashant Narang</h1>
+      <p class="leap-person-line">Prashant Narang is a researcher at TrustBridge Rule of Law Foundation.</p>
+      <p class="leap-person-count">8 articles</p>
     </div>
   </div>
+  <noscript><style>.leap-person .leap-masthead-tools { visibility: hidden; }</style></noscript>
   <div class="leap-masthead-bar">
     <div class="leap-masthead-bar-inner">
       <div class="leap-masthead-tools">

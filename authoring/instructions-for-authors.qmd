@@ -3,7 +3,8 @@ title: "Instructions for Authors"
 toc: false
 leap-banner: true   # section masthead (theme/partials/title-block.html)
 banner-kicker: "For authors"
-banner-authoring: true
+banner-authoring:
+  instructions: true   # the box beside the text marks this page
 aliases:
   - /p/blog-page.html
 ---

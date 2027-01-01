@@ -24,23 +24,41 @@ listing:
       </div>
     </div>
   </div>
-  <div class="leap-masthead-bar">
-    <div class="leap-masthead-bar-inner">
-      <label class="leap-masthead-find"><i class="bi bi-search" aria-hidden="true"></i>
-        <input id="leap-q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off" /></label>
-      <div class="leap-masthead-tools">
-        <div class="leap-topics" data-leap-topics></div>
-        <label>Sort <select id="leap-sort" aria-label="Sort articles">
-          <option value="latest">Latest first</option>
-          <option value="oldest">Oldest first</option>
-        </select></label>
-      </div>
-    </div>
-    <div class="leap-masthead-state" data-leap-state="article|articles" hidden></div>
-  </div>
 </div>
+<!-- Without JavaScript there is no search or filtering: every article is listed -->
+<noscript><style>.leap-side, .leap-find { display: none !important; } main.content div.leap-browse { display: block !important; }</style></noscript>
+```
+
+```{=html}
+<div class="leap-browse">
+<aside class="leap-side" aria-label="Topics">
+<label class="leap-side-find"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg><input id="leap-topic-find" type="search" placeholder="Find a topic" aria-label="Find a topic" autocomplete="off"></label>
+<div class="leap-side-list" id="leap-side-list" role="group" aria-label="Filter by topic"></div>
+<button type="button" class="leap-side-more" aria-expanded="false" aria-controls="leap-side-list"><span>All topics</span><svg aria-hidden="true" class="leap-caret" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"/></svg></button>
+</aside>
+<div class="leap-results">
+<div class="leap-find">
+<label class="leap-find-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg><input id="leap-q" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"></label>
+<button type="button" class="leap-find-topics" aria-expanded="false" aria-controls="leap-find-panel">Topics<svg aria-hidden="true" class="leap-caret" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"/></svg></button>
+<div class="leap-find-order" role="group" aria-label="Order">
+<button type="button" data-sort="best" aria-pressed="false" aria-label="Best match" hidden>Best<span> match</span></button>
+<button type="button" data-sort="latest" aria-pressed="true">Latest</button>
+<button type="button" data-sort="oldest" aria-pressed="false">Oldest</button>
+</div>
+<div class="leap-find-panel" id="leap-find-panel" hidden>
+<label class="leap-panel-find"><input type="search" placeholder="Find a topic" aria-label="Find a topic" autocomplete="off"></label>
+<p class="leap-panel-name">Most written about</p>
+<div class="leap-panel-tags" role="group" aria-label="Filter by topic"></div>
+</div>
+</div>
+<div class="leap-find-state" data-leap-state="article|articles" hidden></div>
 ```
 
 ::: {#all-articles}
 Loading articles…
 :::
+
+```{=html}
+</div>
+</div>
+```

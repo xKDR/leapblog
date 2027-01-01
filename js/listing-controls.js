@@ -7,7 +7,9 @@ function leapSlug(s) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// Lists of articles (.leap-row-list): search, topics, sort, ten to a page.
+// Lists of articles (.leap-stories; announcements are .leap-row-list): search,
+// topics, sort, ten to a page. The Articles page (.leap-browse) has its own
+// controls: the topics down the side (a panel below 992px) and Latest | Oldest.
 //
 //   search   words typed must each begin a word in the title, the authors, the
 //            topics or the description. Title counts most, then authors,
@@ -25,8 +27,9 @@ function leapSlug(s) {
 //
 // Every control is optional: a page uses the ones its bar contains.
 document.addEventListener("DOMContentLoaded", function () {
-  var list = document.querySelector(".leap-row-list");
+  var list = document.querySelector(".leap-stories, .leap-row-list");
   if (!list) return;
+  var browse = document.querySelector(".leap-browse");
   var PER_PAGE = 10;
   var qBox = document.getElementById("leap-q");
   var yearSel = document.getElementById("leap-year");
@@ -34,6 +37,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var topicsHost = document.querySelector("[data-leap-topics]");
   var stateEl = document.querySelector("[data-leap-state]");
   var words = stateEl ? stateEl.getAttribute("data-leap-state").split("|") : ["item", "items"];
+  // said to screen readers when what is listed changes
+  var said = document.createElement("p");
+  said.className = "leap-sr"; said.setAttribute("role", "status");
 
   function fold(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function esc(s) {
@@ -41,15 +47,19 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ---- the index: one record per row ---------------------------------------
-  var cards = Array.prototype.map.call(list.querySelectorAll(".leap-row-card"), function (el) {
-    var titleEl = el.querySelector(".leap-card-title"), authorsEl = el.querySelector(".leap-card-authors");
+  var cards = Array.prototype.map.call(list.querySelectorAll(".leap-story, .leap-row-card"), function (el) {
+    var titleEl = el.querySelector(".leap-story-title, .leap-card-title"),
+        authorsEl = el.querySelector(".leap-story-who, .leap-card-authors");
     var topics = (el.dataset.tags || "").split("|").filter(Boolean);
     var time = Date.parse(el.dataset.date) || 0;
     var c = {
       el: el, titleEl: titleEl, authorsEl: authorsEl, topics: topics, time: time,
       year: time ? String(new Date(time).getFullYear()) : "",
       title: titleEl ? titleEl.textContent : "", authors: authorsEl ? authorsEl.textContent : "",
-      desc: el.dataset.desc || ""
+      desc: el.dataset.desc || "",
+      sayEl: el.querySelector(".leap-story-say"),
+      say: (el.querySelector(".leap-story-say") || el).textContent.trim(),   // as set, with its curly quotes
+      tagEls: Array.prototype.slice.call(el.querySelectorAll(".leap-story-tags a"))
     };
     c.f = { title: fold(c.title), authors: fold(el.dataset.authors || c.authors),
             topics: fold(topics.join(" | ")), desc: fold(c.desc) };
@@ -62,6 +72,8 @@ document.addEventListener("DOMContentLoaded", function () {
     c.topics.forEach(function (t) { if (allTopics.indexOf(t) === -1) { allTopics.push(t); bySlug[leapSlug(t)] = t; } });
   });
   allTopics.sort();
+  var total = {};                                 // how many articles carry each topic, in all
+  cards.forEach(function (c) { c.topics.forEach(function (t) { total[t] = (total[t] || 0) + 1; }); });
 
   // ---- the view ------------------------------------------------------------
   var S = { q: "", terms: [], topics: [], year: "", sort: "latest", page: 1 };
@@ -162,6 +174,7 @@ document.addEventListener("DOMContentLoaded", function () {
   empty.className = "leap-empty"; empty.hidden = true; empty.setAttribute("role", "status");
   list.insertAdjacentElement("afterend", pager);
   list.insertAdjacentElement("afterend", empty);
+  pager.insertAdjacentElement("afterend", said);
 
   if (yearSel) {
     var years = {};
@@ -225,8 +238,15 @@ document.addEventListener("DOMContentLoaded", function () {
   function toggleTopic(t) {
     var i = S.topics.indexOf(t);
     if (i === -1) S.topics.push(t); else S.topics.splice(i, 1);
-    S.page = 1; render(); push();
+    S.page = 1; changed();
     if (topicFind) { topicFind.value = ""; topicFind.focus(); }
+  }
+  // draw what the reader has just asked for, keep it in the address, and say how much there is
+  function changed(quiet) {
+    render();
+    if (!quiet) push();
+    var n = hitsFor(S).length;
+    said.textContent = n ? n + " " + noun(n) + (loose ? ", no exact match: showing the closest" : "") : "No " + words[1] + " match";
   }
   // chosen topics first; then every topic that would still leave something, most first
   function drawTopics() {
@@ -251,6 +271,113 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // ---- the Articles page: topics down the side, or in a panel below 992px -------
+  var side = browse && browse.querySelector(".leap-side-list"),
+      sideFind = browse && browse.querySelector("#leap-topic-find"),
+      sideMore = browse && browse.querySelector(".leap-side-more"),
+      openBtn = browse && browse.querySelector(".leap-find-topics"),
+      panel = browse && browse.querySelector(".leap-find-panel"),
+      panelFind = panel && panel.querySelector("input"),
+      panelName = panel && panel.querySelector(".leap-panel-name"),
+      panelTags = panel && panel.querySelector(".leap-panel-tags"),
+      orderBtns = browse ? Array.prototype.slice.call(browse.querySelectorAll(".leap-find-order button")) : [],
+      allOpen = false, hadBest = false;
+
+  function az(l) { return l.slice().sort(function (a, b) { return a.localeCompare(b); }); }
+  function topicButton(t, n, cls) {
+    var b = document.createElement("button"), on = S.topics.indexOf(t) !== -1;
+    b.type = "button"; b.className = cls; b.dataset.topic = t;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var name = document.createElement("span"), num = document.createElement("span");
+    name.textContent = t; num.className = "leap-n"; num.textContent = n;
+    b.appendChild(name); b.appendChild(document.createTextNode(" ")); b.appendChild(num);
+    return b;
+  }
+  // redraw a set of buttons without losing the reader's place among them
+  function fill(host, names, n, cls, none) {
+    var held = host.contains(document.activeElement) ? document.activeElement.dataset.topic : null;
+    var top = host.scrollTop;
+    host.textContent = "";
+    names.forEach(function (t) { host.appendChild(topicButton(t, n[t] || 0, cls)); });
+    if (!names.length) {
+      var p = document.createElement("p"); p.className = "leap-topics-none";
+      p.textContent = none; host.appendChild(p);
+    }
+    host.scrollTop = top;
+    if (held === null) return;
+    Array.prototype.forEach.call(host.children, function (b) {
+      if (b.dataset.topic === held) b.focus({ preventScroll: true });
+    });
+  }
+  function drawBrowse(hits) {
+    if (!browse) return;
+    var n = {};                                   // what is listed now, counted by topic
+    hits.forEach(function (c) { c.topics.forEach(function (t) { n[t] = (n[t] || 0) + 1; }); });
+    var byCount = Object.keys(n).sort(function (a, b) { return n[b] - n[a] || total[b] - total[a] || a.localeCompare(b); });
+    // a chosen topic stays in view even when it is not among the most used
+    function keepTop(k) {
+      if (!byCount.length) return S.topics.slice();   // nothing listed: the chosen ones, to take off
+      var top = byCount.slice(0, k);
+      S.topics.forEach(function (t) { if (top.indexOf(t) === -1 && byCount.indexOf(t) !== -1) top.push(t); });
+      return top;
+    }
+    function found(text) { return byCount.filter(function (t) { return fold(t).indexOf(text) !== -1; }); }
+    var a = fold(sideFind.value.trim());
+    fill(side, a || allOpen ? az(found(a)) : keepTop(12), n, "leap-side-topic", a ? "No topic by that name here." : "No topics here.");
+    side.classList.toggle("is-open", allOpen);
+    sideMore.setAttribute("aria-expanded", allOpen ? "true" : "false");
+    sideMore.querySelector("span").textContent = allOpen ? "Fewer topics" : "All topics";
+    var b = fold(panelFind.value.trim());
+    panelName.textContent = b ? "Matching topics" : S.topics.length || wanted(S).length ? "Topics in these articles" : "Most written about";
+    fill(panelTags, b ? found(b) : keepTop(12), n, "leap-panel-topic", b ? "No topic by that name here." : "No topics here.");
+  }
+  function showPanel(on) {
+    panel.hidden = !on; openBtn.setAttribute("aria-expanded", on ? "true" : "false");
+    panelFind.value = ""; drawBrowse(hitsFor(S));
+  }
+  function toResults() {
+    var top = (browse && browse.querySelector(".leap-results")) || document.querySelector(".leap-masthead-bar") || list;
+    var nav = document.querySelector("#quarto-header");
+    window.scrollTo(0, top.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - (browse ? 16 : 0));
+  }
+  if (browse) {
+    var pick = function (e) {
+      var b = e.target.closest("button[data-topic]");
+      if (!b) return;
+      sideFind.value = ""; panelFind.value = "";
+      toggleTopic(b.dataset.topic);
+    };
+    side.addEventListener("click", pick);
+    panelTags.addEventListener("click", pick);
+    sideFind.addEventListener("input", function () { drawBrowse(hitsFor(S)); });
+    panelFind.addEventListener("input", function () { drawBrowse(hitsFor(S)); });
+    sideMore.addEventListener("click", function () { allOpen = !allOpen; sideFind.value = ""; side.scrollTop = 0; drawBrowse(hitsFor(S)); });
+    browse.querySelector(".leap-side").addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (sideFind.value) { e.preventDefault(); sideFind.value = ""; drawBrowse(hitsFor(S)); }
+      else if (allOpen) { e.preventDefault(); allOpen = false; drawBrowse(hitsFor(S)); sideMore.focus(); }
+    });
+    openBtn.addEventListener("click", function () { showPanel(panel.hidden); });
+    browse.querySelector(".leap-find").addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); showPanel(false); openBtn.focus(); }
+    });
+    orderBtns.forEach(function (b) {
+      b.addEventListener("click", function () { S.sort = b.dataset.sort; S.page = 1; changed(); });
+    });
+    // a topic under an article is a link to it; here it narrows the list in place
+    list.addEventListener("click", function (e) {
+      var a = e.target.closest(".leap-story-tags a");
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      toggleTopic(a.dataset.topic);
+      if (!a.offsetParent) {                      // its article is no longer on this page
+        var first = stateEl.querySelector("button");
+        if (first) first.focus({ preventScroll: true });
+      }
+      if (browse.querySelector(".leap-results").getBoundingClientRect().top < 0) toResults();
+    });
+  }
+
   // ---- drawing ---------------------------------------------------------------
   function render() {
     // "Best match" exists only while there is something to match
@@ -269,9 +396,21 @@ document.addEventListener("DOMContentLoaded", function () {
       sortSel.value = S.sort;
       sortSel.dispatchEvent(new Event("leap:options"));
     }
+    if (orderBtns.length) {                       // "Best match" while there is something to match
+      if (toks.length && !hadBest && S.sort === "latest") S.sort = "best";
+      if (!toks.length && S.sort === "best") S.sort = "latest";
+      hadBest = !!toks.length;
+      if (!orderBtns.some(function (b) { return b.dataset.sort === S.sort; })) S.sort = "latest";
+      orderBtns.forEach(function (b) {
+        if (b.dataset.sort === "best") b.hidden = !toks.length;
+        b.setAttribute("aria-pressed", b.dataset.sort === S.sort ? "true" : "false");
+      });
+      browse.querySelector(".leap-find").classList.toggle("has-best", !!toks.length);
+    }
     if (yearSel) { yearSel.value = S.year; yearSel.dispatchEvent(new Event("leap:options")); }
     if (qBox && qBox.value !== S.q && document.activeElement !== qBox) qBox.value = S.q;
 
+    var held = list.contains(document.activeElement) ? document.activeElement : null;   // moving a row drops the focus
     var hits = hitsFor(S, true);
     var pages = Math.max(1, Math.ceil(hits.length / PER_PAGE));
     S.page = Math.min(Math.max(1, S.page), pages);
@@ -282,6 +421,15 @@ document.addEventListener("DOMContentLoaded", function () {
       c.el.style.display = "";
       if (c.titleEl) c.titleEl.innerHTML = marked(c.title, toks);
       if (c.authorsEl) c.authorsEl.innerHTML = marked(c.authors, toks);
+      if (c.el.classList.contains("leap-story")) {  // the summary and topics are in view: mark them there
+        if (c.sayEl) c.sayEl.innerHTML = marked(c.say, toks);
+        c.tagEls.forEach(function (a) {
+          a.innerHTML = marked(a.dataset.topic, toks);
+          if (S.topics.indexOf(a.dataset.topic) !== -1) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+        return;
+      }
       // a match that is not in the title or the names is shown where it was found
       var extra = c.el.querySelector(".leap-row-match"), why = "";
       if (toks.length && !toks.some(function (t) { return begins(c.w.title, t, loose) || begins(c.w.authors, t, loose); })) {
@@ -298,6 +446,8 @@ document.addEventListener("DOMContentLoaded", function () {
       } else if (extra) extra.remove();
     });
 
+    if (held && held.offsetParent) held.focus({ preventScroll: true });
+    drawBrowse(hits);
     if (topicBtn) topicBtn.textContent = S.topics.length ? "Topics \u00b7 " + S.topics.length : "Topics";
     drawTopics();
     drawState(hits.length);
@@ -318,7 +468,12 @@ document.addEventListener("DOMContentLoaded", function () {
       var b = document.createElement("button");
       b.type = "button"; b.className = "leap-pick"; b.setAttribute("aria-label", "Remove " + name);
       b.innerHTML = esc(label) + "<span aria-hidden=\"true\">\u00d7</span>";
-      b.addEventListener("click", function () { off(); S.page = 1; render(); push(); });
+      b.addEventListener("click", function () {
+        var at = Array.prototype.indexOf.call(stateEl.querySelectorAll(".leap-pick"), b);
+        off(); S.page = 1; changed();
+        var left = stateEl.querySelectorAll(".leap-pick");
+        if (left.length) left[Math.min(at, left.length - 1)].focus(); else if (qBox) qBox.focus(); else if (topicBtn) topicBtn.focus();
+      });
       stateEl.appendChild(b);
     }
     S.topics.slice().forEach(function (t) { chip(t, "the topic " + t, function () { S.topics.splice(S.topics.indexOf(t), 1); }); });
@@ -341,9 +496,12 @@ document.addEventListener("DOMContentLoaded", function () {
       stateEl.appendChild(note);
     }
     var clear = document.createElement("button");
-    clear.type = "button"; clear.className = "leap-state-clear"; clear.textContent = "Clear all";
+    clear.type = "button"; clear.className = "leap-state-clear"; clear.textContent = "Clear";
     clear.addEventListener("click", function () {
-      S.q = ""; S.terms = []; S.topics = []; S.year = ""; S.page = 1; if (qBox) qBox.value = ""; render(); push();
+      S.q = ""; S.terms = []; S.topics = []; S.year = ""; S.page = 1; if (qBox) qBox.value = "";
+      if (sideFind) { sideFind.value = ""; panelFind.value = ""; }
+      changed();
+      if (qBox) qBox.focus(); else if (topicBtn) topicBtn.focus();
     });
     stateEl.appendChild(clear);
   }
@@ -360,7 +518,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (S.year) asked.push("from " + S.year);
     var p = document.createElement("p");
     p.className = "leap-empty-say";
-    p.textContent = "No " + words[1] + " match " + (asked.join(" ") || "that") + ".";
+    p.textContent = browse ? "Nothing matches all of that. Take one away and try again."
+      : "No " + words[1] + " match " + (asked.join(" ") || "that") + ".";
     empty.appendChild(p);
     var row = document.createElement("div");
     row.className = "leap-empty-ways";
@@ -370,7 +529,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var b = document.createElement("button");
       b.type = "button"; b.className = "leap-empty-way";
       b.textContent = label + ": " + k + " " + noun(k);
-      b.addEventListener("click", function () { apply(); S.page = 1; if (qBox) qBox.value = S.q; render(); push(); });
+      b.addEventListener("click", function () {
+        apply(); S.page = 1; if (qBox) qBox.value = S.q; changed();
+        if (qBox) qBox.focus(); else if (topicBtn) topicBtn.focus();
+      });
       row.appendChild(b);
     }
     if (S.year) way("Any year", { q: S.q, terms: S.terms, topics: S.topics, year: "", sort: S.sort }, function () { S.year = ""; });
@@ -444,17 +606,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (qBox) qBox.value = S.q;
   }
   function go(n) {
-    S.page = n; render(); push();
-    // back to the top of the list, under the navigation bar
-    var top = document.querySelector(".leap-masthead-bar") || list;
-    var nav = document.querySelector("#quarto-header");
-    window.scrollTo(0, top.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0));
+    var inPager = pager.contains(document.activeElement);
+    S.page = n; changed();
+    // the pager has been redrawn: stay on it, and go back to the top of the list
+    if (inPager) { var on = pager.querySelector("[aria-current]"); if (on) on.focus({ preventScroll: true }); }
+    toResults();
   }
 
   var typing = null;
   if (qBox) qBox.addEventListener("input", function () {
     clearTimeout(typing);
-    typing = setTimeout(function () { S.q = qBox.value; S.page = 1; render(); replace(); }, 120);
+    typing = setTimeout(function () { S.q = qBox.value; S.page = 1; changed(true); replace(); }, 120);
   });
   // Enter or a comma keeps what is typed as a tag; Backspace in the empty field takes the last one back
   function keep() {
@@ -462,15 +624,15 @@ document.addEventListener("DOMContentLoaded", function () {
     var t = qBox.value.replace(/,/g, " ").replace(/\s+/g, " ").trim();
     qBox.value = ""; S.q = "";
     if (tokens(t).length && S.terms.map(fold).indexOf(fold(t)) === -1) S.terms.push(t);
-    S.page = 1; render(); push();
+    S.page = 1; changed();
   }
   if (qBox) qBox.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === ",") { e.preventDefault(); keep(); }
-    else if (e.key === "Backspace" && !qBox.value && S.terms.length) { S.terms.pop(); S.page = 1; render(); push(); }
+    else if (e.key === "Backspace" && !qBox.value && S.terms.length) { S.terms.pop(); S.page = 1; changed(); }
   });
-  if (sortSel) sortSel.addEventListener("change", function () { S.sort = sortSel.value; S.page = 1; render(); push(); });
-  if (yearSel) yearSel.addEventListener("change", function () { S.year = yearSel.value; S.page = 1; render(); push(); });
-  window.addEventListener("popstate", function () { read(); render(); });
+  if (sortSel) sortSel.addEventListener("change", function () { S.sort = sortSel.value; S.page = 1; changed(); });
+  if (yearSel) yearSel.addEventListener("change", function () { S.year = yearSel.value; S.page = 1; changed(); });
+  window.addEventListener("popstate", function () { read(); hadBest = false; render(); });
   read();
   render();
 });
@@ -485,25 +647,63 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Author search (Figma "Authors" screen): filters the card grid by name or
-// designation as you type.
+// Authors: the cards narrow as you type, by name or by the line under it
+// (words typed must each begin a word), twenty-four to a page.
 document.addEventListener("DOMContentLoaded", function () {
   var box = document.getElementById("leap-author-search");
-  var grid = document.querySelector(".leap-author-grid");
+  var grid = document.querySelector(".leap-writers");
   if (!box || !grid) return;
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(".leap-author-card"));
-  var empty = document.querySelector(".leap-search-empty");
-  var status = document.querySelector("[data-leap-count]");
-  box.addEventListener("input", function () {
-    var q = box.value.trim().toLowerCase(), shown = 0;
-    cards.forEach(function (c) {
-      var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
-      c.style.display = hit ? "" : "none";
-      if (hit) shown++;
+  var SIZE = 24, page = 1;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".leap-writer"));
+  function words(t) {
+    return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  var index = cards.map(function (c) { return words(c.dataset.name + " " + c.dataset.say); });
+  var empty = document.querySelector(".leap-writers-none");
+  var status = document.querySelector("[data-leap-said]");
+  var pager = document.createElement("nav");
+  pager.className = "leap-pager"; pager.setAttribute("aria-label", "Pages");
+  grid.insertAdjacentElement("afterend", pager);
+
+  function draw(say) {
+    var q = words(box.value);
+    var hits = cards.filter(function (c, i) {
+      return q.every(function (w) { return index[i].some(function (x) { return x.indexOf(w) === 0; }); });
     });
-    if (empty) empty.hidden = shown > 0;
-    if (status) status.textContent = shown === cards.length ? "" : shown + " of " + cards.length + " authors";
+    var pages = Math.max(1, Math.ceil(hits.length / SIZE));
+    page = Math.min(page, pages);
+    cards.forEach(function (c) { c.hidden = true; });
+    hits.slice((page - 1) * SIZE, page * SIZE).forEach(function (c) { c.hidden = false; });
+    empty.hidden = hits.length > 0;
+    if (say && status) status.textContent = hits.length === 1 ? "1 author" : hits.length + " authors";
+    pager.textContent = ""; pager.hidden = pages < 2;
+    if (pages < 2) return;
+    function btn(label, to, cls, host) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.textContent = label;
+      if (to < 1 || to > pages) b.disabled = true;
+      else b.addEventListener("click", function () {
+        page = to; draw();
+        var on = pager.querySelector("[aria-current]"); if (on) on.focus({ preventScroll: true });
+        grid.scrollIntoView();
+      });
+      host.appendChild(b);
+      return b;
+    }
+    btn("\u2190 Previous", page - 1, "leap-pager-step", pager);
+    var nums = document.createElement("div"); nums.className = "leap-pager-pages"; pager.appendChild(nums);
+    for (var n = 1; n <= pages; n++) {
+      var b = btn(String(n), n, "leap-pager-page", nums);
+      b.setAttribute("aria-label", "Page " + n);
+      if (n === page) b.setAttribute("aria-current", "page");
+    }
+    btn("Next \u2192", page + 1, "leap-pager-step", pager);
+  }
+  box.addEventListener("input", function () { page = 1; draw(true); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && box.value) { e.preventDefault(); box.value = ""; page = 1; draw(true); }
   });
+  draw();
 });
 
 // The bar that links the pages written for authors marks the one you are on.
