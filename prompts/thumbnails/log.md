@@ -194,11 +194,11 @@ Cross-border frictions in India and impact on growth: A practitioner's view
 
 - Folder: `posts/2026/10/fairy-tales-of-western-development-by/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/fairy-tales-of-western-development-by.py`.
-- Idea: Ang's essay calls the usual history of Western development a fairy tale: incomplete and sanitised. The editor asked for an old fairy-tale illustration.
-- Shows: The disguised queen offering the apple to Snow White at her window, on an old German postcard chosen by the editor. It is cropped, enlarged from a small copy, and made a little lighter and warmer. The review does not mention Snow White; the tale stands for fairy tales.
-- Yellow: none added. The picture keeps the colours it was printed in.
-- Picture from: "Schneewittchen", postcard by Otto Kubel, Stuttgart, 1922 or earlier. The Jack Zipes Historic Fairy Tale Postcard Collection, MCAD Library, CC BY 2.0, <https://commons.wikimedia.org/wiki/File:Snow_White_and_the_Seven_Dwarfs_-_53078643357_-_Jack_Zipes_Historic_Fairy_Tale_Postcard_Collection_-_Kubel,_Otto_(German,_1868-1951).jpg>
-- Drawn: 2026-12-31.
+- Idea: Ang's essay calls the usual history of Western development a fairy tale, incomplete and sanitised, which has shaped the advice given to poorer countries. Here the tale is being offered to a government. The editor asked for the fairy tale to be one part of a drawn thumbnail, and for this article lifted the rule against people.
+- Shows: The disguised queen of Snow White, cut out of an old print and recoloured, holds an apple up to a government block, where one window is an open cottage window with heart shutters. The queen is real; the apple, the block and the window are drawn. The review does not mention Snow White; the tale stands for fairy tales.
+- Yellow: the apple, the tale on offer.
+- Picture from: "Schneewittchen", plate 8, by Lothar Meggendorfer, about 1910, Wikimedia Commons. Public domain. <https://commons.wikimedia.org/wiki/File:Schneewittchen_(Meggendorfer)_08.jpg>
+- Drawn: 2027-01-01.
 
 ## 2026-10-08 · deposit-surplus-credit-deficient-non
 
