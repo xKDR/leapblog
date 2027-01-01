@@ -23,6 +23,7 @@ editors-abstract: >
   system is changing.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Longcase clock with calendar, Joseph Knibb, about 1680. Photograph by The Metropolitan Museum of Art, CC0, via Wikimedia Commons, changed."
 categories: [Financial Sector Policy]
 aliases:
   - /2019/03/time-to-resolve-insolvencies-in-india.html

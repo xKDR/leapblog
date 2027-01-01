@@ -2364,6 +2364,17 @@ Chennai 2015: A novel approach to measuring the impact of a natural disaster
 - Picture from: Wikimedia Commons, public domain, https://commons.wikimedia.org/wiki/File:Central_Railway_Station,_Madras_1880.jpg
 - Drawn: 2027-01-02.
 
+## 2019-10-31 · elements-of-low-indian-labour-force
+
+Elements of the low Indian labour force participation rate: The elderly
+
+- Folder: `posts/2019/10/elements-of-low-indian-labour-force/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/elements-of-low-indian-labour-force.py`.
+- Idea: Few older Indians are in the labour force, and the share drops sharply at 60 although few people have a pension. At 65 and above it is 12.1 per cent.
+- Shows: An old rocking chair with a briefcase set down beside it, and eight squares for people aged 65 and over, one of them in the labour force. The chair is American and stands for old age in general; one in eight rounds 12.1 per cent.
+- Yellow: the briefcase and the one square in eight.
+- Picture from: Wikimedia Commons, File:Rocking Chair MET DP263983.jpg, The Metropolitan Museum of Art, CC0. https://commons.wikimedia.org/wiki/File:Rocking_Chair_MET_DP263983.jpg
+
 ## 2019-10-17 · towards-administrative-framework-for
 
 Towards an administrative framework for building public trust in vaccination
@@ -2374,6 +2385,120 @@ Towards an administrative framework for building public trust in vaccination
 - Shows: An old syringe between a question and the dotted outline of an answer.
 - Yellow: The parents' question.
 - Picture from: Wikimedia Commons, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hypodermic_syringe,_Paris,_France,_1851-1900_Wellcome_L0058157.jpg
+- Drawn: 2027-01-02.
+
+## 2019-08-27 · policy-uncertainty-in-indian-e-commerce
+
+Policy uncertainty in Indian e-commerce
+
+- Folder: `posts/2019/08/policy-uncertainty-in-indian-e-commerce/`
+- Paper: sage. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/policy-uncertainty-in-indian-e-commerce.py`.
+- Idea: Firms hold back from investing in Indian e-commerce because the rules keep changing and cannot be predicted.
+- Shows: A real arrow weathervane standing on a delivery parcel, with a ring of dots round its pole to show that it turns. The vane is old and not from India.
+- Yellow: the arrow.
+- Picture from: Wikimedia Commons, File:Arrow Weathervane SAAM-1986.65.359 1.jpg, maker unknown, 19th century, Smithsonian American Art Museum, CC0. https://commons.wikimedia.org/wiki/File:Arrow_Weathervane_SAAM-1986.65.359_1.jpg
+
+## 2019-08-23 · problems-with-evidentiary-standards-for
+
+Problems with evidentiary standards for proving securities fraud in India
+
+- Folder: `posts/2019/08/problems-with-evidentiary-standards-for/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/problems-with-evidentiary-standards-for.py`.
+- Idea: Daily market data show that the punished synchronised trades did not manipulate the Nifty index, option premiums or volumes.
+- Shows: A real magnifying glass held over market prices that look as ordinary under the glass as outside it. The bars are a sign for prices, not the article's figures.
+- Yellow: the four bars under the glass, for the four days of the trades (21, 22, 23 and 30 March 2007).
+- Picture from: Wikimedia Commons, File:Magnifying Glass MET 255262.jpg, Louis Comfort Tiffany, Tiffany Studios, about 1905, The Metropolitan Museum of Art, CC0. https://commons.wikimedia.org/wiki/File:Magnifying_Glass_MET_255262.jpg
+
+## 2019-08-07 · ibc-amendment-bill-2019-implications
+
+IBC (Amendment) Bill, 2019: Implications for judicial review of resolution plans
+
+- Folder: `posts/2019/08/ibc-amendment-bill-2019-implications/`
+- Paper: blush. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/ibc-amendment-bill-2019-implications.py`.
+- Idea: Courts need to review a resolution plan mainly when a firm is restructured without cash; a sale for cash needs no such review.
+- Shows: A real steel works with a court's gavel raised over it. The works is in the United States and is not Essar Steel's, and the picture does not show the difference between cash and shares.
+- Yellow: the head of the gavel.
+- Picture from: Wikimedia Commons, Carrie Furnace No. 7, Homestead Works, photograph by Martin Stupich, 1989, Historic American Engineering Record, Library of Congress, public domain. https://commons.wikimedia.org/wiki/File:Carrie_Furnace_No._7,_U.S._Steel_Homestead_Works,_Blast_Furnace_Plant,_Along_Monongahela_River,_Homestead_(Allegheny_County,_Pennsylvania).jpg
+
+## 2019-07-15 · how-land-laws-create-dead-capital-case
+
+How land laws create dead capital: A case study of Maharashtra
+
+- Folder: `posts/2019/07/how-land-laws-create-dead-capital-case/`
+- Paper: sage. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/how-land-laws-create-dead-capital-case.py`.
+- Idea: Maharashtra's laws make land hard to sell, mortgage or lease, which may leave it as dead capital.
+- Shows: Real fields a few kilometres from Baramati from a satellite, with a chain and a padlock across them. The field edges are found from the colours and are not legal boundaries.
+- Yellow: the padlock.
+- Picture from: Sentinel-2, 31 December 2026, scene S2A_43QDA_20261231_0_L2A. Copernicus Sentinel data, free to use and change. https://registry.opendata.aws/sentinel-2-l2a-cogs/
+
+## 2019-05-24 · the-evm-vvpat-saga
+
+The EVM – VVPAT saga
+
+- Folder: `posts/2019/05/the-evm-vvpat-saga/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/the-evm-vvpat-saga.py`.
+- Idea: Checking the paper slips of one booth in each assembly segment, 4125 machines, is enough to be almost certain that under 1 per cent of machines are defective.
+- Shows: A real Indian voting machine, the unit with the buttons and the unit that counts, with a paper slip and a tick. The list of names, signs, display and covers are redrawn, and the count of 4125 is not drawn.
+- Yellow: the paper slip.
+- Picture from: Wikimedia Commons, File:Electronic voting machine.xcf, photograph by Jayeshj, 2011, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Electronic_voting_machine.xcf
+
+## 2019-05-24 · household-debt-over-time
+
+Household debt over time
+
+- Folder: `posts/2019/05/household-debt-over-time/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/household-debt-over-time.py`.
+- Idea: Many more Indian households came to owe money between early 2016 and early 2018, 12 in 100 and then 39 in 100.
+- Shows: One house with three rising stacks of coins inside, 4, 8 and 13, for 2016, 2017 and 2018. A coin stands for about three households in a hundred, not for money owed.
+- Yellow: the coins, the households that owe money.
+- Drawn: 2027-01-02.
+
+## 2019-05-24 · developing-public-policy-leaders-for
+
+Developing public policy leaders for a better tomorrow
+
+- Folder: `posts/2019/05/developing-public-policy-leaders-for/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/developing-public-policy-leaders-for.py`.
+- Idea: India makes more policy but lacks trained people for it, and a new school offers a one-year course where others take two.
+- Shows: Muir Central College, Allahabad, on an old postcard, with a graduate's cap above it and 24 months below, 12 filled. The college stands for higher education and is not the school in the article.
+- Yellow: the cap and the twelve months of the course.
+- Picture from: Muir Central College, Allahabad, postcard by Raphael Tuck and Sons, about 1922, TuckDB Postcards, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Muir_Central_College,_Allahabad.jpg
+- Drawn: 2027-01-02.
+
+## 2019-05-11 · coincidences-in-investment-newsletters
+
+Coincidences in investment newsletters, fund managers and bellwether constituences
+
+- Folder: `posts/2019/05/coincidences-in-investment-newsletters/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/coincidences-in-investment-newsletters.py`.
+- Idea: A long record of correct calls can be luck and survival, not skill.
+- Shows: A roulette wheel from an encyclopaedia of 1911 and a share price that rises four times in a row, in the middle of the wheel (beside it in the wide picture). The article speaks of coin tosses, not roulette, and the candles are made up.
+- Yellow: the disc with the four good years, which may be nothing but luck.
+- Picture from: Roulette wheel, Encyclopaedia Britannica, 11th edition, 1911, public domain, https://commons.wikimedia.org/wiki/File:EB1911_Roulette.jpg
+- Drawn: 2027-01-02.
+
+## 2019-04-22 · unsophisticated-households-and-banks
+
+Unsophisticated households and banks versus securities
+
+- Folder: `posts/2019/04/unsophisticated-households-and-banks/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/unsophisticated-households-and-banks.py`.
+- Idea: A bank promises to repay a deposit, so it needs regulation; shares and bonds carry no such promise.
+- Shows: A ten rupee note of the Bank of Bengal of 1857 above a share-price chart whose next price may be high or low. The article is about deposits, not bank notes, and the chart is made up.
+- Yellow: the promise to pay the bearer on demand.
+- Picture from: Bank of Bengal, 10 rupees, 1857, public domain, https://commons.wikimedia.org/wiki/File:Bank_of_Bengal,_10_rupees,_1857.jpg
+- Drawn: 2027-01-02.
+
+## 2019-04-11 · the-indian-bankruptcy-reform-old
+
+The Indian bankruptcy reform: Old defaults vs. recent ones
+
+- Folder: `posts/2019/04/the-indian-bankruptcy-reform-old/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-indian-bankruptcy-reform-old.py`.
+- Idea: Old cases carried into the new bankruptcy law mostly ended in liquidation, about nine in ten (220 of 248).
+- Shows: An abandoned factory with an auctioneer's sale board and ten squares, nine filled, for old firms. The factory is in Krakow, Poland, and is none of the firms in the article. The recent cases are not shown.
+- Yellow: the sale board and the nine old firms in ten that were liquidated.
+- Picture from: An abandoned factory in Krakow, Poland, Piotr Kubowicz, 2011, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Abandoned_factory_-_panoramio_(13).jpg
 - Drawn: 2027-01-02.
 
 ## 2019-04-09 · delays-in-deposit-insurance
@@ -2407,6 +2532,18 @@ Estimates of household debt in India
 - Idea: Far more households in India borrow from informal lenders (32 per cent) than from banks and other formal lenders (13 per cent).
 - Shows: A shop and a bank's safe above one house, with five lines of credit from the shop and two from the safe. It answers who India's households borrow from at a glance.
 - Yellow: borrowing from informal lenders: shops, moneylenders, relatives and friends.
+- Drawn: 2027-01-02.
+
+## 2019-03-11 · time-to-resolve-insolvencies-in-india
+
+Time to resolve insolvencies in India
+
+- Folder: `posts/2019/03/time-to-resolve-insolvencies-in-india/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/time-to-resolve-insolvencies-in-india.py`.
+- Idea: Few insolvency cases end within 180 days, and the chance of ending within a year differs by tribunal bench.
+- Shows: One longcase clock four times, for the benches at Chennai, Ahmedabad, Mumbai and New Delhi, each door filled to the share of cases ending within a year: 60, 41, 36 and 21 per cent. The clock is English and stands for time.
+- Yellow: the share of cases that ended within a year.
+- Picture from: Longcase clock with calendar, Joseph Knibb, about 1680, The Metropolitan Museum of Art, CC0, https://commons.wikimedia.org/wiki/File:Longcase_clock_with_calendar_MET_DP346432.jpg
 - Drawn: 2027-01-02.
 
 ## 2019-03-01 · the-geography-of-firms-and-firm
@@ -2451,6 +2588,30 @@ The rise of government-funded health insurance in India
 - Yellow: The umbrella: the insurance that government now pays for.
 - Picture from: New Eden Hospital for Women and Children, Calcutta, engraving, 1882, artist unknown, public domain, via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:%22New_Eden_Hospital_for_Women_and_Children,_Calcutta,%22_an_engraving,_1882.jpg
 
+## 2019-01-16 · a-maximalist-approach-to-data-from-ibc
+
+A maximalist approach to data from the IBC
+
+- Folder: `posts/2019/01/a-maximalist-approach-to-data-from-ibc/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-maximalist-approach-to-data-from-ibc.py`.
+- Idea: The insolvency board and the tribunals should gather and publish as much data as they can.
+- Shows: A judge's gavel and a packed catalogue drawer, with a dotted line from one to the other.
+- Yellow: The cards: the full record.
+- Picture from: A drawer of the copyright card catalog, Library of Congress, photograph by Michael Holley, 2009, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Copyright_Card_Catalog_Drawer.jpg
+- Drawn: 2027-01-02.
+
+## 2019-01-04 · pick-your-poison-money-bill-privilege
+
+Pick your poison: Money bill privilege or government shutdown?
+
+- Folder: `posts/2019/01/pick-your-poison-money-bill-privilege/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/pick-your-poison-money-bill-privilege.py`.
+- Idea: A country that lets one house pass its budget avoids shutdowns but invites misuse, and India has taken that path. Beside it stands the American risk.
+- Shows: The United States Capitol from an 1879 engraving, boarded up, over 21 bars, one for each shutdown in American history.
+- Yellow: The boards, and the three shutdowns of 2018.
+- Picture from: The Capitol, wood engraving from The American Cyclopaedia, 1879, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:AmCyc_Washington_(city)_-_The_Capitol.jpg
+- Drawn: 2027-01-02.
+
 ## 2019-01-01 · state-capacity-in-regulation-in-india
 
 State capacity in regulation in India, 2018
@@ -2461,6 +2622,65 @@ State capacity in regulation in India, 2018
 - Shows: A public office being built. A crane lowers the sixth floor onto five.
 - Yellow: The six floors, one for each dated step in the article.
 
+## 2018-12-31 · value-destruction-and-wealth-transfer
+
+Value destruction and wealth transfer under IBC
+
+- Folder: `posts/2018/12/value-destruction-and-wealth-transfer/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/value-destruction-and-wealth-transfer.py`.
+- Idea: Lenders may liquidate for USD 90 a firm worth USD 120 if it goes on (the article's example).
+- Shows: A steamship whole with twelve coins, and the same ship cut in four with nine and three missing.
+- Yellow: The value of the firm, each coin USD 10.
+- Picture from: Side plan of the steamship Lady Cynthia, 1925, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Lady_Cynthia_profile_plan.jpg
+- Drawn: 2027-01-02.
+
+## 2018-12-28 · an-incomplete-guideline-enabling-indias
+
+An incomplete guideline: Enabling India's health facilities to cope with disasters
+
+- Folder: `posts/2018/12/an-incomplete-guideline-enabling-indias/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/an-incomplete-guideline-enabling-indias.py`.
+- Idea: State disaster plans address least of all what keeps a hospital working inside: equipment, power and safety checks.
+- Shows: An old Indian hospital with flood water up to its doors, its rooms lit, under a medical cross.
+- Yellow: The rooms inside and their light on the water.
+- Picture from: Lady Dufferin Native Hospital, Fatehpur, photographer unknown, undated (the building is dated 1892), public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Lady_Dufferin_Native_Hospital._Fattehpur_(Fatehpur)._India_-_DPLA_-_f596b45bc6d88757fe1a59389fe27970.jpg
+- Drawn: 2027-01-02.
+
+## 2018-12-22 · the-indian-bankruptcy-reform-state-of
+
+The Indian bankruptcy reform: The state of the art, 2018
+
+- Folder: `posts/2018/12/the-indian-bankruptcy-reform-state-of/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-indian-bankruptcy-reform-state-of.py`.
+- Idea: Two years in, most insolvency cases are still open: 816 ongoing against 52 resolved and 212 liquidated in September 2018.
+- Shows: Twenty firms: one working, four closed down, fifteen waiting.
+- Yellow: The fifteen still waiting.
+- Drawn: 2027-01-02.
+
+## 2018-12-14 · concerns-with-delhi-metro
+
+Concerns with Delhi Metro
+
+- Folder: `posts/2018/12/concerns-with-delhi-metro/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/concerns-with-delhi-metro.py`.
+- Idea: Delhi's metro gets 3.41 million rides per km of track against Shanghai's 5.49, at a similar fare.
+- Shows: Kalkaji Mandir station with empty steps and eight squares, five filled.
+- Yellow: Five riders out of eight, and the sign of the metro.
+- Picture from: Kalkaji Mandir station, photograph by varunshiv, 2011, CC BY 2.0, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Kalkaji_Mandir_(Delhi_Metro).jpg
+- Drawn: 2027-01-02.
+
+## 2018-07-23 · discrepancies-in-measurement-of
+
+Discrepancies in the measurement of household saving
+
+- Folder: `posts/2018/07/discrepancies-in-measurement-of/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/discrepancies-in-measurement-of.py`.
+- Idea: India's two official estimates of household financial saving differ, by more than Rs 4,000 billion in 2016-17.
+- Shows: One banknote on a real folding rule with two scales, so that its length has two answers. The scales are old inches and centimetres and are not in the article's proportion.
+- Yellow: the banknote, the same money counted twice.
+- Picture from: Folding rule by AB Måttstockar, Mellösa, Sweden, photograph by R. Henrik Nilsson, 2026, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Mid_20th_century_folding_ruler_graded_in_Swedish_inches_and_centimetres_by_AB_Maattstockar_Melloesa_Sweden.jpg
+- Drawn: 2027-01-02.
+
 ## 2018-07-17 · building-state-capacity-for-regulation
 
 Building State capacity for regulation in India
@@ -2470,6 +2690,66 @@ Building State capacity for regulation in India
 - Idea: Regulators fail because of how they are designed, and a sound design has seven elements that Parliament should write into law.
 - Shows: One large gear with seven small gears in mesh around it. It suits an article about design: the machine works only when every part is there and fits.
 - Yellow: the seven small gears, for the seven elements.
+- Drawn: 2027-01-02.
+
+## 2018-07-07 · sequencing-issues-in-building
+
+Sequencing issues in building jurisprudence: The problems of large bankruptcy cases
+
+- Folder: `posts/2018/07/sequencing-issues-in-building/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/sequencing-issues-in-building.py`.
+- Idea: India's new bankruptcy process took large cases while judges were still new to it; many small cases should have come first.
+- Shows: The liner Mauretania with the small Turbinia, the first boat driven by steam turbines, alongside. The small one came first; the giant used the engine years later.
+- Yellow: the small boat and its course ahead, the small cases that should go first.
+- Picture from: The Mauretania with the Turbinia alongside, unknown photographer, Encyclopaedia Britannica, 1911, public domain, https://commons.wikimedia.org/wiki/File:EB1911_Ship,_Cunard_Liner,_Mauretania,_with_Turbinia_alongside.jpg
+- Drawn: 2027-01-02.
+
+## 2018-06-20 · the-ltcg-tax-will-increase-cost-of
+
+The LTCG tax will increase the cost of investment in India, but not by much
+
+- Folder: `posts/2018/06/the-ltcg-tax-will-increase-cost-of/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-ltcg-tax-will-increase-cost-of.py`.
+- Idea: The tax on long-term capital gains raises the marginal effective tax rate on new investment only from 20.3 to 21.1 per cent.
+- Shows: A real rupee coin with a black slice for what tax took before and one thin sliver more, both drawn to scale. The sliver is carried past the rim to be seen. In the wide picture the slices are drawn out of the coin.
+- Yellow: the sliver the new tax adds, 0.8 parts in 100.
+- Picture from: India, British, 1 Rupee 1944, reverse, photograph by 5snake5, 2020, CC0, https://commons.wikimedia.org/wiki/File:India-British_1_Rupee_1944_-_reverse.jpg
+- Drawn: 2027-01-02.
+
+## 2018-06-13 · do-digitised-land-records-mirror-reality
+
+Do digitised land records mirror reality?
+
+- Folder: `posts/2018/06/do-digitised-land-records-mirror-reality/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/do-digitised-land-records-mirror-reality.py`.
+- Idea: Digitised land records mostly name the right owner, but about half of the parcels measured differed from the recorded area by more than 20 per cent.
+- Shows: An old surveying instrument takes a sight on a plot; a dotted line marks where the record says the plot ends. The size of the part left out is an illustration.
+- Yellow: the line of sight and the part of the plot that the record leaves out.
+- Picture from: The Great Theodolite by Jesse Ramsden, engraving by Hawksworth, published by W. and S. Jones, London, 1797, public domain, https://commons.wikimedia.org/wiki/File:Ramsden_Great_Theodolite.jpg
+- Drawn: 2027-01-02.
+
+## 2018-05-29 · the-economics-of-releasing-v-band-and-e
+
+The economics of releasing the V-band and E-band spectrum in India
+
+- Folder: `posts/2018/05/the-economics-of-releasing-v-band-and-e/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-economics-of-releasing-v-band-and-e.py`.
+- Idea: The V-band and E-band spectrum should be opened with light licensing or none, not released for the most revenue.
+- Shows: A real chart of the radio spectrum with the article's three stretches lifted out of it, and a radio mast. The chart is the American one of 2016.
+- Yellow: the V-band and the two parts of the E-band, in their places on the chart.
+- Picture from: United States Frequency Allocations: The Radio Spectrum, National Telecommunications and Information Administration, January 2016, public domain, https://commons.wikimedia.org/wiki/File:January_2016_Spectrum_Wall_Chart.jpg
+- Drawn: 2027-01-02.
+
+## 2018-05-18 · indias-communication-surveillance
+
+India's communication surveillance through the Puttaswamy lens
+
+- Folder: `posts/2018/05/indias-communication-surveillance/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/indias-communication-surveillance.py`.
+- Idea: Phone tapping, central monitoring and curbs on encryption in India lack judicial oversight and safeguards.
+- Shows: A reel tape recorder with a private message on it: a conversation being recorded. The machine is a Soviet home model, a sign for tapping and not the equipment used in India.
+- Yellow: the private message.
+- Picture from: Yauza 209 reel tape recorder, photograph by Retired electrician, 2021, CC0, https://commons.wikimedia.org/wiki/File:Yauza_209_(as_is)_03.jpg
 - Drawn: 2027-01-02.
 
 ## 2018-03-25 · concerns-about-indian-bankruptcy-reform

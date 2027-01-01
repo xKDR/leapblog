@@ -25,6 +25,7 @@ editors-abstract: >
   unreported. Regular surveys and better updating of records are needed.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Great Theodolite by Jesse Ramsden. Engraving by Hawksworth, published by W. and S. Jones, London, 1797, public domain, via Wikimedia Commons, changed."
 categories: [Information Technology, Public Administration, State Capacity, Infrastructure, Public Goods, Land]
 aliases:
   - /2018/06/do-digitised-land-records-mirror-reality.html

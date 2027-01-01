@@ -21,6 +21,7 @@ editors-abstract: >
   publishes its own.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A folding rule marked in Swedish inches and centimetres, by AB Måttstockar, Mellösa, Sweden, mid 20th century. Photograph by R. Henrik Nilsson, 2026, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Statistical System]
 aliases:
   - /2018/07/discrepancies-in-measurement-of.html

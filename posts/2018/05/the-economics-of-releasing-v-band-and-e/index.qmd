@@ -22,6 +22,7 @@ editors-abstract: >
   many valuable uses cannot be foreseen.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "United States Frequency Allocations: The Radio Spectrum, National Telecommunications and Information Administration, January 2016, public domain, via Wikimedia Commons, changed."
 categories: [Information Technology, Policy Process, Technology Policy, Review of Regulations, Innovation Policy]
 aliases:
   - /2018/05/the-economics-of-releasing-v-band-and-e.html

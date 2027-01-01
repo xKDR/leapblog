@@ -15,6 +15,7 @@ editors-abstract: >
   all later cases. Many small cases should come first.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Mauretania with the Turbinia alongside. Unknown photographer, in the Encyclopaedia Britannica, 1911, public domain, via Wikimedia Commons, changed."
 categories: [Bankruptcy, Banking, Legal System]
 aliases:
   - /2018/07/sequencing-issues-in-building.html

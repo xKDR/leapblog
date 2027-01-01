@@ -20,6 +20,7 @@ editors-abstract: >
   such data.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A drawer of the copyright card catalog, Library of Congress, Washington DC. Photograph by Michael Holley, 2009, public domain, via Wikimedia Commons, changed."
 categories: [Bankruptcy, Statistical System]
 aliases:
   - /2019/01/a-maximalist-approach-to-data-from-ibc.html

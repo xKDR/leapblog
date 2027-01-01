@@ -18,6 +18,7 @@ editors-abstract: >
   results come from a small sample, and larger datasets should test them.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An abandoned factory in Kraków, Poland. Photograph by Piotr Kubowicz, 2011, CC BY 3.0, via Wikimedia Commons, changed."
 categories: [Bankruptcy]
 aliases:
   - /2019/04/the-indian-bankruptcy-reform-old.html
