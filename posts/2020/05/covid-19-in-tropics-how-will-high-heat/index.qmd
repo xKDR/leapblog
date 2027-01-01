@@ -16,6 +16,7 @@ editors-abstract: >
   improve ventilation in air-conditioned spaces.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Coasts: Mapzen terrain tiles, from NASA SRTM and other open data, changed."
 categories: [Covid-19, Public Health]
 aliases:
   - /2020/05/covid-19-in-tropics-how-will-high-heat.html

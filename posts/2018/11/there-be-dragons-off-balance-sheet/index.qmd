@@ -19,6 +19,7 @@ editors-abstract: >
   contain them.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The sea serpent, detail from the Carta Marina, a map by Olaus Magnus, 1539, public domain, via Wikimedia Commons, changed."
 categories: [Risk Management, Public Debt Management, Public Finance, Pension Reforms, Systemic Risk, Prudential Regulation, Banking]
 aliases:
   - /2018/11/there-be-dragons-off-balance-sheet.html

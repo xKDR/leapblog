@@ -16,6 +16,7 @@ editors-abstract: >
   and open, anonymised data.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Vials of a Covid-19 test kit. Photograph by the Centers for Disease Control and Prevention, United States, 2020, public domain, via Wikimedia Commons, changed."
 categories: [Health Policy, Covid-19, Statistical System, Public Health]
 aliases:
   - /2020/04/more-testing-from-concept-to.html

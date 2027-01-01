@@ -2283,6 +2283,16 @@ Estimating customer complaints using Twitter feeds
 - Picture from: The New Oriental Bank and Share Market, Bombay, Illustrated London News, 14 October 1865, public domain, two halves joined, https://commons.wikimedia.org/wiki/File:The_New_Oriental_Bank_and_Share_Market,_Bombay,_from_the_Illustrated_London_News,_1865_a_very_large_scan_of_this_engraving_left_half.jpg
 - Drawn: 2027-01-02.
 
+## 2020-05-04 · covid-19-in-tropics-how-will-high-heat
+Covid-19 in the tropics: How will high heat and humidity shape the outcomes?
+
+- Folder: `posts/2020/05/covid-19-in-tropics-how-will-high-heat/`
+- Paper: sage. Kind: real picture. Option chosen: B. In code: `scripts/thumbnail-drawings/covid-19-in-tropics-how-will-high-heat.py`.
+- Idea: Nobody can yet say whether heat will slow Covid-19 in India, so the picture marks where the question lies.
+- Shows: The globe drawn as the virus, with its spikes; real coasts, no borders, and two pale squares on Lombardy and Wuhan.
+- Yellow: The belt of the tropics.
+- Picture from: Terrain Tiles on AWS (NASA SRTM and other open data), open data, https://registry.opendata.aws/terrain-tiles/
+
 ## 2020-05-03 · why-do-we-not-see-class-action-suits-in
 
 Why do we not see class-action suits in India? The case of consumer finance
@@ -2294,6 +2304,46 @@ Why do we not see class-action suits in India? The case of consumer finance
 - Yellow: the customers' claims, which are not weighed together.
 - Picture from: Balance scales dated 1796, watercolour by William Kieckhofel, c. 1940, National Gallery of Art, Washington, CC0, https://commons.wikimedia.org/wiki/File:William_Kieckhofel,_Balance_Scales,_c._1940,_NGA_26741.jpg
 - Drawn: 2027-01-02.
+
+## 2020-04-23 · liberalising-foreign-capital-flows-in
+Liberalising foreign capital flows in government debt: No time for incrementalism
+
+- Folder: `posts/2020/04/liberalising-foreign-capital-flows-in/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/liberalising-foreign-capital-flows-in.py`.
+- Idea: Three routes into government debt where there should be one.
+- Shows: Teen Darwaza, Ahmedabad: one arch under a bar, one behind a grille, one open, with foreign money at each.
+- Yellow: The open arch and its money: the Fully Accessible Route.
+- Picture from: Teen Darwaza 1880s, attributed to Charles Lickfold, public domain, https://commons.wikimedia.org/wiki/File:Teen_Darwaza_1880s.jpg
+
+## 2020-04-12 · more-testing-from-concept-to
+More testing: From concept to implementation
+
+- Folder: `posts/2020/04/more-testing-from-concept-to/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/more-testing-from-concept-to.py`.
+- Idea: Testing can answer four questions and India mostly asks one.
+- Shows: The four vials of a real Covid-19 test kit in a drawn box, their labels counting one to four.
+- Yellow: The first vial: testing a patient.
+- Picture from: CDC COVID-19 test kit, Centers for Disease Control and Prevention, 2020, public domain, https://commons.wikimedia.org/wiki/File:CDC_COVID-19_test_kit.jpg
+
+## 2020-04-10 · indian-supreme-court-on-virtual
+Indian Supreme Court on virtual currency: Regulatory governance implications
+
+- Folder: `posts/2020/04/indian-supreme-court-on-virtual/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/indian-supreme-court-on-virtual.py`.
+- Idea: A court ruled on virtual currency.
+- Shows: A real courtroom gavel over a coin of square pixels.
+- Yellow: The coin: the virtual currency.
+- Picture from: Air Force gavel (cropped), Grace Lee, U.S. Air Force, 2013, public domain, https://commons.wikimedia.org/wiki/File:Air_Force_gavel_(cropped).JPG
+
+## 2020-04-10 · comments-on-draft-personal-data-10
+Comments on the draft Personal Data Protection Bill, 2019: Part II
+
+- Folder: `posts/2020/04/comments-on-draft-personal-data-10/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/comments-on-draft-personal-data-10.py`.
+- Idea: The draft Bill protects personal data too weakly in seven places discussed.
+- Shows: A punched data card of 1895 seen through a keyhole.
+- Yellow: Seven holes, one for each section of the Bill the authors criticise.
+- Picture from: Hollerith Punched Card, unknown author, 1895, public domain, https://commons.wikimedia.org/wiki/File:Hollerith_Punched_Card.jpg
 
 ## 2020-04-07 · rbi-vs-covid-19-understanding
 
@@ -2823,6 +2873,16 @@ Credit stress in large Indian firms
 - Yellow: the coin, which is the debt.
 - Picture from: Barbour's flax thread works, Paterson, New Jersey, undated print, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:Barbour%27s_flax_thread_works._Patterson,_New_Jersey_LCCN2003677875.jpg
 - Drawn: 2027-01-02.
+
+## 2018-11-13 · there-be-dragons-off-balance-sheet
+There be dragons: Off-balance-sheet liabilities of the Indian State
+
+- Folder: `posts/2018/11/there-be-dragons-off-balance-sheet/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/there-be-dragons-off-balance-sheet.py`.
+- Idea: Liabilities that are off the chart are as large as the debt on it.
+- Shows: The sea serpent of the Carta Marina coiling round a ship, with the ship's course in black squares.
+- Yellow: The serpent: the off-balance-sheet liabilities.
+- Picture from: Carta Marina, Olaus Magnus, 1539, public domain, https://commons.wikimedia.org/wiki/File:Carta_Marina.jpeg
 
 ## 2018-11-06 · rbis-alternative-route-for-foreign-debt
 
