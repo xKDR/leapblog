@@ -4,10 +4,12 @@ project:
   render:
     - "**/*.qmd"   # repo docs (README.md, NAMING.md) are not site pages
   resources:
-    - js/vendor/
-    - assets/   # referenced only by the post-render hook, so Quarto's
+    # the first slash means this folder only: without it, every folder of the
+    # name is copied, those inside _cache/ too, and more at every build
+    - /js/vendor/
+    - /assets/   # referenced only by the post-render hook, so Quarto's
                    # resource discovery would otherwise skip it
-    - "!assets/fonts/pdf/"   # fonts only LaTeX reads, for the article PDFs: not part of the website
+    - "!/assets/fonts/pdf/"   # fonts only LaTeX reads, for the article PDFs: not part of the website
   pre-render:
     - scripts/make-picture-credits.py   # one page of credits, from the articles' headers
   post-render:
