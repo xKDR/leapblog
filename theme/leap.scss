@@ -3385,9 +3385,13 @@ $row-thumb: 200px;
     .bi-link-45deg, .bi-check2 { font-size: 19px; }      // drawn smaller in their box than the network marks
     &:hover, &:focus-visible { background: $leap-yellow; color: $ink; text-decoration: none; }
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
-  .leap-rail-up { font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0.04em;
-    text-transform: uppercase; white-space: nowrap; color: $ink-soft; text-decoration: none;
-    &:hover, &:focus-visible { color: $leap-black;
+  // plain words under the contents, outside both boxes: there when wanted, quiet when not
+  .leap-rail > .leap-rail-up { flex: none; align-self: flex-start; margin: 0; padding: 0; font-family: $font-ui; font-weight: 400;
+    font-size: 13px; line-height: 20px; letter-spacing: 0; white-space: nowrap; color: $leap-black; text-decoration: none;
+    opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    &::before { content: "\F148"; font-family: bootstrap-icons; font-size: 12px; margin-right: 6px; vertical-align: -1px; }
+    &.is-on { opacity: 0.8; visibility: visible; transition-delay: 0s; }
+    &.is-on:hover, &.is-on:focus-visible { opacity: 1; color: $leap-black;
       text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 3px; }
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
 }

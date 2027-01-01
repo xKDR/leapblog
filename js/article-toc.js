@@ -10,7 +10,7 @@
 //
 // Wide screens (>= 1280px, see .leap-rail in theme/leap.scss): a rail in the
 // left column. It holds a tall card (the article's square picture, its title,
-// share boxes and a link back to the top) over the contents box. The
+// share boxes) over the contents box, with "Back to top" under both. The
 // contents starts level
 // with the text, follows the reader down the page, comes to rest a fixed
 // distance below the top of the window, and stops at the end of the
@@ -115,7 +115,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var rail = document.createElement("aside");
   rail.className = "leap-rail";
 
-  // the card: picture and title over a row of share boxes and "Back to top".
+  // the card: picture and title over a row of share boxes; "Back to top"
+  // stands by itself under the contents.
   // It is not one link any more, because links cannot sit inside a link: the
   // picture with the title, and the words "Back to top", each go to the top.
   var card = document.createElement("div");
@@ -218,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
   toTop(up);
   var row = document.createElement("div");
   row.className = "leap-rail-row";
-  row.appendChild(shares); row.appendChild(up);
+  row.appendChild(shares);
   card.appendChild(head); card.appendChild(row); card.appendChild(said);
   rail.appendChild(card);
 
@@ -251,6 +252,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.target.closest("a")) disc.open = false;   // jump, then fold away
     });
   }
+  rail.appendChild(up);          // plain words under the contents, outside both boxes
   document.body.appendChild(rail);
 
   // ---- place the rail (wide screens) --------------------------------------
@@ -277,7 +279,9 @@ document.addEventListener("DOMContentLoaded", function () {
     top = Math.min(top, end - rail.offsetHeight);
     rail.style.top = Math.round(top) + "px";
     // the card shows once the header is above it, and goes when the article ends
-    card.classList.toggle("is-on", headBottom < top && end - top > card.offsetHeight + GAP);
+    var on = headBottom < top && end - top > card.offsetHeight + GAP;
+    card.classList.toggle("is-on", on);
+    up.classList.toggle("is-on", on);
   }
 
   // ---- a contents box too tall for the window -----------------------------
@@ -321,8 +325,9 @@ document.addEventListener("DOMContentLoaded", function () {
   function size(room) {
     if (turning) return;                // not under the reader's fingers
     // everything in the rail that is not the list: the card, the gap, the heading
-    var rest = card.offsetHeight + (parseFloat(getComputedStyle(rail).rowGap) || 0) +
-               toc.offsetHeight - view.offsetHeight;
+    var gap = parseFloat(getComputedStyle(rail).rowGap) || 0;
+    var rest = card.offsetHeight + gap + toc.offsetHeight - view.offsetHeight +
+               gap + up.offsetHeight;
     var long = list.scrollHeight > room - rest + 0.5, cut = "";
     view.classList.toggle("is-long", long);
     var all = rows();
