@@ -190,6 +190,16 @@ local function cite_as(fm, people, iso, url)
       end
     end,
   })
+  -- two authors, the first printed as written: no comma before "and"
+  -- (scripts/label-articles.py does the same on the web page)
+  if found and #people == 2 and people[1].literal then
+    for i = 1, #found - 2 do
+      if found[i].t == "Str" and found[i].text:match(",$") and found[i + 2].t == "Str" and found[i + 2].text == "and" then
+        found[i] = pandoc.Str((found[i].text:gsub(",$", "")))
+        break
+      end
+    end
+  end
   return found
 end
 

@@ -154,8 +154,10 @@ def check_authors():
     for qmd in sorted(base.glob("*.qmd")):
         if qmd.name == "index.qmd":
             continue
-        if not (base / "img" / (qmd.stem + ".png")).is_file():
-            err(rel(qmd), f"no picture at authors/img/{qmd.stem}.png")
+        # only a person with a photograph has a picture (scripts/make-authors.py)
+        want = f"/authors/img/{qmd.stem}.png"
+        if want in qmd.read_text(encoding="utf-8") and not (base / "img" / (qmd.stem + ".png")).is_file():
+            err(rel(qmd), f"shows a photograph, but there is no {want[1:]}")
     for img in sorted((base / "img").glob("*")):
         if img.suffix != ".png":
             err(rel(img), "author pictures are PNG")

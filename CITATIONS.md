@@ -24,6 +24,7 @@ More cases:
 
 - **One author:** `Burman, Anirudh. 2026. “…”`
 - **Two authors:** `Bordoloi, Animesh, and Prashant Narang. 2026. “…”` (the comma before "and" stays)
+- **Two authors, the first not inverted:** `Surya Prakash B. S. and Kangan Upadhye. 2020. “…”` (no comma before "and": Chicago's comma is there only because the first name is turned round)
 - **Four to ten authors:** all are named, in the article's order.
 - **A body, not a person:** printed as written, never inverted: `The Leap Journal Editors. 2026. “…”`
 - **In the text of another article:** `(Singh, Suresh, and Thomas 2026)`; four or more authors: `(Aggarwal et al. 2026)`.

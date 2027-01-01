@@ -17,6 +17,12 @@ left, as the guide "Getting Leap articles found" lists it:
    `editors-abstract:` (prompts/abstracts/README.md) goes into that tag and
    into the fact sheet, so every article carries an abstract.
 
+5. One comma. The citation style puts a comma before "and" in every list of
+   authors. Chicago wants it between two names only when the first is turned
+   round (`Burman, Anirudh, and ...`), so it comes out where the first of two
+   authors is printed as written (`Surya Prakash B. S. and Kangan Upadhye`).
+   theme/pdf/leap-pdf.lua does the same for the PDF.
+
 Idempotent: a page already labelled is rewritten to the same thing. Runs over
 the built site (_site); a partial render is safe.
 
@@ -102,8 +108,18 @@ def fact_sheet(meta, rel, reg, has_pdf):
     return sheet, topics
 
 
+def two_names(text, meta):
+    """Take the comma out from between two authors when the first is not inverted."""
+    names = [a.get("name") if isinstance(a, dict) else a for a in meta.get("author") or []]
+    if len(names) != 2 or not (isinstance(names[0], dict) and "literal" in names[0]):
+        return text
+    first = html.escape(names[0]["literal"], quote=False)
+    return re.sub(r"(quarto-appendix-citeas\"[^>]*>\s*" + r"\s+".join(map(re.escape, first.split())) + r"),(\s+and\s)",
+                  r"\1\2", text, count=1)
+
+
 def label(page, meta, rel, reg):
-    text = page.read_text(encoding="utf-8")
+    text = two_names(page.read_text(encoding="utf-8"), meta)
     has_pdf = (page.parent / "index.pdf").exists()
     sheet, topics = fact_sheet(meta, rel, reg, has_pdf)
     # take off what an earlier run added, then add it afresh
