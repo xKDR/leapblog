@@ -1292,6 +1292,331 @@ Examining grievances and redress for banking products
 - Picture from: Postcard of the Bank of Bengal, Calcutta, author unknown, about 1900 (the date given on Commons), public domain, https://commons.wikimedia.org/wiki/File:Old_Bank_Of_Bengal_building.jpg
 - Drawn: 2026-12-31.
 
+## 2022-08-12 · timeliness-in-government-contracting
+
+Timeliness in government contracting: Evidence from the country's largest metro-rail network
+
+- Folder: `posts/2022/08/timeliness-in-government-contracting/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/timeliness-in-government-contracting.py`.
+- Idea: The Delhi metro awards contracts in about three months and pays bills in about four days, yet its three phases finished 15, 32 and 102 months late.
+- Shows: An elevated metro line with one span still missing. The train stands at the gap, under a clock. The gap is a sign for a late project and not a real place.
+- Yellow: the clock and the missing span, the time lost in building.
+- Drawn: 2027-01-02.
+
+## 2022-07-13 · identifying-roadblocks-in-highway
+
+Identifying roadblocks in highway contracting: Lessons from NHAI litigation
+
+- Folder: `posts/2022/07/identifying-roadblocks-in-highway/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/identifying-roadblocks-in-highway.py`.
+- Idea: Of the 635 court cases read on national highway contracts, 420 arose after the contract was awarded, while it was being managed.
+- Shows: A road with four lanes, one for each stage of a contract: design, award, management and closure. Each full barrier is 42 cases, so the lanes hold 0, 11, 420 and 1. The 203 cases with no clear stage are left out. In the wide picture the road is turned on its side.
+- Yellow: the barriers, nearly all of them in the third lane.
+- Drawn: 2027-01-02.
+
+## 2022-07-03 · measuring-financial-inclusion-how-much
+
+Measuring financial inclusion: How much do households participate in the formal financial system?
+
+- Folder: `posts/2022/07/measuring-financial-inclusion-how-much/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/measuring-financial-inclusion-how-much.py`.
+- Idea: Of ten kinds of financial product, the middle household holds three in most years, and only two by 2021.
+- Shows: The real cover of a British Post Office Savings Bank book of 1869, with ten tabs drawn on its edge, one for each product the article counts.
+- Yellow: three tabs of the ten, what the middle household holds in most years.
+- Picture from: Front cover of a Post Office Savings Bank deposit book, UK General Post Office, 1869, public domain, https://commons.wikimedia.org/wiki/File:Front_cover_of_Post_Office_Savings_Bank_deposit_book.jpg
+- Drawn: 2027-01-02.
+
+## 2022-06-15 · reconsidering-sebi-disgorgement
+
+Reconsidering SEBI disgorgement
+
+- Folder: `posts/2022/06/reconsidering-sebi-disgorgement/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/reconsidering-sebi-disgorgement.py`.
+- Idea: SEBI orders people to give up wrongful gains, but in 9% of the cases it does not find that there was a gain.
+- Shows: A real old cash register with its drawer open and a dotted arrow leading out of it. It explains the word disgorgement and not the finding. The machine is a Canadian shop till; the money and the arrow are drawn.
+- Yellow: the money in the drawer, and its way out.
+- Picture from: Antique cash register, Heritage Acres, Saanichton, British Columbia, Thomas Quine, 2018, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Antique_cash_register_(43766820702).jpg
+- Drawn: 2027-01-02.
+
+## 2022-06-10 · a-battle-in-andhra-pradesh-2018-2022
+
+Threats to legal certainty in government contracting by electricity distribution companies
+
+- Folder: `posts/2022/06/a-battle-in-andhra-pradesh-2018-2022/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/a-battle-in-andhra-pradesh-2018-2022.py`.
+- Idea: Electricity companies in Andhra Pradesh tried to pay less than they had agreed for wind and solar power, and the High Court held that the agreed price stands.
+- Shows: A wind turbine sending its power to the grid, with six places for coins below. Three coins are there and three are only dotted. Three of six is an illustration: the article gives no figure for the lower price.
+- Yellow: the money that was paid, less than was agreed.
+- Drawn: 2027-01-02.
+
+## 2022-06-03 · how-orderly-is-evolution-of-indian
+
+How "orderly" is the evolution of the Indian yield curve?
+
+- Folder: `posts/2022/06/how-orderly-is-evolution-of-indian/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/how-orderly-is-evolution-of-indian.py`.
+- Idea: After rates were cut, the yields of government bonds of different maturities stopped moving together, and they have only partly come back into step.
+- Shows: A real Government of India prize bond of 1964 cut into five strips, one for each maturity in the article. The strips no longer line up. How far each has moved is illustrative. The signatures, numbers, stamps, last lines of text and state emblem have been cleared.
+- Yellow: the strip for the one-year bond, which had the highest volatility in the third period.
+- Picture from: India 1964 Premium Prize Bond certificate, Government of India, 1964, public domain, https://commons.wikimedia.org/wiki/File:India_1964_Premium_Prize_Bond_certificate.jpg
+- Drawn: 2027-01-02.
+
+## 2022-05-14 · consumer-grievance-redress-in-indian
+
+Consumer grievance redress in Indian financial markets
+
+- Folder: `posts/2022/05/consumer-grievance-redress-in-indian/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/consumer-grievance-redress-in-indian.py`.
+- Idea: For every complaint about banking and payments that reaches the system, 60 grievances do not.
+- Shows: A real old telephone with one complaint spoken into it, and 60 small bubbles for those that nobody hears. The telephone stands for making a complaint and is not in the article.
+- Yellow: the one complaint that reaches the system.
+- Picture from: Candlestick telephone by Western Electric, Nuberger13, 2008, public domain, https://commons.wikimedia.org/wiki/File:Candlestick_phone.JPG
+- Drawn: 2027-01-02.
+
+## 2022-04-19 · implications-of-free-transmission-of
+
+Implications of free transmission of renewable energy
+
+- Folder: `posts/2022/04/implications-of-free-transmission-of/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/implications-of-free-transmission-of.py`.
+- Idea: Renewable power uses the national grid without paying for the wires, while other generators pay more.
+- Shows: Two roads for power, each with a toll gate. For the sun the bar is up. For the coal power station it is down, and there are coins to pay. The gate stands for the charge; coal plants pay more and are not stopped.
+- Yellow: the sun's power, which goes through without paying.
+- Drawn: 2027-01-02.
+
+## 2022-03-29 · how-competitive-is-bidding-in
+
+How competitive is bidding in infrastructure public procurement? A study of road and water projects in five Indian states
+
+- Folder: `posts/2022/03/how-competitive-is-bidding-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/how-competitive-is-bidding-in.py`.
+- Idea: A road contract should draw eight or more bids by the rule of thumb, and the typical one in these states drew about three.
+- Shows: A real engraving of a steam road roller, with places for eight bids. Three envelopes came and five places are empty. Three is the middle of the five state medians for roads. The roller is American and stands for road building.
+- Yellow: the three bids that came.
+- Picture from: A modern road roller in 1893, engraving from Good Roads, unknown engraver, 1893, public domain, https://commons.wikimedia.org/wiki/File:A_Modern_Road-Roller_in_1893.jpg
+- Drawn: 2027-01-02.
+
+## 2022-03-27 · how-did-courts-respond-to-pandemic
+
+How did courts respond to the pandemic lockdowns: Evidence from the NCLT
+
+- Folder: `posts/2022/03/how-did-courts-respond-to-pandemic/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/how-did-courts-respond-to-pandemic.py`.
+- Idea: The company law tribunal closed six cases a day in each courtroom before the pandemic and three in 2021.
+- Shows: A real empty courtroom under a drawn screen with six places, three of them filled. The courtroom is an old American one and stands for any courtroom.
+- Yellow: the three cases closed in each courtroom a day in 2021.
+- Picture from: Interior Court House, Harris & Ewing Collection, Library of Congress, between 1905 and 1945, public domain, https://commons.wikimedia.org/wiki/File:Interior_Court_House_LOC_hec.14457.jpg
+- Drawn: 2027-01-02.
+
+## 2022-03-13 · the-industry-structure-of-indias-large
+
+The industry structure of India's large firms: IT is the biggest industry
+
+- Folder: `posts/2022/03/the-industry-structure-of-indias-large/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-industry-structure-of-indias-large.py`.
+- Idea: Information technology is the biggest industry among India's large non-financial firms, with 22.84 per cent of value added.
+- Shows: A real computer terminal with three factories on its screen, as tall as the shares of the three largest industries: information technology, chemicals and mining. In the wide picture the factories are drawn a second time, larger. Only the heights are to scale.
+- Yellow: the tallest factory, which is information technology.
+- Picture from: DEC VT100 terminal at the Living Computer Museum, Jason Scott, 2013, CC BY 2.0, https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg
+- Drawn: 2027-01-02.
+
+## 2022-01-10 · a-liquidity-window-for-mutual-funds
+
+A cooperative liquidity window for mutual funds: A debate
+
+- Folder: `posts/2022/01/a-liquidity-window-for-mutual-funds/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-liquidity-window-for-mutual-funds.py`.
+- Idea: Debt funds promise cash in a day or two but hold bonds that are hard to sell, so one side proposes a pool of cash built by the funds themselves. The other side says it cannot replace financial reform.
+- Shows: A real cashier's window in an old bank hall in San Francisco, with stacks of coins standing ready behind it. The bank stands for any cashier's window, the words on it are painted out, and the number of coins means nothing. The picture shows the proposal and not the objections to it.
+- Yellow: the coins, the money the funds would pool for an emergency.
+- Picture from: Cashier's window, Anglo and London Paris National Bank, San Francisco, Historic American Buildings Survey, undated, public domain, https://commons.wikimedia.org/wiki/File:INTERIOR,_MAIN_BANKING_HALL,_DETAIL_OF_TELLERS_CAGE_-_Anglo_and_London_Paris_National_Bank,_One_Sansome_Street,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,144-11.tif
+- Drawn: 2027-01-02.
+
+## 2021-12-20 · the-footprint-of-union-government
+
+The footprint of union government procurement in India
+
+- Folder: `posts/2021/12/the-footprint-of-union-government/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-footprint-of-union-government.py`.
+- Idea: The union government and its companies bought goods, services and works worth about 12 per cent of GDP in 2016-17.
+- Shows: A real ten rupee note of the Government of India from 1910. A strip of it is cut off and leads by a dotted line to an engine for goods, a computer for services and a bridge for works. These three are our examples. In the wide picture they stand in a column beside the note.
+- Yellow: the strip, 12 per cent of the width of the note.
+- Picture from: Government of India, 10 rupees, 1910, National Numismatic Collection, National Museum of American History, image by Godot13, public domain, https://commons.wikimedia.org/wiki/File:IND-A10a-Government_of_India-10_Rupees_(1910).jpg
+- Drawn: 2027-01-02.
+
+## 2021-12-14 · bringing-gender-equality-in-hindu
+
+Bringing gender equality in the Hindu Succession Act: An overdue reform
+
+- Folder: `posts/2021/12/bringing-gender-equality-in-hindu/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/bringing-gender-equality-in-hindu.py`.
+- Idea: When a Hindu widow dies without children or a will, what she earned goes to her husband's family before her own parents.
+- Shows: A real old iron key with a tag that bears the sign for a woman. Dots lead from the tag to a house that bears the sign for a man. The key is Spanish and stands for any house key. In the wide picture it hangs by its ring.
+- Yellow: the tag and the dots, her property on its way to his family.
+- Picture from: Key MET 51226, iron, Spanish, 16th century, The Metropolitan Museum of Art, gift of Henry G. Marquand, CC0, https://commons.wikimedia.org/wiki/File:Key_MET_51226.jpg
+- Drawn: 2027-01-02.
+
+## 2021-12-05 · keshav-desiraju
+
+Keshav Desiraju
+
+- Folder: `posts/2021/12/keshav-desiraju/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/keshav-desiraju.py`.
+- Idea: A tribute to a civil servant who was a terrific listener and who loved literature, music and museums.
+- Shows: A southern veena from a book of 1891, with its sound drawn as three rings of dots that grow smaller and fade as they rise. The article names music but not the veena; he wrote a life of the singer M. S. Subbulakshmi.
+- Yellow: the sound, what he listened to and what stays after the music ends.
+- Picture from: C. R. Day, The Music and Musical Instruments of Southern India and the Deccan, 1891, public domain, https://commons.wikimedia.org/wiki/File:The_Music_and_Musical_Instruments_of_Southern_India_and_the_Deccan_(page_139_crop).jpg
+- Drawn: 2027-01-02.
+
+## 2021-11-19 · the-lowest-hanging-fruit-on-coconut
+
+The lowest hanging fruit on the coconut tree: India's climate transition through the price system in the power sector
+
+- Folder: `posts/2021/11/the-lowest-hanging-fruit-on-coconut/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-lowest-hanging-fruit-on-coconut.py`.
+- Idea: Electricity is the place for India to begin cutting carbon, through a power sector built on prices and a carbon tax.
+- Shows: A coconut palm from a book on the plants of Malabar, printed in 1678. Its lowest fruit carries an electric bolt, and a dotted line measures how high it hangs. The fruit is much larger than life. In the wide picture the trunk is shortened.
+- Yellow: the lowest fruit, the power sector.
+- Picture from: Tenga, after Antoni Jacobi Goedkint, from Hendrik van Rheede, Hortus Indicus Malabaricus, 1678, public domain, https://commons.wikimedia.org/wiki/File:Tenga_1-1_Rheede_1678.png
+- Drawn: 2027-01-02.
+
+## 2021-11-15 · lessons-from-covid-19-vaccine
+
+Lessons from the COVID-19 vaccine procurement of 2021
+
+- Folder: `posts/2021/11/lessons-from-covid-19-vaccine/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/lessons-from-covid-19-vaccine.py`.
+- Idea: Fourteen state and city agencies asked for bids to sell them vaccine, and only five got any.
+- Shows: A glass syringe from a first aid book of 1909 with fourteen drawn vials, five full and nine empty. A full vial means that a bid came, not that vaccine was bought. In the wide picture the syringe stands beside the vials.
+- Yellow: the five vials, the five buyers that got bids.
+- Picture from: Jeringa de Pravaz, from a first aid book by Cecilia Grierson, Buenos Aires, 1909, public domain, https://commons.wikimedia.org/wiki/File:Grierson_162a_Jeringa_de_Pravaz.jpg
+- Drawn: 2027-01-02.
+
+## 2021-05-10 · backdoors-to-encryption-analysing
+
+Backdoors to encryption: Analysing an intermediary's duty to provide 'technical assistance'
+
+- Folder: `posts/2021/05/backdoors-to-encryption-analysing/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/backdoors-to-encryption-analysing.py`.
+- Idea: The government should not make firms build backdoors into encryption, because a way in for the police weakens everyone's security.
+- Shows: A real Enigma cipher machine with a large second lock fitted to its face and three squares running out of its side. The machine stands for encryption in general and is not in the article. The lock, the rings round the keys, the plugs and the squares are drawn. In the wide picture the case is wider than the real one.
+- Yellow: the added lock and what leaves through it.
+- Picture from: An Enigma machine, Robert-brook, 2018, CC0, https://commons.wikimedia.org/wiki/File:An_Enigma_machine.jpg
+- Drawn: 2027-01-02.
+
+## 2021-04-27 · vaccination-in-india-how-will-demand
+
+Vaccination in India: How will demand change when persons above age 18 are eligible?
+
+- Folder: `posts/2021/04/vaccination-in-india-how-will-demand/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/vaccination-in-india-how-will-demand.py`.
+- Idea: Opening vaccination to everyone above 18 takes the number of people eligible from 446 million to 1.06 billion.
+- Shows: Four vials, one for each age group from youngest to oldest, each with a body as tall as the group is large: 344, 622, 321 and 125 million. Those under 18 are only a dotted outline, because they are not eligible.
+- Yellow: the group aged 18 to 44, which is new and the largest.
+- Drawn: 2027-01-02.
+
+## 2021-04-22 · analysing-bambawale-et-al-2021
+
+Analysing Bambawale, et. al., 2021 ("Strategic patience and flexible policies: How India can rise to the China challenge")
+
+- Folder: `posts/2021/04/analysing-bambawale-et-al-2021/`
+- Paper: blush. Kind: object. In code: `scripts/thumbnail-drawings/analysing-bambawale-et-al-2021.py`.
+- Idea: A strategy towards China has to plan for every reply China may make, for example by growing in so many markets at once that pushing back in all of them hurts China itself.
+- Shows: A board of Go, the old Chinese game of surrounding ground, with five yellow stones spread far apart and seven black ones that cannot answer them all. The wide picture is a close view of part of a larger board. The position is made up, and the game is not in the article.
+- Yellow: the five spread stones.
+- Drawn: 2027-01-02.
+
+## 2021-04-14 · online-dispute-resolution-in-india
+
+Online dispute resolution in India: Looking beyond the window of opportunity
+
+- Folder: `posts/2021/04/online-dispute-resolution-in-india/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/online-dispute-resolution-in-india.py`.
+- Idea: Settling disputes online has an opening in India, but it should stay mostly voluntary, because many people are not online.
+- Shows: A real desktop computer of the 1980s with drawn scales of justice on its screen. In the wide picture the scales are drawn a second time, large. The computer is only a sign for disputes settled online and is not in the article.
+- Yellow: the scales on the screen.
+- Picture from: IBM PC XT (transparent), composite by Hidalgo944 from photographs by Hidalgo944, Fried Dough and FA2010, undated, CC0 and public domain, https://commons.wikimedia.org/wiki/File:IBM_PC_XT_(transparent).png
+- Drawn: 2027-01-02.
+
+## 2021-04-13 · analysing-indias-kyc-framework-can-we
+
+Analysing India's KYC framework: Can we do things better?
+
+- Folder: `posts/2021/04/analysing-indias-kyc-framework-can-we/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/analysing-indias-kyc-framework-can-we.py`.
+- Idea: India asks far more proof, above all of address, than other countries do before a person may use a bank.
+- Shows: A bank's vault from an old engraving, and three drawn papers with a house on each, the proofs of address asked for before a customer gets in. The vault is in New York and stands for a bank in general.
+- Yellow: the three houses: current, permanent and residence address.
+- Picture from: Ocean National Bank vault door, unknown artist, in George W. Walling, Recollections of a New York Chief of Police, 1887, public domain, https://commons.wikimedia.org/wiki/File:Ocean_National_Bank_vault_door.png
+- Drawn: 2027-01-02.
+
+## 2021-04-08 · measuring-institutional-capacity-in
+
+Measuring institutional capacity in property tax systems: A case study of ten cities in India
+
+- Folder: `posts/2021/04/measuring-institutional-capacity-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/measuring-institutional-capacity-in.py`.
+- Idea: Every one of the ten cities collects less property tax than it demands, so a city's capacity to collect must be measured and not assumed.
+- Shows: Houses on the riverfront of Varanasi, one of the ten cities, in a photograph of the 1860s, with a drawn measuring rule along the river. The rule carries no result.
+- Yellow: the rule, which has ten long divisions, one for each city.
+- Picture from: Benares, General View of Bathing Ghats, Samuel Bourne, late 1860s, Los Angeles County Museum of Art, public domain, https://commons.wikimedia.org/wiki/File:Benares,_General_View_of_Bathing_Ghats_LACMA_M.90.24.60.jpg
+- Drawn: 2027-01-02.
+
+## 2020-05-25 · constitutionalism-during-crisis-case-of
+
+Constitutionalism during a crisis: The case of Aarogya Setu
+
+- Folder: `posts/2020/05/constitutionalism-during-crisis-case-of/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/constitutionalism-during-crisis-case-of.py`.
+- Idea: The state can make people install a contact tracing app only through a specific law, and there was none.
+- Shows: The app's phone on a slab that needs four supports, for the four parts of the test of a limit on privacy. The first, a law, is only an outline, which is the article's argument.
+- Yellow: the support that is not there: the law.
+- Drawn: 2027-01-02.
+
+## 2019-04-09 · delays-in-deposit-insurance
+
+Delays in deposit insurance
+
+- Folder: `posts/2019/04/delays-in-deposit-insurance/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/delays-in-deposit-insurance.py`.
+- Idea: Depositors of failed banks waited 2.1 years on average for their insured money, five times the five months the law allows.
+- Shows: A locked bank, then a month for each square: five black steps to an empty note where the money was due, and twenty more to the real one. The length of the yellow path makes the wait plain.
+- Yellow: the twenty extra months, and the money at the end of them.
+- Drawn: 2027-01-02.
+
+## 2019-03-29 · estimates-of-household-debt-in-india
+
+Estimates of household debt in India
+
+- Folder: `posts/2019/03/estimates-of-household-debt-in-india/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/estimates-of-household-debt-in-india.py`.
+- Idea: Far more households in India borrow from informal lenders (32 per cent) than from banks and other formal lenders (13 per cent).
+- Shows: A shop and a bank's safe above one house, with five lines of credit from the shop and two from the safe. It answers who India's households borrow from at a glance.
+- Yellow: borrowing from informal lenders: shops, moneylenders, relatives and friends.
+- Drawn: 2027-01-02.
+
+## 2018-07-17 · building-state-capacity-for-regulation
+
+Building State capacity for regulation in India
+
+- Folder: `posts/2018/07/building-state-capacity-for-regulation/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/building-state-capacity-for-regulation.py`.
+- Idea: Regulators fail because of how they are designed, and a sound design has seven elements that Parliament should write into law.
+- Shows: One large gear with seven small gears in mesh around it. It suits an article about design: the machine works only when every part is there and fits.
+- Yellow: the seven small gears, for the seven elements.
+- Drawn: 2027-01-02.
+
+## 2018-03-25 · concerns-about-indian-bankruptcy-reform
+
+Concerns about the Indian bankruptcy reform
+
+- Folder: `posts/2018/03/concerns-about-indian-bankruptcy-reform/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/concerns-about-indian-bankruptcy-reform.py`.
+- Idea: A higher bid that comes after the creditors have chosen should not reopen the sale.
+- Shows: A chosen bid of 6,700 crore rupees and a later one of 7,300 crore, drawn to scale, with a clock and a dotted line between them. The picture puts the whole question, higher but late, in one view.
+- Yellow: the late bid.
+- Drawn: 2027-01-02.
+
 ## 2018-03-13 · the-policy-posture-as-incomplete
 
 The policy posture as an incomplete contract

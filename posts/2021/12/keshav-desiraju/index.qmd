@@ -15,6 +15,7 @@ editors-abstract: >
   listener.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A southern veena. Plate from C. R. Day, The Music and Musical Instruments of Southern India and the Deccan, 1891, public domain, via Wikimedia Commons, changed."
 categories: [Health Policy]
 aliases:
   - /2021/12/keshav-desiraju.html

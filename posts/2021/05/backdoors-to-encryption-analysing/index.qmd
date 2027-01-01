@@ -22,6 +22,7 @@ editors-abstract: >
   to data that firms hold and their own hacking skills under proper oversight.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An Enigma cipher machine. Photograph by Robert-brook, 2018, CC0, via Wikimedia Commons, changed."
 categories: [Information Technology, Civil Liberties, Privacy, Technology Policy, Surveillance]
 aliases:
   - /2021/05/backdoors-to-encryption-analysing.html

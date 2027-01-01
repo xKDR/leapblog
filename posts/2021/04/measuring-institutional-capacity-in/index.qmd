@@ -17,6 +17,7 @@ editors-abstract: >
   measured.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Varanasi from the river. Photograph by Samuel Bourne, late 1860s, Los Angeles County Museum of Art, public domain, via Wikimedia Commons, changed."
 categories: [Urban Reforms, Public Administration, Public Finance, State Capacity, Tax Administration]
 aliases:
   - /2021/04/measuring-institutional-capacity-in.html

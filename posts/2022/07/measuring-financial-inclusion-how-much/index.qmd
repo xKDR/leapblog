@@ -22,6 +22,7 @@ editors-abstract: >
   times a year.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Front cover of a Post Office Savings Bank deposit book, United Kingdom. General Post Office, 1869, public domain, via Wikimedia Commons, changed."
 categories: [Household Finance, ESG, Statistical System]
 aliases:
   - /2022/07/measuring-financial-inclusion-how-much.html

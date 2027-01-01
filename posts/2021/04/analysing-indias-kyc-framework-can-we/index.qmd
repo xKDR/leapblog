@@ -26,6 +26,7 @@ editors-abstract: >
   right of appeal.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The vault of the Ocean National Bank, New York. Engraving by an unknown artist, from George W. Walling, Recollections of a New York Chief of Police, 1887, public domain, via Wikimedia Commons, changed."
 categories: [Regulatory Governance, Legal Framework, Financial Sector Regulation, Banking]
 aliases:
   - /2021/04/analysing-indias-kyc-framework-can-we.html
