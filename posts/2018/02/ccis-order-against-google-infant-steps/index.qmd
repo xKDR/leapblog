@@ -17,6 +17,7 @@ editors-abstract: >
   cases.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Googleplex, Google's headquarters in Mountain View, California. Photograph by Håkan Dahlström, 2009, CC BY 2.0, via Wikimedia Commons, changed."
 categories: [Information Technology, Online Business, Network Effects, Competition]
 aliases:
   - /2018/02/ccis-order-against-google-infant-steps.html

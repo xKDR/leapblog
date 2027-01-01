@@ -1291,3 +1291,170 @@ Examining grievances and redress for banking products
 - Yellow: five in ten, those who had a grievance about their deposit and never complained.
 - Picture from: Postcard of the Bank of Bengal, Calcutta, author unknown, about 1900 (the date given on Commons), public domain, https://commons.wikimedia.org/wiki/File:Old_Bank_Of_Bengal_building.jpg
 - Drawn: 2026-12-31.
+
+## 2018-03-13 · the-policy-posture-as-incomplete
+
+The policy posture as an incomplete contract
+
+- Folder: `posts/2018/03/the-policy-posture-as-incomplete/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-policy-posture-as-incomplete.py`.
+- Idea: However well a law is written, some of what the government will do is left open, so low policy risk rests on trust in those who make policy.
+- Shows: The last page of a real treaty, signed and sealed, with a large part of its text left blank. The treaty stands for any contract; it is not in the article. The blank is drawn: the real page has five lines of text there.
+- Yellow: the blank, what the contract does not say.
+- Picture from: The last page of the Treaty of Paris, 3 September 1783, National Archives of the United States, public domain, https://commons.wikimedia.org/wiki/File:Treaty_of_Paris_1783_-_last_page_(hi-res).jpg
+- Drawn: 2027-01-02.
+
+## 2018-03-12 · loan-waivers-as-fresh-start-in
+
+Loan waivers as fresh start in bankruptcy
+
+- Folder: `posts/2018/03/loan-waivers-as-fresh-start-in/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/loan-waivers-as-fresh-start-in.py`.
+- Idea: Bankruptcy law can wipe out a poor farmer's debts when the farmer asks, while the default stays on record.
+- Shows: A young bean plant, from an old pencil drawing, grows up out of a page of struck-out debts. The debts are still there under the ground, as the record of default is. The plant is a broad bean, not a crop the article names; the debts and their number are illustrative.
+- Yellow: the new growth above the ground, the fresh start.
+- Picture from: Germinating seeds and seedlings of broad bean and goosegrass, coloured pencil drawing, Helen Cowell, undated, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Germinating_seeds_and_seedlings_of_broad_bean_and_goosegrass_Wellcome_V0043495.jpg
+- Drawn: 2027-01-02.
+
+## 2018-03-05 · a-frugal-air-quality-monitor
+
+A frugal air quality monitor
+
+- Folder: `posts/2018/03/a-frugal-air-quality-monitor/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/a-frugal-air-quality-monitor.py`.
+- Idea: A particle sensor of about $20, plugged into a phone, measures the air right where a person is.
+- Shows: The branching airways of an engraving of 1686 inside a drawn pair of lungs, with dust in them, and a phone that shows the same dust. The sensor is not drawn. The number of grains is illustrative.
+- Yellow: the dust in the lungs and the screen that reads it.
+- Picture from: The lungs and trachea, engraving, artist not named, 1686, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:The_lungs_and_trachea_(windpipe)._Engraving,_1686._Wellcome_V0007781EL.jpg
+- Drawn: 2027-01-02.
+
+## 2018-02-22 · towards-data-protection-framework-for
+
+Towards a data protection framework for India
+
+- Folder: `posts/2018/02/towards-data-protection-framework-for/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/towards-data-protection-framework-for.py`.
+- Idea: The main law should set broad principles for everyone who holds personal data, and detailed rules should be built under it.
+- Shows: An old drawing of a house frame going up, with a padlock beside it. The roof comes first and the walls are still open. The house is a sign for a framework and is not in the article; the number of rafters means nothing.
+- Yellow: the eight rafters, the broad principles that cover everything below them.
+- Picture from: The frame of a house, drawing, Pearson Scott Foresman, undated, public domain, https://commons.wikimedia.org/wiki/File:Frame_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2018-02-22 · ccis-order-against-google-infant-steps
+
+CCI's order against Google: Infant steps or a coming-of-age moment?
+
+- Folder: `posts/2018/02/ccis-order-against-google-infant-steps/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/ccis-order-against-google-infant-steps.py`.
+- Idea: The regulator found that Google gives its own flight unit a prominent place in the search results, which pushes rivals down or off the page.
+- Shows: A page of search results. Google's headquarters, traced from a photograph and drawn like an old engraving, fills the top box. One rival is left on the page and two are only dotted, pushed off it. The editor asked for the headquarters in place of an aeroplane. The number of rivals is illustrative.
+- Yellow: the box that takes the best place, Google's own.
+- Picture from: Googleplex, Mountain View, California, Håkan Dahlström, 2009, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Googleplex_(4104387867).jpg
+- Drawn: 2027-01-02.
+
+## 2018-02-09 · hollowing-out-of-indias-financial
+
+Hollowing out of India's financial markets: Banning trading abroad is not a choice
+
+- Folder: `posts/2018/02/hollowing-out-of-indias-financial/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/hollowing-out-of-indias-financial.py`.
+- Idea: Trading in the Nifty and the rupee is moving abroad, and India is losing exports of financial services; bans will not bring it back.
+- Shows: A real steamer puts to sea with a market's price chart rising from its deck. The ship stands for going abroad; it has no known link to India and is not in the article. The prices are illustrative.
+- Yellow: the six candlesticks, the trading that has left.
+- Picture from: The steamship Innamincka, Allan C. Green, undated, State Library Victoria, public domain, https://commons.wikimedia.org/wiki/File:Innamincka_(steamship)_-_SLV_H91.325-426.jpg
+- Drawn: 2027-01-02.
+
+## 2018-02-09 · a-pragmatic-approach-to-data-protection
+
+A pragmatic approach to data protection
+
+- Folder: `posts/2018/02/a-pragmatic-approach-to-data-protection/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-pragmatic-approach-to-data-protection.py`.
+- Idea: A new and weak regulator should start with a narrow job, informed consent, and be given more as it shows it can deliver.
+- Shows: Three real floppy disks, large, middle and small, and only the small one has a drawn lock on its label. Disks stand for data and are not in the article. Their sizes are closer together than in life.
+- Yellow: the small disk, the narrow first job for the regulator.
+- Picture from: Floppy disks of 8, 5.25 and 3.5 inches, George Chernilevsky, 2009, public domain, https://commons.wikimedia.org/wiki/File:Floppy_disk_2009_G1.jpg
+- Drawn: 2027-01-02.
+
+## 2018-02-09 · working-titles-property-rights-for-slum
+
+Working titles: Property rights for slum policy in India
+
+- Folder: `posts/2018/02/working-titles-property-rights-for-slum/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/working-titles-property-rights-for-slum.py`.
+- Idea: Slum homes can be given a title with some rights and not others, such as the right to live on the land but not to sell it.
+- Shows: A real home built of scrap wood and cartons, and beside it a sale board that is only a dotted outline. The home is a farm worker's in California, not in an Indian slum. The people in the photograph are covered or cut away. Some of the titles in the article, as in Namibia, do allow a sale.
+- Yellow: the door, the right to live there.
+- Picture from: Migratory Mexican field worker's home, Imperial Valley, California, Dorothea Lange, Farm Security Administration, 1937, public domain, https://commons.wikimedia.org/wiki/File:Migratory_Mexican_field_worker%27s_home_on_the_edge_of_a_frozen_pea_field,_Imperial_Valley,_California,_8b38632,_edit.jpg
+- Drawn: 2027-01-02.
+
+## 2018-01-30 · bank-recapitalisation-allocation
+
+Bank recapitalisation: The allocation challenge
+
+- Folder: `posts/2018/01/bank-recapitalisation-allocation/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/bank-recapitalisation-allocation.py`.
+- Idea: The public sector banks need Rs 2.8 trillion and the government is committing Rs 1.53 trillion, so no way of sharing it is enough.
+- Shows: An open safe from an old American catalogue, with room for 28 notes and only 15 in it. Each note is Rs 0.1 trillion, and 1.53 is rounded to 15. The wide picture also shows the same safe closed, from the facing page.
+- Yellow: the 15 notes, the money promised.
+- Picture from: Double-door safe No. 160, catalogue of the Schwab Safe and Lock Company, 1907, Indiana State Library, public domain, https://commons.wikimedia.org/wiki/File:The_Schwab_Safe_%26_Lock_Company_catalog_-_DPLA_-_9ced85ab1dac6f5d28629203361b8335_(page_17).jpg
+- Drawn: 2027-01-02.
+
+## 2018-01-29 · analysing-nmc-bill-1-composition-of-nmc
+
+Analysing the National Medical Commission Bill: Composition
+
+- Folder: `posts/2018/01/analysing-nmc-bill-1-composition-of-nmc/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/analysing-nmc-bill-1-composition-of-nmc.py`.
+- Idea: Doctors would hold 20 of the 25 seats on the new medical commission, so doctors would still judge doctors.
+- Shows: A real stethoscope with 25 blocks, one for each seat on the commission. The stethoscope is a modern one and stands for doctors in general.
+- Yellow: the 20 seats held by doctors.
+- Picture from: Stethoscope, HujiStat, 2007, background removed by Sonarpulse, 2008, public domain, https://commons.wikimedia.org/wiki/File:Stethoscope-2.png
+- Drawn: 2027-01-02.
+
+## 2018-01-25 · pencalc-tool-for-simulating-pension
+
+PenCalc: A tool for simulating pension outcomes
+
+- Folder: `posts/2018/01/pencalc-tool-for-simulating-pension/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/pencalc-tool-for-simulating-pension.py`.
+- Idea: The same savings can lead to quite different pensions, so a saver should look at the range and not at one number.
+- Shows: A real old adding machine whose lit keys make a bell shape, as a simulation does. In the wide picture the lit keys are drawn a second time, large. The keys follow a normal curve in steps and are not the article's own results.
+- Yellow: the keys that form the spread of results, many in the middle and few at the ends.
+- Picture from: Burroughs adding machine, Ridai Museum of Modern Science, Tokyo, Daderot, 2015, CC0, https://commons.wikimedia.org/wiki/File:Burroughs_adding_machine_-_Ridai_Museum_of_Modern_Science,_Tokyo_-_DSC07543.JPG
+- Drawn: 2027-01-02.
+
+## 2018-01-11 · disclosure-of-default-present-sebi
+
+Disclosure of default: The present SEBI disclosure regulation is adequate
+
+- Folder: `posts/2018/01/disclosure-of-default-present-sebi/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/disclosure-of-default-present-sebi.py`.
+- Idea: The rule that listed firms must disclose a default already exists. What is missing is someone to enforce it.
+- Shows: A real city fire alarm bell of 1860, hung from a drawn beam with its drawn rope untouched. The dotted arcs are the sound that is missing. The bell stands for an alarm that is not raised and is not in the article.
+- Yellow: the rope and its handle, which nobody has pulled.
+- Picture from: City fire alarm bell by Naylor Vickers & Co., 1860, Nashua, New Hampshire, Daderot, 2017, CC0, https://commons.wikimedia.org/wiki/File:City_Fire_Alarm_Bell,_made_by_Naylor_Vickers_%26_Co.,_No,_1665,_1860_-_Nashua,_New_Hampshire_-_DSC07375.jpg
+- Drawn: 2027-01-02.
+
+## 2018-01-11 · anticipating-indias-new-personal
+
+Anticipating India’s new personal insolvency and bankruptcy regime
+
+- Folder: `posts/2018/01/anticipating-indias-new-personal/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/anticipating-indias-new-personal.py`.
+- Idea: India's law for bankrupt individuals, not yet in force, gives most debtors limited protection and may serve mainly to collect debts.
+- Shows: A real leather purse used in India and Burma in the Second World War, with its two coins drawn towards a drawn magnet. The magnet stands for debt collection and is not in the article. The coins are shown larger than they are beside the purse.
+- Yellow: the two coins, the money that creditors could collect from a debtor.
+- Picture from: Purse, coin (AM 2015.20.17-1), Auckland Museum, 2015, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Purse,_coin_(AM_2015.20.17-1).jpg
+- Drawn: 2027-01-02.
+
+## 2018-01-09 · indias-visa-policy-reforms
+
+India's visa policy reforms
+
+- Folder: `posts/2018/01/indias-visa-policy-reforms/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/indias-visa-policy-reforms.py`.
+- Idea: India gives visas online, but when a traveller combines tourism, business and medical care, the rules do not say whether he may enter twice or three times.
+- Shows: An open passport. On the left are stamps for the three purposes in the article: tourism, business and medical care. On the right is a visa with two entries filled in and a third left open. The stamps and the visa are invented and copy no real document.
+- Yellow: the visa, on which the number of entries is not clear.
+- Drawn: 2027-01-02.

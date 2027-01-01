@@ -28,6 +28,7 @@ editors-abstract: >
   security, must be necessary, proportionate and bound by safeguards.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The frame of a house. Drawing from the textbook archive of Pearson Scott Foresman, undated, public domain, via Wikimedia Commons, changed."
 categories: [National Security, Policy Process, Privacy]
 aliases:
   - /2018/02/towards-data-protection-framework-for.html

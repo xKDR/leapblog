@@ -20,6 +20,7 @@ editors-abstract: >
   slightly more.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Stethoscope. Photograph by HujiStat, 2007, background removed by Sonarpulse, 2008, public domain, via Wikimedia Commons, changed."
 categories: [Market Failure, Health Policy]
 aliases:
   - /2018/01/analysing-nmc-bill-1-composition-of-nmc.html

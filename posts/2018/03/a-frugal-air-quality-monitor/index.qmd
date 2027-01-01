@@ -16,6 +16,7 @@ editors-abstract: >
   power from the phone.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The lungs and trachea. Engraving, artist not named, 1686, Wellcome Collection, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Environment]
 aliases:
   - /2018/03/a-frugal-air-quality-monitor.html

@@ -17,6 +17,7 @@ editors-abstract: >
   allow for this uncertainty.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Burroughs adding machine, Ridai Museum of Modern Science, Tokyo. Photograph by Daderot, 2015, CC0, via Wikimedia Commons, changed."
 categories: [Pension Reforms]
 aliases:
   - /2018/01/pencalc-tool-for-simulating-pension.html
