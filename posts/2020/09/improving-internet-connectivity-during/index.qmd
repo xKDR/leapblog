@@ -15,6 +15,7 @@ editors-abstract: >
   in the short term, and not only in the long run.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Cable routes traced from the Eastern Telegraph Company's map of its system, unknown author, 1901, public domain, via Wikimedia Commons, changed. Coasts: Natural Earth."
 categories: [Regulatory Governance, Information Technology, State Capacity, Legal Framework, Policy Process, Covid-19, Privacy, Technology Policy, Drafting of Law]
 aliases:
   - /2020/09/improving-internet-connectivity-during.html

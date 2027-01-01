@@ -16,6 +16,7 @@ editors-abstract: >
   systems work and to test whether each use is proportionate.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Statue of Justice. Photograph by Sang Hyun Cho, 2017, CC0, via Wikimedia Commons, changed."
 categories: [Information Technology, Policy Process, Civil Liberties, Privacy, Technology Policy, Surveillance, Facial Recognition, Ethics]
 aliases:
   - /2020/01/facial-recognition-technologies-in.html

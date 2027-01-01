@@ -19,6 +19,7 @@ editors-abstract: >
   tribunal gets done.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Courtroom, U.S. Courthouse, Toledo, Ohio. Photograph by Carol M. Highsmith, 2007, Library of Congress, public domain, via Wikimedia Commons, changed."
 categories: [Court Reforms, Covid-19]
 aliases:
   - /2020/09/measuring-court-output-in-pandemic.html

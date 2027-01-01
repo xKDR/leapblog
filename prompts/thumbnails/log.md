@@ -1456,6 +1456,18 @@ Implications of free transmission of renewable energy
 - Yellow: the sun's power, which goes through without paying.
 - Drawn: 2027-01-02.
 
+## 2022-03-30 · energy-transition-investment-in-india
+
+Energy transition investment in India and in the world
+
+- Folder: `posts/2022/03/energy-transition-investment-in-india/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/energy-transition-investment-in-india.py`.
+- Idea: India put $14 billion into the energy transition in 2021. Its share of the world's CO2 emissions would call for $53 billion, 3.8 times as much.
+- Shows: A real wind turbine above the palms in Tamil Nadu, with a stack of coins beside it that is only part built. The dotted outline has room for 15 coins. 4 in 15 is rounded from 14 in 53.
+- Yellow: the 4 coins that are there, the $14 billion that India invested.
+- Picture from: A windmill farm closeup Tamil Nadu India (Udumalpet), Thangaraj Kumaravel, 2011, CC BY 2.0, https://commons.wikimedia.org/wiki/File:A_windmill_farm_closeup_Tamil_Nadu_India.jpg
+- Drawn: 2027-01-02.
+
 ## 2022-03-29 · how-competitive-is-bidding-in
 
 How competitive is bidding in infrastructure public procurement? A study of road and water projects in five Indian states
@@ -1480,6 +1492,30 @@ How did courts respond to the pandemic lockdowns: Evidence from the NCLT
 - Picture from: Interior Court House, Harris & Ewing Collection, Library of Congress, between 1905 and 1945, public domain, https://commons.wikimedia.org/wiki/File:Interior_Court_House_LOC_hec.14457.jpg
 - Drawn: 2027-01-02.
 
+## 2022-03-21 · history-of-disinvestment-in-india
+
+History of disinvestment in India
+
+- Folder: `posts/2022/03/history-of-disinvestment-in-india/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/history-of-disinvestment-in-india.py`.
+- Idea: The government has sold shares in its own companies for thirty years. A new working paper sets out the record, with the money raised each year.
+- Shows: A real offshore platform of ONGC, a state oil company whose shares were sold. Under it, the money raised from all such sales in each of 29 years, 1991-92 to 2019-20, from Tables 4, 11, 15 and 20 of the working paper (NIPFP Working Paper 373, 2022). A black square marks each of the three years in which nothing was raised. The smallest bars are drawn a little taller than they should be.
+- Yellow: the money raised each year; the tallest bar is 2017-18, at Rs.95,088 crore.
+- Picture from: ONGC Oil and Gas Processing Platform, Bombay High, South Field, Nandu Chitnis, 2009, CC BY 2.0, https://commons.wikimedia.org/wiki/File:ONGC_Oil_Platform.jpg
+- Drawn: 2027-01-02.
+
+## 2022-03-20 · economic-stress-in-russia
+
+Economic stress in Russia
+
+- Folder: `posts/2022/03/economic-stress-in-russia/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/economic-stress-in-russia.py`.
+- Idea: Russia is cut off from trade, foreign firms and its own share prices. The Moscow stock exchange closed on 25 February 2022, and for a month the economy has not known stock prices.
+- Shows: Saint Basil's Cathedral in Moscow, from an engraving of 1869. Beside it share prices fall, step by step. The last is only a dotted outline, because there were no prices. The prices are a sign of a fall and not real data. The cathedral stands for the country and is not in the article.
+- Yellow: the falling share prices.
+- Picture from: Saint Basil's Cathedral, engraving by L. A. Seryakov after a drawing by K. O. Brozh, 1869, printed in Niva, 1870, public domain, https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_1870.jpg
+- Drawn: 2027-01-02.
+
 ## 2022-03-13 · the-industry-structure-of-indias-large
 
 The industry structure of India's large firms: IT is the biggest industry
@@ -1490,6 +1526,41 @@ The industry structure of India's large firms: IT is the biggest industry
 - Shows: A real computer terminal with three factories on its screen, as tall as the shares of the three largest industries: information technology, chemicals and mining. In the wide picture the factories are drawn a second time, larger. Only the heights are to scale.
 - Yellow: the tallest factory, which is information technology.
 - Picture from: DEC VT100 terminal at the Living Computer Museum, Jason Scott, 2013, CC BY 2.0, https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg
+- Drawn: 2027-01-02.
+
+## 2022-02-11 · review-of-rise-of-bjp-making-of-worlds
+
+Review of "The Rise of the BJP: The Making of the World's Largest Political Party" by Bhupender Yadav and Ila Patnaik
+
+- Folder: `posts/2022/02/review-of-rise-of-bjp-making-of-worlds/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/review-of-rise-of-bjp-making-of-worlds-2022-02.py`.
+- Idea: The party's seats in the Lok Sabha rose from 2 in 1984 to 303 in 2019. Despite a dip in the 2000s, the climb began long before 2014.
+- Shows: A real wooden ballot box of about 1870 and a ballot. The line on the ballot is the party's seats at each election from 1984 to 2019, read by eye from the article's chart. The box is American and only stands for voting. In the wide picture the ballot stands beside the box.
+- Yellow: the ballot that carries the rise.
+- Picture from: Wooden ballot box, National Museum of American History, Smithsonian Institution, about 1870, public domain, https://commons.wikimedia.org/wiki/File:Wooden_ballot_box_-_Smithsonian.jpg
+- Drawn: 2027-01-02.
+
+## 2022-01-24 · does-financial-and-macro-policy-explain
+
+Does financial and macro policy explain household investment in gold?
+
+- Folder: `posts/2022/01/does-financial-and-macro-policy-explain/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/does-financial-and-macro-policy-explain.py`.
+- Idea: For an Indian household gold was a sensible investment. The article's lowest-risk mix of gold and Indian shares is 63 per cent gold.
+- Shows: A household's safe, standing open, with five gold bars and three share certificates. Five things in eight is 62.5 per cent, rounded from 63. The charts on the certificates are not data. In the wide picture the bars stand in one row.
+- Yellow: the five gold bars.
+- Drawn: 2027-01-02.
+
+## 2022-01-20 · review-of-rise-of-bjp-making-of-worlds
+
+Review of "The Rise of the BJP: The Making of the World's Largest Political Party" by Bhupender Yadav and Ila Patnaik
+
+- Folder: `posts/2022/01/review-of-rise-of-bjp-making-of-worlds/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/review-of-rise-of-bjp-making-of-worlds-2022-01.py`.
+- Idea: The party rose because it built a better organisation for mobilising people, enough to reach 37 per cent of the vote.
+- Shows: A real horn loudspeaker of 1922, the sign of a political rally, and the crowd in front of it, as one hundred dots. The horn is American and stands for mobilisation in general.
+- Yellow: the 37 dots nearest the horn, for the 37 per cent of the vote.
+- Picture from: Magnavox M1 loudspeaker, from Popular Science Monthly, December 1922, page 95, unknown artist, public domain, https://commons.wikimedia.org/wiki/File:Magnavox_horn_loudspeaker.png
 - Drawn: 2027-01-02.
 
 ## 2022-01-10 · a-liquidity-window-for-mutual-funds
@@ -1776,6 +1847,76 @@ Get by with a little help from my friends (and shopkeepers): Household borrowing
 - Yellow: the open shop, and the eleven households that owe it money.
 - Drawn: 2027-01-02.
 
+## 2020-10-14 · judicial-triage-in-lockdown-evidence
+
+Judicial triage in the lockdown: Evidence from India's largest commercial tribunal
+
+- Folder: `posts/2020/10/judicial-triage-in-lockdown-evidence/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/judicial-triage-in-lockdown-evidence.py`.
+- Idea: In the lockdown the company law tribunal put insolvency cases aside and mostly heard company schemes, which are often undisputed.
+- Shows: A wall of government file boxes from an engraving of 1892, with one large case file called forward and marked with a gavel. The wall is in Washington and stands for a court with more files than it can hear. No share from the article is drawn.
+- Yellow: the one case file that is heard, out of all that wait.
+- Picture from: One corner of a room in the Department of Justice, Washington, engraving signed Higinbotham in an Office Specialty Mfg. Co. catalogue, 1892, public domain, https://commons.wikimedia.org/wiki/File:Files_in_the_Department_of_Justice,_1892.jpg
+- Drawn: 2027-01-02.
+
+## 2020-09-27 · the-market-for-covid-19-vaccines-and
+
+The market for Covid-19 vaccines and the tipping point to herd immunity
+
+- Folder: `posts/2020/09/the-market-for-covid-19-vaccines-and/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-market-for-covid-19-vaccines-and.py`.
+- Idea: Demand for a vaccine may collapse once a city nears herd immunity, so makers face a short hot market and the first firms take the revenue.
+- Shows: The health agency picture of the coronavirus that everyone saw in 2020, beside bars of vaccine demand that start high and then collapse. The bars are illustrative; the article gives no such series.
+- Yellow: the short hot market at the start.
+- Picture from: SARS-CoV-2, illustration by Alissa Eckert and Dan Higgins, Centers for Disease Control and Prevention, 2020, public domain, https://commons.wikimedia.org/wiki/File:SARS-CoV-2_without_background.png
+- Drawn: 2027-01-02.
+
+## 2020-09-22 · improving-internet-connectivity-during
+
+Improving internet connectivity during the COVID-19 pandemic
+
+- Folder: `posts/2020/09/improving-internet-connectivity-during/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/improving-internet-connectivity-during.py`.
+- Idea: Governments have several temporary tools to keep people online in an emergency, as Panama, South Africa, Kenya and Kerala show.
+- Shows: The world's telegraph cables as a map of 1901 shows them, with a wifi sign on each of the article's four places. The main routes are traced by hand from the old map. Only coasts are drawn, no borders.
+- Yellow: the four places whose measures the article studies.
+- Picture from: 1901 Eastern Telegraph cables, unknown author, 1901, public domain, https://commons.wikimedia.org/wiki/File:1901_Eastern_Telegraph_cables.png. Coasts: Natural Earth, public domain, https://www.naturalearthdata.com/
+- Drawn: 2027-01-02.
+
+## 2020-09-11 · measuring-court-output-in-pandemic
+
+Measuring court output in the pandemic: Evidence from India's largest commercial tribunal
+
+- Folder: `posts/2020/09/measuring-court-output-in-pandemic/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/measuring-court-output-in-pandemic.py`.
+- Idea: In June 2020 the tribunal settled about a fifth (19 per cent) of what it did before the lockdown.
+- Shows: An empty courtroom with the scales of justice on its wall. In front stand five seats: one is there, and four are only dotted outlines. The room is in Toledo, Ohio, and is not the tribunal. Drawn scales cover the seal on its wall, and lamps and flags are painted out.
+- Yellow: the one seat in five, for the fifth of its output the tribunal had got back.
+- Picture from: Courtroom, U.S. Courthouse, Toledo, Ohio, Carol M. Highsmith, 2007, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:Courtroom,_U.S._Courthouse,_Toledo,_Ohio_LCCN2010718802.tif
+- Drawn: 2027-01-02.
+
+## 2020-09-07 · if-school-fee-regulation-had-to-be-done
+
+If school fee regulation had to be done, how can it be done better?
+
+- Folder: `posts/2020/09/if-school-fee-regulation-had-to-be-done/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/if-school-fee-regulation-had-to-be-done.py`.
+- Idea: In many states one parent can hold up a school's fee rise, while Maharashtra asks for a quarter of the affected parents.
+- Shows: Four raised hands in front of a blackboard, on which stacks of coins grow taller. The heights of the stacks are illustrative.
+- Yellow: one hand in four, for the quarter of parents whose objection is needed.
+- Drawn: 2027-01-02.
+
+## 2020-09-03 · thomas-laubach
+
+Thomas Laubach
+
+- Folder: `posts/2020/09/thomas-laubach/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/thomas-laubach.py`.
+- Idea: The authors remember a friend who would always find time for a quick coffee in work hours.
+- Shows: Two cups of coffee side by side on a table.
+- Yellow: one of the two cups, for the friend who is remembered.
+- Drawn: 2027-01-02.
+
 ## 2020-08-19 · does-india-need-public-procurement-law
 
 Does India need a public procurement law?
@@ -1855,6 +1996,18 @@ Constitutionalism during a crisis: The case of Aarogya Setu
 - Idea: The state can make people install a contact tracing app only through a specific law, and there was none.
 - Shows: The app's phone on a slab that needs four supports, for the four parts of the test of a limit on privacy. The first, a law, is only an outline, which is the article's argument.
 - Yellow: the support that is not there: the law.
+- Drawn: 2027-01-02.
+
+## 2020-01-03 · facial-recognition-technologies-in
+
+Facial recognition technologies in India: Why we should be concerned
+
+- Folder: `posts/2020/01/facial-recognition-technologies-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/facial-recognition-technologies-in.py`.
+- Idea: Facial recognition is spreading in India with few checks, and the draft data protection law would strengthen its use by the state instead of checking it.
+- Shows: A real statue of Justice, blindfolded and holding up her scales, with her head in the frame of a face scan. The statue stands for the law and is not in the article; the file does not say where it is or who made it. The measuring points are placed by eye.
+- Yellow: the scan, which is the frame and the points on the face.
+- Picture from: Justice, statue, Sang Hyun Cho, 2017, CC0, https://commons.wikimedia.org/wiki/File:Justice-2060093_1920.jpg
 - Drawn: 2027-01-02.
 
 ## 2019-04-09 · delays-in-deposit-insurance
