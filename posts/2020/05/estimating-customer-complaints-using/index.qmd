@@ -25,6 +25,7 @@ editors-abstract: >
   of grievances, which India needs to build.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The New Oriental Bank, Bombay. Engraving from the Illustrated London News, 14 October 1865, public domain, via Wikimedia Commons, changed."
 categories: [Household Finance, Grievance Redress]
 aliases:
   - /2020/05/estimating-customer-complaints-using.html

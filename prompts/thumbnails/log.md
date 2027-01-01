@@ -1765,6 +1765,18 @@ Incentive compatibility and state-level regulation in Indian drug quality
 - Yellow: the medicine that is really there.
 - Drawn: 2027-01-02.
 
+## 2021-05-27 · an-analysis-of-sebi-whatsapp-orders
+
+An analysis of the SEBI WhatsApp orders: Some observations on regulation-making and adjudication
+
+- Folder: `posts/2021/05/an-analysis-of-sebi-whatsapp-orders/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/an-analysis-of-sebi-whatsapp-orders.py`.
+- Idea: Messages about company results are weighed against an unclear rule.
+- Shows: A real brass balance with a chat message in one pan and a page of rules in the other.
+- Yellow: The chat message with its share-price chart.
+- Picture from: The Metropolitan Museum of Art, about 1845, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Balance_scale_MET_DP318014.jpg
+- Drawn: 2027-01-02.
+
 ## 2021-05-26 · should-consumers-be-restricted-from
 
 Should consumers be restricted from storing their card data on the internet?
@@ -1787,6 +1799,30 @@ Litigation in public contracts: Some estimates from court data
 - Shows: Two arches of a real public bridge in Lucknow, with a drawn contract and gavel above and fourteen squares below. The bridge is an example of a public work: the article names no bridge.
 - Yellow: the contract, and the one case in fourteen that comes from a public contract.
 - Picture from: Bruce's Bridge, Lucknow, from The Lucknow Album by Darogha Ubbas Alli, 1874, British Library, public domain, https://commons.wikimedia.org/wiki/File:Lucknow_Album_(29)_-_Bruce%27s_Bridge.jpg
+- Drawn: 2027-01-02.
+
+## 2021-05-21 · indias-supply-chain-vulnerability-with
+
+India's supply chain vulnerability with Chinese APIs: Industrial policy vs. sophisticated policy design
+
+- Folder: `posts/2021/05/indias-supply-chain-vulnerability-with/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/indias-supply-chain-vulnerability-with.py`.
+- Idea: India's medicines depend on one source for their ingredients.
+- Shows: Capsules spilling from a real medicine bottle, joined by one dotted line to a single drawn factory.
+- Yellow: The capsules: the medicines that depend on that one line.
+- Picture from: NIAID, 2017, CC BY 2.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Capsules_Spilling_from_Bottle_(34356373370).jpg
+- Drawn: 2027-01-02.
+
+## 2021-05-18 · correction-how-large-is-payment-delays
+
+Correction: How large is the payment delays problem in Indian public procurement?
+
+- Folder: `posts/2021/05/correction-how-large-is-payment-delays/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/correction-how-large-is-payment-delays.py`.
+- Idea: A figure was wrong and has been set right.
+- Shows: A page of a real account book with one amount struck out and a new one put beside it.
+- Yellow: The corrected amount.
+- Picture from: account ledger of the E.T.R. and J.R. General Store, 1857 to 1859, writer unknown, public domain, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Livingston_Store_Ledger_-_DPLA_-_7f8ca00b7349638bb729b618e0fa364b_(page_144).jpg
 - Drawn: 2027-01-02.
 
 ## 2021-05-10 · backdoors-to-encryption-analysing
@@ -2141,6 +2177,77 @@ The five paths of disinvestment in India
 - Yellow: the share certificate, which has only changed pockets.
 - Drawn: 2027-01-02.
 
+## 2020-07-03 · legal-and-regulatory-framework-for
+
+Legal and regulatory framework for laboratory testing in India: A case study for Covid-19
+
+- Folder: `posts/2020/07/legal-and-regulatory-framework-for/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/legal-and-regulatory-framework-for.py`.
+- Idea: Laboratories were there but rules kept much of their testing capacity unused.
+- Shows: A laboratory microscope with a large padlock closed round its arm.
+- Yellow: The padlock: the approvals and limits.
+- Picture from: Acagastya, 2014, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Compound_Microscope_(cropped).JPG
+- Drawn: 2027-01-02.
+
+## 2020-07-01 · covid-19-and-corporate-india
+
+Covid-19 and corporate India
+
+- Folder: `posts/2020/07/covid-19-and-corporate-india/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/covid-19-and-corporate-india.py`.
+- Idea: Firms that spoke of Covid-19 early in their calls did worse when the lockdown came.
+- Shows: An old office telephone with a virus in its speech bubble, beside a falling share price.
+- Yellow: The mention of the virus and the big fall that followed.
+- Picture from: Amitbalani, 2024, CC0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Antique_Rotary_Phone.jpg
+- Drawn: 2027-01-02.
+
+## 2020-06-24 · skepticism-about-measurement-hospital
+
+Skepticism about measurement: Hospital beds edition
+
+- Folder: `posts/2020/06/skepticism-about-measurement-hospital/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/skepticism-about-measurement-hospital.py`.
+- Idea: The beds are counted but the ventilators are not there.
+- Shows: A hospital ward full of made beds, and under it four breathing machines in dotted outline.
+- Yellow: The places where the ventilators should have been.
+- Picture from: Wellcome Collection, CC BY 4.0, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Model_of_the_Lister_Ward._Wellcome_M0000718.jpg
+- Drawn: 2027-01-02.
+
+## 2020-06-15 · covid-19-in-india-in-coming-months
+
+Covid-19 in India in the coming months: The puzzles faced by leaders of health care organisations
+
+- Folder: `posts/2020/06/covid-19-in-india-in-coming-months/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/covid-19-in-india-in-coming-months.py`.
+- Idea: Most of the epidemic is still to come, and hospitals should prepare, starting with oxygen.
+- Shows: Three oxygen cylinders with a hospital's cross. Their number counts nothing.
+- Yellow: one full cylinder: oxygen is the first equipment the article tells hospitals to arrange.
+- Drawn: 2027-01-02.
+
+## 2020-06-13 · information-about-covid-19-in-india-13
+
+Information about COVID-19 in India
+
+- Folder: `posts/2020/06/information-about-covid-19-in-india-13/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/information-about-covid-19-in-india-13.py`.
+- Idea: India's Covid-19 data are scattered, hard to use and different in every state; in the article's table 31 of 72 answers for six states are 'not reported'.
+- Shows: The coronavirus with 16 of its 37 squares blank, the same share as the missing answers, 43 in a hundred. The wide picture pulls the missing part out to the right. Which squares are blank is our choice.
+- Yellow: the 16 blank squares, what we are not told.
+- Picture from: The coronavirus SARS-CoV-2, illustration by Alissa Eckert and Dan Higgins, United States Centers for Disease Control and Prevention, 2020, public domain, https://commons.wikimedia.org/wiki/File:SARS-CoV-2_without_background.png
+- Drawn: 2027-01-02.
+
+## 2020-05-30 · stockholm-syndrome-in-indian
+
+Stockholm syndrome in Indian organizational culture
+
+- Folder: `posts/2020/05/stockholm-syndrome-in-indian/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/stockholm-syndrome-in-indian.py`.
+- Idea: Employees who report abuse mostly stay, and most still recommend the firm to friends.
+- Shows: An old wire cage with its door wide open and an office briefcase that stays inside. The door and the briefcase are our drawing; the cage has nothing to do with Indian offices.
+- Yellow: the briefcase, the worker who could leave and does not.
+- Picture from: Bird cage in the form of a circus wagon, unknown maker, 18th century, Cooper Hewitt, Smithsonian Design Museum, public domain, https://commons.wikimedia.org/wiki/File:Bird_cage_in_the_form_of_a_circus_wagon_Birdcage,_18th_century_(CH_18574895).jpg
+- Drawn: 2027-01-02.
+
 ## 2020-05-25 · constitutionalism-during-crisis-case-of
 
 Constitutionalism during a crisis: The case of Aarogya Setu
@@ -2150,6 +2257,42 @@ Constitutionalism during a crisis: The case of Aarogya Setu
 - Idea: The state can make people install a contact tracing app only through a specific law, and there was none.
 - Shows: The app's phone on a slab that needs four supports, for the four parts of the test of a limit on privacy. The first, a law, is only an outline, which is the article's argument.
 - Yellow: the support that is not there: the law.
+- Drawn: 2027-01-02.
+
+## 2020-05-23 · do-stamp-duties-affect-transaction
+
+Do stamp duties affect transaction volumes? A study of real estate transactions in Mumbai
+
+- Folder: `posts/2020/05/do-stamp-duties-affect-transaction/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/do-stamp-duties-affect-transaction.py`.
+- Idea: Property transactions in Mumbai did not fall immediately after stamp duty went up.
+- Shows: Three real Indian duty stamps of rising value with the same house on each. The values are not the article's rates.
+- Yellow: the houses: sales, unchanged while the duty goes up.
+- Picture from: Special adhesive revenue stamps of two, four and eight annas, Government of India, 1868, public domain, https://commons.wikimedia.org/wiki/File:Five_India_1868_Special_Adhesive_Revenue_Stamps.jpg
+- Drawn: 2027-01-02.
+
+## 2020-05-14 · estimating-customer-complaints-using
+
+Estimating customer complaints using Twitter feeds
+
+- Folder: `posts/2020/05/estimating-customer-complaints-using/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/estimating-customer-complaints-using.py`.
+- Idea: Tweets to four large banks rose sharply when the lockdown began, at the peak to three times the usual number, and turned to loans and dues.
+- Shows: A real bank in India, from an engraving, with one message for a normal week and three for the peak. The bank is not one of the four in the article.
+- Yellow: the three messages of the lockdown peak.
+- Picture from: The New Oriental Bank and Share Market, Bombay, Illustrated London News, 14 October 1865, public domain, two halves joined, https://commons.wikimedia.org/wiki/File:The_New_Oriental_Bank_and_Share_Market,_Bombay,_from_the_Illustrated_London_News,_1865_a_very_large_scan_of_this_engraving_left_half.jpg
+- Drawn: 2027-01-02.
+
+## 2020-05-03 · why-do-we-not-see-class-action-suits-in
+
+Why do we not see class-action suits in India? The case of consumer finance
+
+- Folder: `posts/2020/05/why-do-we-not-see-class-action-suits-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/why-do-we-not-see-class-action-suits-in.py`.
+- Idea: One customer's loss is too small to sue over, and in India customers have not sued together over mis-selling.
+- Shows: A pair of scales dated 1796 with a bank's strongbox in one pan and one claim in the other, and eight more claims on the floor. The strongbox, the claims and the tilt are ours.
+- Yellow: the customers' claims, which are not weighed together.
+- Picture from: Balance scales dated 1796, watercolour by William Kieckhofel, c. 1940, National Gallery of Art, Washington, CC0, https://commons.wikimedia.org/wiki/File:William_Kieckhofel,_Balance_Scales,_c._1940,_NGA_26741.jpg
 - Drawn: 2027-01-02.
 
 ## 2020-04-07 · rbi-vs-covid-19-understanding

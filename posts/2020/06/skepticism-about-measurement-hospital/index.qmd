@@ -16,6 +16,7 @@ editors-abstract: >
   rest. Such data call for great caution.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Model of the Lister Ward, Glasgow Royal Infirmary. Photograph from the Wellcome Collection, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Health Policy, State Capacity, Covid-19, Data Release, Health Care]
 aliases:
   - /2020/06/skepticism-about-measurement-hospital.html

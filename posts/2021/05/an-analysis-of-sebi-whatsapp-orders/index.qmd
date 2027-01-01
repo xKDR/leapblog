@@ -23,6 +23,7 @@ editors-abstract: >
   predictable.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Brass balance scale, about 1845, by Henry N. Hooper and Company and O. P. Drake. The Metropolitan Museum of Art, CC0, via Wikimedia Commons, changed."
 categories: [Financial Sector Policy, Regulatory Governance, Regulation.executive, Securities Regulation, Financial Sector Regulation, Regulation.judicial, Regulation.legislative]
 aliases:
   - /2021/05/an-analysis-of-sebi-whatsapp-orders.html

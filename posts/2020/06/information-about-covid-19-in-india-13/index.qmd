@@ -19,6 +19,7 @@ editors-abstract: >
   and gives redress when data are withheld.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The coronavirus SARS-CoV-2. Illustration by Alissa Eckert and Dan Higgins, United States Centers for Disease Control and Prevention, 2020, public domain, via Wikimedia Commons, changed."
 categories: [Health Policy, Public Goods, Policy Process, Data Release, Technology Policy, Statistical System]
 aliases:
   - /2020/06/information-about-covid-19-in-india_13.html

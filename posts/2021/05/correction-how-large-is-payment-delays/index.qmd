@@ -15,6 +15,7 @@ editors-abstract: >
   correct an error in one of its tables.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Account ledger of the E.T.R. and J.R. General Store, Norwood, North Carolina, 1857 to 1859. Writer unknown, public domain, Stanly County Museum and the Digital Public Library of America, via Wikimedia Commons, changed."
 categories: [Public Procurement, Payment Delay, Government Contracting]
 aliases:
   - /2021/05/correction-how-large-is-payment-delays.html
