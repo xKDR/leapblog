@@ -1,0 +1,10 @@
+{
+  "old_url": "/2018/11/credit-stress-in-large-indian-firms.html",
+  "why": "A space before the closing $ of one formula and a missing opening one: the page printed the dollar signs. The formula starts at the sign.",
+  "replace": [
+    [
+      "ICR$ &lt; 1.5$",
+      "ICR $&lt; 1.5$"
+    ]
+  ]
+}

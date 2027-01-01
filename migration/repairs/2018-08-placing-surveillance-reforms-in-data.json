@@ -1,0 +1,14 @@
+{
+  "old_url": "/2018/08/placing-surveillance-reforms-in-data.html",
+  "why": "Two sub-headings typed as bold lines in an article whose others are headings.",
+  "replace": [
+    [
+      "</p><b>A risk-based approach to surveillance</b><br />",
+      "</p><h4>A risk-based approach to surveillance</h4>"
+    ],
+    [
+      "</p><b>Changes to the legal framework</b><br />",
+      "</p><h4>Changes to the legal framework</h4>"
+    ]
+  ]
+}

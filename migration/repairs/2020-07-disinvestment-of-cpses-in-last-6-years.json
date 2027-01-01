@@ -1,0 +1,10 @@
+{
+  "old_url": "/2020/07/disinvestment-of-cpses-in-last-6-years.html",
+  "why": "The source row of Table 4 reaches over six columns of a table that has five, which draws an empty one.",
+  "replace": [
+    [
+      "<tr><td colspan=\"6\"> Source : BSEPSU",
+      "<tr><td colspan=\"5\"> Source : BSEPSU"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "old_url": "/2018/08/an-annotated-reading-list-on-indian.html",
+  "why": "Eight lists of readings set as tables: a reading on the left, what it says on the right. No row heads them, so the first reading must not be made a header.",
+  "replace": [
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://papers.ssrn.com/sol",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://papers.ssrn.com/sol"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://ajayshahblog.blogspot.com/2014/08/npas-processed-by-asset-r",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://ajayshahblog.blogspot.com/2014/08/npas-processed-by-asset-r"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href =\"https://indianexpress.com/a",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href =\"https://indianexpress.com/a"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://ajayshahblog.blogspot.com/2015/11/blrc-hands-over-draft-ins",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://ajayshahblog.blogspot.com/2015/11/blrc-hands-over-draft-ins"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href=\"https://www.business-standar",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href=\"https://www.business-standar"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href=\n\"https://ajayshahblog.blogspot.com/2017/04/does-nclt-have-enough-jud",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href=\n\"https://ajayshahblog.blogspot.com/2017/04/does-nclt-have-enough-jud"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://ajayshahblog.blogspot.com/2018/01/disclosure-of-default-pre",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href= \"https://ajayshahblog.blogspot.com/2018/01/disclosure-of-default-pre"
+    ],
+    [
+      "<table cellpadding=\"5\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href=\n\"https://ajayshahblog.blogspot.com/2018/01/anticipating-indias-new-p",
+      "<table class=\"no-header\"><col width=\"600\">     <col width=\"700\">\n<tr> <td valign=\"top\"><a href=\n\"https://ajayshahblog.blogspot.com/2018/01/anticipating-indias-new-p"
+    ]
+  ]
+}

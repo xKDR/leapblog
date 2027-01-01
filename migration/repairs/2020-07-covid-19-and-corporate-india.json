@@ -1,0 +1,18 @@
+{
+  "old_url": "/2020/06/covid-19-and-corporate-india.html",
+  "why": "A formula on two lines needs the lines marked, or it runs off the page; and one reference broken in two by a stray </div>.",
+  "replace": [
+    [
+      "$$\\text{CARs around event window}_{firm} =",
+      "$$\\begin{aligned}\\text{CARs around event window}_{firm} ="
+    ],
+    [
+      "Controls_{firm} + \\epsilon  $$",
+      "Controls_{firm} + \\epsilon\\end{aligned}$$"
+    ],
+    [
+      "Firm Characteristics,<br />\n</i></a></div>Available at SSRN (June 21, 2020).<p>",
+      "Firm Characteristics,</i></a> Available at SSRN (June 21, 2020).</div><p>"
+    ]
+  ]
+}

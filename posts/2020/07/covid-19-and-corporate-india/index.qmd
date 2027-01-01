@@ -117,7 +117,7 @@ $$\text{Daily firm returns}_{firm,t} = \alpha + \beta~\text{Daily Nifty50 return
 
 The advantage of using a tight window around the event is that it better accounts for anticipation effects and other confounding factors. We use a cross-sectional ordinary least squares regression shown in the equation below, to regress the firm-specific CARs on the "Covid dummy" and on a host of balance sheet variables. Among the regressors, of particular interest is the "Covid dummy" which tells us the difference in CARs between the "treated" and the "control" firms. Other regressors include the balance sheet variables shown in table 1 above as well as dummy variables for the sectors that the firms belong to. Firm level annual balance sheet variables are as of March 31, 2019.
 
-$$\text{CARs around event window}_{firm} = \alpha_{sector} + \beta~\text{Covid Dummy}_{firm} + \\ \log(age)_{firm} + \log(size)_{firm} + Controls_{firm} + \epsilon  $$
+$$\begin{aligned}\text{CARs around event window}_{firm} = \alpha_{sector} + \beta~\text{Covid Dummy}_{firm} + \\ \log(age)_{firm} + \log(size)_{firm} + Controls_{firm} + \epsilon\end{aligned}$$
 
 ## Results
 
@@ -132,17 +132,9 @@ We summarise our results in Figure 3. In panel (a) we plot the results from our 
 
 In figure 3, panel (b), we plot the coefficients on the sector dummies from the baseline model 1, with only age and size included as controls. Automobiles is the benchmark sector. We find that stock returns of more consumer facing sectors (textiles, media and entertainment) and those that rely on supply chains (metals, and oil and gas) did particularly badly when the lockdown was announced. On the other hand, healthcare services in particular outperformed as compared to automobiles.
 
-::: {.quarto-figure .quarto-figure-center}
-![](03-baseline-regs1.png){fig-alt="Dot and interval plot of regression coefficients on share returns around the lockdown. Mentioning Covid-19 early, inventories, operating expenses and receivables are negative; profit is positive."}
-:::
+![Figure 3, panel (A): Explaining cumulative abnormal returns around first lockdown (24 March, 2020)](03-baseline-regs1.png){fig-alt="Dot and interval plot of regression coefficients on share returns around the lockdown. Mentioning Covid-19 early, inventories, operating expenses and receivables are negative; profit is positive."}
 
-Figure 3, panel (A): Explaining cumulative abnormal returns around first lockdown (24 March, 2020)
-
-::: {.quarto-figure .quarto-figure-center}
-![](04-baseline-regs-sector-dummies.png){fig-alt="Dot and interval plot of sector coefficients against automobiles. Textiles, metals and oil and gas did significantly worse; healthcare, fertilisers and chemicals did better."}
-:::
-
-Figure 3, panel (B): Sector dummies from baseline regression
+![Figure 3, panel (B): Sector dummies from baseline regression](04-baseline-regs-sector-dummies.png){fig-alt="Dot and interval plot of sector coefficients against automobiles. Textiles, metals and oil and gas did significantly worse; healthcare, fertilisers and chemicals did better."}
 
 In a nutshell, we find that when the nationwide lockdown was announced on 24 March, firms who mentioned Covid-19 in their earnings calls in early-2020 and hence were more exposed to the pandemic, fared worse than firms who did not discuss the pandemic. This result holds when we account for the sectors and key balance sheet characteristics of the firms.
 
@@ -162,10 +154,7 @@ Our results highlight the kind of firms that are likely to be more affected when
 
 Banerjee, R., Illes, A., Kharroubi, E., and Serene, JM. (2020). [*COVID-19 and corporate sector liquidity,*](https://www.bis.org/publ/bisbull10.pdf) BIS Bulletin No. 10, April, 2020.
 
-Bansal, A., Gopalakrishnan B., Jacob, J., and Srivastava, Pranjal. (2020). [*When the Market Went Viral: COVID-19, Stock Returns, and Firm Characteristics,*\
-](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3626273)
-
-Available at SSRN (June 21, 2020).
+Bansal, A., Gopalakrishnan B., Jacob, J., and Srivastava, Pranjal. (2020). [*When the Market Went Viral: COVID-19, Stock Returns, and Firm Characteristics,*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3626273) Available at SSRN (June 21, 2020).
 
 Borochin, P.A., Cicon, J.E., DeLisle, R.J., and Price, S.M. (2018). [*The effects of conference call tones on market perceptions of value uncertainty,*](https://www.sciencedirect.com/science/article/abs/pii/S1386418117301143) Journal of Financial Markets, 40(2018), April, 2018, pp.75--91.
 

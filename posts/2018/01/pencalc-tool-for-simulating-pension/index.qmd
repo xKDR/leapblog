@@ -33,7 +33,7 @@ This article presents *penCalc*, a new open source software system developed for
 
 *penCalc* simulates pension scenarios based on assumptions on age of entry, exit, wage growth, contribution rate, portfolio allocation, asset returns, annuity prices, and inflation. It is developed using [R](https://www.r-project.org/), an open source programming language and software environment for statistical computing, supported by the R Foundation for Statistical Computing. The package may be installed as follows:
 
-> devtools::install_github("renukasane/penCalc")
+    devtools::install_github("renukasane/penCalc")
 
 ## Assumptions
 

@@ -1,0 +1,10 @@
+{
+  "old_url": "/2021/05/litigation-in-public-contracts-some.html",
+  "why": "The heading over the last columns of Table 6 reaches over four columns where there are three, which draws an empty one.",
+  "replace": [
+    [
+      "<tr><th></th><th colspan=4>Number of cases (% share)</th></tr>",
+      "<tr><th></th><th colspan=3>Number of cases (% share)</th></tr>"
+    ]
+  ]
+}

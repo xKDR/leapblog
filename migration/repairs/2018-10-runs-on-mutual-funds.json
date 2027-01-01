@@ -1,0 +1,10 @@
+{
+  "old_url": "/2018/10/runs-on-mutual-funds.html",
+  "why": "The header row has one empty cell too many, which draws an empty column.",
+  "replace": [
+    [
+      "received (in USD bn)</th><th></th></tr>",
+      "received (in USD bn)</th></tr>"
+    ]
+  ]
+}

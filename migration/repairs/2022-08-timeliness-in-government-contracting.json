@@ -1,0 +1,10 @@
+{
+  "old_url": "/2022/08/timeliness-in-government-contracting.html",
+  "why": "Table 2 has a heading row with nothing in it: the table has no heading, and its first row of numbers must not be made one.",
+  "replace": [
+    [
+      "<table style=\"margin-left:auto;margin-right:auto;\">\n<caption>Table 2: Project delays (in months)</caption>\n<tr>\n<th></th>\n<th></th>\n</tr>",
+      "<table class=\"no-header\">\n<caption>Table 2: Project delays (in months)</caption>"
+    ]
+  ]
+}

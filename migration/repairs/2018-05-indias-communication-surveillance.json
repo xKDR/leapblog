@@ -1,0 +1,14 @@
+{
+  "old_url": "/2018/05/indias-communication-surveillance.html",
+  "why": "One section heading typed as a bold line beside fellows that are headings; and the references, one to a line in the source, run together in one paragraph.",
+  "replace": [
+    [
+      "<p><b>Lawful interception under the Telegraph Act </b></p>",
+      "<h3>Lawful interception under the Telegraph Act</h3>"
+    ],
+    [
+      "<p>Addison Litton,  <a href=\"href=\"https://openscholarship.wustl.edu/cgi/viewcontent.cgi?article=1556&context=law_globalstudies\">The State of Surveillance in India: The Central Monitoring System's Chilling Effect on Self Expression</a>, 14 Wash. U. Global Stud. L. Rev. 799, 2015.\n\nThe International Principles on the Application of Human Rights to Communications Surveillance (\"<a href=\"https://www.eff.org/files/necessaryandproportionatefinal.pdf\">Necessary & Proportionate Principles</a>), July 2013.\n\nSoftware Freedom Law Centre, <a href=\"https://sflc.in/sites/default/files/wp-content/uploads/2014/09/SFLC-FINAL-SURVEILLANCE-REPORT.pdf\">\"India's Surveillance State: Communication Surveillance in India\"</a>, 2014.\n\nSaikat Datta, <a href=\"https://www.inclo.net/pdf/surveillance-and-democracy.pdf\">Surveillance and Democracy: Chilling tales from around the world</a>, International Network of Civil Liberties Organizations, 2015.\n\nShoshana Zuboff, <a href=\"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2594754\">Big Other: Surveillance Capitalism and the Prospects of an Information Civilisation</a>, 30 J. of Info. Tech. 75, 2015. ",
+      "<p>Addison Litton,  <a href=\"href=\"https://openscholarship.wustl.edu/cgi/viewcontent.cgi?article=1556&context=law_globalstudies\">The State of Surveillance in India: The Central Monitoring System's Chilling Effect on Self Expression</a>, 14 Wash. U. Global Stud. L. Rev. 799, 2015.</p><p>The International Principles on the Application of Human Rights to Communications Surveillance (\"<a href=\"https://www.eff.org/files/necessaryandproportionatefinal.pdf\">Necessary & Proportionate Principles</a>), July 2013.</p><p>Software Freedom Law Centre, <a href=\"https://sflc.in/sites/default/files/wp-content/uploads/2014/09/SFLC-FINAL-SURVEILLANCE-REPORT.pdf\">\"India's Surveillance State: Communication Surveillance in India\"</a>, 2014.</p><p>Saikat Datta, <a href=\"https://www.inclo.net/pdf/surveillance-and-democracy.pdf\">Surveillance and Democracy: Chilling tales from around the world</a>, International Network of Civil Liberties Organizations, 2015.</p><p>Shoshana Zuboff, <a href=\"https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2594754\">Big Other: Surveillance Capitalism and the Prospects of an Information Civilisation</a>, 30 J. of Info. Tech. 75, 2015."
+    ]
+  ]
+}

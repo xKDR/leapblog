@@ -38,7 +38,7 @@ We in India are used to thinking about banks and NPAs. We infer the state of dif
 
 The interest cover ratio is defined as PBIT/interest. If a firm has to make interest payments of 100, and if its profit before interest and taxes is 150, then its interest cover ratio ("ICR") is 1.5. Such a firm has the 100 required to pay interest in the year, but there may be a task in terms of juggling the dates on which interest has to be paid versus the dates on which the business produces cash. And, such a firm is left with just 50 after paying interest, which can be used for debt repayment and the regular capital expenditures required for the upkeep of the business.
 
-A good thumb rule which identifies a firm in a state of stress at time $t$ is: The firm has ICR\$ \< 1.5\$ in year $t$ and in year $t-1$. This avoids the false positive of a firm which only hits ICR$<1.5$ for one year.
+A good thumb rule which identifies a firm in a state of stress at time $t$ is: The firm has ICR $< 1.5$ in year $t$ and in year $t-1$. This avoids the false positive of a firm which only hits ICR$<1.5$ for one year.
 
 A \`stressed firm', by this definition, is not necessarily one that has defaulted (and is thus eligible for the bankruptcy code), and it is not necessarily one that is classified as a non-performing asset by RBI's rules of recognition. We would, however, suggest that a firm with two consecutive years at an ICR of below 1.5 is under stress, has an enlarged risk of default, and has a management team that is absorbed in dealing with this stress.
 
@@ -55,9 +55,7 @@ Here are some counts of the firms in the two sets.
   2016-17    6,687       2,573
   ---------- ----------- --------------
 
-In the table above, the total number of firms (9,289) for 2014-15 is the number\
-of non-financial firms that are observed, and pass some sanity checks, in both 2013-14 and 2014-15. Of these, 3,674 were stressed. The last year that we utilise here -- 2016-17 -- has fewer firms when compared with the years prior to\
-it, where information for a larger number of firms has trickled into the CMIE database. In this last year, we see 2,573 non-financial firms in the database, where the ICR was worse than 1.5 in both 2015-16 and 2016-17.
+In the table above, the total number of firms (9,289) for 2014-15 is the number of non-financial firms that are observed, and pass some sanity checks, in both 2013-14 and 2014-15. Of these, 3,674 were stressed. The last year that we utilise here -- 2016-17 -- has fewer firms when compared with the years prior to it, where information for a larger number of firms has trickled into the CMIE database. In this last year, we see 2,573 non-financial firms in the database, where the ICR was worse than 1.5 in both 2015-16 and 2016-17.
 
 ## Conditions in 2016-17
 

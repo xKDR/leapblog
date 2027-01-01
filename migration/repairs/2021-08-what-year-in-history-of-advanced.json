@@ -1,0 +1,42 @@
+{
+  "old_url": "/2021/08/what-year-in-history-of-advanced.html",
+  "why": "Four parts of a section set as a list of terms and definitions, a shape Markdown has not: each term is a small heading here, as it looked.",
+  "replace": [
+    [
+      "<dl>",
+      ""
+    ],
+    [
+      "<dt>Cars</dt><dd>",
+      "<h4>Cars</h4><p>"
+    ],
+    [
+      "<dt>Cooling equipment</dt><dd>",
+      "<h4>Cooling equipment</h4><p>"
+    ],
+    [
+      "<dt>Washing machines</dt><dd>",
+      "<h4>Washing machines</h4><p>"
+    ],
+    [
+      "<dt>Electronics</dt><dd>",
+      "<h4>Electronics</h4><p>"
+    ],
+    [
+      " used by households is about 18 million.</dd>",
+      " used by households is about 18 million.</p>"
+    ],
+    [
+      "hases by organisations like restaurants.</dd>",
+      "hases by organisations like restaurants.</p>"
+    ],
+    [
+      " existence in households in India today.</dd>",
+      " existence in households in India today.</p>"
+    ],
+    [
+      "cline of prices of electronic equipment.</dd>",
+      "cline of prices of electronic equipment.</p>"
+    ]
+  ]
+}

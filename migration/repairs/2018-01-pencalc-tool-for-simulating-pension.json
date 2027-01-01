@@ -1,0 +1,10 @@
+{
+  "old_url": "/2018/01/pencalc-tool-for-simulating-pension.html",
+  "why": "A line of R set as a quotation: as code it keeps its straight quotation marks and can be copied.",
+  "replace": [
+    [
+      "<blockquote>    devtools::install_github(\"renukasane/penCalc\")<br />\n  </blockquote>",
+      "<pre>devtools::install_github(\"renukasane/penCalc\")</pre>"
+    ]
+  ]
+}

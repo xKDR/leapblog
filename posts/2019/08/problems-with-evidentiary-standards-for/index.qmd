@@ -52,11 +52,11 @@ In February 2018, the Supreme Court in the case of [Securities and Exchange Boar
 
 The parties against whom this order was passed appealed against the order before the Securities Appellate Tribunal (SAT). SAT confined its review to whether the synchronised trades in the F&O segment of the Nifty index artificially manipulated the underlying cash segment, which in this case is the Nifty index itself. It observed that:
 
-"To say that some manipulative trades in Nifty options in the F&O segment could influence the Nifty index is too farfetched to be accepted. The only way Nifty index could be influenced is through manipulation of the prices of all or majority of the scrips in the cash segment that constitute Nifty."
+> "To say that some manipulative trades in Nifty options in the F&O segment could influence the Nifty index is too farfetched to be accepted. The only way Nifty index could be influenced is through manipulation of the prices of all or majority of the scrips in the cash segment that constitute Nifty."
 
 This in line with [precedent case-law](https://www.sebi.gov.in/enforcement/orders/jul-2006/in-the-matter-of-ketan-parekh-pdf_10456.html) laid down by SAT on the requirement to show manipulative conduct to demonstrate that the synchronised trades constituted fraud under the PFUTP Regulations. On an appeal by SEBI against this order of the SAT, the Supreme Court reversed the order of the SAT without explaining how the synchronised trades in question affected the price discovery system or created a misleading impression of volumes, but emphasised the notion of market integrity as under:
 
-"According to SAT, only if there is market impact on account of sham transactions, could there be violation of the PFUTP regulations. We find it extremely difficult to agree with the proposition...SAT has missed the crucial factors **affecting the market integrity, which may be direct or indirect** (emphasis supplied) ...By synchronization and rapid reverse trade, as has been carried out by the traders in the instant case, the price discovery system itself is affected."
+> "According to SAT, only if there is market impact on account of sham transactions, could there be violation of the PFUTP regulations. We find it extremely difficult to agree with the proposition...SAT has missed the crucial factors **affecting the market integrity, which may be direct or indirect** (emphasis supplied) ...By synchronization and rapid reverse trade, as has been carried out by the traders in the instant case, the price discovery system itself is affected."
 
 ## The problem with synchronised trades
 
@@ -76,25 +76,23 @@ Rakhi Trading executed synchronised trades on 13 specific Nifty option contracts
 
 We begin by a simple comparison of the liquidity and volatility of the relevant Nifty options on the event days and compare it with other days between March 15, 2007 and March 31, 2007 (hereafter, "non-event days"). Such a comparison should be the beginning of the court's enquiry when dealing with an order punishing a market participant for securities market fraud. Table 1 provides basic summary statistics on the traded volumes (a measure of liquidity) and volatility of the relevant Nifty options.
 
-+-----------+----------------------------------------------------------------+------------------------------------+
-|           | **Event days**                                                 | **Non Event days**                 |
-+===========+===================+================+===========================+===================+================+
-|           | **Total Volumes** | **Volatility** | **Rakhi Trading Volumes** | **Total Volumes** | **Volatility** |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
-|           |                   | (%)            |                           |                   | (%)            |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
-| \         | 9,550             | 0.97           | 2,000                     | 50                | 0.10           |
-| Min       |                   |                |                           |                   |                |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
-| Mean      | 26,142            | 6.19           | 10,015                    | 7,712             | 2.25           |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
-| \         | 25,750            | \              | 10,700                    | \                 | 0.37           |
-| Median    |                   | 5.08           |                           | 3,925             |                |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
-| Max       | 38,600            | 14.85          | 11,900                    | 50,050            | 17.62          |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
-| SD        | 7,752             | 3.86           | 2,477                     | 10,718            | 4.39           |
-+-----------+-------------------+----------------+---------------------------+-------------------+----------------+
++--------+----------------------------------------------------------------+------------------------------------+
+|        | **Event days**                                                 | **Non Event days**                 |
++========+===================+================+===========================+===================+================+
+|        | **Total Volumes** | **Volatility** | **Rakhi Trading Volumes** | **Total Volumes** | **Volatility** |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
+|        |                   | (%)            |                           |                   | (%)            |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
+| Min    | 9,550             | 0.97           | 2,000                     | 50                | 0.10           |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
+| Mean   | 26,142            | 6.19           | 10,015                    | 7,712             | 2.25           |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
+| Median | 25,750            | 5.08           | 10,700                    | 3,925             | 0.37           |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
+| Max    | 38,600            | 14.85          | 11,900                    | 50,050            | 17.62          |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
+| SD     | 7,752             | 3.86           | 2,477                     | 10,718            | 4.39           |
++--------+-------------------+----------------+---------------------------+-------------------+----------------+
 
 : Volumes and volatility of the relevant Nifty options on event days and non event days {#tbl-1}
 
@@ -108,19 +106,19 @@ The key observations from Table 1 are as follows:
 
 Table 2 gives a picture of the size of the overall Nifty options market on the event days and compares it for non-event days based on traded volumes. It also shows the traded volumes of the stocks which constitute the Nifty index for these dates. The last column of the table shows the volumes and contracts traded by Rakhi Trading on the event days to provide a perspective on the possible influence of its trades on the overall options and underlying spot market.
 
-+-------------------+---------------------------+-------------+-------------+-----------------------+
-|                   |                           | Non-event\  | Event days  | Rakhi Trading volumes |
-|                   |                           | days        |             |                       |
-+===================+:==========================+============:+============:+======================:+
-| All Nifty Options | Traded volumes (in\       | 49,978      | 61,041      | 277                   |
-|                   | Rs. millions)             |             |             |                       |
-|                   +---------------------------+-------------+-------------+-----------------------+
-|                   | Contracts\                | 262         | \           | 1.35                  |
-|                   | (in \`000s)               |             | 316         |                       |
-+-------------------+---------------------------+-------------+-------------+-----------------------+
-| Nifty stocks      | Traded\                   | 36,228      | 37,932      | NA                    |
-|                   | volumes (in Rs. millions) |             |             |                       |
-+-------------------+---------------------------+-------------+-------------+-----------------------+
++-----------------------+---------------------------+-------------+-------------+-----------------------+
+|                       |                           | Non-event\  | Event days  | Rakhi Trading volumes |
+|                       |                           | days        |             |                       |
++=======================+:==========================+============:+============:+======================:+
+| **All Nifty Options** | Traded volumes (in\       | 49,978      | 61,041      | 277                   |
+|                       | Rs. millions)             |             |             |                       |
+|                       +---------------------------+-------------+-------------+-----------------------+
+|                       | Contracts\                | 262         | 316         | 1.35                  |
+|                       | (in \`000s)               |             |             |                       |
++-----------------------+---------------------------+-------------+-------------+-----------------------+
+| **Nifty stocks**      | Traded\                   | 36,228      | 37,932      | NA                    |
+|                       | volumes (in Rs. millions) |             |             |                       |
++-----------------------+---------------------------+-------------+-------------+-----------------------+
 
 : Size of overall Nifty options market and proportion of synchronised trades {#tbl-2}
 

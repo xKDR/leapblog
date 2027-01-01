@@ -1,0 +1,10 @@
+{
+  "old_url": "/2020/09/the-market-for-covid-19-vaccines-and.html",
+  "why": "One section heading typed as a bold line beside fellows that are headings.",
+  "replace": [
+    [
+      "<p><b>Implications</b></p>",
+      "<h4>Implications</h4>"
+    ]
+  ]
+}

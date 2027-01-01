@@ -81,8 +81,7 @@ From the date on which an insolvency petition is admitted, we track the case up 
 We assume that the dependent variable duration follows a continuous probability distribution d(t). In this case, the probability that the duration will be less than t days will be:\
 $$  D(t) = Prob(T \leq t) = \int_{0}^{t} d(s)ds $$
 
-where "T" denotes the duration of the insolvency petition. To estimate how long the cases stay unresolved in our sample,\
-we calculate the survival probability S(t) using non-parametric (Kaplan-Meier) estimation:
+where "T" denotes the duration of the insolvency petition. To estimate how long the cases stay unresolved in our sample, we calculate the survival probability S(t) using non-parametric (Kaplan-Meier) estimation:
 
 $$ S(t) = Prob(T \geq t) = 1 - D(t) $$
 
@@ -102,9 +101,6 @@ Comparing across benches, we see that the survival curves for Mumbai and Delhi l
 
 Table 3 shows the estimated survival probability (with 95% confidence interval) at various reference points (180, 270 and 360 days). A narrow confidence interval suggests that the observed survival probability is very close to the estimated one with minor deviations. For 180 days, confidence intervals are narrow for all benches, suggesting near zero probability of case completion. Moving to 270 days, the variations widen. The survival probability drops considerably for Chennai and Ahmedabad, but the confidence intervals widen. This points towards increased fluctuations in the duration of completed cases. We find a similar trend across all benches as we move to 360 days.
 
-**Table 3: Probability of case ongoing beyond the benchmarked timelines**\
-(Note: The estimates within brackets show the 95% confidence interval.)
-
                       Full sample       Mumbai            New Delhi         Chennai           Ahmedabad
   ------------------- ----------------- ----------------- ----------------- ----------------- -----------------
   **T \> 180 days**   0.9530            0.9856            0.9892            0.9405            0.9191
@@ -114,6 +110,8 @@ Table 3 shows the estimated survival probability (with 95% confidence interval) 
   **T \> 360 days**   0.5627            0.6410            0.7961            0.3983            0.5943
                       (0.5096-0.6214)   (0.5483-0.7494)   (0.6979-0.9080)   (0.265-0.5986)    (0.4666-0.7569)
 
+: Probability of case ongoing beyond the benchmarked timelines (Note: The estimates within brackets show the 95% confidence interval.) {#tbl-3}
+
 For the reasons explained above, the probability estimation cannot be attributed to the judiciary alone as the resolution process is driven by the creditors' committees. The actual time until the outcome will depend on various factors such as the complexity of the case, the size of the debtor, the composition and number of creditors on the creditors' committees, and the propensity of the creditors or the debtor to litigate. Firm characteristics also differ across jurisdictions. So variation in duration across benches should not be interpreted as the lack of judicial capacity. The lower probability of a faster outcome before the Delhi and Mumbai benches of the NCLT may be related to the complexity of the cases handled by these benches.
 
 The inference made above is corroborated by Figure 2 and Table 4, which depicts the probability of case outcomes for different type of litigants. Cases which are filed by corporate debtors are more likely to see earlier outcomes, relative to cases filed by creditors. The probability of insolvency triggered by a debtor seeing an outcome within a year of admission of the petition is 70%. On the other hand, where the petition is filed by an operational or financial creditor, this probability drops to 40%.
@@ -122,10 +120,7 @@ The inference made above is corroborated by Figure 2 and Table 4, which depicts 
 ![](02-kmcurvecreditortype.png){fig-alt="Survival curves showing the probability that a case is still ongoing against days since admission, by who filed it. Cases filed by corporate debtors end much sooner than those filed by financial or operational creditors."}
 :::
 
-**Table 4: Probability of case ongoing beyond the benchmarked timelines (based on litigant type)**\
-(Note: The estimates within brackets show the 95% confidence interval.)
-
-                      Full sample       Corporate debtor   Financial creditor   Operational Creditor
+                      Full sample       Corporate debtor   Financial creditor   Operational Creditor
   ------------------- ----------------- ------------------ -------------------- ----------------------
   **T \> 180 days**   0.9530            0.9469             0.9655               0.9421
                       (0.9347-0.9716)   (0.9063-0.9892)    (0.9406-0.9910)      (0.9092-0.9761)
@@ -133,6 +128,8 @@ The inference made above is corroborated by Figure 2 and Table 4, which depicts 
                       (0.7437-0.8218)   (0.6038-0.7825)    (0.7797-0.8923)      (0.7257-0.8532)
   **T \> 360 days**   0.5627            0.3470             0.6343               0.6330
                       (0.5096-0.6214)   (0.2573-0.4678)    (0.5428-0.7412)      (0.5546-0.7225)
+
+: Probability of case ongoing beyond the benchmarked timelines (based on litigant type) (Note: The estimates within brackets show the 95% confidence interval.) {#tbl-4}
 
 ## Conclusion
 

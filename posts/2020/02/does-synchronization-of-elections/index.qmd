@@ -40,17 +40,9 @@ We find that synchronized elections increase the probability that the same polit
 
 Figure 1 below highlights the approach we take to this study with heat maps for the probability of the same party winning both the parliamentary and state constituencies without (Case 1) and with (Case 2) synchronized elections. Synchronized elections increase the probability of a political party winning both the Lok Sabha and Rajya Sabha seats. We show this for the ten states that fall within our sample for our preferred estimate. With the exception of Odisha – which has an opposite pattern – all other states in our sample present an increase in the likelihood of electing the same party.
 
-::: {.quarto-figure .quarto-figure-center}
-![](01-unsyncsame-180.png){fig-alt="Map of India shading constituencies in some states by the chance that one party wins both the parliamentary and assembly seat when elections are held on different days."}
-:::
+![Case 1: Unsynchronized Elections](01-unsyncsame-180.png){fig-alt="Map of India shading constituencies in some states by the chance that one party wins both the parliamentary and assembly seat when elections are held on different days."}
 
-Case 1: Unsynchronized Elections
-
-::: {.quarto-figure .quarto-figure-center}
-![](02-syncsame-180.png){fig-alt="The same map for elections held on the same day. More areas fall in the highest band, two thirds or above, than when elections are held apart."}
-:::
-
-Case 2: Synchronized Elections
+![Case 2: Synchronized Elections](02-syncsame-180.png){fig-alt="The same map for elections held on the same day. More areas fall in the highest band, two thirds or above, than when elections are held apart."}
 
 **Figure 1: Prob (Same Party winning both PC and AC)**
 
@@ -60,29 +52,13 @@ We explore the potential channels that drive this significant effect of synchron
 
 On the supply side, political parties could homogenize information sets and hold similar campaigns for the two elections when they happen on the same day. They could manage greater engagement with voters on the ground due to economies of scale with campaign resources during synchronized elections. Both these factors could align a voter to a single party. On the demand side, it may be that the cognitive demand to rationalize voting for two different parties in the two elections when they vote for them at the same time is high. This increase in decision complexity may give rise to voting for the same party when elections are synchronized. To explore these motives, we use national and state election survey data collected by CSDS for a representative sample of individuals compiled within two days after every election in India.
 
-::: {.quarto-figure .quarto-figure-center}
-![](03-lokniti-makeupmindvote.jpg){fig-alt="Dot plot of effect sizes for when voters decided. With synchronized elections, fewer decided on election day and more during the campaign."}
-:::
+![Panel A: Voters Decision](03-lokniti-makeupmindvote.jpg){fig-alt="Dot plot of effect sizes for when voters decided. With synchronized elections, fewer decided on election day and more during the campaign."}
 
-Panel A: Voters Decision
+![Panel B: Election Priorities](04-lokniti-centrevsstate.jpg){fig-alt="Dot plot of effect sizes for whose work mattered to voters. With synchronized elections, more said both Centre and state and fewer said the Centre."}
 
-::: {.quarto-figure .quarto-figure-center}
-![](04-lokniti-centrevsstate.jpg){fig-alt="Dot plot of effect sizes for whose work mattered to voters. With synchronized elections, more said both Centre and state and fewer said the Centre."}
-:::
+![Panel C: Voting Consideration](05-lokniti-partyvscandidate.jpg){fig-alt="Dot plot of effect sizes for what mattered most in voting. With synchronized elections, more chose party and fewer chose caste or were not sure."}
 
-Panel B: Election Priorities
-
-::: {.quarto-figure .quarto-figure-center}
-![](05-lokniti-partyvscandidate.jpg){fig-alt="Dot plot of effect sizes for what mattered most in voting. With synchronized elections, more chose party and fewer chose caste or were not sure."}
-:::
-
-Panel C: Voting Consideration
-
-::: {.quarto-figure .quarto-figure-center}
-![](06-lokniti-electionissue.jpg){fig-alt="Dot plot of effect sizes for the main election issue. With synchronized elections, many more said they did not know and fewer named national or other issues."}
-:::
-
-Panel D: Election Issues
+![Panel D: Election Issues](06-lokniti-electionissue.jpg){fig-alt="Dot plot of effect sizes for the main election issue. With synchronized elections, many more said they did not know and fewer named national or other issues."}
 
 **Figure 2: Micro-data Evidence**
 

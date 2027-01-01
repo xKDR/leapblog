@@ -70,18 +70,11 @@ A typical session lasted about 20-25 minutes. After general introductions, our c
 
 Sometimes, it is possible that consumers do not remember incidents that may have happened, or do not see certain incidents as "problems". We therefore used hypothetical scenarios of aggrieved customers. For each financial product, we designed 3-4 scenarios each of which showed a different type of grievance. Each scenario was also placed at a different level of escalation within the system. Table 2 shows the set of scenarios for banking services. For instance, in the first case the problem had just happened and no action had been taken. In the second instance, the customer had complained to the provider, but had not received a reply. In the third, the customer had complained to the regulator who ruled against the customer. After presenting the scenarios, we first asked participants whether they have faced similar situations in the past. We also asked them what they would have done if they would have been in the situation as described in the scenarios. This helps us explore how consumers would react to different situations.
 
-  ---------------------------------------------------------------------------------------------------------------
-  Scenario 1                          Raj found that an ATM withdrawal transaction has been debited\
-                                      twice in his passbook.
-  ----------------------------------- ---------------------------------------------------------------------------
-  Scenario 2                          The cashier at a bank talked rudely to Seema, who had politely\
-                                      requested him to work faster as he was gossiping and functioning\
-                                      slowly. The manager refused to intervene even after Seema had complained.
-
-  Scenario 3                          The bank increased the interest rate by 3% on a home loan taken\
-                                      by Rahul, saying it has the right to change interest rates whenever it\
-                                      wishes. He complained to the Ombudsman, which agreed with the bank.
-  ---------------------------------------------------------------------------------------------------------------
+  ------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Scenario 1   Raj found that an ATM withdrawal transaction has been debited twice in his passbook.
+  Scenario 2   The cashier at a bank talked rudely to Seema, who had politely requested him to work faster as he was gossiping and functioning slowly. The manager refused to intervene even after Seema had complained.
+  Scenario 3   The bank increased the interest rate by 3% on a home loan taken by Rahul, saying it has the right to change interest rates whenever it wishes. He complained to the Ombudsman, which agreed with the bank.
+  ------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 : Examples of hypothetical case studies: Banking {#tbl-2}
 
@@ -100,15 +93,15 @@ Sometimes, it is possible that consumers do not remember incidents that may have
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Grievance                                             | Response                              | Outcome                                         |
     +=======================================================+=======================================+=================================================+
-    | Rural                                                                                                                                           |
+    | **Rural**                                                                                                                                       |
     +-------------------------------------------------------------------------------------------------------------------------------------------------+
-    | Banking                                                                                                                                         |
+    | **Banking**                                                                                                                                     |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | ATM card got stuck                                    | Stopped using ATM card                | Goes to branch                                  |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Rude behaviour, refusal to entertain the complaint    | No action                             |                                                 |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
-    | Microfinance                                                                                                                                    |
+    | **Microfinance**                                                                                                                                |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Threat to increase interest rates                     | No action                             |                                                 |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
@@ -116,9 +109,9 @@ Sometimes, it is possible that consumers do not remember incidents that may have
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Painful recovery process                              | No action                             |                                                 |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
-    | Urban                                                                                                                                           |
+    | **Urban**                                                                                                                                       |
     +-------------------------------------------------------------------------------------------------------------------------------------------------+
-    | Banking                                                                                                                                         |
+    | **Banking**                                                                                                                                     |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Opening bank account                                  | Approached Tehsildar after six months | Changed the provider                            |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
@@ -130,7 +123,7 @@ Sometimes, it is possible that consumers do not remember incidents that may have
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Delays in EPF payment                                 | Letter to Ombudsman                   | Matter out of jurisdiction                      |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
-    | Insurance                                                                                                                                       |
+    | **Insurance**                                                                                                                                   |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+
     | Mis-selling of policy                                 | Contacted branch office               | No satisfactory response                        |
     +-------------------------------------------------------+---------------------------------------+-------------------------------------------------+

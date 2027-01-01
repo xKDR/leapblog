@@ -226,12 +226,17 @@ def small_notes(md):
 
 
 def lift_headings(html_):
-    """The post's lowest heading level becomes h2."""
-    levels = sorted({int(x) for x in re.findall(r"<h([1-6])\b", html_, re.I)})
-    if not levels or levels[0] == 2:
-        return html_
-    d = levels[0] - 2
-    return re.sub(r"<(/?)h([1-6])\b", lambda m: f"<{m.group(1)}h{min(6, max(2, int(m.group(2)) - d))}", html_, flags=re.I)
+    """The post's lowest heading level becomes h2, the next one it uses h3,
+    and so on: h2 then h4 on the old blog is h2 then h3 here."""
+    heads = re.findall(r"(?is)<h([1-6])\b[^>]*>(.*?)</h\1>", html_)
+    words = lambda t: " ".join(B.strip_tags(t).replace("\u00a0", " ").split())
+    # the conclusion and the references are parts of the article, never of the
+    # section above them, whatever size the old blog gave their headings
+    closing = lambda t: re.fullmatch(r"(?i)(?:\d+\.? )?(conclusions?|concluding (remarks|thoughts)|(selected )?references?|bibliography):?", words(t))
+    levels = sorted({int(n) for n, t in heads if words(t) and not closing(t)}) or sorted({int(n) for n, t in heads})
+    html_ = re.sub(r"(?is)<h([1-6])\b([^>]*)>(.*?)</h\1>", lambda m: f"<h{levels[0]}{m.group(2)}>{m.group(3)}</h{levels[0]}>" if closing(m.group(3)) else m.group(0), html_)
+    new = {l: min(6, i + 2) for i, l in enumerate(levels)}
+    return re.sub(r"<(/?)h([1-6])\b", lambda m: f"<{m.group(1)}h{new.get(int(m.group(2)), int(m.group(2)))}", html_, flags=re.I)
 
 
 def abstract_of(html_):
@@ -279,7 +284,7 @@ def _caption_of(b, kind):
     "Figure N: ..." ("Fig 1:", "Fig. 1:"), whatever bold or italics it has."""
     text = " ".join(b.split())
     text = re.sub(r"\A: ", "", text)
-    m = re.fullmatch(r"(\*{0,3})%s\s*(\d+)\s*[:.](\*{0,3})\s*(.+)" % _LABEL[kind], text)
+    m = re.fullmatch(r"(\*{0,3})%s\s*(\d+)\s*[:.](\*{0,3})\s*(?:[-\u2013] )?(.+)" % _LABEL[kind], text)
     if not m:
         return None
     opened, n, closed, rest = m.groups()
@@ -392,18 +397,24 @@ def paragraphs(block):
     and not where italics or bold run across the gap."""
     if re.match(r"\s*(?:[|+:]|#|-{3,})", block) or _is_table(block):
         return block
+    # a break typed in the middle of a sentence is where the author's editor
+    # turned the line, not a line of its own
+    block = re.sub(r"(?m)^(\S.{39,}[a-z,]\*?)[ \t]*\\\n[ \t]*(?=[a-z(])", r"\1 ", block)
     parts = re.split(r"[ \t]*\\\n(?:[ \t]*\\[ \t]*\n)+", block)
     if len(parts) < 2 or any(len(re.findall(r"(?<!\\)\*", p)) % 2 or p.count("[") != p.count("]") for p in parts):
         return block
     # a number typed by the author stays a number, and does not start a list
-    parts = [parts[0]] + [re.sub(r"^(\s*\d+)([.)])(?=\s)", r"\1\\\2", p) for p in parts[1:]]
+    # (pandoc writes the items of a real list with two spaces after the number)
+    parts = [parts[0]] + [re.sub(r"^(\d+)([.)])(?= \S)", r"\1\\\2", p) for p in parts[1:]]
     return "\n\n".join(p for p in parts if p.strip())
 
 
 def references_line(md):
     """A line that reads only "References" (or "Reference", "References:")
     just above the closing list is its heading, so the site folds the list."""
-    return re.sub(r"(?m)^\*{0,3}(References?:?)\*{0,3}[ \t]*\n(?=\n)", r"## \1\n", md)
+    md = re.sub(r"(?m)^\*{0,3}(References?:?)\*{0,3}[ \t]*\n(?=\n)", r"## \1\n", md)
+    # the list of references is a part of its own, never a part of the last section
+    return re.sub(r"(?mi)^#{3,6}(?= +\**(?:selected )?(?:references?|bibliography)\**:?\**[ \t]*$)", "##", md)
 
 
 REPAIRS = B.ROOT / "migration" / "repairs"
@@ -565,6 +576,7 @@ def table_rules(html_):
         # a line break that ends a cell, or is all it holds, shows nothing;
         # Markdown would print it as a backslash
         t = re.sub(r"(?i)(?:\s|&nbsp;)*(?:<br\b[^>]*>(?:\s|&nbsp;)*)+(?=</t[hd]>)", "", t)
+        t = re.sub(r"(?i)(<t[hd]\b[^>]*>)(?:\s|&nbsp;)*(?:<br\b[^>]*>(?:\s|&nbsp;)*)+", r"\1", t)
         # <tr></tr>: a row with no cells at all
         t = re.sub(r"(?i)<tr\b[^>]*>\s*</tr>", "", t)
         # an empty <tr> opened just before the next one: an empty row, unseen
@@ -639,7 +651,18 @@ def tables(html_):
         rows = list(re.finditer(r"(?is)<tr\b.*?</tr>", t))
         top = 0
         while top < len(rows) and re.search(r"(?i)<th\b", rows[top].group(0)) and not re.search(r"(?i)<td\b", rows[top].group(0)):
+            # one cell across the whole table, under a header: a heading of
+            # the rows below it ("Lockdown"), not a part of the header
+            if top and len(re.findall(r"(?i)<th\b", rows[top].group(0))) == 1 and "colspan" in rows[top].group(0).lower():
+                break
             top += 1
+        # header cells that reach down make the rows they reach header rows too
+        if top == 1 and len(rows) > 2 and re.search(r"(?i)\browspan", rows[0].group(0)):
+            deep = max(int(x) for x in re.findall(r"""(?i)\browspan\s*=\s*["']?(\d+)""", rows[0].group(0)))
+            if 1 < deep < len(rows):
+                a, b = rows[1].start(), rows[deep - 1].end()
+                t = t[:a] + re.sub(r"(?i)<(/?)td\b", r"<\1th", t[a:b]) + t[b:]
+                rows, top = list(re.finditer(r"(?is)<tr\b.*?</tr>", t)), deep
         if not top or top == len(rows):
             return t
         start, end = rows[0].start(), rows[top - 1].end()
@@ -656,14 +679,27 @@ def tables(html_):
         at = body.start() if body else start
         return t[:at] + "<thead>" + t[start:end] + "</thead>" + t[at:start] + t[end:]
     html_ = re.sub(r"(?is)<table\b.*?</table>", heading_rows, html_)
+    def cells(m):
+        t = m.group(0)
+        # a cell's weight where the old blog set it by hand: bold cells are
+        # bold, and a <th> set in normal weight is no heading
+        t = re.sub(r"""(?is)<td\b([^>]*font-weight:\s*(?:bold|[67]00)[^>]*)>((?:(?!</?(?:td|th|tr|p|div|br|b|strong|img|ul|ol)\b).)+)</td>""",
+                   lambda c: f"<td{c.group(1)}><b>{c.group(2).strip()}</b></td>" if B.strip_tags(c.group(2)).replace("\u00a0", "").strip() else c.group(0), t)
+        # a break typed in the middle of a sentence, in a cell with room for one
+        return re.sub(r"(?is)(<t[dh]\b[^>]*>)((?:(?!</?t[dhr]\b).)*)(?=</t[dh]>)", lambda c: c.group(0) if len(B.strip_tags(c.group(2))) < 60
+                      else c.group(1) + re.sub(r"(?i)(?<=[a-z,])\s*<br\b[^>]*>\s*(?=[a-z(])", " ", c.group(2)), t)
+    html_ = re.sub(r"(?is)<table\b(?![^>]*tr-caption-container)[^>]*>.*?</table>", cells, html_)
     n = [0]
 
     def head(m):
         t = m.group(0)
         if re.search(r"<th\b", t, re.I) or "tr-caption-container" in t:
             return t
-        n[0] += 1
+        # a repair says so where a table has no heading at all
+        if re.match(r"(?i)<table[^>]*no-header", t):
+            return t
         rows = list(re.finditer(r"(?is)<tr\b.*?</tr>", t))
+        n[0] += 1
         # a cell of the first row that reaches down (rowspan="2") makes the
         # header that many rows deep; a shorter one shifts the row below
         deep = max([int(x) for x in re.findall(r"""(?i)\browspan\s*=\s*["']?(\d+)""", rows[0].group(0))] + [1])
@@ -678,6 +714,23 @@ def tables(html_):
         at = body.start() if body and body.start() < start else start
         return rest[:at] + "<thead>" + top + "</thead>" + rest[at:]
     html_ = re.sub(r"(?is)<table\b.*?</table>", head, html_)
+
+    # a header cell below the header (a heading half way down the table) shows
+    # in bold in a browser; Markdown has no such cell, so the bold is written
+    def lower(m):
+        t = m.group(0)
+        rows = list(re.finditer(r"(?is)<tr\b.*?</tr>", t))
+        top = t.lower().find("</thead>")
+        words = [i for i, r in enumerate(rows) if B.strip_tags(r.group(0)).replace("\u00a0", "").strip()]
+        for i, r in reversed(list(enumerate(rows))):
+            if r.start() < top or not words or i == words[0]:
+                continue
+            row = re.sub(r"(?is)<th\b([^>]*)>(.*?)</th>", lambda c: f"<td{c.group(1)}>" + (
+                c.group(2) if not B.strip_tags(c.group(2)).replace("\u00a0", "").strip() or re.search(r"(?i)<(b|strong|p|div|br|ul|ol|img)\b", c.group(2))
+                else f"<b>{c.group(2).strip()}</b>") + "</td>", r.group(0))
+            t = t[:r.start()] + row + t[r.end():]
+        return t
+    html_ = re.sub(r"(?is)<table\b(?![^>]*tr-caption-container)[^>]*>.*?</table>", lower, html_)
 
     # the <table> tag carries only the old blog's styling, sometimes mistyped
     # (style='...';width: 500px"), which pandoc would print as words
@@ -818,13 +871,15 @@ def _about_authors(text, names):
     t = " ".join(re.sub(r"[*\\\[\]]", "", text).split())
     if not 15 < len(t) <= 900:
         return False
+    if re.match(r"The editors? (for|of) this (article|post)\b", t):
+        return True
     if re.match(r"(The )?[Aa]uthors? (is|are|thanks?|would|wants?|wish(es)?|acknowledges?|works?|gratefully)\b", t):
         return True
     if re.match(r"(I|We) (would (also )?like to |wish to |want to |gratefully )?(thank|acknowledge)\b|(I am|We are) (very |deeply )?(thankful|grateful)\b", t):
         return True
     for n in names:
         for w in {n.get("given", "").split(" ")[0], n.get("given", ""), n.get("family", ""), n.get("literal", "")}:
-            if len(w) > 1 and re.match(r"(?:(?:Dr|Prof)\.? )?%s\b(?:(?!\b(?:is|are|works?)\b)[^:;()]){0,220}\b(is|are|works?)\b" % re.escape(w), t) and _ABOUT.search(t):
+            if len(w) > 1 and re.match(r"(?:(?:Dr|Prof)\.? )?%s(?!\w)(?:(?!\b(?:is|are|works?)\b)[^:;()]){0,220}\b(is|are|works?)\b" % re.escape(w), t) and _ABOUT.search(t):
                 return True
     return False
 
@@ -1006,13 +1061,35 @@ def convert(post, row, reg, name=None):
     body = re.sub(r"(?is)<table\b(?:(?!</?table\b).)*</table>",
                   lambda m: "".join("<p>%s</p>" % i for i in re.findall(r'(?is)<a\b[^>]*>\s*<img\b[^>]*>\s*</a>|<img\b[^>]*>', m.group(0)))
                   if "<img" in m.group(0).lower() and not B.strip_tags(m.group(0)).replace("&nbsp;", "").replace("\u00a0", "").strip() else m.group(0), body)
+    # a picture and the words under it in one link to the picture's own file:
+    # the words are its caption, not a link
+    body = re.sub(r'(?is)(<a\b[^>]*href="[^"]+"[^>]*>\s*<img\b[^>]*>)\s*(?:<br\b[^>]*>\s*)*((?:(?!</?(?:a|img|p|div|table)\b).){3,300}?)</a>',
+                  lambda m: f"{m.group(1)}</a><p>{m.group(2)}</p>" if B.strip_tags(m.group(2)).strip() else m.group(0), body)
+    # a paragraph set in from the left margin is a quotation
+    body = re.sub(r"""(?is)<p\b[^>]*style\s*=\s*["'][^"']*margin-left:\s*[1-9]\d+(?:px|pt)[^>]*>(.*?)</p>""", lambda m: f"<blockquote><p>{m.group(1)}</p></blockquote>" if len(B.strip_tags(re.sub(r"(?is)<a\b.*?</a>", "", m.group(1)))) > 60 else m.group(0), body)
+    # a gap drawn with a row of spaces, and italics with nothing in them
+    body = re.sub(r"(?:(?:&nbsp;|\u00a0) ?){6,}", " ", body)
+    body = re.sub(r"(?i)<(i|b|em|strong)>(?:\s|&nbsp;|\u00a0)+</\1>", " ", body)
+    # "Table 3: ..." set as a heading is the table's caption, not a section
+    body = re.sub(r"(?is)<h([1-6])\b[^>]*>(\s*(?:<[^>]+>\s*)*(?:Table|Figure)\s*\d+\s*[:.](?:(?!</h\1>|<img\b).)*)</h\1>", r"<p>\2</p>", body)
+    # a short centred line right under a picture is its caption
+    # (a numbered one is found later, by captions())
+    def under(m):
+        words = B.strip_tags(m.group(3)).strip()
+        if not words or re.match(r"(?i)(figure|fig\.?|table)\s*\d+\s*[:.]", words):
+            return m.group(0)
+        cap = re.sub(r"(?i)</?p\b[^>]*>", "", m.group(3)).strip()
+        return f'<table class="tr-caption-container"><tr><td>{m.group(1)}</td></tr><tr><td class="tr-caption">{cap}</td></tr></table>' + "</div>" * m.group(2).lower().count("</div>")
+    body = re.sub(r"(?is)((?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?)((?:\s|</div>|<br\b[^>]*>|<p>\s*</p>)*)<center>((?:(?!<(?:/?center|img|table|br|h\d)\b).){3,200})</center>", under, body)
+    # a quotation set in italics, its last mark left outside them
+    body = re.sub(r"""(?i)<(i|em)>(\s*["\u201c][^"<\u201c\u201d]*)</\1>(["\u201d])""", r"<\1>\2\3</\1>", body)
     body, n_img = pictures(body, folder)
     body = lift_headings(B.references_heading(tidy(anchors(B.table_notes(body)))))
     body, promoted = tables(table_rules(body))
     body = into_items(lists(body))
     abstract, body = abstract_of(body)
     want = len(re.findall(r"(?i)<table\b", body))
-    raw = after_items(pandoc(body))
+    raw = re.sub(r"\*{4}([^*\n]+)\*{4}", r"**\1**", after_items(pandoc(body)))
     if want and count_tables(raw) < want:
         again, promoted_again = tables(as_browser(body))
         other = after_items(pandoc(again))

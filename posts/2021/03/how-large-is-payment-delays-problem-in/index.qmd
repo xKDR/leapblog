@@ -148,8 +148,6 @@ While the procurement value of a given financial year does not necessarily mean 
 
 We then look at three departments/ ministries that account for the largest procurement by value in our data-set, to investigate the differences in the payment behaviour of CPSEs towards MSMEs and non-MSME vendors (Table 3). The CPSEs in these three departments also account for nearly 75% of the total outstanding trade payable of all the CPSEs in our data-set.
 
-### Table 3: Outstanding trade payable of CPSEs (as percent of value procured)
-
 +---------------------------------------+------------------+------------------+------------------+------------------+
 |                                       | 2017-18          | 2018-19          | 2019-20          | Total            |
 +---------------------------------------+----------+-------+----------+-------+----------+-------+----------+-------+
@@ -162,13 +160,13 @@ We then look at three departments/ ministries that account for the largest procu
 | Ministry of Power                     | 116.44   | 14.90 | 161.54   | 15.35 | 292.02   | 21.73 | 175.63   | 17.46 |
 +---------------------------------------+----------+-------+----------+-------+----------+-------+----------+-------+
 
+: Outstanding trade payable of CPSEs (as percent of value procured) {#tbl-3}
+
 In each of the three cases, the proportion of total outstanding trade payable to the value procured by the CPSEs during the study period is much higher for non-MSMEs than MSMEs. In the case of the Ministry of Petroleum and Natural Gas and the Ministry of Steel, the proportion of outstanding trade payable to non-MSME vendors exceeds 100% of the value procured, on an aggregate basis across the three years. Compared to non-MSME vendors, this proportion is significantly lower for MSME vendors (the highest being 21%).
 
 ## Findings: Delayed payments by CPSEs to MSME suppliers
 
 The final leg of our measurement involves estimating the 'delayed payments' by CPSEs to MSMEs, that is, payments delayed beyond 45 days from their due date. We aggregate the delayed payments outstanding as at year-end, by CPSEs to MSMEs, government department wise. Table 4 shows the delayed payments as a percentage of their annual procurement value from MSMEs.
-
-### Table 4: Delayed payments as percentage of procurement
 
                                                2017-18    2018-19    2019-20    Average
   -------------------------------------------- ---------- ---------- ---------- ----------
@@ -190,6 +188,8 @@ The final leg of our measurement involves estimating the 'delayed payments' by C
   Ministry of Steel                            4.84       10.18      4.81       6.18
   Ministry of Tourism                          0          0          21.13      21.13
   **Total**                                    **7.36**   **8.06**   **8.70**   **8.16**
+
+: Delayed payments as percentage of procurement {#tbl-4}
 
 We find that the delayed payments by CPSEs to MSMEs average at about 8% of the actual value of goods, services and works procured by them from MSMEs during the study period. This percentage has marginally increased from 2017-2018, and is higher than the average in 2019-20.
 

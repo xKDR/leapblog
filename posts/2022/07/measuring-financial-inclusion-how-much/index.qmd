@@ -81,13 +81,13 @@ We construct an unbalanced panel data-set of household FPS at the wave level, fo
 
 The household FPS is calculated for each wave. The annual FPS of a household is calculated as the maximum value of FPS observed for the household across all the waves for which it was observed. The summary statistics of annual household FPS values are presented in Table 1 for each year of the panel data-set.
 
-         2014   2015   2016   2017   2018   2019   2020   2021
-  ------ ------ ------ ------ ------ ------ ------ ------ ------
-  Min    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
-  25th   0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.1
-  50th   0.2    0.3    0.3    0.3    0.3    0.3    0.3    0.2
-  75th   0.3    0.3    0.4    0.3    0.4    0.4    0.4    0.3
-  Max    0.9    0.9    1.0    1.0    1.0    1.0    1.0    0.9
+             2014   2015   2016   2017   2018   2019   2020   2021
+  ---------- ------ ------ ------ ------ ------ ------ ------ ------
+  **Min**    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+  **25th**   0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.1
+  **50th**   0.2    0.3    0.3    0.3    0.3    0.3    0.3    0.2
+  **75th**   0.3    0.3    0.4    0.3    0.4    0.4    0.4    0.3
+  **Max**    0.9    0.9    1.0    1.0    1.0    1.0    1.0    0.9
 
 : Summary statistics of household FPS, from 2014 to 2021 {#tbl-1}
 

@@ -1,0 +1,10 @@
+{
+  "old_url": "/2021/02/grievance-redress-in-financial-sector.html",
+  "why": "The first of three scenarios was typed as header cells in normal weight, so that it looked like the others: it is a row like them. The table has no heading.",
+  "replace": [
+    [
+      "<table class=\"tg\">\n  <thead> Table 2: Examples of hypothetical case studies: Banking </thead> \n<tbody>\n  <tr>\n    <th class=\"tg-0pky\">Scenario 1 <br></th>\n    <th class=\"tg-0pky\">Raj found that an ATM withdrawal transaction has been debited<br>twice in his passbook.</th>",
+      "<table class=\"no-header\"><caption>Table 2: Examples of hypothetical case studies: Banking</caption>\n<tbody>\n  <tr>\n    <td class=\"tg-0pky\">Scenario 1 <br></td>\n    <td class=\"tg-0pky\">Raj found that an ATM withdrawal transaction has been debited<br>twice in his passbook.</td>"
+    ]
+  ]
+}

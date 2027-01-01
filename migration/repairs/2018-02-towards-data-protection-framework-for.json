@@ -1,0 +1,10 @@
+{
+  "old_url": "/2018/02/towards-data-protection-framework-for.html",
+  "why": "Italics and a link closed in the wrong order, with a space inside: the sentence broke in two.",
+  "replace": [
+    [
+      "<i><a  href=\"https://supreme.justia.com/cases/federal/us/565/400/\"> United States v Jones</i></a>",
+      "<a href=\"https://supreme.justia.com/cases/federal/us/565/400/\"><i>United States v Jones</i></a>"
+    ]
+  ]
+}

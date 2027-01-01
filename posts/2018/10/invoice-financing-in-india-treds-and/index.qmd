@@ -66,8 +66,7 @@ While TReDS is a technology based solution to provide an institutional platform 
 2.  *No recourse to seller*: In the non-TReDS setup, if X defaults in paying the financier on the due date, the seller becomes a debtor vis-&agrave-vis the financier for recovery purpose. However, as discussed above, on the TReDS platform discounting is done without recourse to the seller. This means that if X fails to pay the invoice amount on the due date, the financier would have no recourse to the seller. Instead, the financier will have to pursue the buyer. While this mechanism may reduce the financier's risk, it may not attract buyers as they would now have to deal with an institutional lender who replaces the MSMEs.
 3.  *Enhanced transparency*: In case of default or any delay in payment by the buyer to the financier on TReDS, the delay/default gets duly recorded and can feed into the credit rating of the buyer. Outside TReDS, instances of such delay or default are not recorded, unless the MSME seller chooses to pursue action under MSMED Act at the cost of its future business relationship with the buyer. Therefore, the decision of a buyer to join TReDS would most likely depend on a cost-benefit analysis of aspects such as reduced flexibility in cash flow management, more transparency, etc.
 4.  *Existing arrangements*: Experts in the MSME financing area have pointed out during interactions that many big corporate houses have their own discounting business and their suppliers/vendors are required to avail discounting services from their group entities. For instance, Reliance Capital, Mahindra Finance, Tata Capital, Bajaj Finance, Aditya Birla Capital, etc are full fledged NBFCs and have dedicated invoice discounting divisions. Companies not having such an in-house discounting facility usually have pre-existing arrangements with banks or NBFCs. Moreover, these big houses usually consolidate their vendor payments into select groups not falling within the category of MSME who in turn buy products from MSMEs. This may be another reason for big houses to not come on board TReDS.
-5.  *Cost of integration*: Another barrier, especially from the buying corporates, is their reluctance to invest in the cost of integrating into a system like TReDS. Since the buyer bears the costs but the benefits accrue only to vendors, this\
-    may prove to be a disincentive for the buyers.
+5.  *Cost of integration*: Another barrier, especially from the buying corporates, is their reluctance to invest in the cost of integrating into a system like TReDS. Since the buyer bears the costs but the benefits accrue only to vendors, this may prove to be a disincentive for the buyers.
 6.  *Poor awareness*: Lastly, the level of awareness about any new solution determines its success. Based on inputs from several stakeholders such as discounting entities and banks, the overall level of awareness about TReDS does not appear to be encouraging. Further, in smaller towns and semi urban setups, banks are the predominant option available to suppliers for their financing needs. These sellers do not easily switch banks with whom they share an established relationship, unless the buyer takes the initiative to migrate their dealings onto TReDS.
 
 ## Addressing the issues
@@ -106,8 +105,7 @@ In other parts of the world too, blockchain is being considered to develop end-t
 
 In view of the decision by the three exchanges to move the fraud-detection module of the TReDS platform onto a blockchain, going forward, authorities and other stakeholders must follow a cautious approach when considering a blockchain solution for other modules of the invoice discounting process of TReDS. A blockchain based solution is envisaged to reduce costs associated with invoice financing and also incentivise quicker payments by bringing in transparency of transactions through a distributed immutable ledger. However, certain considerations need to be made to come up with the most appropriate design approach in the Indian context:
 
-1.  *Will a blockchain solution incentivise buyers?* Considering the reluctance of buyers to come onboard TReDS due to\
-    the lack of a dispute resolution mechanism, it is critical for any future blockchain implementation to tackle this issue. Buyers may want a transparent mechanism on the blockchain which allows them to flag the quality of goods/services sold to them even after accepting the invoice.
+1.  *Will a blockchain solution incentivise buyers?* Considering the reluctance of buyers to come onboard TReDS due to the lack of a dispute resolution mechanism, it is critical for any future blockchain implementation to tackle this issue. Buyers may want a transparent mechanism on the blockchain which allows them to flag the quality of goods/services sold to them even after accepting the invoice.
 2.  *Is a blockchain the best design choice?*\
     Various design choices, including centralised and distributed databases, must be considered and a cost benefit analysis must be done to choose the most efficient solution.
 3.  *Will the solution help achieve RBI's objectives?*\
@@ -133,6 +131,10 @@ Reserve Bank of India, Concept Paper - Trade Receivables and Credit Exchange for
 
 Dylan Yaga et al, Blockchain technology overview, 2018.
 
+::: {.leap-author-note}
+
 The authors are researchers at the National Institute of Public Finance and Policy. The authors would like to thank Radhika Pandey and Anirudh Burman for useful discussions.
 
 The editor for this article was Anjali Sharma.
+
+:::

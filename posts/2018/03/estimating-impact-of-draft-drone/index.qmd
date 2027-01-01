@@ -80,15 +80,13 @@ For the analysis we used the following openly-accessible data:
 
 The number of districts has increased since 2011, from 640 to the current number of 707. We have considered the population, number of districts, and district boundaries as given in the 2011 Census.
 
-*Plotting the no-fly zone*\
-* *
+*Plotting the no-fly zone*
 
 - We made a base-map using state and district borders from Datameet;
 - We then added the LoC and LAC, downloaded from the ESRI database and AGPL from Open Street Maps;
 - To demarcate all areas in India within 50 km from the land border (and from the LoC, LAC and AGPL in Jammu and Kashmir), we plotted a 50 km inward buffer. This represents the no-fly zone.
 
-*Calculating the impact*\
-* *
+*Calculating the impact*
 
 - We calculated the area of overlap between the no-fly zone and each district, to calculate what percentage of the district's land area is inside the no-fly zone.
 - To estimate the population, number of farmers, agricultural area, and operational land holdings in the no-fly zone, we multiplied the respective totals for the district by the percentage of the district's land area lying within the no-fly zone, along with the applicable discounts.

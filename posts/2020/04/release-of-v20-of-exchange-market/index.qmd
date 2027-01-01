@@ -46,7 +46,7 @@ In the v1.1 dataset, due to lack of annual macroeconomic data for some countries
 
 In the following paragraphs we compare version 2.0 of the new measure of EMP further for four countries, namely, India, China, Russia, and Brazil against the conventional EMP measure of Eichengreen et al. (1996). This helps give intuition about the gains from the new measure.
 
-### Example: EMP for China
+## Example: EMP for China
 
 ::: {.quarto-figure .quarto-figure-center}
 ![](01-cn-erw-emp.png){fig-alt="Two bar charts of monthly pressure on China's currency, by an older index and the new measure, marking the 2008 and 2015 crises. The new one shows long appreciation pressure before 2008."}
@@ -58,7 +58,7 @@ The new EMP measure shows that in years prior to the Lehmann Brother's collapse,
 
 A significant event for China occured on 12 June 2015, when a financial crisis [began](http://www.mayin.org/ajayshah/MEDIA/2016/china_currency_defence.html). The new EMP measure shows this depreciation pressure better than the conventional measure.
 
-### Example: EMP for India
+## Example: EMP for India
 
 ::: {.quarto-figure .quarto-figure-center}
 ![](02-in-erw-emp.png){fig-alt="Two bar charts of monthly pressure on India's currency, by an older index and the new measure, marking 2008 and 2013. The new one shows far sharper depreciation pressure then."}
@@ -68,7 +68,7 @@ In India's case, the Lehman default in 2008 brought about a sharp depreciation i
 
 Prior to the taper tantrum of 2013, the entire year of 2012 had high volatility in the rupee exchange rate. In the tantrum, there was high pressure on the rupee value to depreciate. These facts are well-represented in our measure of EMP, and consistent with a detailed [understanding](https://blog.theleapjournal.org/2015/06/lessons-from-indian-currency-defence-of.html) of that period, as opposed to the conventional one.
 
-### Example: EMP for Russia
+## Example: EMP for Russia
 
 ::: {.quarto-figure .quarto-figure-center}
 ![](03-ru-erw-emp.png){fig-alt="Two bar charts of monthly pressure on Russia's currency, by an older index and the new measure, marking 2008, 2013 and 2014. The old one is nearly flat; the new one shows large spikes."}
@@ -76,7 +76,7 @@ Prior to the taper tantrum of 2013, the entire year of 2012 had high volatility 
 
 In the case of Russia, the conventional measure fails to show the magnitude of the effect of the Lehman default, the taper tantrum and the Russian invasion of Ukraine in 2014. The new EMP measure has the correct features: that these events imposed depreciation pressure on the rouble.
 
-### Example: EMP for Brazil
+## Example: EMP for Brazil
 
 ::: {.quarto-figure .quarto-figure-center}
 ![](04-br-erw-emp.png){fig-alt="Two bar charts of monthly pressure on Brazil's currency, by an older index and the new measure, marking 2008, 2013 and 2014. The new one shows depreciation pressure the old one misses."}

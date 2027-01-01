@@ -148,25 +148,13 @@ The coverage indicated in Table 2 was achieved in three months, with the Revenue
 
 We find that four distinct records are maintained at the level of the village (Table 3a) and the village-level exercise involved updating one of the records, namely, the Record of Rights and the issuance of digital Pattadar Passbooks (explained below) to each land owner.
 
-  ----------------------------------- -------------------------------------------------------------------------------------------
-  Sethwar                             A record containing details of cultivable\
-                                      area on each agricultural land parcel.
-
-  Khasra Pahani                       A record containing the details of\
-                                      crops on each agricultural parcel of land.
-
-  Pahani                              A record containing parcel-level information\
-                                      on the ownership, non-ownership interests, area, cultivable and non-cultivable portions,\
-                                      cropping patterns on each agricultural land parcel.
-
-  Record of Right (Form 1B)           A record containing a\
-                                      sub-set of the information from the Pahani records, with a focus\
-                                      on the ownership, area, manner of acquisition of each agricultural\
-                                      land parcel
-
-  Pattadar Passbook                   A record containing information\
-                                      on the ownership of the land parcel.
-  ----------------------------------- -------------------------------------------------------------------------------------------
+  --------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Sethwar                     A record containing details of cultivable area on each agricultural land parcel.
+  Khasra Pahani               A record containing the details of crops on each agricultural parcel of land.
+  Pahani                      A record containing parcel-level information on the ownership, non-ownership interests, area, cultivable and non-cultivable portions, cropping patterns on each agricultural land parcel.
+  Record of Right (Form 1B)   A record containing a sub-set of the information from the Pahani records, with a focus on the ownership, area, manner of acquisition of each agricultural land parcel
+  Pattadar Passbook           A record containing information on the ownership of the land parcel.
+  --------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
   : **Table 3a: Overview of land records maintained at the village level**
 
@@ -276,27 +264,25 @@ It is possible that the speed of implementation of the LRUP, the coverage and th
 
 The design of the LRUP and its bifurcation into two phases has important implications for the scale that the program could achieve. As mentioned above, all disputed land parcels were kept out of the purview of the first phase. Thus, for instance, land parcels with respect to which cases are pending in the civil courts or revenue courts or were subject to succession disputes, were kept for Phase 2 of the LRUP. This ensured that digital PPBs could be issued in respect of the bulk of the land parcels (93%) that were cleared of ownership related disputes under the LRUP (Table 7).
 
-+--------------------------------------------------------+-------------------------------------+
-| No. of cleared\                                        | 60,00,509                           |
-| agricultural Khatas                                    |                                     |
-+--------------------------------------------------------+-------------------------------------+
-| No. of PPBs\                                           | 55,85,396 (93.08)                   |
-| issued                                                 |                                     |
-+--------------------------------------------------------+-------------------------------------+
-| No. of Khatas cleared for PPBs, but not yet digitally\ | 4,15,113 (6.91)                     |
-| signed                                                 |                                     |
-+--------------------------------------------------------+-------------------------------------+
-| AADHAAR is\                                            | 1,65,055                            |
-| available                                              |                                     |
-+--------------------------------------------------------+-------------------------------------+
-| AADHAAR is not\                                        | 2,50,058                            |
-| available                                              |                                     |
-+--------------------------------------------------------+-------------------------------------+
-| *Source: Revenue Department, Government of Telangana (June\                                  |
-| 2019).\                                                                                      |
-| Nos. in brackets are percentages of the total of the\                                        |
-| head under which they appear.*                                                               |
-+----------------------------------------------------------------------------------------------+
++--------------------------------------------------------------+--------------------------------------------+
+| No. of cleared\                                              | 60,00,509                                  |
+| agricultural Khatas                                          |                                            |
++--------------------------------------------------------------+--------------------------------------------+
+| No. of PPBs\                                                 | 55,85,396 (93.08)                          |
+| issued                                                       |                                            |
++--------------------------------------------------------------+--------------------------------------------+
+| No. of Khatas cleared for PPBs, but not yet digitally signed | 4,15,113 (6.91)                            |
++--------------------------------------------------------------+--------------------------------------------+
+| AADHAAR is\                                                  | 1,65,055                                   |
+| available                                                    |                                            |
++--------------------------------------------------------------+--------------------------------------------+
+| AADHAAR is not\                                              | 2,50,058                                   |
+| available                                                    |                                            |
++--------------------------------------------------------------+--------------------------------------------+
+| *Source: Revenue Department, Government of Telangana (June\                                               |
+| 2019).\                                                                                                   |
+| Nos. in brackets are percentages of the total of the head under which they appear.*                       |
++-----------------------------------------------------------------------------------------------------------+
 
 : Number of digital Pattadar Passbooks issued under the LRUP {#tbl-7}
 

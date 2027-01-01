@@ -70,9 +70,9 @@ We restrict our study to benchmark DMRC's performance against the timelines pres
 
 In the CapEx data, we are able to see that, between 1995 to 2021, there were three projects announced, implemented and completed by DMRC. These are the Phase 1, Phase 2, and Phase 3 lines. These have been operational from 2006, 2011 and 2021 respectively. From this data, we are able to locate various timelines for all three phases, including the date on which the Phase was announced, to the date on which they were completed and commissioned for public use for fully operational metro lines. We calculate the time overruns as the difference between the date projected initially as the completion date for a Phase and the date on which it was actually completed and operationalised. These are presented as project delays in Table 2.
 
-+-----------------+-----------------+
++:---------------:+:---------------:+
 | Phase 1         | 15              |
-+:===============:+:===============:+
++-----------------+-----------------+
 | Phase 2         | 32              |
 +-----------------+-----------------+
 | Phase 3         | 102             |
