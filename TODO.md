@@ -28,8 +28,8 @@ Show authors better, and make the home page more useful.
   `scripts/articlelib.py` choosing the articles.
 - [ ] Look over the choices made without you on the home page: the article is
       fetched on the click; the unfolded text ends after the author note and
-      footnotes; a second "Fold the article" sits at the end; folding returns
-      to the start of the text.
+      footnotes; folding returns to the start of the text. ("Fold the article"
+      stands only at the end: the owner, 2027-01-01.)
 - [ ] Decide what else a reader should be able to do from the home page: browse
       by topic, find an author, see what is most read, search, subscribe.
 - [ ] Redesign the author page and the Authors grid; collect photographs and

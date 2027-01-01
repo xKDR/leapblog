@@ -3520,7 +3520,8 @@ $row-thumb: 200px;
 .leap-rest { min-width: 0; }
 .leap-opening main.leap-unfolded { margin: 0; padding: 0; min-width: 0; max-width: none;
   [id] { scroll-margin-top: 105px; }
-  a.leap-continue { display: flex; width: fit-content; margin: 0 0 20px 0; } }
+  .leap-read-on:focus { outline: none; } }
+.leap-opening a.leap-continue[hidden] { display: none; }
 .leap-rest-end { font-family: $font-ui; font-size: 15px; margin: $s3 0 $s1 0;
   a { color: $leap-black; text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
 .leap-fold { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent;

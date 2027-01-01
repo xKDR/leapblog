@@ -14,7 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!link || !window.fetch || !window.DOMParser) return;
   var opening = link.closest(".leap-opening");
   var paragraphs = Array.prototype.slice.call(opening.querySelectorAll(":scope > p"));
-  var label = link.querySelector(".leap-continue-label");
 
   var rest = document.createElement("div");
   rest.className = "leap-rest";
@@ -24,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
   link.setAttribute("aria-expanded", "false");
   link.setAttribute("aria-controls", rest.id);
 
-  var text = null, busy = false, isOpen = false;
+  var text = null, busy = false;
   // footnotes change the address; Quarto's listing script, which hears that,
   // expects this even where (as here) no list of its own set it up
   window["quarto-listings"] = window["quarto-listings"] || {};
@@ -32,8 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
   link.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (isOpen) fold();
-    else if (text) unfold();
+    if (text) unfold();
     else if (!busy) get();
   });
 
@@ -239,33 +237,31 @@ document.addEventListener("DOMContentLoaded", function () {
     var fade = paragraphs[paragraphs.length - 1];
     var was = fade.getBoundingClientRect().top;
     var focused = document.activeElement === link;
-    isOpen = true;
     paragraphs.forEach(function (p) { p.hidden = true; });
     rest.hidden = false;
     if (!ready) {
       rest.appendChild(text);
       setUp();
     }
-    // the control stays where the reader pressed it: under the paragraph that
-    // was fading, now whole, with the rest of the article going on below
+    // nothing stands between the paragraph that was fading, now whole, and the
+    // one after it: the link goes, and "Fold the article" waits at the end
+    link.hidden = true;
     var want = words(fade);
     var here = Array.prototype.find.call(text.querySelectorAll("p"), function (p) { return words(p) === want; });
-    if (here) here.insertAdjacentElement("afterend", link);
-    else rest.insertBefore(link, text);
-    label.textContent = "Fold the article";
-    link.setAttribute("aria-expanded", "true");
-    if (focused) link.focus({ preventScroll: true });
+    if (focused) {                       // a keyboard reader goes on from the next paragraph
+      var next = (here && here.nextElementSibling) || text;
+      next.setAttribute("tabindex", "-1");
+      next.classList.add("leap-read-on");
+      next.focus({ preventScroll: true });
+    }
     // and that paragraph stays where it was on the screen
     window.scrollBy({ top: (here || text).getBoundingClientRect().top - was, behavior: "instant" });
   }
 
   function fold() {
-    isOpen = false;
     rest.hidden = true;
     paragraphs.forEach(function (p) { p.hidden = false; });
-    opening.appendChild(link);
-    label.textContent = "Continue reading";
-    link.setAttribute("aria-expanded", "false");
+    link.hidden = false;
     link.focus({ preventScroll: true });
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     opening.scrollIntoView({ behavior: still ? "instant" : "smooth", block: "start" });
