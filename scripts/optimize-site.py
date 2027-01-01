@@ -194,7 +194,7 @@ WIDTHS = (480, 800, 1200, 1600, 2400)
 QUALITY = 82
 SIZES = [   # (class or marker in the tag, sizes) — first match wins
     # thumbnails are square; these are the widths theme/leap.scss section 16 gives them
-    ("leap-article-image", "(max-width: 991px) min(100vw, 476px), 360px"),
+    ("leap-article-image", "(max-width: 991px) min(100vw, 476px), 420px"),
     ("hx-slide", "(max-width: 767px) 100vw, 560px"),       # carousel: height-capped
     ("leap-hero", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 560px"),
     ("leap-after-pic", "96px"),                           # the small boxes after an article

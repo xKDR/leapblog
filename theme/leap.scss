@@ -3041,7 +3041,8 @@ $frame:      1120px;                       // the frame
 $frame-pad:  clamp(24px, 4vw, 48px);       // least margin beside it
 $frame-edge: unquote("max(#{$frame-pad}, calc((100% - #{$frame}) / 2))");   // screen edge to frame, as a padding
 $rail:       280px;                        // article pages from 1280px: the card and contents that follow you down
-$side:       $rail;                        // and the picture at the top, the same width so the edges agree
+$side:       $rail;                        // and the left column the text keeps clear of
+$lead:       clamp(320px, 34vw, 420px);    // the picture at the top of an article: bigger than the rail (the owner, 2027-01-01)
 $side-gap:   56px;
 $measure:    704px;                        // the longest text column where there is no rail (16f, 16g)
 
@@ -3246,7 +3247,7 @@ $row-thumb: 200px;
     .leap-figure { margin-left: 0; margin-right: 0; max-width: none; }
   }
   #quarto-content main.content > header#title-block-header.leap-article-header {
-    display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: $s3; align-items: start;
+    display: grid; grid-template-columns: $lead minmax(0, 1fr); column-gap: $s3; align-items: start;
     margin: 0 0 $s3 0; padding: $s3 0; border-bottom: $rule; background: transparent; box-shadow: none;
     &::after { display: none; }
     // The picture stays square and sits halfway down the title block beside
@@ -3325,7 +3326,7 @@ $row-thumb: 200px;
     > :not(header):not(.leap-toc) { max-width: none; margin-left: 0; margin-right: 0; }
   }
   #quarto-content main.content > header#title-block-header.leap-article-header {
-    grid-template-columns: $side minmax(0, 1fr); column-gap: $side-gap;
+    grid-template-columns: $lead minmax(0, 1fr); column-gap: $side-gap;
     margin-left: -($side + $side-gap); margin-right: 0;
   }
   // The rail (js/article-toc.js): the left column once you are reading. A
