@@ -25,6 +25,7 @@ editors-abstract: >
   strong start that needs amendment.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Street cameras in Mumbai. Photograph by Punit Rajpal, 2018, CC0, via Wikimedia Commons, changed."
 categories: [Civil Liberties, Policy Process, Privacy, Technology Policy, Surveillance]
 aliases:
   - /2018/10/response-to-draft-personal-data.html

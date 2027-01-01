@@ -16,6 +16,7 @@ editors-abstract: >
   good that shared data can do.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Leather suitcase, about 1914, Auckland Museum (2001.25.958), photographer not named, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Privacy, Network Effects, Competition]
 aliases:
   - /2018/10/the-justice-srikrishna-report-and.html

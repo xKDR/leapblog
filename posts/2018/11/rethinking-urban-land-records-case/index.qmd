@@ -18,6 +18,7 @@ editors-abstract: >
   move to a single record that brings all information about a parcel together.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Times of India map of Bombay, 1895, public domain, via Wikimedia Commons, changed."
 categories: [Public Administration, State Capacity, Information Asymmetry, Public Goods, Land, Cadastres, Land Records, Legal System]
 aliases:
   - /2018/11/rethinking-urban-land-records-case.html

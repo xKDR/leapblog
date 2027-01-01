@@ -22,6 +22,7 @@ editors-abstract: >
   holdings should limit withdrawals.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A bathtub in Cooch Behar Palace, West Bengal. Photograph by Kingshuk Mondal, 2024, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Systemic Risk, Bond Market, Financial Sector Regulation]
 aliases:
   - /2018/10/runs-on-mutual-funds.html

@@ -25,6 +25,7 @@ editors-abstract: >
   changes should come now.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Western Electric telephone, model 302, designed by Henry Dreyfuss, about 1937, in the Milwaukee Art Museum. Photograph by Sailko, 2016, CC BY 3.0, via Wikimedia Commons, changed."
 categories: [National Security, Risk Management, Privacy, Technology Policy, Surveillance]
 aliases:
   - /2018/08/placing-surveillance-reforms-in-data.html

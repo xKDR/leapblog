@@ -20,6 +20,7 @@ editors-abstract: >
   rules.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Bank of Madras, from a Raphael Tuck postcard of the 1900s. Image by TuckDB, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Finance (Innovation), Regulatory Governance, Innovation Policy]
 aliases:
   - /2018/03/experimentation-that-fosters-fintech.html

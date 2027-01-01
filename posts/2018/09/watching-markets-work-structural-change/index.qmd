@@ -21,6 +21,7 @@ editors-abstract: >
   economic risk and a banking crisis.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Drum seismograph, Faraday Museum of Technology, Napier, New Zealand. Photograph by Daderot, 2024, CC0, via Wikimedia Commons, changed."
 categories: [Derivatives, Volatility, Statistical System]
 aliases:
   - /2018/09/watching-markets-work-structural-change.html

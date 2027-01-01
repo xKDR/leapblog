@@ -2812,6 +2812,166 @@ Concerns with Delhi Metro
 - Picture from: Kalkaji Mandir station, photograph by varunshiv, 2011, CC BY 2.0, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Kalkaji_Mandir_(Delhi_Metro).jpg
 - Drawn: 2027-01-02.
 
+## 2018-11-21 · credit-stress-in-large-indian-firms
+
+Credit stress in large Indian firms
+
+- Folder: `posts/2018/11/credit-stress-in-large-indian-firms/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/credit-stress-in-large-indian-firms.py`.
+- Idea: Firms whose profit barely covers their interest owe about 60 per cent of the bank debt of the large firms studied.
+- Shows: A great brick mill from an old print, chained to a coin as heavy as the works. The mill is in New Jersey and stands for any large firm. The picture shows the burden of debt, not the 60 per cent.
+- Yellow: the coin, which is the debt.
+- Picture from: Barbour's flax thread works, Paterson, New Jersey, undated print, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:Barbour%27s_flax_thread_works._Patterson,_New_Jersey_LCCN2003677875.jpg
+- Drawn: 2027-01-02.
+
+## 2018-11-06 · rbis-alternative-route-for-foreign-debt
+
+RBI's alternative route for foreign debt inflows
+
+- Folder: `posts/2018/11/rbis-alternative-route-for-foreign-debt/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/rbis-alternative-route-for-foreign-debt.py`.
+- Idea: Under the proposed route, foreign lenders get a freer choice of Indian debt only if they keep at least 67 per cent of their money in India, usually for three years or more.
+- Shows: A real iron chest of the 15th or 16th century. Coins go in, and three padlocks hang on its three straps, one for each year. The chest is from Europe and has nothing to do with India.
+- Yellow: the three locks, the three years the money must stay.
+- Picture from: Iron chest, Metropolitan Museum of Art (55.61.14), CC0, https://commons.wikimedia.org/wiki/File:Chest_MET_cdi55-61-14.jpg
+- Drawn: 2027-01-02.
+
+## 2018-11-01 · rethinking-urban-land-records-case
+
+Rethinking urban land records: A case study of Mumbai
+
+- Folder: `posts/2018/11/rethinking-urban-land-records-case/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/rethinking-urban-land-records-case.py`.
+- Idea: Mumbai's urban property cards leave out much that the law requires and a buyer needs, down to where the plot is.
+- Shows: A real map of Bombay printed in 1895, with a large drawn place pin that carries a question mark. The pin marks no real plot, and the map shows only the island city.
+- Yellow: the pin, since the card does not say where the plot is.
+- Picture from: The Times of India map of Bombay, 1895, public domain, https://commons.wikimedia.org/wiki/File:1895_Times_of_India_Map_of_Bombay,_India_-_Geographicus_-_Bombay-times-1895.jpg
+- Drawn: 2027-01-02.
+
+## 2018-10-29 · why-is-indias-business-history-important
+
+Why is India's business history important?
+
+- Folder: `posts/2018/10/why-is-indias-business-history-important/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/why-is-indias-business-history-important.py`.
+- Idea: Indian business, then as now, grew in rich trading towns set in a poor countryside, so the past helps explain the present.
+- Shows: A real hundi of 1824, the old Indian bill of exchange, joined by dots to a drawn bank card of today. The article does not mention hundis, and this one was signed by William Moorcroft of the East India Company to pay a ransom.
+- Yellow: the seal on the hundi and the card, the link between business then and now.
+- Picture from: Copy of Hoondee in Payment of Moorcroft's Ransom, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:Copy_of_Hoondee_in_Payment_of_Moorcroft%E2%80%99s_Ransom_WDL11460.png
+- Drawn: 2027-01-02.
+
+## 2018-10-20 · response-to-draft-personal-data
+
+Response to the draft Personal Data Protection Bill, 2018
+
+- Folder: `posts/2018/10/response-to-draft-personal-data/`
+- Paper: sage. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/response-to-draft-personal-data.py`.
+- Idea: The draft data bill guards personal data against private firms but does too little to check the state.
+- Shows: Real street cameras on a pole in Mumbai, one of them shining on a phone that holds a person's record.
+- Yellow: the camera's beam and the phone's screen.
+- Picture from: Wikimedia Commons, File:CCTV cameras in Mumbai.jpg, CC0. https://commons.wikimedia.org/wiki/File:CCTV_cameras_in_Mumbai.jpg
+
+## 2018-10-15 · the-justice-srikrishna-report-and
+
+The Justice Srikrishna report and digital monopolies
+
+- Folder: `posts/2018/10/the-justice-srikrishna-report-and/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-justice-srikrishna-report-and.py`.
+- Idea: The draft law lets you refuse to share your data but makes it hard to take it to a rival, and so it may leave the big platforms stronger.
+- Shows: A real suitcase of about 1914, open to be packed with your data. Three records are in it and six places are empty. The count is only a picture of some but not all.
+- Yellow: the records you can take with you.
+- Picture from: Leather suitcase, Auckland Museum (2001.25.958), CC BY 4.0, https://commons.wikimedia.org/wiki/File:Suitcase_(AM_2001.25.958-7).jpg
+- Drawn: 2027-01-02.
+
+## 2018-10-12 · runs-on-mutual-funds
+
+Runs on mutual funds
+
+- Folder: `posts/2018/10/runs-on-mutual-funds/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/runs-on-mutual-funds.py`.
+- Idea: Mutual funds can suffer runs too, because those who leave early do better than those who stay. In 2008 one American fund was asked for 40 billion dollars in under 48 hours.
+- Shows: A real bath with its plug out and money running down the drain. Groups of 1, 2, 3 and 8 coins are the requests the Reserve Primary Fund had received by four moments: 5, 10, 16.5 and 40 billion dollars, at one coin to 5 billion.
+- Yellow: the money that is running out, and what is left in the bath.
+- Picture from: A Bathtub inside Cooch Behar Palace, Kingshuk Mondal, 2024, CC BY 4.0, https://commons.wikimedia.org/wiki/File:A_Bathtub_inside_Cooch_Behar_Palace_01.jpg
+- Drawn: 2027-01-02.
+
+## 2018-10-10 · invoice-financing-in-india-treds-and
+
+Invoice financing in India: TReDS and way forward
+
+- Folder: `posts/2018/10/invoice-financing-in-india-treds-and/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/invoice-financing-in-india-treds-and.py`.
+- Idea: Small firms can have unpaid invoices financed early on TReDS, but large buyers are reluctant to join.
+- Shows: A silk mill's invoice form with the buyer's line empty, and three dotted banknotes that have not come.
+- Yellow: the empty line for the buyer.
+- Picture from: Wikimedia Commons, File:BatllóCia-sederia-factura.074.jpg, public domain. https://commons.wikimedia.org/wiki/File:Batll%C3%B3Cia-sederia-factura.074.jpg
+
+## 2018-09-29 · watching-markets-work-structural-change
+
+Watching markets work: Structural change in the Nifty implied volatility
+
+- Folder: `posts/2018/09/watching-markets-work-structural-change/`
+- Paper: sage. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/watching-markets-work-structural-change.py`.
+- Idea: The Nifty's implied volatility has gone through four phases and the latest is the calmest, 15.2 per cent on average against 35.4 in the global crisis.
+- Shows: A drum seismograph carrying the Nifty's implied volatility, month by month from June 2001 to May 2018, read off the article's chart.
+- Yellow: the last phase, from June 2012.
+- Picture from: Wikimedia Commons, drum seismograph, Faraday Museum of Technology, photograph by Daderot, CC0. https://commons.wikimedia.org/wiki/File:Seismograph_with_record_of_Bay_of_Plenty_earthquake,_March_2,_1987_-_Faraday_Museum_of_Technology_-_Napier,_NZ_-_DSC05509.jpg
+
+## 2018-09-14 · privacy-aadhaar-data-protection-statist
+
+Privacy, Aadhaar, data protection: Statist liberalism and the danger to liberty
+
+- Folder: `posts/2018/09/privacy-aadhaar-data-protection-statist/`
+- Paper: blush. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/privacy-aadhaar-data-protection-statist.py`.
+- Idea: By asking the state to guard privacy, its defenders have left the state with more power, not less.
+- Shows: The torch of the Statue of Liberty from an 1885 engraving, its flame shut in a drawn cage; the wide picture adds ships from the same engraving.
+- Yellow: the flame.
+- Picture from: Wikimedia Commons, Frank Leslie's Illustrated Newspaper, 20 June 1885, Library of Congress, public domain. https://commons.wikimedia.org/wiki/File:New_York_-_the_torch_of_the_Statue_of_%22Liberty,%22_as_it_will_appear_when_completed,_on_Bedloe%27s_Island_LCCN94507535.jpg
+
+## 2018-08-14 · an-annotated-reading-list-on-indian
+
+An annotated reading list on the Indian bankruptcy reform, 2018
+
+- Folder: `posts/2018/08/an-annotated-reading-list-on-indian/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/an-annotated-reading-list-on-indian.py`.
+- Idea: The list gathers the writing on India's bankruptcy reform under six headings.
+- Shows: A library's card catalogue with six drawers picked out.
+- Yellow: six drawers, one for each heading.
+- Picture from: Wikimedia Commons, photograph by Stuart Caie, 2009, CC BY 2.0. https://commons.wikimedia.org/wiki/File:2009_3962573662_card_catalog.jpg
+
+## 2018-08-06 · placing-surveillance-reforms-in-data
+
+Placing surveillance reforms in the data protection debate
+
+- Folder: `posts/2018/08/placing-surveillance-reforms-in-data/`
+- Paper: sage. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/placing-surveillance-reforms-in-data.py`.
+- Idea: In India the government clears its own requests to listen in, and no judge looks first.
+- Shows: A telephone of about 1937 with a wire run off it to a drawn pair of headphones.
+- Yellow: the tap, the wire.
+- Picture from: Wikimedia Commons, telephone in the Milwaukee Art Museum, photograph by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Henry_dreyfuss_per_western_electric_manufacturing_co.,_telefono_modlelo_302,_1937_ca.jpg
+
+## 2018-08-06 · diagnosing-and-overcoming-sustained
+
+Diagnosing and overcoming sustained food price volatility: Enabling a national market for food
+
+- Folder: `posts/2018/08/diagnosing-and-overcoming-sustained/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/diagnosing-and-overcoming-sustained.py`.
+- Idea: Food prices swing between boom and bust because state rules wall off local markets, and the Union government can remove the walls.
+- Shows: An engraved onion with a price line that leaps and falls. The line is not price data.
+- Yellow: the price line.
+- Picture from: Wikimedia Commons, Vilmorin-Andrieux, Les plantes potagères, 1883, public domain. https://commons.wikimedia.org/wiki/File:Ognon_de_Mad%C3%A8re_rond_Vilmorin-Andrieux_1883.png
+
+## 2018-08-01 · a-limiting-principle-for-nclts-new
+
+A limiting principle for the NCLT's new powers under the IBC
+
+- Folder: `posts/2018/08/a-limiting-principle-for-nclts-new/`
+- Paper: beige. Kind: real picture. Option chosen: A. In code: `scripts/thumbnail-drawings/a-limiting-principle-for-nclts-new.py`.
+- Idea: The tribunal's power to ask whether a rescue plan can work is useful only if used with restraint, as a low bar.
+- Shows: A gavel that may swing only through a small angle; the rest of its arc is dotted. The angle is illustrative.
+- Yellow: the angle allowed.
+- Picture from: Wikimedia Commons, photograph by Alachua County, 2016, public domain. https://commons.wikimedia.org/wiki/File:Gavel_(54858720071).jpg
+
 ## 2018-07-23 · discrepancies-in-measurement-of
 
 Discrepancies in the measurement of household saving
@@ -2883,6 +3043,18 @@ The economics of releasing the V-band and E-band spectrum in India
 - Picture from: United States Frequency Allocations: The Radio Spectrum, National Telecommunications and Information Administration, January 2016, public domain, https://commons.wikimedia.org/wiki/File:January_2016_Spectrum_Wall_Chart.jpg
 - Drawn: 2027-01-02.
 
+## 2018-05-24 · free-press-and-criminal-defamation
+
+Free press and criminal defamation: Inspiration from Africa
+
+- Folder: `posts/2018/05/free-press-and-criminal-defamation/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/free-press-and-criminal-defamation.py`.
+- Idea: India still treats defamation as a crime, while courts in Africa have ruled against such laws as out of proportion.
+- Shows: An old newspaper hand press, from an engraving, with a chain across it that has broken open. The press is British and stands for newspapers in general.
+- Yellow: the broken chain, the law that courts in Africa struck down.
+- Picture from: Payne and Sons' Albion hand press, Encyclopaedia Britannica, 11th edition, 1911, artist not named, public domain, https://commons.wikimedia.org/wiki/File:EB1911_Printing_-_Payne_%26_Sons%27_Albion_Hand-press_(cropped).jpg
+- Drawn: 2027-01-02.
+
 ## 2018-05-18 · indias-communication-surveillance
 
 India's communication surveillance through the Puttaswamy lens
@@ -2893,6 +3065,30 @@ India's communication surveillance through the Puttaswamy lens
 - Shows: A reel tape recorder with a private message on it: a conversation being recorded. The machine is a Soviet home model, a sign for tapping and not the equipment used in India.
 - Yellow: the private message.
 - Picture from: Yauza 209 reel tape recorder, photograph by Retired electrician, 2021, CC0, https://commons.wikimedia.org/wiki/File:Yauza_209_(as_is)_03.jpg
+- Drawn: 2027-01-02.
+
+## 2018-04-30 · fair-play-in-indian-health-insurance
+
+Fair play in Indian health insurance
+
+- Folder: `posts/2018/04/fair-play-in-indian-health-insurance/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/fair-play-in-indian-health-insurance.py`.
+- Idea: India's private stand-alone health insurers paid out only 58 per cent of premiums as claims in 2016.
+- Shows: An early X-ray of a hand with a ring, and five coins of premium of which three came back and two did not. Three in five is rounded from 58 per cent.
+- Yellow: the three coins that came back as claims.
+- Picture from: Wilhelm Röntgen, X-ray of Albert von Kölliker's hand, 1896, public domain, https://commons.wikimedia.org/wiki/File:X-ray_by_Wilhelm_R%C3%B6ntgen_of_Albert_von_K%C3%B6lliker%27s_hand_-_18960123-02.jpg
+- Drawn: 2027-01-02.
+
+## 2018-04-26 · concerns-about-sc-on-atrocity-act
+
+Concerns about the SC on the Atrocity Act
+
+- Folder: `posts/2018/04/concerns-about-sc-on-atrocity-act/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/concerns-about-sc-on-atrocity-act.py`.
+- Idea: The Supreme Court weakened a protection that Parliament wrote on purpose into the Atrocity Act.
+- Shows: An Indian shield of the 18th century with one piece broken off it. The shape and size of the piece mean nothing.
+- Yellow: the broken piece, the protection that the Court's directions took out of the law.
+- Picture from: Shield (dhal), Rajasthan, Royal Ontario Museum, photograph by Daderot, 2013, CC0, https://commons.wikimedia.org/wiki/File:Charma_dhal_(shield),_India,_Rajasthan,_Mughal_period,_18th_century,_buffalo_hide,_brass,_rock_crystal,_bronze,_enamel,_gold_paint,_lacquer_-_Royal_Ontario_Museum_-_DSC04545.JPG
 - Drawn: 2027-01-02.
 
 ## 2018-03-25 · concerns-about-indian-bankruptcy-reform
@@ -2906,6 +3102,42 @@ Concerns about the Indian bankruptcy reform
 - Yellow: the late bid.
 - Drawn: 2027-01-02.
 
+## 2018-03-21 · financial-regulation-for-fintech-world
+
+Financial regulation for the fintech world
+
+- Folder: `posts/2018/03/financial-regulation-for-fintech-world/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/financial-regulation-for-fintech-world.py`.
+- Idea: Of the four kinds of financial regulation, most non-bank lenders need only a little of one, consumer protection.
+- Shows: Four old books, which stand for rulebooks. Three stand aside on a shelf and one is on the screen of a phone.
+- Yellow: the one set of rules a fintech lender needs.
+- Picture from: British Library bindings of Ambassade du Mareschal de Bassompierre en Suisse (17th century) and A Mirour for Magistrates (19th century), CC0, https://commons.wikimedia.org/wiki/File:-Ambassade_du_Mareschal_de_Bassompierre_en_Suisse,_l%27an_1625.-_-_Spines_(683a28-30).jpg and https://commons.wikimedia.org/wiki/File:A_mirour_for_magistrates_-_Spine_(G11530).jpg
+- Drawn: 2027-01-02.
+
+## 2018-03-19 · estimating-impact-of-draft-drone
+
+Estimating the impact of the draft drone regulations
+
+- Folder: `posts/2018/03/estimating-impact-of-draft-drone/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/estimating-impact-of-draft-drone.py`.
+- Idea: A ban on drones within 50 km of the land border would touch about one in ten of India's people.
+- Shows: A camera drone in front of a no-entry sign, with ten squares. One in ten is rounded from the article's 8.75 to 10.67 per cent.
+- Yellow: the no-entry sign, and the one square in ten for the people inside the no-fly zone.
+- Picture from: Josh Sorenson, Quadcopter camera drone in flight, 2018, CC0, https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg
+- Drawn: 2027-01-02.
+
+## 2018-03-18 · experimentation-that-fosters-fintech
+
+Experimentation that fosters fintech innovation in India
+
+- Folder: `posts/2018/03/experimentation-that-fosters-fintech/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/experimentation-that-fosters-fintech.py`.
+- Idea: A sandbox for new financial products will do little in India until the way regulators write rules is repaired.
+- Shows: The gate of the Bank of Madras, from an old postcard, standing in a child's sandpit with a spade. The bank stands for finance in general.
+- Yellow: the sand, the safe place where a new product can be tried.
+- Picture from: Raphael Tuck postcard, 1900s, image by TuckDB, CC BY 4.0, https://commons.wikimedia.org/wiki/File:BANK_OF_MADRAS.jpg
+- Drawn: 2027-01-02.
+
 ## 2018-03-13 · the-policy-posture-as-incomplete
 
 The policy posture as an incomplete contract
@@ -2916,6 +3148,18 @@ The policy posture as an incomplete contract
 - Shows: The last page of a real treaty, signed and sealed, with a large part of its text left blank. The treaty stands for any contract; it is not in the article. The blank is drawn: the real page has five lines of text there.
 - Yellow: the blank, what the contract does not say.
 - Picture from: The last page of the Treaty of Paris, 3 September 1783, National Archives of the United States, public domain, https://commons.wikimedia.org/wiki/File:Treaty_of_Paris_1783_-_last_page_(hi-res).jpg
+- Drawn: 2027-01-02.
+
+## 2018-03-13 · analysing-odisha-land-rights-to-slum
+
+Analysing the Odisha Land Rights to Slum Dwellers Act, 2017
+
+- Folder: `posts/2018/03/analysing-odisha-land-rights-to-slum/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/analysing-odisha-land-rights-to-slum.py`.
+- Idea: Odisha gives slum households a right to their land that can be inherited and mortgaged but not sold.
+- Shows: The lanes of Salia Sahi in Bhubaneswar, in black, with eight homes drawn in. The number of homes and the edge of the settlement are ours, and the place stands for Odisha's slums in general.
+- Yellow: the eight homes that get a place on the map.
+- Picture from: OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
 - Drawn: 2027-01-02.
 
 ## 2018-03-12 · loan-waivers-as-fresh-start-in

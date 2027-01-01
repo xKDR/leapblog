@@ -16,6 +16,7 @@ editors-abstract: >
   the survey that decides who qualifies.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Salia Sahi, Bhubaneswar. Map data: OpenStreetMap contributors, ODbL, changed."
 categories: [Urban Reforms, Land]
 aliases:
   - /2018/02/analysing-odisha-land-rights-to-slum.html
