@@ -29,7 +29,8 @@ esc = functools.partial(html.escape, quote=True)
 # the page that shows what the platform can do: published, but never offered as reading
 DEMO = "posts/2026/12/platform-capabilities-demonstration"
 
-Author = collections.namedtuple("Author", "name role url")          # url: "" without an author page
+# url: "" without an author page; say: one line about them, or ""; bio: a sentence, or ""; photo: an address, or ""
+Author = collections.namedtuple("Author", "name role url key say bio photo", defaults=("", "", "", ""))
 Topic = collections.namedtuple("Topic", "name url")
 Article = collections.namedtuple("Article", "folder url title date summary authors topics image")
 
@@ -44,16 +45,29 @@ def topic_url(name):
     return "/articles/index.html?topic=" + topic_slug(name)
 
 
+def one_line(name, bio, role):
+    """A line about an author for a card: their bio without its "NAME is a", else their role, else nothing."""
+    m = re.match(re.escape(name) + r"\s+is\s+(?:an?\s+)?(.+?)\.?$", bio)
+    line = m.group(1) if m else role
+    return line[:1].upper() + line[1:]
+
+
 @functools.lru_cache(None)
 def registry():
-    """Every known author, by the name printed in a byline."""
+    """Every known author, by the name printed in a byline. Two bylines of one
+    person share a page, and so a key: they are one author here."""
     data = yaml.safe_load((ROOT / "authors/_authors.yml").read_text(encoding="utf-8"))["authors"]
     out = {}
     for key, e in data.items():
         name = e.get("literal") or f"{e['given']} {e['family']}"
         page = e.get("page") or key
         url = f"/authors/{page}.html" if (ROOT / f"authors/{page}.qmd").exists() else ""
-        out[name] = Author(name, e.get("role") or "", url)
+        both = [x for x in (data.get(page), e) if x]
+        role = next((x["role"] for x in both if x.get("role")), "")
+        bio = next((x["bio"] for x in both if x.get("bio")), "")
+        photo = next((f"/authors/img/{page}.png" for x in (".jpg", ".jpeg", ".png")
+                      if (ROOT / f"authors/photos/{page}{x}").exists()), "")
+        out[name] = Author(name, role, url, page, one_line(name, bio, role), bio, photo)
     return out
 
 
@@ -92,7 +106,30 @@ def count():
 
 
 def by(author, but=()):
-    return [a for a in articles() if a not in but and any(x.name == author.name for x in a.authors)]
+    return [a for a in articles() if a not in but and any((x.key or x.name) == (author.key or author.name) for x in a.authors)]
+
+
+REGULAR = 5                     # an author with this many articles is listed (the owner's rule)
+
+
+@functools.lru_cache(None)
+def regulars():
+    """[(author, their articles, newest first)] for everyone with REGULAR or more;
+    whoever wrote last comes first. The name is the one on their author page."""
+    data = yaml.safe_load((ROOT / "authors/_authors.yml").read_text(encoding="utf-8"))["authors"]
+    people = {}
+    for a in articles():
+        for x in a.authors:
+            people.setdefault(x.key or x.name, x)
+    out = []
+    for key, x in people.items():
+        e = data.get(key)
+        name = (e.get("literal") or f"{e['given']} {e['family']}") if e else x.name
+        x = registry().get(name) or x
+        mine = by(x)
+        if len(mine) >= REGULAR and x.url:
+            out.append((x, mine))
+    return sorted(out, key=lambda p: (p[1][0].date, len(p[1])), reverse=True)
 
 
 def on(topic, but=()):
@@ -174,6 +211,21 @@ def card(a, why=""):
             + (f'<p class="leap-card-summary">{esc(a.summary)}</p>' if a.summary else "")
             + tags(a.topics)
             + f'<p class="leap-card-date">{day(a.date)}</p></article>')
+
+
+def author_card(author, mine, show=3, say=False):
+    """An author's card: the name, their newest articles, and a link to them all.
+    The home page shows three articles and no more than the name; the Authors
+    page shows two, with a line about the author and a photograph where there is one."""
+    rows = "".join(
+        f'<li><a href="{esc(a.url)}"><span class="leap-writer-title">{esc(a.title)}</span>'
+        f'<span class="leap-writer-date">{day(a.date)}</span></a></li>' for a in mine[:show])
+    pic = f'<img class="leap-writer-photo" src="{esc(author.photo)}" alt="">' if say and author.photo else ""
+    line = f'<p class="leap-writer-say">{esc(author.say)}</p>' if say and author.say else ""
+    return (f'<article class="leap-writer{" is-listed" if say else ""}" data-name="{esc(author.name)}" data-say="{esc(author.say)}">'
+            f'<div class="leap-writer-head">{pic}<div><h3><a href="{esc(author.url)}">{esc(author.name)}</a></h3>{line}</div></div>'
+            f'<ul>{rows}</ul><p class="leap-writer-all"><a href="{esc(author.url)}" '
+            f'aria-label="All {len(mine)} articles by {esc(author.name)}">All {len(mine)} articles</a></p></article>')
 
 
 def main():
