@@ -42,9 +42,7 @@ One model that meets these criteria is used to measure Marginal Effective Tax Ra
 
 [We have estimated the tax cost of investment using the METR model,](https://ajayshahblog.blogspot.com/2017/11/measuring-pre-and-post-gst-tax-cost-of.html) which we have developed for India and discussed earlier on this website (see Ghosh & Mintz (2017)). Specifically, we have estimated the tax cost of investment before and after the implementation of the LTCG tax. A comparison of the before and after values provides an estimate of the impact of the LTCG tax on the tax cost of investment.
 
-![METRs before and after implementation of the LTCG tax](01-metrs-before-and-after-implementation-of-the.jpg){#fig-1 fig-alt="Bar and line chart of marginal effective tax rates by sector with the LTCG tax at 0 and 10 per cent. Rates rise slightly; the relative increase is largest in manufacturing and nil in agriculture."}
-
-Source: Own calculations
+![METRs before and after implementation of the LTCG tax (Source: Own calculations)](01-metrs-before-and-after-implementation-of-the.jpg){#fig-1 fig-alt="Bar and line chart of marginal effective tax rates by sector with the LTCG tax at 0 and 10 per cent. Rates rise slightly; the relative increase is largest in manufacturing and nil in agriculture."}
 
 METRs in the main sectors of the Indian economy and at the overall all-India level are shown in Figure 1. These sectors together comprised 96.5 percent of all investment in the Indian economy in FY2015-16 (Prowess, 2018). Each sector in Figure 1 has three data points. The left-hand column is the METR before the LTCG tax was reinstated, i.e. LTCG tax rate = 0.0 percent. The right-hand column is the METR after the LTCG tax was reinstated, i.e. LTCG tax rate = 10.0 percent. The line shows the change in the METR after the imposition of the LTCG tax.
 
@@ -54,9 +52,7 @@ Overall, at the all-India level, the METR has increased from a pre-LTCG-tax valu
 
 The minimal response of the METR to the LTCG tax is confirmed by the result in Figure 2, where a METRs are plotted for a sequence of the LTCG tax rates. Increasing the LTCG rate from zero to 20.0 percent only increases the METR from 20.3 percent to 21.9 percent, an increase of 8.1 percent. The relationship between the LTCG tax and the METR is roughly linear (the relationship is slightly convex, but this is not very evident in Figure 2).
 
-![Relationship between the METR and the LTCG tax](02-relationship-between-the-metr-and-the-ltcg-tax.jpg){#fig-2 fig-alt="Line chart of the marginal effective tax rate against LTCG tax rates from 0 to 20 per cent. The line rises only gently, from about 20 to about 22 per cent."}
-
-Source: Own calculations
+![Relationship between the METR and the LTCG tax (Source: Own calculations)](02-relationship-between-the-metr-and-the-ltcg-tax.jpg){#fig-2 fig-alt="Line chart of the marginal effective tax rate against LTCG tax rates from 0 to 20 per cent. The line rises only gently, from about 20 to about 22 per cent."}
 
 Coming back to Figure 1, we see heterogeneity in the METR change at the sectoral level where – not counting agriculture – the change in METRs range from 1.8 percent in the “other” sector to 7.8 percent in manufacturing. The largest \[smallest\] METR changes are in the sectors with the lowest \[highest\] METRs. In other words, the LTCG tax has the greatest \[smallest\] impact on METRs in sectors where investment is least \[most\] burdened by taxes. The sectors most affected by the LTCG are manufacturing and transportation, which have the lowest METRs. Manufacturing has a low METR because of generous tax depreciation allowances on machinery. The low METRs for the transportation sector depend on firms charging GST under the forward charge mechanism. If the reverse charge mechanism were used, then the METR is much higher because of significant blocked input tax credits. The least affected sectors – “other” and finance” – are also those with the highest METRs. These sectors suffer high METRs because of adverse asset compositions. Overall, it seems that the LTCG tax reduces tax load discrepancies across sectors by a small amount, and thereby contributes marginally to a levelling of the playing field for investment.
 

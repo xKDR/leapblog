@@ -70,31 +70,23 @@ For each of these four periods, I compute the following:
 
 Figure 1 below presents a chart of the daily yield change in these 4 securities over this entire period of little over 4 years and 993 trading days.
 
-![Daily Change in Yields on GoI Securities in Basis Points](01-daily-change-in-yields-on-goi-securities-in.png){#fig-1 fig-alt="Line chart of daily changes in yields on 1, 3, 5 and 10 year government securities, April 2018 to May 2022, in basis points. Large spikes are more frequent from 2020, mostly in the 1 and 3 year securities."}
-
-*Source: Bloomberg, author’s analysis*
+![Daily Change in Yields on GoI Securities in Basis Points (Source: Bloomberg, author’s analysis)](01-daily-change-in-yields-on-goi-securities-in.png){#fig-1 fig-alt="Line chart of daily changes in yields on 1, 3, 5 and 10 year government securities, April 2018 to May 2022, in basis points. Large spikes are more frequent from 2020, mostly in the 1 and 3 year securities."}
 
 Overall, the chart shows that the volatility of the daily change seems to go up with the onset of Covid in March 2020 with larger and more frequent spikes. This is especially true for the lower maturity; the 3 year and the 1 year maturity securities.
 
 In order to understand the trends in the pattern of the daily change in yield, I plot the 30-day moving average of the daily change in yield as presented in Figure 2 below.
 
-![30 Day Moving Average of Daily Change in Yields on GoI Securities in Basis Points](02-30-day-moving-average-of-daily-change-in-yields.png){#fig-2 fig-alt="Line chart of 30 day moving averages of daily yield changes, 2018 to 2022, over four marked periods. The lines move closely together at first, plunge in April and May 2020, and diverge more in 2021."}
-
-*Source: Bloomberg, author’s analysis*
+![30 Day Moving Average of Daily Change in Yields on GoI Securities in Basis Points (Source: Bloomberg, author’s analysis)](02-30-day-moving-average-of-daily-change-in-yields.png){#fig-2 fig-alt="Line chart of 30 day moving averages of daily yield changes, 2018 to 2022, over four marked periods. The lines move closely together at first, plunge in April and May 2020, and diverge more in 2021."}
 
 Figure 2 clearly shows a pattern in the changes in the yield curve. The first period has much smaller change daily change in the curve and the changes across maturities are fairly highly correlated. The second period shows much more volatility in the daily change and a significant reduction in the correlation between yield change across maturity. This volatility comes down in the third period and the correlation improves, probably as an outcome of RBIs repeated exhortations and possibly actions in the bond market. The last period shows further reduction in volatility but the correlation is still lower than in the first period indicating that RBIs notices to the bond market and actions have had some success.
 
 In order to more concretely understand the volatility and correlations across these periods, next two charts present the mean daily change in yields and the volatility of the daily change measured as the standard deviation of the daily change in yield.
 
-![Mean Daily Change in Yields on GoI Securities](03-mean-daily-change-in-yields-on-goi-securities.png){#fig-3 fig-alt="Bar chart of mean daily yield change by maturity over four periods. It is near zero in the first, negative in the second, slightly positive in the third and sharply positive in the fourth."}
-
-*Source: Bloomberg, author’s analysis*
+![Mean Daily Change in Yields on GoI Securities (Source: Bloomberg, author’s analysis)](03-mean-daily-change-in-yields-on-goi-securities.png){#fig-3 fig-alt="Bar chart of mean daily yield change by maturity over four periods. It is near zero in the first, negative in the second, slightly positive in the third and sharply positive in the fourth."}
 
 This chart clearly describes the interest rate trends in these four periods. The first period had, by and large, stable yield curve with very small changes in yields. The second period shows a secular decline in interest rates across all maturities in response to policy rate changes. The third period shows a reversal of trends and modest rise of interest rates ie the upward movement of the yield curve which becomes much more pronounced and sharper in the fourth period.
 
-![Volatility of Daily Change in Yields on GoI Securities](04-volatility-of-daily-change-in-yields-on-goi.png){#fig-4 fig-alt="Bar chart of the standard deviation of daily yield changes by maturity over four periods. Shorter maturities grow more volatile in later periods, while 5 and 10 year yields stay contained."}
-
-*Source: Bloomberg, author’s analysis*
+![Volatility of Daily Change in Yields on GoI Securities (Source: Bloomberg, author’s analysis)](04-volatility-of-daily-change-in-yields-on-goi.png){#fig-4 fig-alt="Bar chart of the standard deviation of daily yield changes by maturity over four periods. Shorter maturities grow more volatile in later periods, while 5 and 10 year yields stay contained."}
 
 This chart shows that the volatility of yield changes has indeed gone up noticeably in the third period when the overall rates showed an increase. The volatility increased especially for the shorter maturity papers – 1 year and 3-year maturity. This probably is the basis of the RBIs focus on ‘orderly’ evolution and hints to the bond market of its discomfort with high volatility. The fourth period shows that the elevated volatility has persisted which means that the bond market has responded only modestly to the RBI’s exhortations. Another important feature to note is that the volatility of the 10 year and the 5 year maturity securities has been contained in the third and the fourth period while that of the shorter maturity securities has continued to remain high. This possibly could also be due to RBI’s targeted interventionsh in the bond market to contain the rise and volatility of yields on long term securities.
 

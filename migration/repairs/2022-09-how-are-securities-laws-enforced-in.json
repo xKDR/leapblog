@@ -1,0 +1,10 @@
+{
+  "old_url": "/2022/09/how-are-securities-laws-enforced-in.html",
+  "why": "The caption began with the word Table and no number. The site prints the label and the number itself, so it read Table 1: Table: Enforcement orders.",
+  "replace": [
+    [
+      "<caption><b> Table: Enforcement",
+      "<caption><b> Enforcement"
+    ]
+  ]
+}
