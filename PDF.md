@@ -89,6 +89,9 @@ article's words.
   caption numbered by hand and set wholly in bold is printed once, as typed.
 - **Small notes.** A note marked `::: {.leap-small-note}` is set in footnote
   size. Under a table, the two are kept on one page.
+- **Numbers.** Only a table with a `{#tbl-...}` label is numbered, as on the
+  web page. Any other table keeps its caption as the author typed it ("Table
+  3a: ...") and is not counted.
 - **A heading above a table or figure card** moves to the next page with it,
   and is not left at the foot of the page before.
 - **The end.** The author note is set in italics before the references,
@@ -225,6 +228,7 @@ python scripts/build-pdfs.py --check                  # build, then check
   item and footnote of the article is found in the text of the PDF;
 - every currency and mathematical sign in the text is there (a font without
   the rupee sign would drop it without a word);
+- every numbered table and figure has the number it has on the web page;
 - two figures side by side in a table are not run together into one;
 - nothing is printed in the margins, no text runs down into the page
   number, and no page before the last is left almost empty.

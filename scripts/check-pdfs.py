@@ -55,6 +55,8 @@ was made. Exit status 1 if any article fails. What is checked:
               a picture running into the margin, text running down into the
               page number), on any page; and no page before the last is left
               almost empty
+  numbers     every numbered table and figure has the number it has on the
+              built web page
   columns     two figures side by side in a table are two figures in the
               PDF, not run together into one (the columns of a table too wide
               for its page)
@@ -503,6 +505,24 @@ def check_citation(first_page, meta, people, url, rel):
 
 
 # ---- the table of contents ---------------------------------------------------
+def check_numbers(rel, pdf_text):
+    """Tables and figures: a caption of the web page stands here under the same number.
+    A caption worded differently for paper (a still in place of an animation) is let be."""
+    page = ROOT / "_site" / rel / "index.html"
+    if not page.exists():
+        return []
+    def bare(s):
+        return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKD", s)).lower()
+    pdf, out = bare(pdf_text), []
+    for cap in re.findall(r"<figcaption[^>]*quarto-float-caption[^>]*>(.*?)</figcaption>",
+                          page.read_text(encoding="utf-8"), re.S):
+        said = " ".join(html.unescape(re.sub(r"<[^>]+>", "", cap)).split())
+        m = re.match(r"(Table|Figure) (\d+): (.+)", said)
+        if m and bare(m.group(3))[:30] in pdf and bare(said)[:len(bare(m.group(1) + m.group(2))) + 30] not in pdf:
+            out.append(f"{m.group(1)} {m.group(2)} on the web page has another number here: {said[:90]}")
+    return out
+
+
 def check_contents(raw):
     """Where the PDF has a table of contents, each entry's page number is the
     page its heading is on. (LaTeX writes the numbers one run late: a build
@@ -720,6 +740,7 @@ def check(folder, reg):
     bad += check_symbols(pieces, raw)
     bad += check_columns(pieces, raw)
     bad += check_contents(raw)
+    bad += check_numbers(rel, raw)
     m, _ = check_margins(pdf)
     bad += m
     note = f"{pieces.skipped_code} code chunk(s) not printed" if pieces.skipped_code else ""

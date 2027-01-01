@@ -846,25 +846,31 @@ local function fit_float(float, node)
   return out
 end
 
--- A caption the author numbered by hand ("Table 1: ..."), on a table with no
--- {#tbl-} label. LaTeX would number it again ("Table 1: Table 1: ..."), so it
--- is set above the table as it was typed, in the caption's type.
+-- The PDF numbers the tables the web page numbers, and no others. A table
+-- with a caption but no {#tbl-} label has no number on the web page: its
+-- caption is set above it as it was written, in the caption's type, and the
+-- table is not counted. Numbering it would print "Table 4: Table 3a: ..." and
+-- put every later table one out. A label the author typed by hand ("Table 1:",
+-- "Table 3a:", "Table.1:") is set in the weight of a label.
 local function typed_caption(tbl)
   local long = tbl.caption.long
-  if #long ~= 1 or (long[1].t ~= "Plain" and long[1].t ~= "Para") then return nil end
-  local il, bold = long[1].content, false
-  if #il == 1 and il[1].t == "Strong" then il, bold = il[1].content, true end
-  if #il < 3 or il[1].t ~= "Str" or il[1].text ~= "Table" or il[2].t ~= "Space"
-    or il[3].t ~= "Str" or not il[3].text:match("^%d+[:.]$") then
-    return nil
+  if #long == 0 or tbl.identifier:match("^tbl%-") then return nil end
+  local il = pandoc.utils.blocks_to_inlines(long)
+  if #il == 0 then return nil end
+  local label = 0       -- how many of the first pieces are the typed label
+  if il[1].t == "Str" and il[1].text:match("^Table%.%d+%a?[:.]$") then
+    label = 1
+  elseif #il >= 3 and il[1].t == "Str" and il[1].text == "Table" and il[2].t == "Space"
+    and il[3].t == "Str" and il[3].text:match("^%d+%a?[:.]$") then
+    label = 3
   end
   local out = pandoc.Inlines({ ilatex("\\leaptypedcaption{") })
-  if bold then
-    out:insert(pandoc.Strong(il))
-  else
-    out:insert(pandoc.Strong({ il[1], il[2], il[3] }))
-    for i = 4, #il do out:insert(il[i]) end
+  if label > 0 then
+    local bold = pandoc.Inlines({})
+    for i = 1, label do bold:insert(il[i]) end
+    out:insert(pandoc.Strong(bold))
   end
+  for i = label + 1, #il do out:insert(il[i]) end
   out:insert(ilatex("}"))
   tbl.caption = pandoc.Caption()
   return pandoc.Plain(out)
@@ -872,10 +878,13 @@ end
 
 local function fit_plain(tbl)
   if tbl.classes:includes("leap-fitted") then return nil end
-  local caption = typed_caption(tbl)
-  local before, after = fit_table(tbl)
+  local before, after = fit_table(tbl)      -- first: it keeps room for the caption
   if not before then return nil end
+  local caption = typed_caption(tbl)
   local out = pandoc.Blocks(before)
+  if not tbl.identifier:match("^tbl%-") then
+    out[#out] = latex(out[#out].text .. "\\leapplaintable")      -- takes no number
+  end
   if caption then out:insert(caption) end
   out:insert(tbl)
   out:extend(after)

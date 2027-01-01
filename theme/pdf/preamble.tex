@@ -152,7 +152,13 @@
 \newcommand\leaptablesize{\small}
 \newcommand\leap@nexttablesize{}
 % \leapnexttable{<size commands>}: the size of the next table only.
-\newcommand\leapnexttable[1]{\gdef\leap@nexttablesize{#1}}
+\newcommand\leapnexttable[1]{\gdef\leap@nexttablesize{#1}\gdef\leap@countas{table}}
+% \leapplaintable: the next table has no {#tbl-} label, so it takes no number,
+% as on the web page. longtable counts every table, captioned or not; this one
+% is counted on a counter nobody reads.
+\newcounter{leapuncounted}
+\newcommand\leap@countas{table}
+\newcommand\leapplaintable{\gdef\leap@countas{leapuncounted}}
 \AtBeginDocument{%
   \setlength\LTpre{8pt plus 2pt minus 1pt}\setlength\LTpost{6pt plus 2pt}%
   \setlength\LTcapwidth{\linewidth}}
@@ -171,6 +177,7 @@
       theme/pdf/preamble.tex was not applied}}%
   \ExplSyntaxOff}
 \AtBeginEnvironment{longtable}{%
+  \let\LTcaptype\leap@countas\gdef\leap@countas{table}%
   \leaptablesize\leap@nexttablesize\gdef\leap@nexttablesize{}%
   \setlength\tabcolsep{5pt}\setlength\parskip{0pt}\setlength\parindent{0pt}}
 \AtBeginEnvironment{tabular}{\leaptablesize\setlength\tabcolsep{5pt}}
@@ -179,7 +186,7 @@
 % with no "Figure N:" put before it, and it takes no number.
 \newcommand\leapplainfigure{\AddToHookNext{env/figure/begin}{%
   \captionsetup{labelformat=empty,labelsep=none}\addtocounter{figure}{-1}}}
-% A table caption the author numbered by hand, set as typed (leap-pdf.lua).
+% The caption of a table with no {#tbl-} label, set as typed (leap-pdf.lua).
 \newcommand\leaptypedcaption[1]{\par\addvspace{\medskipamount}%
   {\small\centering #1\par}\nobreak\vskip-4pt}
 % A note under a table that the old posts set in small type (the article
