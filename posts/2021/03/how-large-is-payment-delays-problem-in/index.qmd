@@ -19,6 +19,7 @@ editors-abstract: >
   others. Such data could support continuous tracking of payment discipline.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A bill of the Paris stationer Ducondut, 8 January 1895, shown without the marks that say it was paid. Maker not known, Paris Musées, CC0, via Wikimedia Commons, changed."
 categories: [Public Debt Management, Publicfinance.expenditure.transfers, Publicfinance (Expenditure), Credit Market, Bankruptcy, Equity]
 aliases:
   - /2021/03/how-large-is-payment-delays-problem-in.html

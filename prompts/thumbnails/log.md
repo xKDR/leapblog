@@ -1598,6 +1598,29 @@ Analysing Bambawale, et. al., 2021 ("Strategic patience and flexible policies: H
 - Yellow: the five spread stones.
 - Drawn: 2027-01-02.
 
+## 2021-04-20 · an-important-change-of-course-by-policy
+
+An important change of course by policy in Indian Covid-19 vaccination
+
+- Folder: `posts/2021/04/an-important-change-of-course-by-policy/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/an-important-change-of-course-by-policy.py`.
+- Idea: The union government alone ran vaccination until April 2021. Now states and private bodies may buy, import and give vaccines too.
+- Shows: A compass rose of 1780 whose needle is a drawn syringe, turned away from north to a new direction. The size of the turn means nothing, and the compass is not in the article.
+- Yellow: the vaccine in the syringe and the dotted arc of the turn, the new course.
+- Picture from: Compass rose from the Tableau de tous les pavillons que l'on arbore sur les vaisseaux dans les quatre parties du monde, maker not known, 1780, public domain, https://commons.wikimedia.org/wiki/File:Compass_rose_1780_art_-_Tableau_de_tous_les_pavillons_que_lon_arbore_sur_les_vaisseaux_dans_les_quatre_parties_du_monde,_1780_(cropped).jpg
+- Drawn: 2027-01-02.
+
+## 2021-04-15 · an-impending-problem-with-wheat
+
+An impending problem with wheat inventories of the government
+
+- Folder: `posts/2021/04/an-impending-problem-with-wheat/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/an-impending-problem-with-wheat.py`.
+- Idea: The government may hold 35 million tonnes of wheat by March 2022, when a buffer of 5 to 8 million would do.
+- Shows: Six ears of wheat, each as tall as the stock at the end of a year, from 8.1 million tonnes in March 2017 to 35.3 million in March 2022. The dotted line is at 8 million. The last figure is an estimate. The number of grains means nothing.
+- Yellow: the last ear, the stock expected in March 2022.
+- Drawn: 2027-01-02.
+
 ## 2021-04-14 · online-dispute-resolution-in-india
 
 Online dispute resolution in India: Looking beyond the window of opportunity
@@ -1632,6 +1655,54 @@ Measuring institutional capacity in property tax systems: A case study of ten ci
 - Shows: Houses on the riverfront of Varanasi, one of the ten cities, in a photograph of the 1860s, with a drawn measuring rule along the river. The rule carries no result.
 - Yellow: the rule, which has ten long divisions, one for each city.
 - Picture from: Benares, General View of Bathing Ghats, Samuel Bourne, late 1860s, Los Angeles County Museum of Art, public domain, https://commons.wikimedia.org/wiki/File:Benares,_General_View_of_Bathing_Ghats_LACMA_M.90.24.60.jpg
+- Drawn: 2027-01-02.
+
+## 2021-03-25 · towards-better-enforcement-by
+
+Towards better enforcement by regulatory agencies in India
+
+- Folder: `posts/2021/03/towards-better-enforcement-by/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/towards-better-enforcement-by.py`.
+- Idea: A third of SEBI's orders were overruled because fair procedure was not followed, so the procedure should be written into law.
+- Shows: A real traffic signal with one of its three lamps lit, beside three drawn orders. The signal stands for enforcement and is not in the article. In the photograph the top lamp was lit; here it is the middle one.
+- Yellow: one lamp and one order in three, the orders that were overruled.
+- Picture from: Traffic light, Weirton, West Virginia, Cutlass, 2025, CC0, https://commons.wikimedia.org/wiki/File:Traffic_light,_Weirton,_West_Virginia,_05-25-2025.jpg
+- Drawn: 2027-01-02.
+
+## 2021-03-23 · strategic-patience-and-flexible
+
+Strategic patience and flexible policies: How India can rise to the China challenge
+
+- Folder: `posts/2021/03/strategic-patience-and-flexible/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/strategic-patience-and-flexible.py`.
+- Idea: India is much weaker than China now, but could roughly match it in about 20 years if growth revives.
+- Shows: The Great Wall of China climbing to a watchtower, and beside it twenty equal steps that climb to the same height. Height is only a sign for strength. The wide picture shows more of the same postcard.
+- Yellow: the twenty steps, one for each year.
+- Picture from: Great Wall near the Nankow Pass, postcard, maker not named, about 1915, New York Public Library, public domain, https://commons.wikimedia.org/wiki/File:Great_Wall_near_the_Nankow_Pass_(NYPL_Hades-2359197-4043553).tiff
+- Drawn: 2027-01-02.
+
+## 2021-03-23 · grievance-redress-by-courts-in-consumer
+
+Grievance redress by courts in consumer finance disputes
+
+- Folder: `posts/2021/03/grievance-redress-by-courts-in-consumer/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/grievance-redress-by-courts-in-consumer.py`.
+- Idea: People with a complaint against a bank or an insurer often end up in court, and courts serve them poorly.
+- Shows: A real savings bank passbook standing in a drawn court file marked with the scales of justice. The passbook is American and stands for bank savings in general.
+- Yellow: the court file, where the customer's complaint ends up.
+- Picture from: Savings passbook, Allentown National Bank, Pennsylvania, 1920, maker not named, public domain, https://commons.wikimedia.org/wiki/File:1920_-_Savings_Passbook_-_Allentown_Natonal_Bank_-_Allentown_PA.jpg
+- Drawn: 2027-01-02.
+
+## 2021-03-22 · how-large-is-payment-delays-problem-in
+
+How large is the payment delays problem in Indian public procurement?
+
+- Folder: `posts/2021/03/how-large-is-payment-delays-problem-in/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/how-large-is-payment-delays-problem-in.py`.
+- Idea: Listed companies owned by the central government owe their suppliers more than they buy in a year.
+- Shows: A real bill of 1895 with a drawn wall calendar of twelve months over its corner. The bill is French and stands for bills in general. It had been paid, so the marks that say so are taken out.
+- Yellow: the calendar, a year of purchases not yet paid for.
+- Picture from: Facture de Ducondut, papeterie et imprimerie, 8 January 1895, maker not known, Musée Carnavalet, Paris Musées, CC0, https://commons.wikimedia.org/wiki/File:Facture_de_Ducondut,_papeterie_et_imprimerie,_en_date_du_8_janvier_1895._Paris_Mus%C3%A9es_20230912075840.jpg
 - Drawn: 2027-01-02.
 
 ## 2021-02-26 · grievance-redress-in-financial-sector
@@ -1703,6 +1774,76 @@ Get by with a little help from my friends (and shopkeepers): Household borrowing
 - Idea: In the lockdown it was shops, friends and family that gave households credit, and fewer households borrowed from banks.
 - Shows: A neighbourhood shop, open, with its account book on the counter, next to a bank with its shutter down. The squares below count twenty households with loans: eleven owe a shop and four owe a bank. They are rounded from 55 and 20 per cent, worked out from the article's rural and urban shares. The banks did not really shut, and friends and family are not drawn.
 - Yellow: the open shop, and the eleven households that owe it money.
+- Drawn: 2027-01-02.
+
+## 2020-08-19 · does-india-need-public-procurement-law
+
+Does India need a public procurement law?
+
+- Folder: `posts/2020/08/does-india-need-public-procurement-law/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/does-india-need-public-procurement-law.py`.
+- Idea: Across 163 countries, more extensive procurement laws do not go with less corruption.
+- Shows: A pile of four real law books with three drawn bank notes hanging out from under the top one. The books are Canadian law reports, not procurement laws, and two books are shown twice to make four. The numbers of books and notes mean nothing.
+- Yellow: the bank notes, the corruption that more law does not remove.
+- Picture from: Canadian law books, David Whelan, 2016, CC0, https://commons.wikimedia.org/wiki/File:Canadian_law_books_(31460630695).jpg
+- Drawn: 2027-01-02.
+
+## 2020-08-17 · the-three-tiers-of-government-in-public
+
+The three tiers of government in public health
+
+- Folder: `posts/2020/08/the-three-tiers-of-government-in-public/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-three-tiers-of-government-in-public.py`.
+- Idea: Each public health task belongs at the lowest level of government that can do it: union, state or city.
+- Shows: A real old medicine chest with three tiers of drawers and a drawn health cross in its open lid. The wide picture also shows the chest's two side wings. The chest is European and is not in the article. The top tier has two drawers, as in the real chest, which means nothing.
+- Yellow: the three tiers of drawers, for the union, the states and the cities.
+- Picture from: French or Italian medicine chest, 17th century, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:French_or_Italian_Medicine_chest._Wellcome_M0020084.jpg
+- Drawn: 2027-01-02.
+
+## 2020-08-07 · the-indian-corporate-bond-market-from
+
+The Indian corporate bond market: From the IL&FS default to the pandemic
+
+- Folder: `posts/2020/08/the-indian-corporate-bond-market-from/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-indian-corporate-bond-market-from.py`.
+- Idea: After IL&FS failed, and again in the pandemic, investors asked private firms for far more than public ones with the same top rating.
+- Shows: The article's own Figure 2, April 2018 to June 2020: what private finance companies pay over government bonds (upper line) and what public sector firms pay (lower line), read at 57 points. The dotted lines are the IL&FS default and the lockdown. The figure's third line, for other private firms, is left out.
+- Yellow: the gap between the two lines, from the default on.
+- Drawn: 2027-01-02.
+
+## 2020-07-21 · pricing-education-example-from-uttar
+
+Pricing education: An example from Uttar Pradesh
+
+- Folder: `posts/2020/07/pricing-education-example-from-uttar/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/pricing-education-example-from-uttar.py`.
+- Idea: Uttar Pradesh's law lists many costs that a school may recover, then lets fees rise with only one of them: teacher salaries.
+- Shows: La Martiniere in Lucknow, a private school in Uttar Pradesh, in 1858, with five drawn price tags below it. Four are only dotted outlines. The article does not name the school. Five tags stand for the costs in the law, which are not a fixed number.
+- Yellow: the one price tag that counts, teacher salaries.
+- Picture from: La Martiniere, Lucknow, Felice Beato, 1858, public domain, https://commons.wikimedia.org/wiki/File:Lucknow_-_La_Martiniere_(1858).jpg
+- Drawn: 2027-01-02.
+
+## 2020-07-12 · response-to-consultation-whitepaper-on
+
+Response to the consultation whitepaper on 'Strategy for National Open Digital Ecosystems (NODEs)'
+
+- Folder: `posts/2020/07/response-to-consultation-whitepaper-on/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/response-to-consultation-whitepaper-on.py`.
+- Idea: The government should not build one central digital system for each sector: too much centralisation can reduce competition and innovation and make systems less secure.
+- Shows: A real old telephone exchange with many sockets, where every cord goes to one of them. The sockets, the cords and the desk are drawn, and the labels are painted out. The exchange stands for a digital platform and is not in the article. Eight cords is not a number from it.
+- Yellow: the one socket, and the eight cords that all go to it.
+- Picture from: Western Electric 555 switchboard, Telephone Museum, Waltham, Massachusetts, Daderot, 2018, CC0, https://commons.wikimedia.org/wiki/File:Western_Electric_555_PBX_switchboard_-_Telephone_Museum_-_Waltham,_Massachusetts_-DSC08206.jpg
+- Drawn: 2027-01-02.
+
+## 2020-07-07 · disinvestment-of-cpses-in-last-6-years
+
+The five paths of disinvestment in India
+
+- Folder: `posts/2020/07/disinvestment-of-cpses-in-last-6-years/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/disinvestment-of-cpses-in-last-6-years.py`.
+- Idea: India raised 3,053 billion rupees by disinvestment, but about four rupees in ten brought no fall in state ownership.
+- Shows: A share in a state company moves from one pocket to the other of the same pair. The dotted outline is where it was. Nothing in the picture is a count, and the certificate is invented.
+- Yellow: the share certificate, which has only changed pockets.
 - Drawn: 2027-01-02.
 
 ## 2020-05-25 · constitutionalism-during-crisis-case-of
