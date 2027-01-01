@@ -59,6 +59,9 @@ def main():
         row["n"] = n
         for k in B.STATUS:
             row[k] = old.get(post["id"], {}).get(k, "")
+        # a post that names nobody: what an editor decided stays
+        if row["author_source"] == "none" and old.get(post["id"], {}).get("author_source") == "by hand":
+            row["authors"], row["author_source"] = old[post["id"]]["authors"], "by hand"
         rows.append(row)
     if deal:
         nxt = max([int(r["batch"]) for r in rows if r["batch"].isdigit()] or [0]) + 1

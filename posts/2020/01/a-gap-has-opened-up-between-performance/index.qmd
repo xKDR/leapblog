@@ -1,0 +1,122 @@
+---
+title: "A gap has opened up between the performance of listed and unlisted companies"
+author:
+  - name:
+      given: Ajay
+      family: Shah
+date: 2020-01-10
+description: "India's listed companies have grown slowly since 2012. Firm accounts show that unlisted companies did far better, so the listed ones give too gloomy a picture of the economy."
+editors-abstract: >
+  India's listed companies have performed poorly, which may suggest a weak
+  economy. We find from firm accounts that unlisted companies grew much like
+  listed ones until 2012, and since then have grown far faster and invested
+  more. We conjecture that listing now brings less of a gain in liquidity,
+  private equity offers another source of capital, and the burden of listing
+  has risen. The weak performance of listed firms therefore understates how
+  the economy is doing.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [The Firm, Business Cycle, Securities Regulation, Statistical System]
+aliases:
+  - /2020/01/a-gap-has-opened-up-between-performance.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## The performance of listed firms has been poor
+
+We start at an index of the net sales (i.e. the top line) of listed companies. This is computed at the quarterly frequency, using the quarterly disclosures which are mandatory for listed companies. As has been our standard procedure when thinking about macroeconomics, we exclude the financial firms and the oil firms. Our methods for constructing indexes (Dua et. al., 2013) are based on obtaining growth estimates from overlapping consecutive-quarter panels.
+
+![Figure 1: Index of net sales of listed non-finance non-oil firms (Nominal, seasonally adjusted)](01-netsales-sa-levels-bc.png){fig-alt="Line chart of the seasonally adjusted net sales index of listed non-finance non-oil firms, 1999 to 2019. It rises from 100 to 772, more slowly after 2008."}
+
+The big fact that is visible here is that the index went up by 4x from 1999 to 2008, and after that it went up by 2x from 2008 till 2019. This doubling in the recent 11 years corresponds to an average nominal growth rate of 6.5%, which is pretty poor.
+
+![Figure 2: Index of operating profit of listed non-finance non-oil firms (Nominal, seasonally adjusted)](02-operating-profit-sa-levels-bc.png){fig-alt="Line chart of the operating profit index of the same listed firms, 1999 to 2019. Growth slows and turns uneven, ending in a steep fall to 403 in July to September 2019."}
+
+A similar picture is visible with the index of operating profit, for the same firms. The index went up by about 4x from 1999 to 2006, and has scored a doubling from 2006 to 2019, if we ignore the big decline in the Jul-Aug-Sep 2019 quarter owing to the unusual events for some telecom companies. This recent doubling in 13 years corresponds to an average nominal growth rate of 5.4%, which is also pretty poor.
+
+In this article we wonder: While the listed firms have fared poorly, how different was the performance of unlisted firms?
+
+## Do we expect a significant difference between listed and unlisted firms?
+
+Large firms such as Hyundai Motor, IBM India, L G Electronics India, Nokia Solutions & Networks India, Reliance Corporate IT Park, Toyota Kirloskar Motor, etc. are unlisted companies that are observed in the data. At first, we do not expect to see a significant difference between the overall average performance of listed and unlisted companies.
+
+We expect that macroeconomic fluctuations impact upon both listed and unlisted companies, and that the overall growth of both groups should be roughly equal. The growth of all listed companies represents the performance of a diversified portfolio, as does the growth of all unlisted companies.
+
+The traditional concept in India has been that after a firm reaches a certain level of maturity, an IPO takes place. The better and larger firms become listed companies. Listed companies have better access to capital, as the cost of capital goes down. So we have expected that a greater extent of investment may take place in listed companies. By this reasoning, we expect a somewhat higher growth rate for listed companies.
+
+## The performance of listed versus unlisted companies
+
+Unlisted companies only have annual frequency disclosures, so we switch from quarterly results to the annual report. The CMIE firm database sees about 50,000 companies for at least one year. We construct indexes of the net sales of all the non-finance non-oil firms, both listed and unlisted. Our methods for constructing indexes are based on obtaining growth estimates from overlapping consecutive-year panels.
+
+![Figure 3: The index of net sales (nominal), log scale](03-lstd-unlstd-ann-nsales-index.png){fig-alt="Log scale line chart of net sales indexes of listed and unlisted firms, 1990 to 2018. The two move together until about 2012, then unlisted firms pull ahead."}
+
+The figure above shows the long time-series of the index of net sales. Two curves are shown: Listed companies and unlisted companies. The y axis is in log scale.
+
+The two lines look the same till 2012. Until 2012, the diversification story worked: listed companies were a diversified portfolio, the unlisted companies were a diversified portfolio, but when the portfolio sales growth was calculated, the firm-specific or industry-specific fluctuations tended to cancel out and the overall performance was essentially the same.
+
+But from 2012 on, the two groups have diverged substantially. The listed companies (the red line) have generated weak growth: about 50 per cent (nominal) in about 6 years. The unlisted companies have generated much stronger growth: about a doubling (nominal) in 6 years.
+
+A similar difference is seen with the operating profit also.
+
+![Figure 4: The index of operating profit (nominal), log scale](04-lstd-unlstd-ann-opprft-index.png){fig-alt="Log scale line chart of operating profit indexes of listed and unlisted firms, 1990 to 2018. After about 2012 listed firms flatten while unlisted firms keep rising."}
+
+Here also, we see remarkably similar performance between the two groups all the way till 2012. After that, the listed companies have delivered mediocre growth in performance: a total growth of 26% in 6 years. The blue line, for unlisted companies, has delivered total growth of 136% in 6 years.
+
+## The investment behaviour of the two groups has also diverged
+
+We measure investment at the firm level using the percentage change, year on year, of the Net Fixed Assets.
+
+![Figure 5: Year-on-year growth of net fixed assets (nominal)](05-lstd-unlstd-ann-nfa-yoy.png){fig-alt="Line chart of yearly growth in net fixed assets of listed and unlisted firms, 1990 to 2018. Unlisted firms stay above listed firms from 2009."}
+
+We see a striking phenomenon here. Listed companies invested at a bigger rate than unlisted companies in the early years, the red line and the blue lines becoming roughly equal from 1997 to 2009. After that, the blue line has always been above the red line.
+
+There is an investment slump in the listed companies, but this is less the case with unlisted companies.
+
+## Is this just an artifact induced by the measurement process?
+
+The CMIE database is now pretty large, it has about 50,000 firms observed for atleast one year. A large number of unlisted companies are observed. This was not the case in earlier years. An alternative hypothesis can, then, be proposed: *Perhaps unlisted firms were always more dynamic, but they had a tiny presence in the CMIE database, and what has changed in recent years is not the dynamism of unlisted firms but the coverage of the CMIE database.*
+
+In order to examine this, we look at the magnitudes of listed and unlisted firms in the CMIE database.
+
+![Figure 6: Share in the *count* of firms observed by CMIE](06-share-lstd-unlstd.png){fig-alt="Line chart of the share of listed and unlisted firms in the number of firms in the CMIE database, 1990 to 2018. Unlisted firms rise from about 30 to over 70 per cent."}
+
+![Figure 7: Share in the *balance sheet size* of firms observed by CMIE](07-share-lstd-unlstd-total-assets.png){fig-alt="Line chart of the shares of listed and unlisted firms in total assets in the CMIE database, 1990 to 2018. Unlisted firms rise from about 20 per cent to just over half."}
+
+The figures above show the share of listed firms in the overall CMIE database. While it is true that the coverage of unlisted firms has improved greatly, it is not as if unlisted firms were absent in earlier years. Well before the recent shift, of greater dynamism by unlisted firms, a good chunk of the firms in the CMIE database were unlisted firms. The estimates for earlier years, for unlisted firms, are based on a strong dataset. This suggests that the phenomenon that we have uncovered is not merely an artifact of changes in measurement by CMIE.
+
+## Why might this be happening?
+
+We have discovered that after 2012, fixed investment, revenue growth and operating profit growth are weaker for listed companies when compared with unlisted companies. Why might this be the case? We may conjecture that there are three explanations at work.
+
+*The gains in liquidity of shares from listing have declined*. There was a time when listing at NSE and BSE gave a quantum leap in the liquidity of the stock, while the shares of unlisted companies were quite illiquid. In the last decade, however, the working of the exchanges has faced many difficulties, and alongside this there are greater opportunities to obtain liquidity through OTC transactions in shares. Through this, the gap between the liquidity of listed vs. unlisted has gone down.
+
+*Private equity has become a major source of capital*. Private equity investors have become much more important in financing firms, and large ticket investments are now possible while the firm stays entirely private.
+
+*The burden of listing has gone up*. The compliance burden imposed upon a firm by exchanges and by SEBI has become greater. The penalties meted out for non-compliance have become greater. The unpredictability in the behaviour of enforcement has become greater. For many a firm, staying unlisted is a way of avoiding the hazards of engaging with more state actors.
+
+## Implications
+
+1.  When we see the remarkably weak operating performance of listed companies, we should be cautious before concluding that the overall performance of the Indian economy is weak. Listed companies are faring unusually poorly, and their performance constitutes an under-estimate of overall performance.\
+    In this sense, these findings undermine the claim of Dua et. al. 2013, which argued that you could construct a good output proxy for India by utilising the quarterly results of listed firms.\
+    As a consequence of these findings, in our business cycle measurement work (Pandey, Patnaik, Shah 2019), the only application of the net sales growth of listed companies is in identifying the macroeconomic measures which are leading vs. coincident. The performance of listed companies is not, in itself, utilised in constructing business cycle measures, as it has a downward bias in the post-2012 period.
+2.  In response to the frictions imposed by the Indian state upon private persons, there is a desire to exit from business plans that induce interfacing with the Indian state. As an example, from 2007 onwards, a good deal of trading in Nifty and the Rupee -- the two largest financial products -- has [left](http://ifrogs.org/POLICY/scifs.html) India, in response to weaknesses of financial regulation, capital controls and taxation in India.\
+    The phenomenon identified in this article may constitute an element of this exit: private persons are responding to the regulatory environment of SEBI and the exchanges by avoiding listing. This reflects the impact of the policy environment upon the gains from listing (what liquidity do we obtain on the exchange?) and the costs of listing (what additional burden of regulation and enforcement do we face as a consequence of being listed?).
+3.  For investors, there is merit in looking beyond listed equities in order to obtain the tail wind of high growth of operating profit.
+
+## References
+
+Dua et. al. 2013, [*A better output proxy for the Indian economy*](https://blog.theleapjournal.org/2013/07/a-better-output-proxy-for-indian-economy.html), The Leap Blog, 21 July 2013.
+
+Radhika Pandey, Ila Patnaik and Ajay Shah, 2019, *[Measuring business cycle conditions in India](https://macrofinance.nipfp.org.in/releases/PPS2019_Measuring_business_cycle.html),* NIPFP Working Paper No. 269*,* May 2019.
+
+## Acknowledgments 
+
+::: {.leap-author-note}
+
+I thank Pramod Sinha, who implemented the ideas of this article as R programs.
+
+The author is a researcher at the National Institute for Public Finance and Policy, New Delhi.
+
+:::

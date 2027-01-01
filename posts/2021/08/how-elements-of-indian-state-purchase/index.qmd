@@ -1,0 +1,44 @@
+---
+title: "How elements of the Indian state purchase drugs"
+author:
+  - name:
+      given: Harleen
+      family: Kaur
+  - name:
+      given: Ajay
+      family: Shah
+  - name:
+      given: Siddhartha
+      family: Srivastava
+date: 2021-08-19
+description: "The government is a large buyer of medicines in a country where many are sub-standard. We describe how parts of the Indian state buy them, a first step for anyone who studies it."
+editors-abstract: >
+  Many drugs in India are of poor quality, and the government struggles with
+  contracting. Government drug purchase sits where these two problems meet,
+  and better purchasing could raise the quality of drugs that public and
+  private buyers get. Researchers first need basic knowledge of how it works.
+  We make a first attempt in a paper that describes how various parts of the
+  Indian state buy drugs.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Health Policy, Public Administration, Publicfinance (Expenditure)]
+aliases:
+  - /2021/08/how-elements-of-indian-state-purchase.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+There is one well known problem in India: the problem of drug quality. A significant fraction of the drugs purchased and consumed are sub-standard.
+
+There is another well known problem in India: the difficulties of government contracting. When state organisations choose to *buy* instead of *make*, they face difficulties in the entire pipeline from bid preparation to tendering to contract disputes to contract renegotiation to payments. Weaknesses in government contracting are a cross-cutting problem that hamper the emergence of state capacity in all fields.
+
+Research on government drug purchase thus lies at the intersection of two literatures: the drug quality literature in the field of health and the government contracting literature in the field of public administration.
+
+Government purchase of drugs is particularly important for three reasons:
+
+1.  The government is a large buyer of drugs, and the people would become more healthy if the quality of government-purchased drugs could go up.
+2.  If procedures for drug purchase by the government are improved, this could potentially have an impact on the optimisation of an important subset of firms who may then improve their quality standards, and this would impose positive externalities upon private buyers of drugs.
+3.  There are some policy pathways based on information about government testing of drugs, where the release of test data into the public domain, as a side effect of a well structured government purchase procedure, can also reshape the incentives of private firms in favour of higher quality.
+
+A research literature on government drug purchase is required. For all researchers looking at this field, obtaining basic institutional knowledge is a bottleneck. A first building block of this is a description of how various elements of the Indian state buys drugs. This is the kind of paper that everyone wants to read but nobody wants to write. We have made a first attempt at [this descriptive paper](https://xkdr.org/releases/KaurShahSrivastava2021_how_india_drugs_procurement.html).

@@ -1,0 +1,45 @@
+---
+title: "Vaccination in India: How will demand change when persons above age 18 are eligible?"
+author:
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Ajay
+      family: Shah
+date: 2021-04-27
+description: "Opening Covid vaccines to all adults roughly doubles the number of people eligible. We use household survey data to size the likely gap between demand and what the union government can deliver."
+editors-abstract: >
+  From 1 May 2021 everyone above 18 can be vaccinated, not only those above
+  45. We estimate that this roughly doubles the eligible population, while
+  much of the older group is still to be covered. Daily doses would have to
+  roughly double to keep the earlier pace, and there were already reports of
+  shortages. Either vaccination must move from a system led by the union
+  government to one with many participants, or the rules on dosing need
+  rethinking.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Covid-19, Public Health]
+aliases:
+  - /2021/04/vaccination-in-india-how-will-demand.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+1.  On 16 January 2021, the union government's vaccination program started with eligibility limited to frontline workers. On 1 March 2021, eligibility was extended to [a) those above the age of 60, and b) for those above the age of 45 with comorbidities](https://timesofindia.indiatimes.com/india/govt-announces-free-covid-19-vaccination-from-march-1-for-those-above-60-yrs-of-age-and-people-over-45-with-comorbidities/articleshow/81189234.cms). This was further opened up to [everyone above the age of 45 from 1 April 2021](https://www.livemint.com/news/india/covid-vaccination-for-above-45-years-starts-from-april-co-win-on-site-registration-process-explained-11617103819187.html). On 20 April 2021, the [union government announced](https://blog.theleapjournal.org/2021/04/an-important-change-of-course-by-policy.html) that from 1 May 2021 the minimum age of a person that is able to obtain a vaccine will go down from 45 to 18.
+2.  It is useful to juxtapose this recent expansion, from age 45+ to age 18+, against the structure of the population, and envision the magnitudes involved.\
+3.  The last available census in India was in 2011. It is likely that the age structure of the Indian population has changed since then. We use the [CMIE Consumer Pyramids](https://consumerpyramidsdx.cmie.com) household survey data to get the following age structure, based on an estimated population of 1.4 billion for late 2020:
+
+      Age group   Population
+      ----------- -------------------------------
+      0-17        344 million (SE: 8 million)
+      18-44       622 million (SE: 18 million)
+      45-59       321 million (SE: 9.5 million)
+      60+         125 million (SE: 4.7 million)
+
+4.  On 26 April 2021, [142 million vaccine doses](https://dashboard.cowin.gov.in/) have gone out. Of these 119.6 million persons have got one dose, and 22.5 million have got both doses. However, of the 142 million doses, about 11.2 million doses have been to persons below age 40. In the eligible population of 45+, a little less than 5% have received both the doses, while a little less than 27% have received the first dose. There is considerable room to go, in completing the work of vaccinating persons above age 45.
+5.  The union government was pushing out approximately 2.3 million doses in the *eligible population* per day. This translates to 5.1 doses per 1000 eligible persons per day. This reflects a combination of distribution capabilities, vaccine hesitancy and supply constraints.\
+6.  Opening up the vaccination to those above age 18 has meant that the magnitude of the eligible population has gone up from 446 million to 1.06 billion. If we subtract the already vaccinated, we end up with an eligible population of 926 million.
+7.  *T*he eligible population has roughly doubled. To preserve the erstwhile run rate per unit eligible population, the number of doses/day would need to roughly double. In late April, there were anecdotal reports of shortages, where eligible persons were turned away at vaccination centres. Looking forward, this may become a bigger problem with the expansion of eligibility.
+8.  If all else is held intact, then, there will be a larger mismatch between demand and the ability of the union-government led system to push out doses. There are two pathways to not hold all else intact. On one hand, there is the need to shift from a union government led system to something that is [a self-organising system](https://blog.theleapjournal.org/2021/04/an-important-change-of-course-by-policy.html), with energy from many persons. On the other hand, there is a need to rethink vaccination protocols. For example, if a person has antibodies, perhaps one dose suffices.

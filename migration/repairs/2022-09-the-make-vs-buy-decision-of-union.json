@@ -1,0 +1,14 @@
+{
+  "old_url": "/2022/09/the-make-vs-buy-decision-of-union.html",
+  "why": "The second picture, with its caption, was pasted inside the caption cell of the first. The first picture's table is closed after its own caption, so that there are two pictures one after the other, as the page shows them.",
+  "replace": [
+    [
+      "<p>\n\nFigure 1: Union Government spending, with fraction of total procurement, inflation adjusted, 2015-2019</p><center>\n  <p><br />",
+      "Figure 1: Union Government spending, with fraction of total procurement, inflation adjusted, 2015-2019</td></tr></tbody></table><center>\n  <p>"
+    ],
+    [
+      "</tbody></table></p>\n</center></td></tr></tbody></table><i>Source for both",
+      "</tbody></table></p>\n</center><p><i>Source for both"
+    ]
+  ]
+}

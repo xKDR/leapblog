@@ -1,0 +1,67 @@
+---
+title: "The footprint of union government procurement in India"
+author:
+  - name:
+      given: Anjali
+      family: Sharma
+  - name:
+      given: Susan
+      family: Thomas
+date: 2021-12-20
+description: "How much does the union government buy? We work through public finance documents of its ministries and companies and find purchases above a tenth of GDP, even on a cautious count."
+editors-abstract: >
+  Weak government contracting is one source of low state capacity, and any
+  study of it must first know how much the government buys. We estimate the
+  purchases of the union government and central public sector enterprises from
+  public finance documents. In 2016-17, they were more than a tenth of GDP,
+  and our method is likely to miss some. States and cities buy much more. With
+  sums this large, it matters to measure, diagnose and improve how governments
+  contract.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Government Contracting, Public Procurement, Public Finance, Publicfinance (Expenditure)]
+aliases:
+  - /2021/12/the-footprint-of-union-government.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Difficulties of government contracting are one important source of low state capacity. When capabilities in government contracting are low, problems that involve purchase from the private sector prove to be daunting (e.g. Covid-19 vaccines), and the decisions of make vs. buy are distorted (e.g. arms manufacture by the Indian state). This has motivated research in [the field of government contracting](https://xkdr.org/publicprocurement.html). Along with a few other fields, government contracting constitutes a \`horizontal' field which influences state capacity in all specialised domains such as defence, health, etc.
+
+A foundational fact of this field is the magnitudes involved. A few researchers have worked on the problem of measuring the size of government procurement. In a recent paper, [*The footprint of union government procurement in India*](https://xkdr.org/releases/SharmaThomas_publicprocurementestimation.html), we develop an estimation strategy based on public finance data that is available in the public domain, for the union government and for central public sector enterprises ("CPSEs").
+
+We analyse the fiscal documents produced by the ministries and public sector enterprises of the union government: the \`Detailed Demand for Grants' (DDG) submitted by various departments and ministries to the Ministry of Finance of the Union Government and the annual statement of accounts published by the Controller General of Accounts (CGA). *Object head* level data is collected from the DDGs, the heads that constitute public procurement are identified. and each expenditure is classified as procurement or non-procurement. Procurement expenses are further classified into procurement expenses of goods, services and works, and operating or revenue expenditure and capital expenditures. This results in an estimate for the total operating and capital procurement expenditure for a given ministry or department in a year.
+
+This methodology generates estimates for :
+
+1.  Total procurement in a year
+2.  The magnitudes which are operating expenditures vs. capital expenditure.
+3.  The procurement magnitudes in goods, services and works.
+
+In this work, some records are not amenable to the approach used and are excluded from the analysis. This could contain procurement activity, which is missed out. Therefore, the resulting estimates are biased on the downward side.
+
+The paper uses 2016-17 as an example where these methods are applied. The main findings for 2016-17 are:
+
+1.  The total purchases of the union government are about Rs.3.9 trillion, and the CPSEs additionally purchase Rs.13.8 trillion. These add up to around 12% of GDP.
+2.  Of the total purchases by the union government, Rs.2.2 trillion are capital goods and the remainder are operating expenses. The CPSEs added Rs.2.2 trillion of fixed assets. The remaining Rs.13.67 trillion were operating expenses. This indicates that a little over 13% of public procurement by union government and CPSEs are capital expenses.
+
+This research fits into the emerging literature on government contracting. Obtaining a sense of the empirical magnitudes involved is a critical building block of this field. We build on, and enhance, the measurement of public procurement which includes the preface to the draft \`Public Procurement Bill, 2012', work by the research group at Consumer Unity & Trust Society (CUTS, 2012), and research work based on the World Bank Global Public Procurement Database (Djankov et al 2016).
+
+Alongside this (conservative) estimate of union government procurement activities at about 11% of GDP, there are purchases by state and city governments. Khan (2012) places this total at around 30% of GDP. The magnitudes involved underline the importance of this field, of measuring, diagnosing, and improving the capabilities of government in contracting.
+
+## References
+
+CUTS (2012), [*International, Government Procurement in India Domestic Regulations and Trade Prospects*](https://cuts-citee.org/pdf/Government-Procurement-in-India_Domestic-Regulations-Trade-Prospects.pdf), CUTS, October 2012.
+
+Simeon Djankov, Asif Islam and Federica Saliola, [*How large is public procurement in developing countries?*](https://www.piie.com/blogs/realtime-economic-issues-watch/how-large-public-procurement-developing-countries), Peterson Institute for International Economics blog, November 2016.
+
+M. H. Khan, [*Public procurement issues with Government of India*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2925865), Presentation at LBSNAA, March 2017. 
+
+Anjali Sharma and Susan Thomas, [*The footprint of union government procurement in India*](https://xkdr.org/releases/SharmaThomas_publicprocurementestimation.html), xKDR Working Paper 10, November 2021
+
+::: {.leap-author-note}
+
+Anjali Sharma is Head of Strategy and Regulatory Affairs at National E-Governance Services Ltd. Susan Thomas is Research Professor of Business at Jindal Global University and Researcher at xKDR Forum, Bombay.
+
+:::

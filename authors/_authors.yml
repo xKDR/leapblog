@@ -20,6 +20,9 @@
 # The rules, with examples, are in CITATIONS.md.
 
 authors:
+  aakriti-mathur:
+    given: "Aakriti"
+    family: "Mathur"
   aakriti-narang:
     given: "Aakriti"
     family: "Narang"
@@ -377,7 +380,6 @@ authors:
   mithila-a-sarah:
     given: "Mithila A."
     family: "Sarah"
-    confirm: "family name taken as Sarah"
   mohd-shadab-danish:
     given: "Mohd Shadab"
     family: "Danish"
@@ -410,7 +412,6 @@ authors:
   natasha-agarwal:
     given: "Natasha"
     family: "Agarwal"
-    confirm: "is this Natasha Aggarwal, misspelt on two posts?"
   natasha-aggarwal:
     given: "Natasha"
     family: "Aggarwal"
@@ -571,6 +572,7 @@ authors:
   s-v-subramaniam:
     given: "S. V."
     family: "Subramaniam"
+    confirm: "as bylined; the published paper of the same title (PLOS ONE, 2023) has S. V. Subramanian, so this looks like a slip"
   s-vivek:
     given: "S."
     family: "Vivek"
@@ -665,6 +667,9 @@ authors:
   subhamoy-chakraborty:
     given: "Subhamoy"
     family: "Chakraborty"
+  sudha-narayanan:
+    given: "Sudha"
+    family: "Narayanan"
   sudipto-banerjee:
     given: "Sudipto"
     family: "Banerjee"

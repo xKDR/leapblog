@@ -1,0 +1,10 @@
+{
+  "old_url": "/2018/01/bank-recapitalisation-allocation.html",
+  "why": "The list item for Category 2 is closed too early: the paragraph and the inner list that belong to it stand between two items. The early closing tag is taken out.",
+  "replace": [
+    [
+      "less than 7%.</p></li>\n<p>We further divide",
+      "less than 7%.</p>\n<p>We further divide"
+    ]
+  ]
+}

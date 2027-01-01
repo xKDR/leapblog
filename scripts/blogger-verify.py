@@ -64,7 +64,9 @@ def hrefs(h):
         u = re.sub(r"[\t\r\n]", "", attr_text(u)).strip().replace(" ", "%20")
         if u.startswith("#") or "#fn" in u:
             continue
-        out.append(re.sub(r"#gsc\.tab=0.*$", "", u))      # Blogger's search widget adds this
+        u = re.sub(r"#gsc\.tab=0.*$", "", u)               # Blogger's search widget adds this
+        # brackets and the like are the same address written out or as %5B
+        out.append(re.sub(r'[\[\]{}<>()"|^`]', lambda m: "%%%02X" % ord(m.group(0)), re.sub(r"%[0-9a-fA-F]{2}", lambda m: m.group(0).upper(), u)))
     return out
 
 
@@ -76,9 +78,11 @@ def check(post, folder):
     src = B.table_notes(B.references_heading(src))          # the one rename, and a table's note under it
     # "Table 3:Average": the site prints a numbered caption's label itself, with
     # a space after the colon. The space is the only difference allowed.
-    for kind, n in re.findall(r"\{#(fig|tbl)-(\d+)\}", body):
+    for kind, n in re.findall(r"\{#(fig|tbl)-(\d+)[ }]", body):
         label = "Table" if kind == "tbl" else r"(?:Figure|Fig\.?)"
         src = re.sub(r"\b(%s\s*%s\s*:)(?=[^\s\d<&])" % (label, n), r"\1 ", src)
+    # a <caption> typed after the rows is shown above them all the same
+    src = re.sub(r"(?is)(<table\b[^>]*>)((?:(?!</?table\b|<caption\b).)+)(<caption\b.*?</caption>)", r"\1\3\2", src)
     problems = []
 
     # ---- words
@@ -151,7 +155,9 @@ def check(post, folder):
         if not (folder / f).exists():
             problems.append(f"pictures  {f} is not in the folder")
     # ---- tables (Blogger's captioned picture is a table in its HTML: not counted)
-    t_src = len(re.findall(r"<table\b", src, re.I)) - len(re.findall(r"tr-caption-container", src))
+    # nor is a table that only lays out photographs, with no word in it
+    t_src = sum(1 for t in re.findall(r"(?is)<table\b(?:(?!<table\b).)*", src) if "tr-caption-container" not in t.split(">")[0]
+                and not ("<img" in t and not B.strip_tags(t.split("</table>")[0]).replace("\u00a0", " ").strip()))
     t_have = len(re.findall(r"<table\b", target_html, re.I))
     if t_src != t_have:
         problems.append(f"tables  {t_src} in the post, {t_have} in the article")

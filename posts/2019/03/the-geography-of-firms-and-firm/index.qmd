@@ -1,0 +1,53 @@
+---
+title: "The geography of firms and firm formation in India"
+author:
+  - name:
+      given: Surbhi
+      family: Bhatia
+  - name:
+      given: Manish Kumar
+      family: Singh
+  - name:
+      given: Susan
+      family: Thomas
+date: 2019-03-01
+description: "Where are India's companies, and where are new ones being born? We map both from company registrations and find that the two pictures differ, most of all for West Bengal."
+editors-abstract: >
+  We map where India's registered companies are and where new ones were formed
+  in 2016, both relative to population. The stock of firms is much as one
+  would expect, high in Maharashtra and West Bengal and strong across the west
+  and south. New firms tell a different story. Haryana, Maharashtra,
+  Karnataka, Andhra Pradesh and Tamil Nadu dominate. Gujarat and Rajasthan do
+  not fare as well as we expected, and West Bengal's low rate suggests that
+  conditions for starting a firm there have worsened.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [The Firm, Geography]
+aliases:
+  - /2019/03/the-geography-of-firms-and-firm.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+We look at the geographical location of firms in the figure below. The map on the left shows the stock of the firms in India, with all firms as on 31st Dec 2015 while the map on the right shows the flow of new firms that were added in the year ended 31st Dec 2016. All values are expressed per unit population.
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-firmmapping.png){fig-alt="Two maps of India by state, per unit population: all firms at the end of 2015, and new firms of 2016. Maharashtra, West Bengal and Delhi stand out in the first; Delhi, Haryana and southern states in the second, with West Bengal faint."}
+:::
+
+The graphs are built using the list of all active companies registered with the Registrar of Companies on 31st Dec 2015 and on 31st Dec 2016. This is from the [Ministry of Corporate Affairs (MCA) website](http://www.mca.gov.in/MinistryV2/master+details.html). This data contains the unique identification number of the firm, firm name, current status (active or not), type of firm (public, private, LLP, etc.), authorised and paid-up capital, date of registration, office address, sector, and ownership details.
+
+Most Indian firm research uses the CMIE firm [database](https://pace.cmie.com/), which has deep information about 50,000 firms. The MCA dataset shows limited information about all limited liability firms. The headcount of the stock of firms on 31st Dec 2015 was 1,022,174 and the new firms registered in 2016 were 111,274 in number.
+
+What do these maps tell us? Let us start at the left map. This is on somewhat expected lines. The highest values are found in Maharashtra and in West Bengal (where there are many ancient firms). For the rest, there is strength in the West: from Punjab/Haryana to Rajasthan to Gujarat to Maharashtra to the Southern peninsula. This is generally the region of prosperity in India, in the common preconception.
+
+The map on the right, with new firm creation in 2016, diverges from this picture in striking ways. Five states dominate: Haryana, Maharashtra, Karnataka, Andhra Pradesh and Tamil Nadu. The NCT of Delhi shows a high concentration of new firms.
+
+In our prior, Gujarat and Rajasthan might have fared well, but they do not. We may have expected Uttar Pradesh to be weak, but it is similar to Gujarat. West Bengal has a very low density of new firms, showing that conditions there for firm formation have deteriorated when compared with the past.
+
+::: {.leap-author-note}
+
+The authors are researchers at IGIDR. They acknowledge useful discussions with Anjali Sharma.
+
+:::

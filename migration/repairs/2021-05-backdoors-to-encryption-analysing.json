@@ -1,0 +1,10 @@
+{
+  "old_url": "/2021/05/backdoors-to-encryption-analysing.html",
+  "why": "A link is never closed. It is closed at the end of its own paragraph.",
+  "replace": [
+    [
+      "Open Letter to GCHQ, May 22, 2019.</p>",
+      "Open Letter to GCHQ, May 22, 2019.</a></p>"
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+---
+title: "Concerns about the Indian bankruptcy reform"
+author:
+  - name:
+      given: Ajay
+      family: Shah
+date: 2018-03-25
+description: "The creditors of a failed firm pick a buyer, and then a rival turns up with a higher offer. We ask what reopening the choice would do to India's bankruptcy process."
+editors-abstract: >
+  India's bankruptcy law gives bidders a limited time to propose how to rescue
+  a defaulted firm, and the creditors choose the best plan. Bidders who lost
+  or came late are now asking the company law tribunal to reopen that choice
+  with higher offers. Agreeing with them would disrupt the deadlines and leave
+  no outcome final. Bidders who cannot trust the process would put less work
+  into each case and offer less. As in any auction, the time to bid is while
+  it is open.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Bankruptcy, Legal System]
+aliases:
+  - /2018/03/concerns-about-indian-bankruptcy-reform.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## The key idea of the IBC
+
+The centrepiece of the bankruptcy process is the Insolvency Resolution Process (IRP). Because a firm after default is like a melting ice-cube, every day of delay destroys value. So the IBC provides for a limited time of 180 days for the IRP to work out. It is within this time limit that multiple external persons come up with proposals on resolution plans for the defaulted firm. These are evaluated by the Committee of Creditors and the best one is chosen. The chosen one takes control of the company and walks away into the sunset, and all others forever hold their peace.
+
+This machinery must be understood and trusted by all. When there is certainty that this process will work as defined, all parties -- bidders, committee of creditors -- are incentivised to invest resources, and work within the defined procedures.
+
+We need to be nuanced about the phrase "the best bid". The decision before the Committee of Creditors is more subtle than a simple auction of a commodity. There are many factors in the picture. Do we trust the promises of the bidder? If cash will come out to the creditors at a future date, then the creditors need to weigh the possibility of the new person becoming their borrower. In complex cases, each bidder may show a different restructuring strategy as his preferred one; the comparison between different bids is then not apples to apples. There is a great deal of judgment about the thought process of the Committee of Creditors. Sometimes, it's a simple question of the person who offers the highest number, but in most complex transactions, it's more complicated than that.
+
+## Recent events
+
+The bankruptcy process for Binani Cements has raised concerns about these concepts being disrupted. On February 27, the Committee of Creditors chose one bid (Dalmia) at Rs.6,700 crore. This was a near-100% recovery rate as the total liabilities were Rs.7,000 crore. A binding agreement was signed and sent to NCLT for ratification. In any reasonable bankrutpcy process, this should be a done deal that cannot be reopened.
+
+A month later, Ultratech announced a deal with Binani's holding company to purchase the firm for Rs 7,300 crore, and petitioned the NCLT that it should not approve the Dalmia deal because Ultratech is really the highest bidder.
+
+In a previous case of a similar nature, [Liberty House failed to get a bid in time](https://www.businesstoday.in/current/corporate/liberty-house-sanjeev-gupta-bhushan-power-superior-bid-tata-steel-nclt/story/271466.html) into the IRP for Bhushan Power. In the IRP, the Committee of Creditors chose Tata Steel. After the terms offered by Tata Steel were revealed, Liberty House has tried to go to the NCLT, saying that they had a better offer.
+
+## Implications
+
+Consider an auction for some listed shares. The market price is Rs.100 and the auction outcome is near Rs.100. Now half the time, the price of the shares on the public market goes up. Suppose we have a situation where a month later, they are worth Rs.110. Can a person now ask to reopen the auction because she is bidding Rs.105? This would be a ridiculous position to take, one that completely undermines the sanctity of the auction process. The auction is your opportunity to make a bid, and once it's over, you must forever hold your peace.
+
+Agreeing with Ultratech or Liberty House would undermine the IBC-defined machinery of the Committee of Creditors. There is a trivial sense in which they are now claiming they have a superior bid. But going with their claims would disrupt the resolution timelines of 180/270 days. It would undermine all future IBC outcomes, setting a precedent of someone coming along, late, and reopening the matter. The lack of finality would, in turn, disrupt the trust of bidders in the process. Bidders who mistrust the IBC would tend to put in less resources in thinking about each case, and they would tend to put in lower bids because the outcome is not certain.
+
+In the case of Binani, Ultratech was one of the participants in the IRP. They were not chosen there. This offers a natural response: *Why did you not make a more attractive offer while the IRP was in process?*. If they were not part of the IRP, a natural response would be: *The forum where bids are analysed by the Commmittee of Creditors is the IRP; it is transparent and widely announced to enable a fair playing ground for everyone who is interested in resolving the firm. Why was your proposal not presented there?*
+
+::: {.leap-author-note}
+
+I thank Josh Felman and Susan Thomas for useful discussions.
+
+:::

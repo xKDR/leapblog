@@ -1,0 +1,52 @@
+---
+title: "Consumer grievance redress in Indian financial markets"
+author:
+  - name:
+      given: Vimal
+      family: Balasubramaniam
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Srishti
+      family: Sharma
+date: 2022-05-14
+description: "Regulators count the complaints that reach them about banks and insurers. We ran a survey around Delhi and find that most grievances never get that far."
+editors-abstract: >
+  Indian financial regulators run systems for consumer complaints, but little
+  is known about how many grievances never reach them. We ran a representative
+  survey in the National Capital Region. Official counts miss nearly all
+  grievances. Most respondents say they would complain, yet few do, which
+  suggests that the process puts obstacles in their way. Those with little
+  education and few assets are the least likely to speak up. India needs
+  better data on what consumers experience and a redress system designed for
+  over a billion people.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Household Finance]
+aliases:
+  - /2022/05/consumer-grievance-redress-in-indian.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Consumer financial protection, the world over, has become a core function for regulators in financial markets. One aspect of consumer protection regulation is handling customer complaints. Analysing consumer complaints is important to not only evaluate the functioning of the consumer complaints mechanism, but also because it provides useful feedback for policy. All financial regulators in India mention consumer protection in their regulations, and have some mechanisms for *consumer grievance redress* and enforcement. However, systematic evidence on the grievances consumers face, and how the complaints mechanism responds to the complaints is missing. There is no work thus far that also maps actual incidence of grievances to those observed by the regulatory system --an important metric for policy and institutional design for grievance redress.
+
+In a new working paper, [Consumer Grievance Redress in Indian Financial Markets](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4104911), we offer the first systematic evidence through a representative survey in the National Capital Region (NCR) region in India, on the extent of grievances in retail financial markets and how much the formal complaint mechanism actually misses. We also offer evidence on the type of grievances, and the reasons people don't complain. Our results suggest the following:
+
+1.  Official estimates of complaints under-report total grievances by 60-80 times. That is for every complaint on banking and payments that makes it to the regulatory system, there are 60 grievances that do not get reported. For every official complaint on insurance there are 88 complaints that do not get recorded.
+
+2.  Grievances in banking and payment mostly pertain to "transaction issues" such as delays in payments, and technology malfunction. Grievances in insurance, however, often pertain to "non transaction issues" such as mis-selling and fraud.
+
+3.  When presented with hypothetical scenarios most respondents say they would lodge a complaint. However, in reality, very few of them do. This suggests that there are a number of frictions in the process - ranging from limited information about the process, to limited faith that a resolution is even possible.
+
+4.  Those in vulnerable groups (with low education and low assets) are less likely to voice their complaints, and more likely to not have enough information about the redress procedure.
+
+We hope these results provide inputs to the design of grievance redress mechanisms in financial markets in India. In order to sustain participation in, and enable the efficient use of financial markets by households, a two-fold approach is required. First, there is a need for generating meaningful data on consumer experiences with financial products, and grievance redress frameworks while they interact with retail financial products and sales practices. This will enable an understanding of how the current system works, and whether it can be scaled from a banked population of 300 million it currently serves to over a billion Indians it will be expected to serve. Second, there is a need for a contextualised learning of what the principles and design of a grievance redress system that needs to cater to more than a billion Indians ought to look like. Our research is a step in this direction.
+
+::: {.leap-author-note}
+
+Renuka Sane and Srishti Sharma are researchers at NIPFP. Vimal Balasubramaniam is a researcher at Queen Mary University, London.
+
+:::

@@ -1,0 +1,45 @@
+---
+title: "Isolation: A weak link in Indian public health"
+author:
+  - name:
+      given: Renuka
+      family: Sane
+date: 2020-03-29
+description: "Telling a sick person to stay in a separate room assumes there is one. In India's crowded homes and slums there often is not, and people run from government quarantine."
+editors-abstract: >
+  Controlling an epidemic requires tracing, testing, isolating and treating
+  people, and India is weak at all four. Isolation gets too little thought.
+  Staying home in a separate room assumes small households, which is not
+  feasible for most Indians, especially in slums with shared toilets.
+  Government isolation facilities are not yet a way out, because people
+  mistrust them and flee from them. India needs fresh thinking on what to do
+  with those who test positive.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Health Policy, Covid-19, Public Health]
+aliases:
+  - /2020/03/isolation-weak-link-in-indian-public.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+1.  There are four parts to the public health response to an epidemic: 1) Trace, 2) Test, 3) Isolate, and 3) Treat. Once someone is infected, tracing [involves](https://www.who.int/features/qa/contact-tracing/en/) identifying, listing and following up with all the people who have come in contact with the infected person to ensure that they do not further spread the disease.
+
+2.  While tracing is weak in most of India, some states such as [Kerala](https://www.deccanherald.com/national/south/how-keralas-flowchart-model-is-helping-effective-coronavirus-contact-tracing-813033.html) and [Karnataka](https://www.deccanherald.com/state/top-karnataka-stories/karnataka-copies-keralas-flowchart-model-for-contact-tracing-813671.html) seem to be doing a better job of tracing. This knowledge can be applied more broadly in India.
+
+3.  India's response to testing has been [slow](https://theprint.in/opinion/india-can-fight-covid-19-but-if-private-sector-is-allowed-to-step-in/377992/). Only recently have [private firms been allowed](https://www.news18.com/news/india/14-companies-given-licenses-to-evaluate-coronavirus-testing-kits-in-india-2544795.html) to do tests for Covid-19. Most of the capability in testing in India is in the private sector, but the limitations of government contracting hamper the extent to which [this capability](http://www.mayin.org/ajayshah/MEDIA/2020/use_private_health_care.html) can be brought into fighting Covid-19. Once these problems are solved, and testing is done at scale, we will have a clearer picture of infection hot-spots and will be able to design a appropriate health response.
+
+4.  Once a person has tested positive, or if a person comes in contact with someone who has tested positive, there is a need for [isolation](https://www2.hse.ie/conditions/coronavirus/self-isolation-and-limited-social-interaction.html). This typically requires staying at home, in a room, separate from others in the household.
+
+5.  Such a recipe for isolation has been designed for countries where the number of members living in a dwelling unit is low. This will be infeasible for most people in India. For example, [it is estimated](https://worldpopulationreview.com/world-cities/mumbai-population/) that over 9 million people in Mumbai live in slums. The slums in Dharavi alone are estimated to house 1 million people, with a population density of 869,565 people per square mile. It is impossible to people in low-income housing and slums to self-isolate, especially when [toilets](https://blog.oup.com/2015/12/shared-sanitation-in-slums/) are shared in a community. Hence, self-isolation at home will not work for most people in India.
+
+6.  Could the government run isolation facilities? A barrier here is the mistrust of the state. Public isolation facilities are generally found to be [sub-standard](https://economictimes.indiatimes.com/news/politics-and-nation/poor-conditions-of-quarantine-facilities-come-into-focus/articleshow/74738682.cms). People have been seen to [flee](https://www.telegraph.co.uk/news/2020/03/20/india-uses-hand-stamps-cctv-phone-records-hunt-quarantine-jumpers/) from public quarantine facilities. Hence, at present, the government is not useful as a mechanism for producing isolation services.
+
+7.  All four legs of the public health response -- trace, test, isolate, treat -- are weak in India. There is considerable interest in the problems of tracing and testing. There is a need for fresh thinking on the problem of isolation also. Once millions of people in India have been tested, what are we going to do with the persons who have tested positive?
+
+::: {.leap-author-note}
+
+The author is a researcher at NIPFP.
+
+:::

@@ -1,0 +1,10 @@
+{
+  "old_url": "/2020/08/does-india-need-public-procurement-law.html",
+  "why": "Figure 1 was an interactive chart shown in a frame from macrofinance.nipfp.org.in. The article carries a picture of that chart, taken from the same page on 2027-01-01 and kept in migration/repairs/pictures/. The frame was wrapped in a link to atvariance.in, which is gone (410); the link is left out.",
+  "replace": [
+    [
+      "<figure><figcaption><center>Figure 1:Quality of Law and Corruption</center></figcaption> <a href=http://atvariance.in/bppCpi.html><iframe src=\"https://macrofinance.nipfp.org.in/systems/bppCpi.html\" height=\"700\" width=\"100%\" style=\"border:none\"></iframe></a></figure>",
+      "<p>Figure 1:Quality of Law and Corruption</p><p><img src=\"repair:bpp-cpi.png\"></p>"
+    ]
+  ]
+}

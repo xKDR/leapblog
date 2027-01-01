@@ -1,0 +1,87 @@
+---
+title: "Household debt over time"
+author:
+  - name:
+      given: Subhamoy
+      family: Chakraborty
+  - name:
+      given: Renuka
+      family: Sane
+date: 2019-05-24
+description: "We follow Indian households in a large survey over three years. Many more came to owe money, shops became a common lender, and borrowing to pay for consumption rose most among the poorer ones."
+editors-abstract: >
+  How household borrowing has changed in India matters for how households cope
+  and spend. We use a large household survey to compare early 2016 with the
+  same months in the next two years. The share of households with debt rose
+  from 12 per cent to 39 per cent. Borrowing from shops grew fastest, and
+  borrowing to pay for consumption rose most among poorer households. The
+  survey does not record how much households owe, so these results concern
+  only who borrows, from whom and why.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Credit Market]
+aliases:
+  - /2019/05/household-debt-over-time.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In a previous article, [*Estimates of household debt in India*](https://blog.theleapjournal.org/2019/03/estimates-of-household-debt-in-india.html), we presented some basic facts about household borrowings in the months of May - August 2018. We found that 46% of households in India had debt outstanding. There was a significant reliance on informal sources for the purpose of borrowing. Consumption expenditure was the most important purpose for which households borrowed followed by housing and business.
+
+In this article, we use the same dataset, the [Consumer Pyramids Household Survey (CPHS)](https://consumerpyramidsdx.cmie.com/) to understand household borrowing across time. We present metrics on household indebtedness across 3 waves (January-April 2016, January-April 2017, January-April 2018). We have chosen the first wave of each year so that comparisons are made at the same point of time each year. We use household weights for each wave provided by CPHS to get population estimates for share of households having debt and the distribution of debt across different sources and purposes. CPHS does not provide information on the value of debt outstanding. Our analysis, therefore, is restricted to understanding the proportion of households borrowing from various sources for different purposes.
+
+## Overall level of Borrowing
+
+Table 1 presents percentage of households having debt outstanding in Wave 1 in each of the three years. This has increased dramatically over the last three years. In January - April 2016, only 12% of the population had debt outstanding. This increased to 39% by January - April 2018. There has been an increase in household indebtedness in urban regions - by 2018, 40% of urban households had debt outstanding relative to 37% of rural households.
+
+  -----------------------------------------------------------------------
+  WAVE              NATIONAL          RURAL             URBAN
+  ----------------- ----------------- ----------------- -----------------
+  Jan16 - Apr16     33 million\       21.0 million\     11.4 million\
+                    (11.6%)           (11.1%)           (12.6%)
+
+  Jan17 - Apr17     67 million\       45.3 million\     20.8 million\
+                    (23%)             (23.1%)           (22.4%)
+
+  Jan18 - Apr18     114 million\      79.8 million\     34.3 million\
+                    (38.8%)           (40.0%)           (36.5%)
+  -----------------------------------------------------------------------
+
+: Borrowing Share in Population {#tbl-1}
+
+## Share of sources in the population
+
+Figure 1 presents the percentage of households in the population who have borrowed from the different sources. This throws up several interesting facts. First, the share of households who have debt outstanding from a bank has been steadily rising, consistent with rise in personal loans from banking data. The same is true for debt from relatives and friends. Second, there has been a reversal of borrowing from money-lenders. In 2016, less than 3% of households claimed to have debt outstanding from money lenders. In 2017, this rose to a little over 7.5%, and since then has fallen to 4.5% in 2018. Third, there has been a dramatic increase in borrowing from shops. In 2016, less than 1% of households had debt outstanding from shops. In 2018, this number was about 11%.
+
+![Share of borrowing in the population](01-share-of-borrowing-in-the-population.png){#fig-1 fig-alt="Bar chart of the share of households owing each source in early 2016, 2017 and 2018. By 2018 shops and banks lead at about 11 per cent, while money lenders fall back after 2017."}
+
+Figure 2 presents the percentage of households who have borrowed from shops in each income decile. Borrowing from shops increased remarkably in 2018 across all income deciles. The increase was highest for the lowest income decile from 2% in 2017 to 15.5% in 2018. The corresponding increase in highest income decile was from 3% to 7.5%.
+
+![Borrowing from Shops across Income](02-borrowing-from-shops-across-income.png){#fig-2 fig-alt="Line chart of borrowing from shops by income decile. The 2018 line lies far above 2016 and 2017, highest at about 15 per cent in the lowest decile and lowest in the top decile."}
+
+## Reasons for borrowing
+
+Figure 3 presents the percentage of households who have borrowed for various purposes. Consumption expenditure remains the single largest reason behind household borrowing. Although in 2016 borrowing for consumption and housing were at the same level, housing grew slowly compared to consumption. Borrowings for business and repaying outstanding debt saw a sudden jump in overall share in 2018.
+
+![Reasons for borrowing in the population](03-reasons-for-borrowing-in-the-population.png){#fig-3 fig-alt="Bar chart of reasons for borrowing in early 2016, 2017 and 2018. Consumption spending is far the largest, reaching about 17 per cent of households in 2018."}
+
+Figure 4 presents the the percentage of household who have borrowed for consumption across income deciles. In 2016 the share of borrowing for consumption was almost equal across income deciles, around 2-3 %. However, by 2018, there was a huge difference between the deciles. The share of borrowing in the lowest income decile increased from 2% in 2016 to 21% in 2018. The corresponding rise in the highest income decile was from 2.5% to 10%. In 2018 21% of households in the lowest decile had borrowed for consumption expenditure as compared to 10% in the highest income decile.
+
+![Borrowing for Consumption across Income](04-borrowing-for-consumption-across-income.png){#fig-4 fig-alt="Line chart of borrowing for consumption by income decile. Shares rise each year, and in 2018 fall from about 21 per cent in the lowest decile to about 10 per cent in the highest."}
+
+## Conclusion
+
+In this article we have presented some facts about the change in household borrowings in India between 2016 and 2018. These are:
+
+- The percentage of households who have debt outstanding has increased from 12% of the population in 2016 to 39% of the population in 2018. The increase has been slightly higher in urban India relative to rural India.\
+- There has been an increase in borrowing from banks, relative and friends, and shops. In fact, shops have seen the largest increase as the source of borrowing.\
+- The incidence of borrowing from shops has been higher for the lower income deciles.\
+- The biggest jump in the reasons for borrowing has been on consumption expenditure.\
+- Borrowing for consumption expenditure increased more for lower income deciles.
+
+::: {.leap-author-note}
+
+The authors are researchers with the National Institute of Public Finance and Policy.
+
+:::

@@ -1,0 +1,93 @@
+---
+title: "Exchange Market Pressure: Data release version 2.1"
+author:
+  - name:
+      given: Madhur
+      family: Mehta
+date: 2021-06-23
+description: "How hard is the market pushing on a currency, counting what the central bank holds back? We update our monthly measure across countries and show China, India, Russia and Brazil."
+editors-abstract: >
+  The pressure on a currency shows partly in its exchange rate and partly in
+  what the central bank does to resist it, so it is hard to measure. We
+  release the third version of our data on this pressure across countries,
+  running to 2019. It covers fewer countries than before, 75, because we have
+  moved to IMF data. The data and code are free to download.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Global Macro, Currency Regime]
+aliases:
+  - /2021/06/exchange-market-pressure-data-release.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+[Girton and Roper (1977)](https://www.jstor.org/stable/1813387) introduced the concept of Exchange Market Pressure (EMP). They defined it as the measure of total pressure on exchange rate, some part of which is resisted through central bank interventions, while some is indicated in exchange rate changes.
+
+This concept was intruiging, and many researchers have tried to devise methods that would yield sound EMP measures. Some developments to EMP measurement were made by [Eichengreen et al. (1996)](https://www.nber.org/papers/w5681.pdf), [Sachs et al. (1996)](https://www.nber.org/papers/w5576.pdf), and [Kaminsky et al. (1998)](https://www.imf.org/external/pubs/ft/staffp/1998/03-98/pdf/kaminsky.pdf). These developments have had their own share of well documented problems with respect to crisis threshold and arbitrary choice of weights.
+
+An innovative pathway to measuring EMP was introduced in [Patnaik et al. (2017)](http://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html). On [May 27th, 2017](https://blog.theleapjournal.org/2017/05/improved-measurement-of-exchange-market.html), the authors published a cross-country EMP data set which covered 139 countries for the period, January 1996 till May 2017. This was followed by the second release of the same data set, which covered 135 countries for the period, January 1996 till November 2018, which was released on [April 6th, 2020](https://blog.theleapjournal.org/2020/04/release-of-v20-of-exchange-market.html).
+
+This article unveils the third release of the cross-country EMP data set. This covers 75 countries for a period of 23 years, starting from January 1996 till December 2019. The data is available on our [EMP project page](https://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html). In the interests of reproducible research, all the three datasets are available for download from this page.
+
+Updation to December 2019 has come at a cost, of a reduced number of countries. For versions 1.1 and 2.0 of the dataset, we were using data from Datastream. Now we have switched to IMF data. This has given the reduced country coverage.
+
+On the EMP project page, we have .csv files for the datasets. We also show the (tiny) R code that is required to load the data and make graphs.
+
+We now show some pictures for the EMP for a few countries.
+
+## Example: EMP for China
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-cn-emp.png){fig-alt="Bar chart of monthly exchange market pressure for China, 1996 to 2019. Values are mostly negative, meaning pressure to appreciate, until about 2014, then often positive."}
+:::
+
+The above figure plots China's EMP measure. In the years prior to the Lehman collapse and Chinese financial crisis, the renminbi was under a persistent pressure to appreciate. However, after the crisis, the renminbi has been under a consistent pressure to depreciate.
+
+## Example: EMP for India
+
+::: {.quarto-figure .quarto-figure-center}
+![](02-in-emp.png){fig-alt="Bar chart of monthly exchange market pressure for India, 1999 to 2019. It swings both ways, mostly below zero before 2008, with large positive spikes in 2008, 2012 and 2013."}
+:::
+
+In India's case, before the Lehman collapse, rupee was under pressure to appreciate. However after the Lehman collapse, rupee EMP went through high volatility with considerable number of months of high depreciation pressure. The EMP estimates for the taper tantrum line up nicely with a careful [analysis](https://blog.theleapjournal.org/2015/06/lessons-from-indian-currency-defence-of.html). Since 2018, there has been persistent pressure to appreciate.
+
+## Example: EMP for Russia
+
+::: {.quarto-figure .quarto-figure-center}
+![](03-ru-emp.png){fig-alt="Bar chart of monthly exchange market pressure for Russia, 1996 to 2019. It is very volatile, with the largest positive spikes in 1998, 2008 to 2009 and late 2014."}
+:::
+
+Before the collapse of the Lehman Brother's, rouble experienced persistent appreciation pressure. However, in all months after the collapse and prior to taper tantrum and conflict in Ukraine, rouble saw high EMP volatility. Since 2018, rouble has been under pressure to appreciate.
+
+## Example: EMP for Brazil
+
+::: {.quarto-figure .quarto-figure-center}
+![](04-br-emp.png){fig-alt="Bar chart of monthly exchange market pressure for Brazil, 1996 to 2019. It is very volatile, with large spikes around 1998 to 1999, 2002 and 2008."}
+:::
+
+Prior to taper tantrum, brazilian real had a highly volatile EMP, with months that saw high depreciation pressure. However, since 2018, real has been under a persistent depreciation pressure.
+
+## References
+
+Desai, M., Patnaik, I., Felman, J. and Shah, A., 2017. [A cross-country Exchange Market Pressure (EMP) Dataset](http://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html) . Data in Brief.
+
+Eichengreen, B., Rose, A., Wyplosz, C., 1996. [Contagious Currency Crises](http://www.nber.org/papers/w5681) , Technical Report. National Bureau of Economic Research.
+
+Felman, J., Patnaik, I., and Shah, A., 2017. [Improved measurement of Exchange Market Pressure (EMP)](https://blog.theleapjournal.org/2017/05/improved-measurement-of-exchange-market.html). The Leap Blog.
+
+Felman, J., Mehta, M., Patnaik, I., Shah, A., and Sharma, B., 2020. [Release of v2.0 of the Exchange Market Pressure dataset associated with PFM 2017](https://blog.theleapjournal.org/2020/04/release-of-v20-of-exchange-market.html). The Leap Blog.
+
+Girton, L., and Roper, D., 1977. [A monetary model of exchange market pressure applied to the postwar Canadian experience](https://www.jstor.org/stable/1813387). American Economic Review, vol. 67, pp.537-538.
+
+Kaminsky, G.A., Lizondo, S. and Reinhart, C.M., 1998.[Leading indicators of currency crises](https://www.imf.org/external/pubs/ft/staffp/1998/03-98/pdf/kaminsky.pdf). Staff Papers-Int. Monet. Fund (1998), pp. 1-48.
+
+Patnaik, I., Felman, J. and Shah, A., 2017. [An exchange market pressure measure for cross country analysis](http://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html) . Journal of International Money and Finance, 73, pp.62-77.
+
+Sachs, J., Tornell, A., Velasco, A., 1996. [Financial crises in emerging markets: The lessons from 1995](https://www.nber.org/papers/w5576.pdf). National Bureau of Economic Research.
+
+::: {.leap-author-note}
+
+Madhur Mehta is a researcher at the National Institute of Public Finance and Policy.
+
+:::

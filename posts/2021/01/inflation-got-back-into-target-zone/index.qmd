@@ -1,0 +1,49 @@
+---
+title: "Inflation got back into the target zone"
+author:
+  - name:
+      given: Ajay
+      family: Shah
+date: 2021-01-15
+description: "Inflation stayed above its ceiling for most of a year, and some blamed inflation targeting itself. Now it is back in range, and I think holding the course served India well."
+editors-abstract: >
+  Inflation broke the upper limit of India's target range from late 2019, and
+  some concluded that inflation targeting was flawed. My research network was
+  comfortable with the Reserve Bank easing policy anyway. Demand was weak,
+  supply problems would ease after the pandemic, and monetary policy acts with
+  a long delay. Inflation fell to 4.59 per cent in December 2020. The Ministry
+  of Finance and the Reserve Bank did well to stay the course and protect
+  inflation targeting.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Statistical System, Monetary Policy]
+aliases:
+  - /2021/01/inflation-got-back-into-target-zone.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+On 20 February 2015, MOF and RBI signed the \`Monetary Policy Framework Agreement', and the power of monetary policy (i.e. setting the short term rate) got connected to an objective (get y-o-y CPI inflation to 4%, with a permissible range from 2 to 6 per cent). For some time thereafter, it worked rather well.
+
+From late 2019, we have had problems with inflation. In December 2019, the bound was breached, when inflation reached 7.36 per cent. In the 12 months from December 2019 to November 2020, there was only 1 month (March 2020) where the value at 5.84 was within the 2-to-6 range.
+
+There was considerable angst about this. For many people, aggregate demand was clearly adversely affected by social distancing, and the task of monetary policy was to stimulate demand. In this period, headline inflation being above 6 per cent was an irritant. It even proved, to some, that the very concept of inflation targeting was flawed. There was the angst that is often heard in India, about supply constraints that shape inflation.
+
+RBI eased monetary policy using the many instruments that it possesses, including the repo / reverse repo rates where the votes of 3 external members of the MPC also count.
+
+In my research network, we felt comfortable about this stance of monetary policy:
+
+- Our models, which work with seasonally adjusted data, suggested that headline inflation would drop in December. 
+- We expected that the easing of supply restrictions that comes with post-pandemic normalisation would help address glitches in the price system.
+- Our macroeconomic common sense suggested that at a time of weak aggregate demand, inflationary pressure was going to be low. 
+-  In any case, monetary policy acts with a long delay. Headline inflation (a moving average of the point-on-point inflation of the latest 12 months) is a poor guide for anticipating headline inflation about one to two years out.
+
+These arguments fed into our writings of this period: [7 Apr](http://www.mayin.org/ajayshah/MEDIA/2020/covid19_india.html), [24 Jul](https://theprint.in/ilanomics/higher-inflation-doesnt-mean-rbis-monetary-policy-committee-should-increase-interest-rates/467062/), [24 Aug](http://www.mayin.org/ajayshah/MEDIA/2020/mp_pandemic.html), [4 Dec](https://theprint.in/ilanomics/why-rbis-status-quo-on-interest-rate-is-the-best-policy-for-india-right-now/557396/), [11 Jan](http://www.mayin.org/ajayshah/MEDIA/2021/peering_into_2021.html) (the day before the December CPI release).
+
+We now have a data release for December 2020 and headline inflation was reported at 4.59 per cent, which is close to the target of 4 per cent, and well below the upper bound of the target range, of 6 per cent:
+
+![Headline inflation, in the inflation targeting period\
+](01-cpi-yoy-mpfa.png){fig-alt="Line chart of year on year headline inflation from February 2015 to December 2020, with dashed lines at 2 and 6 per cent. Inflation rises above 6 per cent from late 2019, then falls to 4.59 in December 2020."}
+
+I am reminded of Ken Rogoff who once said "*Those who think inflation is caused by too little pork rather than too much money are wrong*" (in the Financial Times, 4 February 2008). It speaks well for the Indian economic policy process, that the Ministry of Finance and RBI stayed the course through this period, and protected the inflation targeting system.

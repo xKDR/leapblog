@@ -1,0 +1,58 @@
+---
+title: "Coincidences in investment newsletters, fund managers and bellwether constituences"
+author:
+  - name:
+      given: Ajay
+      family: Shah
+date: 2019-05-11
+description: "A fund manager who is right year after year, or a seat that always picks the winner, looks special. When enough of them start out and the losers drop away, chance alone can produce both."
+editors-abstract: >
+  A long record of correct calls is often taken as proof of skill. It may be
+  luck and survival. When many newsletters or fund managers try, the losers
+  shut down and a few are left with fine records, even if none can forecast
+  prices. The same holds for elections. If results were coin tosses, some
+  constituencies would still side with the winner four times running. There
+  may be nothing special about bellwether seats.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Politics, Financial Firms]
+aliases:
+  - /2019/05/coincidences-in-investment-newsletters.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## Burton Malkiel's design of a newsletter scam
+
+In his famous [book](https://www.amazon.in/Random-Walk-Down-Wall-Street/dp/0393352242/ref=sr_1_1?crid=3C2YQ2L2W8SVV&keywords=a+random+walk+down+wall+street&qid=1557592481&s=gateway&sprefix=a+random+walk+down+wall%2Caps%2C252&sr=8-1), Burton Malkiel offers the following idea.
+
+1.  Start 16 newsletters. In 8 of them, scream for a year that Nifty will go up, and in 8 of them, do the opposite.
+2.  At the end of year 1, you have 8 successful newsletters. Close down the losers. Now repeat this, with 4 forecasting up and 4 forecasting down.
+3.  At the end of year 2, you have 4 successful newsletters, shut down the others.
+4.  At the end of year 3, you have 2 successful newsletters.
+5.  At the end of year 4, you are solid gold: you are holding one newsletter which correctly timed the market for 4 years in a row. Now make a lot of money selling subscriptions to this newsletter.
+
+While this is [a neat design of a scam](https://www.mayin.org/ajayshah/MEDIA/1998/two-strategies.html), the world is actually, inadvertently, running something like this. A large number of newsletters are born every year. Some of them are lucky, they forecast the market correctly, and they stay alive. The losers tend to shut down.
+
+At every point in time, you see a pool of successful newsletters. This need not imply that they have forecasting capabilities. It could just be survivorship bias at work.
+
+## Fund management
+
+This same idea would work in fund management. You could start 16 funds, and at the end of 4 years, you would be holding 1 fund with a remarkable track record. This is possible even if you have no ability to forecast asset prices at all.
+
+Once again, the world is actually running such a system. A large number of money managers spring up all the time. When the bets don't work out, the organisation collapses. The survivors stay in the game.
+
+The world is initiating much more than 16 funds. Thousands of fund managers take a stab at the trade. It is not surprising that at any point in time, we see five or ten of them with five or ten years of a successful track record. While some ability may exist in the world, there is certainly a simple process of survivorship bias going on, which generates a few fund managers with a good track record.
+
+## Bellwether constituencies
+
+Suppose you have 500 constituencies, and suppose all election outcomes are roughly 50/50. That is, there are exactly two parties and they each win about half the seats. Suppose that in truth, the outcome of each constituency is completely random and it is just like tossing a coin.
+
+At the end of one election, you have 250 constituencies where the winner of the overall election won.
+
+At the end of two elections, you will have 125 constituencies which were with the winner for two elections in a row.
+
+At the end of three elections, there will be 62. At the end of four elections there will be 31.
+
+This tells us that if we see about 30 constituencies in India, where the winner in each of these constituencies was the ruling coalition that came out of the Lok Sabha elections for 1999, 2004, 2009, and 2014, this might just be simple randomness at work. There may be nothing special about these \`bellwether constituencies'.

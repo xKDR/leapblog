@@ -1,0 +1,105 @@
+---
+title: "Release of v2.0 of the exchange market pressure dataset associated with PFM 2017"
+author:
+  - name:
+      given: Josh
+      family: Felman
+  - name:
+      given: Madhur
+      family: Mehta
+  - name:
+      given: Ila
+      family: Patnaik
+  - name:
+      given: Ajay
+      family: Shah
+  - name:
+      given: Bhavyaa
+      family: Sharma
+date: 2020-04-06
+description: "A central bank that trades to hold its currency steady hides some of the pressure on it. We release new data on that pressure for 135 countries and compare it with an older measure."
+editors-abstract: >
+  Exchange market pressure is the total pressure on a currency: the change in
+  the exchange rate plus what the central bank resists by trading.
+  Conventional measures of it have well known problems. We release version 2.0
+  of a dataset built on our proposed method, covering 135 countries up to
+  November 2018, and correct an error in an earlier version. Comparisons for
+  China, India, Russia and Brazil show that the new measure captures episodes
+  of pressure that a conventional measure misses or misreads.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Global Macro, Monetary Policy]
+aliases:
+  - /2020/04/release-of-v20-of-exchange-market.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+The idea of Exchange market pressure (EMP) was introduced by [Girton and Roper (1977)](https://www.jstor.org/stable/1813387). It suggests measurement of the total pressure on the exchange rate, some part of which is visible as the change in the exchange rate, and the remainder is resisted by currency trading of the central bank. Many researchers have worked on devising EMP estimators, the most prominent of which are [Eichengreen et al. (1996)](https://www.nber.org/papers/w5681.pdf), [Sachs et al. (1996)](https://www.nber.org/papers/w5576.pdf), and [Kaminsky et al. (1998).](https://www.imf.org/external/pubs/ft/staffp/1998/03-98/pdf/kaminsky.pdf) EMP measures have been utilised in thousands of papers in international finance and macroeconomics.
+
+In [Patnaik et al. (2017)](http://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html) we proposed a new method for calculating EMP which attempts to overcome the well known problems of conventional EMP measures. Alongside this paper, a cross-country dataset was released, which ran from January 1996 to May 2017.
+
+We have done a second release of this dataset, which carries these series forward to November 2018. In this dataset, which is numbered as v2.0, we have 135 countries. On [the web page](https://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html), we have a CSV file of the dataset, and also the few lines of R code that get you going on using it. The URL of this web page will be stable, and the next release will come out with further updation of the dataset in a few months.
+
+In the v1.1 dataset, due to lack of annual macroeconomic data for some countries, the rho values were computed with erroneous confidence bands, which consequently affected the EMP values. We have corrected this error.
+
+In the following paragraphs we compare version 2.0 of the new measure of EMP further for four countries, namely, India, China, Russia, and Brazil against the conventional EMP measure of Eichengreen et al. (1996). This helps give intuition about the gains from the new measure.
+
+### Example: EMP for China
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-cn-erw-emp.png){fig-alt="Two bar charts of monthly pressure on China's currency, by an older index and the new measure, marking the 2008 and 2015 crises. The new one shows long appreciation pressure before 2008."}
+:::
+
+In the figure above, the two grey rectangles in the conventional EMP measure plot for China are periods where the value of the EMP measure are near infinity. The new EMP measure does not have this problem.
+
+The new EMP measure shows that in years prior to the Lehmann Brother's collapse, there was persistent appreciation pressure on the RMB. After the Lehman default, a sudden shift in the exchange market pressure can be seen. These phenomena are not present in the conventional measure.
+
+A significant event for China occured on 12 June 2015, when a financial crisis [began](http://www.mayin.org/ajayshah/MEDIA/2016/china_currency_defence.html). The new EMP measure shows this depreciation pressure better than the conventional measure.
+
+### Example: EMP for India
+
+::: {.quarto-figure .quarto-figure-center}
+![](02-in-erw-emp.png){fig-alt="Two bar charts of monthly pressure on India's currency, by an older index and the new measure, marking 2008 and 2013. The new one shows far sharper depreciation pressure then."}
+:::
+
+In India's case, the Lehman default in 2008 brought about a sharp depreciation in the value of indian rupee. This story is nicely told in the new EMP measure. The conventional measure suggests that there was a switch from depreciation to appreciation pressure at that point.
+
+Prior to the taper tantrum of 2013, the entire year of 2012 had high volatility in the rupee exchange rate. In the tantrum, there was high pressure on the rupee value to depreciate. These facts are well-represented in our measure of EMP, and consistent with a detailed [understanding](https://blog.theleapjournal.org/2015/06/lessons-from-indian-currency-defence-of.html) of that period, as opposed to the conventional one.
+
+### Example: EMP for Russia
+
+::: {.quarto-figure .quarto-figure-center}
+![](03-ru-erw-emp.png){fig-alt="Two bar charts of monthly pressure on Russia's currency, by an older index and the new measure, marking 2008, 2013 and 2014. The old one is nearly flat; the new one shows large spikes."}
+:::
+
+In the case of Russia, the conventional measure fails to show the magnitude of the effect of the Lehman default, the taper tantrum and the Russian invasion of Ukraine in 2014. The new EMP measure has the correct features: that these events imposed depreciation pressure on the rouble.
+
+### Example: EMP for Brazil
+
+::: {.quarto-figure .quarto-figure-center}
+![](04-br-erw-emp.png){fig-alt="Two bar charts of monthly pressure on Brazil's currency, by an older index and the new measure, marking 2008, 2013 and 2014. The new one shows depreciation pressure the old one misses."}
+:::
+
+In the case of Brazil, the Lehman default and the taper tantrum of 2013 imposed high depreciation pressure on the Brazilian real, in the new EMP measure, but not in the conventional measure.
+
+## References
+
+Eichengreen, B., Rose, A., Wyplosz, C., 1996. [*Contagious Currency Crises*](http://www.nber.org/papers/w5681), Technical Report. National Bureau of Economic Research.
+
+Patnaik, I., Felman, J. and Shah, A., 2017. [*An exchange market pressure measure for cross country analysis*](http://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html). Journal of International Money and Finance, 73, pp.62-77.
+
+Desai, M., Patnaik, I., Felman, J. and Shah, A., 2017. [*A cross-country Exchange Market Pressure (EMP) Dataset*](http://macrofinance.nipfp.org.in/releases/exchange_market_pressure.html). Data in Brief.
+
+Girton, L., and Roper, D., 1977. *[A monetary model of exchange market pressure applied to the postwar Canadian experience](https://www.jstor.org/stable/1813387)*. American Economic Review, vol. 67, pp.537-538
+
+Sachs, J., Tornell, A., Velasco, A., 1996. *[Financial crises in emerging markets: The lessons from 1995](https://www.nber.org/papers/w5576.pdf)*. National Bureau of Economic Research.
+
+Kaminsky, G.A., Lizondo, S. and Reinhart, C.M., 1998. *[Leading indicators of currency crises](https://www.imf.org/external/pubs/ft/staffp/1998/03-98/pdf/kaminsky.pdf)*. Staff Papers-Int. Monet. Fund (1998), pp. 1-48.
+
+::: {.leap-author-note}
+
+We thank Shekhar Hari Kumar and Namita Goel for their work on this release.
+
+:::

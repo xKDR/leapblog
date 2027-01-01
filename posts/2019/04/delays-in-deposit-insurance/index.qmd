@@ -1,0 +1,147 @@
+---
+title: "Delays in deposit insurance"
+author:
+  - name:
+      given: Karan
+      family: Gulati
+  - name:
+      given: Shubho
+      family: Roy
+  - name:
+      given: Renuka
+      family: Sane
+date: 2019-04-09
+description: "When a bank fails in India, depositors wait far longer for their insured money than the law allows. We measure the wait and what it costs them, and ask why the insurer is so slow."
+editors-abstract: >
+  Deposit insurance should pay depositors quickly when a bank fails. We
+  collect data on bank failures to measure how India's deposit insurer has
+  done. Payouts take far longer than the law allows, so depositors lose much
+  of the value of their insurance. One reason is that the insurer depends on a
+  separate liquidator for the list of depositors. The proposed law on
+  resolving financial firms, since withdrawn, would have let one agency step
+  in before a bank failed and act as both liquidator and insurer.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Financial Sector Policy, Insurance, Regulatory Effectiveness, Legal Framework, Bankruptcy, Financial Sector Regulation, Banking]
+aliases:
+  - /2019/04/delays-in-deposit-insurance.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In late 2017, the government introduced the [Financial Resolution and Deposit Insurance (FRDI) Bill](https://dea.gov.in/sites/default/files/FRDI%20Bill-27092016_1.pdf) which proposed a new resolution framework for banks and financial firms. It planned an overhaul of the present system operated jointly by the Reserve Bank of India (RBI) and the Deposit Insurance and Credit Guarantee Corporation (DICGC), and introduce a modern [Resolution Corporation](https://blog.theleapjournal.org/2017/06/) with more extensive powers to regulate and resolve banks.
+
+The bill faced resistance in Parliament. The opposition stated that the bill risked the solvency of public sector banks and accused the government of putting public money at risk. Some argued that the current system of deposit insurance would be [taken away by the proposed FRDI law](https://indianexpress.com/article/india/wont-let-centre-pass-frdi-bill-in-parliament-abhishek-banerjee-4995134/). The Bill was said to have been “*designed to [punish small depositors](https://www.business-standard.com/article/economy-policy/frdi-bill-govt-s-panacea-for-banking-sector-headed-for-a-quiet-burial-118022200119_1.html) for the sins of defaulters, corrupt bank managers and political masterminds*”. The bill was [withdrawn](https://www.thehindu.com/opinion/editorial/a-welcome-retreat-withdrawing-the-frdi-bill/article24646860.ece) in 2018. As a result, the DICGC has remained the insurer for bank deposits.
+
+In this article, we attempt to measure how the DICGC has fared in processing bank failures and settling claims of depositors.
+
+## Present system
+
+Today, the DICGC acts as a *pay-box*. Under its eponymous law of 1961, the DICGC insures the deposits of banks created by parliamentary (central) legislation, private banks, and *eligible* co-operative banks. Eligible co-operative banks are a subset of co-operative banks where the state legislature has empowered the RBI to exercise some regulatory oversight. Under the 1961 Act, if a bank insured by DICGC is wound up or has its license cancelled by the RBI, every depositor is entitled to insurance of up to Rupees 100,000.
+
+The law envisages a quick payout to reduce inconvenience to depositors due to a bank failure. Within three months of being appointed, every liquidator of a bank must provide to DICGC, a list of depositors with the amount due to each one of them ([S.17(1))](https://indiankanoon.org/doc/182792452/). The DICGC, then makes the insurance payout. The law ([S. 17 (2)](https://indiankanoon.org/doc/137551523/)) requires DICGC to pay claims within two months of receiving the list from the liquidator.
+
+## Data
+
+We source data from [annual reports](https://www.dicgc.org.in/PUB_AnnualReports.html) of the DICGC and RBI notifications concerning the cancellation of license/ de-registration of 87 banks from 2013 to 2018. Since payouts to the depositors can take place in multiple tranches, we observe 127 payouts for these banks. We note the year of payout under the DICGC Act, the number of depositors, and the amount of claims settled. We were able to trace RBI notifications for 78 banks, which accounted for 95% of all depositors, and 99% of the amount of payouts. We measure the time taken between the RBI notification (which we assume to be analogous with the exit of the bank), the disbursement of the payments; and the opportunity cost of the amount of claims at 8% and 20% per annum.
+
+The hand-collected data set is [accessible here](https://docs.google.com/spreadsheets/d/1ZRA4hDGaUegOJhg-vyGCB59RrXWMXdgl2hpiyYwvfN0/edit?usp=sharing).
+
+## Overall performance
+
+Bank failures are especially [disruptive for depositors](https://blog.theleapjournal.org/2013/06/the-demise-of-rupee-cooperative-bank.html). Banks work on the promise of providing *deposits callable at par*. A bank makes a promise to allow the depositor to withdraw their money within one banking day. This gives confidence to the depositor to use banks for their daily needs rather than hoarding cash. Though there have been no commercial bank failures in India in the recent past, this hides a deep and persistent problem of co-operative bank failures in India.
+
+     Year       Number of Payouts   Depositors   Claims (Rupees million)
+  ----------- ------------------- ------------ -------------------------
+    2013-14                    51        96590                   1030.93
+    2014-15                    30       185901                   3212.89
+    2015-16                    17        90792                    471.44
+    2016-17                    10        35215                    586.37
+    2017-18                    19        56173                    435.19
+   **Total**              **127**   **464671**               **5736.82**
+
+  : Cases of Bank Failures handled by the DICGC from 2013 to 2018
+
+As the table above shows, on average, the DICGC has made 25 payouts each year. More than 400,000 depositors had to use the deposit insurance scheme. These are not small numbers. Their experience of the deposit insurance payout will be the basis of the trust they will repose in the banking system, the regulator, and the deposit insurance scheme.
+
+## Time taken to disburse payments
+
+Under the DICGC Act, the liquidator is supposed to provide a list of claimants to DICGC within three months of her appointment. However, a major [cause of delay](https://www.dicgc.org.in/FD_ClaimSubmissionPending.html) for the payouts is that the claims list is not received from the liquidator within the stipulated time limit. This may be because cases filed against the liquidator are in court, appeals by the bank are pending before the Ministry of Finance (Appellate Authority), or clarifications are required about the claims list.
+
+The process of disbursement of payments needs to be expedient so that depositors do not suffer undue losses and maximum value is derived from the failed institution. To measure the effectiveness of DICGC we calculate the opportunity cost of the delay in payments.
+
+Money today is worth more than money tomorrow. Since the depositors are unable to access their money, which was promised to be to be *callable at par*, they face a loss. Depositors have three choices (i) find an alternate source/borrow, (ii) forgo consumption or, (iii) forgo investment. The time taken by DICGC for the disbursement of the due amount imposes a cost on the depositors. The standard measure for delayed payment is the *opportunity cost* of the money. It is calculated by discounting the amount with a *discount rate* over the time by which it was delayed. For example, if the depositor is owed Rs. 100; and the insurance payout delay is 1 year; and the *discount rate* is 10%, then a payout of Rs. 100 at the end of the year is effectively a payout of only Rs. 91. If the payout is delayed by 2 years; effective payout is Rs. 82.64.
+
+We use two rates of discounting to measure the opportunity cost: 8% and 20%. 8% is slightly above the risk-free rate of return and can be considered as the minimum opportunity cost of money. However, if you are poor or an individual, it is almost impossible to borrow at this rate. So we choose another *realistic rate* of 20%. This is the rate at which the government requires buyers to compensate MSMEs for delayed payments [(S. 16, MSMED Act)](https://indiankanoon.org/doc/1723683/).
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-time-taken.png){fig-alt="Density chart of the time taken for deposit insurance payouts, in years, against the share of depositors in the sample. Most are paid within about four years, with a long tail to 15 years. Mean 2.1 years, median 1.8."}
+:::
+
+As the graph above shows, it took an average of 2.10 years for the disbursement of the amount by DICGC. This is *five times* the statutory limit of five months. Similarly, the median time taken is more than *four times* the statutory limit. The pay-out process took over 5 years in almost 1/3rd of the cases of failures. A reading of the Annual Reports of DICGC shows that in two cases of bank failure, it took over 14 years for the insurance claims to be disbursed.
+
+As of 20th March 2019, there were another [25 bank failures](https://www.dicgc.org.in/FD_ClaimSubmissionPending.html) pending before DICGC, where depositors have been waiting for an average of 6.57 years. Two of these banks were de-registered 20 years ago and DICGC is yet to receive the claims list from the liquidator.
+
+  -----------------------------------------------------------------------------------------------------------------------------------
+  Year           Average Time Taken (years)   Claims (million)   Opportunity Cost at 8% (million)   Opportunity Cost at 20% (million)
+  ------------ ---------------------------- ------------------ ---------------------------------- -----------------------------------
+  2013–14                              1.16            1030.93                             930.18                              814.21
+
+  2014–15                              2.31            3212.89                            2642.44                             2030.18
+
+  2015–16                              1.35             471.44                             410.30                              342.16
+
+  2016–17                              2.16             586.37                             496.86                              399.19
+
+  2017–18                              3.86             435.20                             322.56                              216.32
+
+  **Total**                        **2.10**        **5736.83**                        **4802.34**                         **3802.05**
+  -----------------------------------------------------------------------------------------------------------------------------------
+
+  : Year-wise metrics of delay in disbursement
+
+As Table 2 shows, opportunity costs have risen over the years. At a conservative discount rate of 8%, depositors in 2017-18 effectively got only Rs. 322.56 million, for claims of Rs. 435.2 million, a 26% loss. This is due to the increasing delays in processing payouts. In 2013-14, the loss rate was only 10% of the value of insurance. However, 8% is an optimistic rate. At a realistic rate of 20%, depositors lost more than 50% of the value of payouts in 2017-18. At the realistic rate, depositors have lost over one third the value of their insurance in the past five years due to delays.
+
+## Proposed System
+
+One of the reasons for the delay is due to the fact that that DICGC itself does not have the power to obtain the list of depositors in a bank. It has to depend on the liquidator to provide the list. This explains a significant portion of the delays. As shown [here](https://www.dicgc.org.in/FD_ClaimSubmissionPending.html), in a number of cases the DICGC is waiting for the liquidator to provide the list of insurance claimants.
+
+The FRDI Bill solves this problem through two measures:
+
+1.  Allowing the Resolution Corporation to take over the management of a bank at risk *before* it stops banking activities and is bankrupt.
+2.  Combining the function of the liquidator/receiver and insurer in the same agency.
+
+The Bill proposed a mechanism for an early warning system for banks at risk of failure. Banks would be classified into five categories ranging from *low* to *critical*. If a bank was classified in higher risk categories it would have to formulate its resolution plan which would include information about depositors \[[S.44](https://dea.gov.in/sites/default/files/FRDI%20Bill-27092016_1.pdf)\]. The bill also allowed the Resolution Corporation to take over the management of banks at *critical* risk [(S. 46)](https://dea.gov.in/sites/default/files/FRDI%20Bill-27092016_1.pdf) which is *before* bankruptcy (unlike the present system). This would give the Resolution Corporation the power to get into the books of the bank *before* it failed and consequently give it more time to make a list of insurance claimants without delay to depositors.
+
+This is unlike the present system where the DICGC enters the process only after the bank has been declared insolvent by the RBI and is unable to pay its dues (see [here](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=22247), [here](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=27200) and [here](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=33848)). By coming in before a bank has failed, the Resolution Corporation would have the ability to analyse its operational statements, books of records, and list of depositors entitled to payouts in the event of such a failure.
+
+Another cause of the delay is that the liquidator and DICGC are independent of each other. The liquidator is appointed after a Bank has been ordered to be wound up, and is not part of the DICGC. The DICGC hence has no authority in preparing the list of eligible claimants and has to depend on the liquidator to provide it. In contrast, the proposed Resolution Corporation would have acted as the liquidator *and* insurer for a co-operative bank in the event of a failure [(S. 62)](https://dea.gov.in/sites/default/files/FRDI%20Bill-27092016_1.pdf). As such, the corporation would not have to depend on an external party to prepare a list of claimants.
+
+## Conclusion
+
+The process under the current regime is slow. It takes close to two years after the cancellation of license for the disbursement of claims. Since most co-operative banks service poorer clients, their failure hurts people who are not in a position to forgo their deposits for long periods of time. Today, without a framework for bankruptcy and orderly resolution for financial firms, India faces the risk that if a large private sector bank goes bankrupt, the depositors could be stuck for years before getting their money back.
+
+The focus of the deposit insurance corporation needs to shift from payouts after default, into the problem of [identifying weak banks and stopping](http://www.mayin.org/ajayshah/PDFDOCS/RajanShah3005_indiafinance.pdf) them. Many countries have developed specialised resolution regimes for various categories of financial firms. The Financial Stability Board recommends operational independence as a key attribute of resolution regimes. In several jurisdictions, including the USA, Canada, Malaysia, Mexico, Japan, Korea, etc., these are in the form of separate institutions with resolution powers.
+
+## References
+
+[A welcome retreat: withdrawing the FRDI Bill](https://www.thehindu.com/opinion/editorial/a-welcome-retreat-withdrawing-the-frdi-bill/article24646860.ece), *The Hindu*, 10th August 2018.
+
+[FRDI Bill: Panacea for banking sector set for quiet burial after PNB scam](https://www.business-standard.com/article/economy-policy/frdi-bill-govt-s-panacea-for-banking-sector-headed-for-a-quiet-burial-118022200119_1.html)?, *Business Standard*, Archis Mohan, 22nd February 2018.
+
+[Movement on the law for the Resolution Corporation](), by Suyash Rai in The Leap Blog.
+
+Raghuram Rajan and Ajay Shah. [New directions in Indian financial sector policy](http://www.mayin.org/ajayshah/PDFDOCS/RajanShah3005_indiafinance.pdf). In Priya Basu, editor, India’s financial sector: Recent reforms, future challenges, chapter 4, pages 54–87. Macmillan, 2005.
+
+[The demise of Rupee Cooperative Bank: A malady](https://blog.theleapjournal.org/2013/06/the-demise-of-rupee-cooperative-bank.html), by Radhika Pandey and Sumathi Chandrashekaran in The Leap Blog.
+
+The [Financial Resolution and Deposit Insurance Bill](https://dea.gov.in/sites/default/files/FRDI%20Bill-27092016_1.pdf) 2016, Department of Economic Affairs.
+
+[Won’t let Centre pass FRDI Bill in Parliament: Abhishek Banerjee](https://indianexpress.com/article/india/wont-let-centre-pass-frdi-bill-in-parliament-abhishek-banerjee-4995134/), *The Indian Express*, Express News Service, 26th December 2017.
+
+::: {.leap-author-note}
+
+Shubho Roy and Renuka Sane are researchers at the National Institute of Public Finance and Policy and Karan Gulati is a law student at Symbiosis Law School, Noida. An earlier version of this article incorrectly mentioned 127 banks instead of 87. The article was edited on November 01, 2020.
+
+:::

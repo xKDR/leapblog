@@ -1,0 +1,116 @@
+---
+title: "Estimates of household debt in India"
+author:
+  - name:
+      given: Subhamoy
+      family: Chakraborty
+  - name:
+      given: Renuka
+      family: Sane
+date: 2019-03-29
+description: "Who borrows in India, from whom, and what for? A large household survey shows that informal lenders reach more homes than banks do, and that the commonest reason to borrow is to consume."
+editors-abstract: >
+  Credit helps households smooth consumption and start businesses. We use a
+  large household survey from 2018 to set out basic facts on who borrows in
+  India, from whom and why. Nearly half of all households have debt
+  outstanding, with larger shares in the southern and eastern states. More
+  borrow from informal sources than from banks and other formal lenders, and
+  the most common purpose is consumption. Borrowing from formal sources rises
+  steadily with income, while borrowing for consumption falls.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Household Finance, Credit Market]
+aliases:
+  - /2019/03/estimates-of-household-debt-in-india.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Credit plays an important role both in consumption smoothing and in fostering entrepreneurship. In this article, we present some facts about household borrowing from a new household survey for the period May - August 2018.
+
+## Data
+
+We source data from [Consumer Pyramids Household Survey (CPHS)](https://consumerpyramidsdx.cmie.com/), a pan-India panel household survey of about 170,000 households carried out by the [Centre for Monitoring Indian Economy](https://www.cmie.com/). The survey captures data on household demographics which includes member-wise characteristics, household amenities such as access to water and electricity, household income and expenses and household assets and borrowing by households. For the purpose of sampling, CPHS creates one or more Homogeneous Regions (HR) for each state from a set of neighbouring districts that have a similar agro-climatic condition, urbanisation levels and female literacy. There are a total of 102 HRs in the CPHS database.
+
+The data is captured three times a year (known as a Wave or Round). One wave is [completed over four months](https://consumerpyramidsdx.cmie.com/kommon/bin/sr.php?kall=wtabnav&tab=4000&type=Execution). The information on incomes and expenditure is provided for all months, while the information on assets, liabilities, and member characteristics is as of the month of the survey. For example, Wave 1 in 2018 would consist of January, February, March, April 2018, followed by Wave 2 that would include May, June, July, August 2018 and Wave 3 would have data on September, October, November and December 2018. If the household was visited in April 2018 in Wave 1, the income and expenditure details would be collected for the previous four months. However, member characteristics, assets and borrowing would be as of April 2018.
+
+The data on sources and purpose of borrowing comes from the *Household Amenities, Assets and Liabilities* database within CPHS. This is our primary source of data for understanding credit access. Households are asked questions on their borrowing status (Yes/No) across multiple sources and purposes. The questions are:
+
+1.  *Borrowings from SOURCE for any purpose*: The question is, "Does the household have any outstanding credit from a particular SOURCE?". Here 'SOURCE' includes Banks, NBFCs, Credit Card, Money lenders, Relatives or friends, Employer, Shops, Self Help Groups, Micro Finance Institutes and Chit funds. Debts not belonging to any of these sources are classified as 'Other Sources'.\
+2.  *Borrowings from any source for PURPOSE*: The question is "Does the household have any outstanding credit for a particular PURPOSE?". Here 'PURPOSE' includes Consumption expenditure, Purchase of consumer durables, Health expenses, Education, Marriage, Housing, Business, Investing in financial assets, Repaying other debts, vehicles. All other purposes are classified under 'Other Purposes'.\
+3.  *Borrowings from SOURCE for PURPOSE*: Households are also asked borrowing status for different combinations of source and purpose (eg. *Borrowings from BANK for HOUSING*.)
+
+It is pertinent to note that the database only provides us information on whether the household has accessed credit from a particular source for a specific purpose. It does not provide information on the *amount* of credit outstanding.
+
+We use Wave 2 (May - August), 2018 for our analysis. The sample from the *Household Amenities, Assets and Liabilities* database includes 1,49,160 households as about 23,000 households had to be dropped in this particular wave owing to non-response. We use household weights to get population estimates for share of households having debt and the distribution of debt across different sources and purposes. We further merge this with the previous wave of the *Household Income and Expenses database*. This is to ensure that data on household income pertains to the time period before the respondent answers the question on debt. Upon merging with *Household Income and Expenses database* the total number of households in the sample reduces to 1,47,403. These households are then used to arrive at estimates of how sources and purposes of borrowing vary across income deciles for borrower households.
+
+## Q1: How many households borrow?
+
+Table 1 describes the proportion of households with debt outstanding in Wave 2, 2018. Around 46% (137 million) of households in India reported having debt outstanding between this time period. 46% of rural households reported having debt as compared to 44% of households in urban areas.
+
+  -----------------------------------------------------------------------
+  Region                  NO.of HH\               HH (%)
+                          (millions)              
+  ----------------------- ----------------------- -----------------------
+  National                137.7                   45.74
+
+  Rural                   91.9                    46.53
+
+  Urban                   45.8                    44.24
+  -----------------------------------------------------------------------
+
+: Number and Share of Borrower Households {#tbl-1}
+
+## Q2: Where are the borrower households located?
+
+Figure 1 presents the share of households across India, calculated at an HR level, who say they have credit outstanding from any source for any purpose. The Southern and Eastern states such as Telangana (90% of households) followed by AP (80%), Odisha (77%), WB (72%), Tamil Nadu (65%) and Kerala (60%) have a larger proportion of households who claim to have debt outstanding than the Northern States, with J&K being an exception at 90%. Regions represented in white are not covered in CPHS and so data is not available for them.
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-p-borrowhranywave14-1.png){fig-alt="Map of India shading regions by the share of households with debt outstanding. Shares are highest in the southern and eastern coastal regions and in Jammu and Kashmir, and low across much of the west and centre."}
+:::
+
+## Q3: Where do households borrow from?
+
+We have classified the different sources of borrowing into three groups :
+
+- Formal sources: Any borrowing from banks, NBFCs and credit card debt.\
+- Informal sources: Any borrowing from money lenders, relatives and friends, employers, shops or sources classified as "other" by CPHS.\
+- Semi-formal sources: Any borrowing from self help groups,\
+  micro finance institutions and chit-funds
+
+13% of all households have borrowed from formal sources whereas 32% have borrowed from informal sources and 6.6% from semi-formal sources. There is a significant share of households who have borrowed exclusively from one of the three sources, for instance, 9% of all households have borrowed only from formal sources, 27% only from informal sources and 3.6% households have borrowed only from semi-formal sources. Around 3% households have borrowed from both formal and informal sources, 2% have borrowed from both informal and semi-formal sources and only 0.5% have borrowed from both formal and semi-formal sources. A small share of 0.3% households have borrowed from all three sources.
+
+## Q4: Why do households borrow?
+
+Figure 2 presents the different purposes for which households borrow. A household may borrow for more than one purpose and therefore the share does not represent borrowing exclusively for that purpose. Borrowing for consumption expenditure far exceeds other reasons, with 22.5% of all households having borrowed for the same. The next major reasons for borrowing are housing (5%) and business (4.6%). Around 4% of all households report having borrowed for repaying existing debts. There are a lot of anecdotes about households borrowing to deal with health shocks. In this data, however, less than 2% of households reporting having borrowed for medical purposes.
+
+![*Figure 2: Borrowing Purposes: May-Aug 18*](02-p-purposewave14-1.png){fig-alt="Bar chart of the share of households borrowing for each purpose, May to August 2018. Consumption, at over 20 per cent, far exceeds housing, business, repaying debt, consumer durables and medical spending."}
+
+## Q5: What is the relation between income and borrowing?
+
+Figure 3 plots the overall share and sources of borrowing in each income decile. 44% of all households in the lowest income decile have borrowed compared to 40% in the top income decile. Borrowing share is maximum for the fourth income decile households at 50%. Sources of borrowing shows a wide variation across income groups. 36% percent of households in the lowest income decile have borrowed from informal sources while only 20% households in the highest income decile have borrowed from informal sources. Share of informal sources for borrowing peaks for the fourth decile at 38% and declines gradually. Share of formal sources for borrowing shows a steady rise with income. 7% households in the lowest income decile have borrowed from formal sources while 23% in the highest income decile have borrowed from formal sources. The highest income decile is the only group with more households borrowing from formal sources (23%) compared to informal sources (20%).
+
+![*Figure 3: Sources and Income*](03-p-sourcedecile14-1.png){fig-alt="Line chart of the share of households borrowing overall, formally and informally, by income decile. Formal borrowing rises with income, informal borrowing falls, and formal overtakes informal only in the top decile."}
+
+Figure 4 presents the variation in the purpose of borrowing across income deciles. Although consumption remains the single largest reason for borrowing across incomes, it varies significantly. 28.6% of all households in the lowest decile have borrowed for consumption as compared to 13% amongst the highest income decile. Borrowing for business varies less, ranging from 2.7% (decile 1) to 6.5% in decile 10. The line *Any Purpose* is the same as *Overall Borrowing* in Figure 3, representing the share of household having debt in each income decile.
+
+![*Figure 4: Purposes and Income*](04-p-purposedecile14-1.png){fig-alt="Line chart of the share of households borrowing for any purpose, consumption and business, by income decile. Borrowing for consumption falls steadily as income rises; borrowing for business rises slightly."}
+
+## Conclusion
+
+In this article we have established some basic facts about household borrowings in India. These are:
+
+- Around 46% (137.7 million) of households in India reported having debt outstanding between May - August 2018. The share of rural households (46.5%) is larger than urban households (44%).\
+- There is a wide variation in borrowing patters across India. In Southern and Eastern states, between 60-90% of households have borrowed. In the Northern states, this number is around 20-40% of households.\
+- 32% of all households borrow from the informal sector, 13% from the formal sector, and 6.6% from the semi-formal sector. The data shows a significant reliance on informal sources for the purpose of borrowing.\
+- Consumption expenditure is the most important purpose for\
+  which households borrow. This is followed by housing and business.\
+- Almost 36% of all households in the lowest income decile have borrowed from the informal sector. This declines to 20% of all households in the top income decile.\
+- The share of borrowing for consumption expenditure declines from about 29% of all households at the lowest income decile to about 13% at the top income decile.
+
+::: {.leap-author-note}
+
+The authors are researchers at the National Institute of Public Finance and Policy. We thank Ajay Shah for useful comments.
+
+:::

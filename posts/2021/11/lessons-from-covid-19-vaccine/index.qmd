@@ -1,0 +1,182 @@
+---
+title: "Lessons from the COVID-19 vaccine procurement of 2021"
+author:
+  - name:
+      given: Charmi
+      family: Mehta
+  - name:
+      given: Susan
+      family: Thomas
+date: 2021-11-15
+description: "When Indian states went shopping for vaccines in 2021, most got no bids. We read their tenders and find that speed mattered, and that skill in buying takes years to build."
+editors-abstract: >
+  In 2021, state and city governments in India tried to buy Covid-19 vaccines
+  through global tenders, and most drew no bids. We study these tenders. They
+  had much flexibility, but that was not enough. What stands out is speed:
+  buyers who got bids had issued tenders sooner and closed them faster. State
+  governments also had no experience or standing in the world vaccine market.
+  The capacity to buy has to be built in calm times, through repeated dealings
+  with private firms. Buying in crisis mode is unlikely to work.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Government Contracting, Public Procurement, Health Policy, Decentralisation, Publicfinance (Expenditure), Public Health]
+aliases:
+  - /2021/11/lessons-from-covid-19-vaccine.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## Introduction
+
+The [recent announcement on procurement and project management](https://doe.gov.in/divisions/general-instructions-procurement-and-project-management) shows a heightened policy interest in improving how government contracts with private parties for projects. However, several problems in public procurement in recent times have been in the procurement of goods. The most visible were the failures in vaccine procurement in the first half of 2021.
+
+In the middle of 2020, at the time of the first pandemic lock-down, Serum Institute ("SII"), an Indian firm, had been gearing up to manufacture the Astrazeneca vaccine (a.k.a. Covishield). The union government placed advance orders with SII and Bharat Biotech in January 2021 for doses that would cover 0.6% of the population with two doses. Deployment of Covishield began in the UK on 4 January 2021 and the first vaccination took place in India on 16 January 2021. The union government's vaccination program was the only one available in the country, and it was delivering about 2 million doses a day in April and May 2021. The surge of the disease raised questions about the efficacy of this program. The union government changed course with a [press release](https://pib.gov.in/PressReleasePage.aspx?PRID=1712710) on 19 April 2021 through which state governments could also work on vaccination if they desired and the procurement could be done directly from global suppliers and manufacturers (Agarwal and Shah, 2021).
+
+It was a difficult time to buy vaccines. The Union government had a unique power to indemnify an overseas vaccine producer against legal liability, without which no overseas firm was willing to sell into India. Sub-national governments did not have this power, and were thus not able to purchase from firms like Moderna or Pfizer. Some global firms [refused to transact with sub-national governments](https://www.thehindu.com/news/national/other-states/vaccine-manufacturer-moderna-refuses-to-sell-vaccines-directly-to-punjab/article34627123.ece).
+
+A certain set of state/city governments started on the process of procuring vaccines directly, in an attempt to do better on managing the disease within their states. Tenders to procure COVID-19 vaccines were published by 14 para-statal agencies. Of these, five were successful in attracting bids. Vaccine purchase by states largely ended by June, when the union government [declared on 6 June 2021 that it would buy 75% of the total vaccines manufactured in India](https://www.mohfw.gov.in/pdf/RevisedVaccinationGuidelines.pdf), and supply vaccines to states.
+
+From a research perspective, this was a natural experiment where multiple state governments tried to solve the identical problem at dates that were just a few days apart. While the union government had negotiated contracts for vaccine purchase, the state governments chose to engage in open, competitive, global tendering. We [hand-collected a data-set](https://xkdr.org/releases/stategovt2021_vaccineprocurement.html) by breaking down published tender documents, and extracting fields that gave us insights into the procurer details, details of the bidding process including tender timelines, eligibility criteria for bidders, quantities to be procured and quality/storage requirements, procurement price constraints, payment features, delivery schedules and locations.
+
+We do not observe whether a state government actually purchased vaccine or not. Information in the public domain stops at observation of responses to tenders.
+
+This dataset gives us an opportunity to see differences in purchasing strategy and to look back at these experiences, in order to obtain insights on many questions: What kinds of states tried to buy vaccines? What were the features of their attempts? What states appeared to fare better? What lessons can we draw, from this episode, for better government contracting, in an emergency and in normal times?
+
+We find that existing contracting processes have significant flexibility, particularly when procuring in emergency situations. The tenders published had flexibility of awarding contracts at prices away from the default L1, as well as in choosing efficient delivery schedules and locations. These were evident across all the tenders we studied. But this flexibility was not sufficient to attract bids for the tenders. Instead, what appeared to matter was the speed to tender and speed to award. Further, this was the first episode of direct procurement by state governments. The lack of prior experience and standing in the global vaccine market place was the essence of low state capacity.
+
+## What is the legal framework governing vaccine procurement in India?
+
+**I. Procurement of vaccines** In India, there is a legal framework for the procurement of drugs, but not one to directly procure vaccines ([Kaur et al, 2021](https://xkdr.org/releases/KaurShahSrivastava2021_how_india_drugs_procurement.html)). In the [National Vaccine Policy (2011)](https://main.mohfw.gov.in/sites/default/files/108481119000.pdf), Section 6.4 states the following on vaccine procurement:
+
+1.  All UIP (Universal Immunisation Programme) vaccines are purchased at the central level for distribution to the states.
+2.  While the UIP vaccines are purchased by the central government from indigenous sources, Oral Polio Vaccines (OPV) for mass immunization campaigns as well as Japanese Encephalitis (JE) vaccine is procured through other mechanisms. OPV immunization was conducted as part of a World Bank, WHO and UNICEF joint campaign that sought to eradicate polio in India ([World Bank 2014](https://www.worldbank.org/en/news/feature/2014/05/29/polio-free-india-biggest-achievements-global-health)). Likewise, the JE immunization programme was coordinated by WHO, UNICEF and PATH, who negotiated vaccine supplies from China ([PATH 2019](https://www.path.org/programs/center-for-vaccine-innovation-and-access/case-study-indias-leadership-in-the-fight-against-japanese-encephalitis/)).
+3.  There are three takeaways about the Indian vaccine procurement from this: (1) Vaccines are usually procured only by the Union Government; State Governments do not routinely procure vaccines. (2) The Union Government usually procured vaccines solely from domestic suppliers. (3) The Union had additional support from international agencies for both vaccines that are globally tendered.
+
+**II. Procurement in emergency situations** Several provisions in the [Manual of Procurement of Goods (2017)](https://doe.gov.in/sites/default/files/Manual%20for%20Procurement%20of%20Goods%202017_0_0.pdf) ease competition requirements in an emergency cases.
+
+1.  There is a relaxation of the requirement to procure solely from domestic sources. Conditions for Global Tender Enquiries are listed in Section 4.3 and 4.4 of the Manual as *\`Where Goods of required specifications/quality are not available within the country and alternatives available in the country are not suitable for the purpose; in case of non-existence of a local branch of the global principal of the manufacturer/vendors/contractors;or Requirement for compliance to specific international standards in technical specifications; or the absence of a sufficient number of competent domestic bidders likely to comply with the required technical specifications, and in case of suspected cartel formation among indigenous bidders.'*
+
+2.  There is also a relaxation in using L1 tendering as the sole mode of tendering. The Manual states that *\`Limited Tender Enquiry procedures should be default mode of procurement when the estimated value of procurement is between Rs. 2.5 lakh to Rs. 25 lakh.'*
+
+3.  Section 4.7 of the manual permits single tender enquiries in case a situation of emergency warrants goods/services to be procured from a particular supplier. *'In case of emergency procurement, facility of withdrawing requisite advance cash amount and its subsequent accountal may also be considered', whilst procuring through a direct contract. In case of emergency, the purchaser may purchase the same item through ad hoc contract with a new supplier.*
+
+4.  In all these cases, there is a greater onus on the procuring entity to ensure that value-for-money is ensured.
+
+## Observations about the vaccine procurement by states
+
+**Who procured?**
+
+Of the 33 states and union territories in the country, 14 published tenders between May to June. The others were either unresponsive to the situation or concluded that purchase was infeasible. As an example, the Punjab Government approached manufacturers [but Moderna refused to contract with them](https://www.thehindu.com/news/national/other-states/vaccine-manufacturer-moderna-refuses-to-sell-vaccines-directly-to-punjab/article34627123.ece). Punjab was not one of the states that put out a tender for vaccines.
+
+**What was the buying organisation?**
+
+Eleven out of 14 tenders were issued by independent medical services agencies, and three were issued by government ministries/departments. The [literature](https://www.ifac.org/system/files/publications/files/Good-Governance-in-the-Public-Sector.pdf) suggests that organisational efficiency is often better in independent agencies as compared to ministries or departments, owing to their internal capacity, audit mechanisms and higher accountability mandates. Three out of the five tenders that received responses were issued by independent agencies/societies/corporations in charge of medical services procurement for the state. However, most of the states that did not receive bids procured through independent agencies.
+
+**Who received bids?**
+
+Of the 14 that published tenders, Karnataka, Odisha, MCGM, Maharashtra and Rajasthan received bids. Andhra Pradesh, Delhi, Haryana, Kerala, Madhya Pradesh, Tamil Nadu, Telengana, Uttar Pradesh and Uttarakhand did not receive any bids.
+
+**Did tender timelines matter?**
+
+The figures show the tender timelines as the number of days from the starting date of 19 April to the 23 June 2021 (which is the day after the Uttar Pradesh closed its tender on 22 June). The coloured portion of the time line shows the period from when the tender was published to when it was closed. Figure 1 shows the states that received bids, and Figure 2 shows the states that received no bids.
+
+### Figure 1: States that received bids![](01-gotbids.png){fig-alt="Timeline chart of five tenders that received bids, in days from 19 April 2021. Rajasthan, Odisha, MCGM, Maharashtra and Karnataka opened after 23 to 29 days, and most closed within about ten days."}Figure 2: States that did not receive bids![](02-nobids.png){fig-alt="Timeline chart of nine states whose tenders received no bids, in days from 19 April 2021. Tenders opened after 18 to 42 days and stayed open longer, Uttar Pradesh the longest."}
+
+From the starting date of 19 April, most states took 25-30 days to issue tenders. Uttar Pradesh and MCGM published tenders within 12 days, while Madhya Pradesh, Haryana and Delhi took more than 30 days. Uttar Pradesh kept the process going for the longest period, *i.e.* 34 days. In contrast, MCGM and Maharashtra closed within 6-8 days. The Maharashtra state tender was issued the day the MCGM tender first closed.
+
+There is considerable variation in tender timelines. For example, Odisha had a 21-day tender open period and received responses, while Delhi had a 10-day tender period but did not receive responses. But from Table 1, we see that the average values of the timelines are different for the two samples. For example, on average, the states that did not receive bids took 4 days more to publish the tender compared to those that did receive bids. The difference is larger for the days that the tender remained open. States that did not receive bids kept the bids open for almost two weeks longer on average than those who did receive bids. In a period of great supply shortage, speed in closing the tenders appear to be more attractive to bidders.
+
+                                              Received bids   Did not receive bids
+  ----------------------------------------- --------------- ----------------------
+  Median days to start                                   25                     29
+  Average days to start                                25.4                   29.9
+  Median days of tender being open                        8                     21
+  Average days of tender being open                    10.2                  19.22
+  Median number of corrigenda                             1                      1
+  Average number of corrigenda                          1.1                    1.2
+  Average quantity (million single doses)              25.6                   17.6
+
+: Comparison of timelines {#tbl-1}
+
+Our research in government contracting has revealed the common procedure of weak preparatory work followed by numerous corrections to the tender documents, termed corrigenda ([Roy and Sharma, 2021](https://blog.theleapjournal.org/2020/11/what-ails-public-procurement-analysis.html)). There were corrigenda to some of the vaccine tenders. However, the number of corrigenda to a tender does not serve to differentiate between states that received bids or not. The median number of corrigenda issued across both sets is 1.
+
+Finally, we compared the average quantity tendered for, and the states that received bids had a larger quantity requirement on average than those that did not receive bids.
+
+**Did payment terms matter?**
+
+The problem of payment delays in public procurement is significant ([Mannivanan and Zaveri 2021](https://blog.theleapjournal.org/2021/03/how-large-is-payment-delays-problem-in.html)). This has adverse effects on the perception of participating bidders and the cost of doing business with the government. We know from public reports that the Union Government was paying an advance to manufacturers are part of its negotiated contracting approach. However, most of the 14 tenders did not have advance payment, other than Odisha (which did receive bids) and Tamil Nadu (which did not).
+
+**Was there flexibility in the tendering process?**
+
+Rigidity in tendering processes such as adherence to L1 (lowest price bid) awards is often cited as leading to constrained optimisation for procuring entities. In contrast, the tenders for COVID-19 vaccines showed flexibility in the procurement process, from awarding contracts to bids beyond L1 to allowing for significant differences in tender parameters such as quantity, delivery, and who can bid. We find the procurers were empowered to empanel a larger number of suppliers to distribute their total requirement amongst bidders.
+
+**Was there expertise to design complex, non-standard tenders?**
+
+A reading of the tenders suggest a mechanical replication of standard drug procurement tender. In certain cases, tenders contained text referring to drugs rather than vaccines. So while there were specific areas where there was considerable expertise deployed (such as the variation in delivery schedules where manufacturers were required to submit a schedule of delivery and there was a clearly stated preference for the soonest supply), such lapses suggest that greater state capacity needs to be developed to handle complex goods procurement. In a simplistic view, standard tender templates that minimise ground-level discretion are favoured, e.g. as a pre-requisite for international funding agencies ([World Bank 2021](https://ppp.worldbank.org/public-private-partnership/standardized-agreements-bidding-documents-and-guidance-manuals)). However, there is no escape from deep rooted capabilities in contracting for every contracting organisation; mechanical use of templates is unlikely to work well.
+
+In summary, our analysis finds some covariates that differentiate the states that were able to attract bids for the supply of the vaccine. What stands out is the speed to tender and to have a short tender period. In our data-set, we see a minimum time taken of 20 days for the most speedy tender issuance. While procuring entities must take adequate time to ensure value for money on contracts, lengthy tender cycles also tend to discourage bidders who must lock-in capital and resources in the anticipation of an award ([National Audit Office 2007](https://webarchive.nationalarchives.gov.uk/ukgwa/20170207052351/https://www.nao.org.uk/wp-content/uploads/2007/03/0607149es.pdf)). Even in India, the Manual of Procurement of Goods 2017 prescribes a period of 30-45 days for tender processing, as *delays in finalising procurement deprive the public of the intended benefits and results in lost revenues and cost over-run.* If speed to issue tenders is important for procurement efficiency, then it is important that procurers must have the capacity to do so.
+
+## Conclusion
+
+In this article, we have looked at a moment of sharp change in the rhythm of government contracting in India. At the height of the second wave of the pandemic, there was a rush of vaccine purchase by at least 14 Indian sub-national government organisations, within days of each other. Only five of these got bids. Within weeks after, sub-national governments stopped trying to buy vaccines.
+
+We have documented the numerous constraints these organisations faced. Contrary to popular perception about the rigidity enforced by procurement laws and rules in India, our examination of different tender documents reveal that there was significant variation across tenders. There were important constraints in the form of private firms who were skeptical about dealing with Indian government organisations. Private firms are not confident about timely payments. Some overseas vaccine sellers required an indemnity which could only be issued by the union government. Some overseas firms refused to deal with sub-national governments.
+
+The main finding of this article is that even when presented with supreme urgency and the highest prioritisation of the political leadership, it was often not possible to successfully buy vaccines. Given that vaccine procurement has always been undertaken by the union government, state governments were permitted to procure a commodity that they had scarce experience in doing, and in a market where they had no previous experience or credibility. Fire-fighting and "mission mode" works poorly. There is need to develop state capacity in calm times before they being asked to perform in an emergency ([Kelkar and Shah 2019](https://blog.theleapjournal.org/2019/11/in-service-of-republic-art-and-science.html)). State capacity can only arise slowly. A stable team of policy practitioners needs to engage in a given fixed activity (e.g. vaccine purchase from the global market) repeatedly. An ongoing relationship needs to be established with dozens of private firms. There needs to be continuing and repeated interactions through which learning takes place, and further, gets encoded into purchase manuals and document templates. Once such a framework is in place for many years, it would become possible to readily purchase vaccines in a given government organisation. If such a framework is not in place, episodic government contracting in a crisis management mode is unlikely to succeed.
+
+## References
+
+Amrita Agarwal and Ajay Shah, [*An important change of course by policy in Indian Covid-19 vaccination*](https://blog.theleapjournal.org/2021/04/an-important-change-of-course-by-policy.html), The Leap Blog, 20 April 2021.
+
+Matt Apuzzo and Selam Gebrekidan, [*Governments Sign Secret Vaccine Deals. Here’s What They Hide*](https://www.nytimes.com/2021/01/28/world/europe/vaccine-secret-contracts-prices.html), New York Times, January 2021.
+
+Centre for Vaccine Innovation and Access, [*Indias leadership in the fight against Japanese encephalitis*](https://www.path.org/programs/center-for-vaccine-innovation-and-access/case-study-indias-leadership-in-the-fight-against-japanese-encephalitis/), PATH India, 2019.
+
+Chartered Institute of Public Finance and Accountancy, [*Good Governance in the Public Sector*](https://www.ifac.org/system/files/publications/files/Good-Governance-in-the-Public-Sector.pdf), 2013.
+
+Ruchika Chitravanshi and Sohini Das, [*Covid-19 vaccination: Govt books 440 million doses with 30% advance*](https://www.business-standard.com/article/current-affairs/covid-19-vaccination-govt-books-440-million-doses-with-30-advance-121060900067_1.html), Business Standard, June 2021.
+
+Department of Expenditure, Ministry of Finance, [*Manual of Procurement of Goods 2017*](https://doe.gov.in/sites/default/files/Manual%20for%20Procurement%20of%20Goods%202017_0_0.pdf), Government of India, 2017.
+
+Atul Dev, [*COVID-19: ‘Panic’ among India health workers over PPE shortages*](https://www.aljazeera.com/news/2020/3/31/covid-19-panic-among-india-health-workers-over-ppe-shortages), Al Jazeera, March 2020.
+
+Harleen Kaur, Ajay Shah and Siddhartha Srivastava, [*How elements of the Indian state purchase drugs*](https://xkdr.org/releases/KaurShahSrivastava2021_how_india_drugs_procurement.html), xKDR Working Paper 5, August 2021.
+
+Vijay Kelkar and Ajay Shah, [*In Service of the Republic*](https://blog.theleapjournal.org/2019/11/in-service-of-republic-art-and-science.html), Penguin Random House India Private Limited, 2019.
+
+Pavithra Manivannan and Bhargavi Zaveri, [*How large is the payment delays problem in Indian public procurement?*](https://blog.theleapjournal.org/2021/03/how-large-is-payment-delays-problem-in.html), The LEAP Blog, March 2021.
+
+Ministry of Health, Family and Welfare, [*National Vaccine Policy*](https://main.mohfw.gov.in/sites/default/files/108481119000.pdf) Government of India, 2011.
+
+Ministry of Health and Family Welfare, [*Revised Guidelines*](https://www.mohfw.gov.in/pdf/RevisedVaccinationGuidelines.pdf), Government of India, May 2021.
+
+[*Ministry of Statistics and Programme Implementation*](http://mospi.nic.in/data), Government of India, 2021.
+
+Atri Mukherjee, [*Regional Inequality in Foreign Direct Investment Flows to India: The Problem and the Prospects*](https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=2597), Reserve Bank of India, 2011.
+
+National Audit Office, [*Improving the PFI process*](https://www.nao.org.uk/report/improving-the-pfi-tendering-process), Office of the Comptroller and Auditor-General, National Audit Office, United Kingdom, 2007.
+
+Press Information Bureau, [*Government of India announces a Liberalised and Accelerated Phase 3 Strategy of Covid-19 Vaccination from 1st May*](https://pib.gov.in/PressReleasePage.aspx?PRID=1712710), Ministry of Health and Family Welfare, Government of India, April 2021.
+
+Vikram Rajan, [*A Polio-Free India Is One of the Biggest Achievements in Global Health*](https://www.worldbank.org/en/news/feature/2014/05/29/polio-free-india-biggest-achievements-global-health), World Bank, 2014.
+
+Shubho Roy and Anjali Sharma, [*What ails public procurement: an analysis of tender modifications in the pre-award process*](https://blog.theleapjournal.org/2020/11/what-ails-public-procurement-analysis.html), The Leap Blog, November, 2020.
+
+Arup Roychoudhary, [*Centre should share some financial burden of states' vaccine procurement*](https://www.moneycontrol.com/news/business/economy/centre-should-share-some-financial-burden-of-states-vaccine-procurement-experts-say-6812991.html), Moneycontrol, May 2021.
+
+Pankaj Shah, [*Uttar Pradesh amends global vaccine tender*](https://timesofindia.indiatimes.com/city/lucknow/up-amends-global-vax-tender-pfizer-moderna-can-now-bid/articleshow/82693728.cms), Pfizer, Moderna can now bid, Times of India, May 2021.
+
+The Hindu, [*Moderna refuses to sell vaccines directly to Punjab*](https://www.thehindu.com/news/national/other-states/vaccine-manufacturer-moderna-refuses-to-sell-vaccines-directly-to-punjab/article34627123.ece), 23 May 2021.
+
+World Bank, [*World Bank PPP - Legal Resource Centre*](https://ppp.worldbank.org/public-private-partnership/standardized-agreements-bidding-documents-and-guidance-manuals), 2021.
+
+xKDR Forum, [*Government vaccine procurement*](https://xkdr.org/releases/stategovt2021_vaccineprocurement.html), August 2021.
+
+## Acknowledgements:
+
+::: {.leap-author-note}
+
+Charmi Mehta is a researcher at xKDR Forum and Chennai Mathematical Institute and Susan Thomas is a researcher at xKDR Forum and a Research Professor of Business at Jindal Global University. We thank Diya Uday and Bhargavi Zaveri-Shah for their enthusiastic support and intellectual inputs into the design of the tender dataset, and Harsith Ravichandran for research and data assistance.
+
+:::

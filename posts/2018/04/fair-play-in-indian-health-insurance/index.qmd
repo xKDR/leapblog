@@ -1,0 +1,79 @@
+---
+title: "Fair play in Indian health insurance"
+author:
+  - name:
+      given: Shefali
+      family: Malhotra
+  - name:
+      given: Ila
+      family: Patnaik
+  - name:
+      given: Shubho
+      family: Roy
+  - name:
+      given: Ajay
+      family: Shah
+date: 2018-04-30
+description: "Do India's health insurers treat buyers fairly? We study claims paid, complaints and court orders, and trace the trouble to weak rules, poor enforcement and an ombudsman insurers control."
+editors-abstract: >
+  Health insurance is growing in India, and the state plans to rely on
+  insurers, yet we know little about how fairly they behave. We find that the
+  industry works neither well nor sustainably. Private stand-alone health
+  insurers appear to overcharge, government insurers are financially fragile,
+  and complaint rates exceed those in comparable countries. The causes lie in
+  weak regulations, poor enforcement and an ombudsman that the industry
+  controls. The draft Indian Financial Code offers a way to fix all three.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Insurance, Health Policy, Consumer Protection, Prudential Regulation, Financial Sector Regulation]
+aliases:
+  - /2018/04/fair-play-in-indian-health-insurance.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+India's National Health Protection Scheme (NHPS) aims to be the world's largest government-funded health insurance programme. As in the existing government-funded health insurance schemes, health insurance companies are likely to play a [crucial role](http://www.financialexpress.com/money/national-health-protection-scheme-premium-may-be-inadequate-insurers/1083989/) in the implementation of NHPS. In addition, the number of Indians purchasing health insurance (on their own) has grown in the past few years. Of the total out-of-pocket expenditure ([80% of the total health expenditure](http://mospi.nic.in/sites/default/files/publication_reports/nss_rep574.pdf)), payments for health insurance premium have increased from 5.28% in 2013-14 to 6.51% in 2015-16. However, [all is not well](https://www.moneycontrol.com/news/business/economy/consumer-complaints-against-life-and-general-insurers-register-a-drop-in-fy17-2319985.html) in this growing industry. This has raised concerns of fair play and efficiency in the industry.
+
+While there is some literature on consumer protection concerns in the overall insurance industry, the existing literature on the health insurance industry in India is sparse. In a new paper, [*Fair play in Indian health insurance*](http://macrofinance.nipfp.org.in/releases/MPSS-Fair_play_in_Indian_health_insurance.html), we study the functioning of this industry through an analysis of the *claims ratio* and the *complaints rate*.
+
+Efficiency in the insurance market is [commonly measured](https://onlinelibrary.wiley.com/doi/abs/10.1002/hec.3002) through the *claims ratio*. The claims ratio is defined as the percentage of the total premium collected that is paid out as claims by an insurer. Claims ratio close to (but less than) 100% indicates that the insurer is efficient (low operating costs). Claims ratio above 100% indicates that the insurance company is paying more than it is collecting as premium. This implies that the insurance company is unsustainable and may go bankrupt. When the claims ratio is too low, there are concerns about consumer protection. It indicates that the insurer is charging too much from the consumers. Figure 1 shows the range of claims ratio that insurance regulators use as an indicator for the insurer's quality.
+
+[![](01-consumer-prudential.png){fig-alt="Diagram of claims ratios. Below 60 per cent raises consumer protection concerns, 60 to 100 per cent is the sound range, and above 100 per cent, the competitive point, means insolvency."}\
+Fig 1. - Regulatory concerns associated with the claims ratio.](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj2gwBzY_Bncd0115aHDlRDSrNE8ddbtB-FQJfgAmQ1RcEALBtmcIhS49PKEFvS1ukbSHjpKvObKSMCJCKAJJFvrXCwhqyIgw6Bvtz0nYRX5nY04AOh9RWKykzx7YULCWF_JwKHPg/s1600/consumer-prudential.png)
+
+Our analysis of the claims ratio shows that the functioning of the Indian health industry is neither desirable nor sustainable. A part of the industry, the private stand-alone health insurers, appear to be overcharging its consumers. Between 2013 and 2016, the claims ratio of these insurers fell from 67% to 58%. Such low claims would have triggered mandatory refunds if these insurers were operating in the US. However, there are no regulations mandating minimum claims ratio in India. Another part of the industry, the government insurers, suffers from financial fragility. Group insurance businesses and government-funded health insurance schemes also raise concerns related to insolvency. We conclude that the evidence from claims ratio raises concerns about consumer protection and micro prudential regulation.
+
+In addition to the claims ratio, the complaints rate is [used](http://www.jstor.org/stable/pdf/3520052.pdf?refreqid=excelsior%5C%3A8a958dcb50aaa36d1f866194f901ea9d) to measure the quality of products in the insurance industry. The complaints rate is the number of complaints made by consumers of insurance (to a third party) in a year per million persons covered. Our analysis of the complaints rate shows that India has the highest complaints rate when compared with other common law jurisdictions: Canada, Australia, UK and California. This finding is probably conservative for two reasons. *First*, unlike other jurisdictions, Indian health insurance only covers hospitalisation. In addition to hospitalisation, other jurisdictions provide clinical visits, medication and some wellness care under health insurance. Thus, increasing the number of touch points and transactions, where failures can generate complaints. *Second*, India is a less litigious country than other jurisdictions. So, we must adjust the Indian complaints rate with the [litigation rate](http://www.law.harvard.edu/programs/olin_center/papers/pdf/Ramseyer_681.pdf) (civil suits filed per hundred thousand persons). Table 1 is our estimation of the complaints rate in India and the compared jurisdictions for 2015-16. The last column is our estimation of India's *litigation rate* adjusted complaints rate (Column 3).
+
++-----------------------+-----------------------+-----------------------+
+| Country               | Complaints rate       | India's\              |
+|                       |                       | complaints\           |
+|                       |                       | rate                  |
++-----------------------+-----------------------+-----------------------+
+|                       | (2015-16)             | (Adjusted)            |
++=======================+=======================+=======================+
+| India                 | 360.72                | \-                    |
++-----------------------+-----------------------+-----------------------+
+| Australia             | 178.51                | 1607.48               |
++-----------------------+-----------------------+-----------------------+
+| Canada                | 11.53                 | 1511.81               |
++-----------------------+-----------------------+-----------------------+
+| UK                    | 337.54                | 3837.44               |
++-----------------------+-----------------------+-----------------------+
+| California            | 351.19                | 6052.34               |
++-----------------------+-----------------------+-----------------------+
+
+: Complaints rate for the year 2015-16 *(Source: Authors' calculation)* {#tbl-1}
+
+Putting these two factors together, we view the complaints rate that prevails in the Indian health insurance industry as a source of concern. We also read a large number of court orders settling health insurance disputes. One common thread which stood out was the absence of complexity in these disputes, most relating to arbitrary and illegitimate rejection of claims by the insurers.
+
+When we investigate the sources of these problems, they are traced to infirmities in the regulatory framework governing the health insurance industry. We identify three issues in the regulatory framework. The first issue is deficiencies in the existing regulations. For example, the regulations are not clear on disclosures that insurance companies should make to its consumers, the manner in which disclosures should be made and the procedure for settlement of claims. The second issue is poor enforcement of existing regulations. The insurance regulator and the insurance companies seem to easily bypass their obligations under the regulations without any repercussions. The third issue is fundamental deficiencies in the design of the insurance ombudsman, in so far as its offices and day to day administration is controlled by the insurance industry. We then engage in a comparative law analysis, where each of these issues is analysed with respect to the legal systems of Australia, South Africa, US and UK.
+
+Finally, we turn to existing strategies for reform in the Indian insurance sector. [Financial Sector Legislative Reforms Commission](http://www.prsindia.org/parliamenttrack/report-summaries/financial-sector-legislative-reforms-commission-2792/), provides insights into the approach to consumer protection for financial services. The report comprises of two volumes. Volume I is ["Analysis and Recommendation"](https://dea.gov.in/sites/default/files/fslrc_report_vol1_1.pdf). Volume II is the ["Indian Financial Code"](http://www.prsindia.org/uploads/media/draft/Draft-%20Indian%20Financial%20Code,%202015.pdf), a model law for the regulation of the financial sector. We engage in counter-factual analysis of the three identified issues in a hypothetical world, where the Indian Financial Code was enacted. We find that all the three issues are suitably addressed. We conclude that the Financial Sector Legislative Reforms Commission, provides an intellectual framework through which the problems of health insurance can be understood and solved. Implementation of these measures will have positive implications for health insurance in India.
+
+::: {.leap-author-note}
+
+The authors are researchers at the National Institute of Public Finance and Policy.
+
+:::

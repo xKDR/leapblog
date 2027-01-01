@@ -1,0 +1,10 @@
+{
+  "old_url": "/2018/12/an-incomplete-guideline-enabling-indias.html",
+  "why": "\"Figure 1\" is underlined inside italics. Markdown has no underline and would print asterisks. The underline is taken out; the italics stay.",
+  "replace": [
+    [
+      "<i><u>Figure 1</u>.</i>",
+      "<i>Figure 1.</i>"
+    ]
+  ]
+}

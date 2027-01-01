@@ -1,0 +1,119 @@
+---
+title: "A frugal air quality monitor"
+author:
+  - name:
+      given: Ayush
+      family: Patnaik
+date: 2018-03-05
+description: "Air can be foul in one room and better in the next, and ready-made meters are expensive. I plug a cheap particle sensor into an Android phone and write the software to read it."
+editors-abstract: >
+  Bad air harms health, and it differs from one spot to the next, so a person
+  gains from knowing the reading right where they are. The Laser Egg, a
+  dedicated meter, is expensive and too big for a pocket. A phone already has
+  the battery, screen and internet link that a meter needs. I connected a
+  cheap particle sensor to an Android phone and wrote an open source program
+  to show its readings. The result costs about $20, fits in a pocket and draws
+  power from the phone.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Environment]
+aliases:
+  - /2018/03/a-frugal-air-quality-monitor.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## The problem
+
+In many parts of the world, poor air quality has shaped up as a major health hazard. While air quality is traditionally seen as the source of respiratory ailments, there is mounting evidence that low air quality has far reaching impacts upon human health. As an example, it exacerbates the deteriorative illnesses of old age.
+
+Ordinarily, we see clean air as a pure public good. There is little that one person can do about it. However, there is much value for an individual in having a right-now-right-here measure of air quality. As an example:
+
+- Air quality is hyperlocal; it varies quite a bit by small changes in location. A person may choose which room or which floor in a building is better based on the information.
+- Physical exercise should be avoided when air quality is worse than certain thresholds.
+- The decision to use a mask or not.
+- The decision to buy or switch on an air purifier.
+- Testing the correct working of an air purifier by examining the air quality at inlet versus exhaust.
+
+To do these things, we need an inexpensive, convenient, portable air quality meter. While there are many dimensions to clean air, for the present purpose, we will focus on solid particulate matter with particle size below 2.5 microns ("pm2.5").
+
+## Solution 1: the Origins Laser Egg
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-laser-egg.jpg){fig-alt="Photograph of the Origins Laser Egg, a round white and grey meter whose screen shows a PM2.5 reading of 99, with a ten rupee coin beside it for scale."}
+:::
+
+::: {.quarto-figure .quarto-figure-center}
+![](02-laser-side.jpg){fig-alt="Photograph of the Laser Egg from an angle, its screen switched off, showing its deep cylindrical body."}
+:::
+
+::: {.quarto-figure .quarto-figure-center}
+![](03-laser-weight.jpg){fig-alt="Photograph of the Laser Egg on a kitchen scale that reads 289 grams."}
+:::
+
+::: {.quarto-figure .quarto-figure-center}
+![](04-laser-batter.jpg){fig-alt="Photograph of the Laser Egg showing a PM2.5 reading of 85, resting on a power bank with a charging cable plugged in."}
+:::
+
+### Pros
+
+- Shows and logs PM2.5 readings.
+- Only two button, power and menu. This makes the Laser Egg easy to operate.
+- Connects to wifi and uploads data on a server.
+
+### Cons
+
+- Costs approximately USD 130. Too expensive for countries with air quality issues.
+- It is 288 grams, and not small enough to be carried in a pocket.
+- It has to be regulary charged.
+
+## Can we do better?
+
+Everyone walks around carrying a mobile phone, which contains a battery, a CPU, a display, a GPS, and a connection to the Internet. This makes it possible to sharply reduce the cost and complexity of measuring air quality. All that we'd need is a sensor that reads the air quality, and gives this information to the phone. Everything else can be done on the phone.
+
+I chose a sensor, the SDS021, which costs roughly \$20. I wrote the software which runs on an Android phone and takes in data from this sensor and displays it.
+
+::: {.quarto-figure .quarto-figure-center}
+![](05-figure.png){fig-alt="Screenshot of the Aqui app on an Android phone, listing repeated readings of PM2.5 at 15 and PM10 at about 63, with an advertisement at the bottom."}
+:::
+
+::: {.quarto-figure .quarto-figure-center}
+![](06-sds021.jpg){fig-alt="Photograph of the SDS021 sensor, a small grey box with a ten rupee coin on top, wired to a circuit board with a micro USB adapter."}
+:::
+
+::: {.quarto-figure .quarto-figure-center}
+![](07-sds-weight.jpg){fig-alt="Photograph of the sensor, circuit board and adapter on a kitchen scale that reads 37 grams."}
+:::
+
+::: {.quarto-figure .quarto-figure-center}
+![](08-aqui1.jpg){fig-alt="Photograph of the sensor wired to a circuit board that is plugged into an Android phone, with a ten rupee coin beside them for scale."}
+:::
+
+### Advantages Over The Laser Egg
+
+- It costs about \$20, which is significantly cheaper.
+- It is much lighter and smaller. It fits in a pocket.
+- Doesn't have to be charged regularly since it takes power from a phone.
+- The data is processed in a phone. Other sensors in the phone such as GPS can be collaborated.
+
+## Instructions
+
+1.  Buy this sensor, e.g. from [Aliexpress](https://goo.gl/tKfYrS).
+2.  Buy an adapter to connect into [micro USB](https://goo.gl/HLPGKF) or [USB C](https://goo.gl/Jiuicq) , depending on what your phone requires.
+3.  Install my program [Aqui](https://play.google.com/store/apps/details?id=com.ayush.aqui) from the Google play store or [APK](https://www.dropbox.com/s/bc3oe5kxi0u2et2/examplesync-release.apk?dl=0)
+4.  Run the program, plug in the sensor.
+
+## Future development
+
+Aqui is built as an open source system on [github](https://github.com/ayushpatnaikgit/aqui). A lot of interesting work can and should be done here:
+
+1.  Send data to a central database
+2.  Maps display of my data juxtaposed with data from other Aqui users
+3.  Support for diverse sensors.
+
+::: {.leap-author-note}
+
+Ayush Patnaik is student of Physics and Mathematics at Australian National University.
+
+:::

@@ -1,0 +1,56 @@
+---
+title: "Distribution of self-reported health in India: The role of income and geography"
+author:
+  - name:
+      given: Ila
+      family: Patnaik
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Ajay
+      family: Shah
+  - name:
+      given: S. V.
+      family: Subramaniam
+date: 2021-09-30
+description: "Where in India do people most often say they are unwell, and are the rich healthier than the poor? We use a large household survey and find that the answers depend on the region."
+editors-abstract: >
+  Asking people whether they feel well is a simple way to measure health, and
+  a large household survey now does so across India. We use its data for 2018
+  and 2019. Ill health varies mainly with age, income and location. Even among
+  similar people, it differs sharply between regions in ways that do not fit a
+  north and south divide. Richer people report better health overall, but this
+  holds in only half the country. These regional patterns invite research and
+  targeted public health action.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Health Policy, Geography, Statistical System, Health Care, Public Health]
+aliases:
+  - /2021/09/distribution-of-self-reported-health-in.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In health research, we study the causes and consequences of health at the individual level. This requires measurement of the health status of individuals. One simple path lies in asking a person: "*Are you feeling well today?*". This \`self-reported health' (SRH) is a measure that is easy to implement, and has limitations in that psychological factors are present. A significant global literature has emerged, which draws on this measure to explore the causes and consequences of health.
+
+The CMIE CPHS is an important new dataset which has longitudinal data for about 170,000 households, measured three times a year. They measure SRH for each individual in each wave. This measurement of SRH, alongside a rich array of household characteristics, makes possible many interesting research projects. In a new paper, [*Distribution of self-reported health in India: The role of income and geography*](https://xkdr.org/releases/srh202106.html), we discern some new facts and phenomena about health in India, through this data.
+
+We use data for calendar 2018 and 2019, which works out to 3.5 million observation of a person in a wave. These years were chosen in order to obtain a baseline description of health in India, while avoiding the pandemic of 2020 and the possible impact of demonetisation in 2017.
+
+What do we find? On average, ill health is observed in 3.25% of the records. On average, people in India are unwell for about 12 days a year. There is a U-shaped curve in age, with higher ill health rates for the young and the old.
+
+We get a nice map of the variation of the ill-health rate across the country. This is interesting, in and of itself, as it shows us something about health care requirements. However, some of this variation reflects geographical heterogeneity in income and age structure.
+
+We estimate logit models which explore correlations between standard socio-economic measures and the ill-health rate. The important sources of variation turn out to be age, income and location.
+
+We then focus on an approximately modal person. Model-based predictions for the ill-health probability are constructed for this individual. This yields a map of the predicted ill-health rate --  
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-pred-hr-model3-2018-19.png){fig-alt="Map of India by region showing the predicted probability of ill health for a typical person. It is highest in Uttarakhand, Assam, parts of West Bengal and Uttar Pradesh, and southern Kerala."}
+:::
+
+This shows the variation of ill-health in the 102 \`homogeneous regions' (HRs), after controlling for income, age structure and other standard socioeconomic characteristics. It is an interesting and new map. These results do not conform with the standard stereotypes of north vs. south. Epidemiological research is required in understanding what is at work in each of the difficult HRs. Major gains in the health of the people could potentially be obtained by focusing on these hot spots and finding the right public health interventions.
+
+We then ask: are rich people healthier than poor people? As the rich fare better on nutrition, housing quality, knowledge and access to health care, we expect there would be such a correlation. This is indeed the case in the overall aggregate data. However, there is strong geographical variation in this correlation. Ill health and poverty are positively correlated in only half of the country. There are even HRs where the relationship is reverse -- where poor people report better health than the rich. Further, the two maps (the map of ill health of the modal person, and the map of the places where ill health is not positively correlated with income) show different patterns. They are distinct phenomena that invite further exploration.

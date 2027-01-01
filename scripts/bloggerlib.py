@@ -86,8 +86,12 @@ def load_posts():
 _BYLINE = re.compile(
     # up to 4,000 characters: five linked names are that long in the HTML.
     # What is accepted as names is judged on the text, in byline() below.
-    r"(?is)^\s*(?:<(?:div|p|i|em|span)[^>]*>\s*)*by\s+(?P<names>.{2,4000}?)\.?\s*"
-    r"(?:</(?:i|em|span)>\s*)*(?:</p>|</div>|<br\s*/?>\s*<br\s*/?>|\n\s*\n)")
+    # A <style> block may stand before it, and a new paragraph may open straight
+    # after it with the byline's own never closed.
+    r"(?is)^(?P<style>\s*<style\b[^>]*>.*?</style>)?\s*(?:<(?:div|p|i|em|span)[^>]*>(?:\s|&nbsp;)*)*by\s+(?P<names>.{2,4000}?)\.?\s*"
+    r"(?:</(?:i|em|span)>\s*)*(?:</p>|</div>|<br\s*/?>\s*<br\s*/?>|(?:<br\s*/?>\s*)?(?=<p\b)|\n\s*\n)")
+# what stands between two names ("vs." in a debate: both sides wrote it)
+_BETWEEN = r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*|\s+vs\.?\s+"
 _NOT_A_NAME = re.compile(r"\d|appeared|anonymous|:|\bLtd\b|\bthey\b|\bI have\b", re.I)
 
 
@@ -99,10 +103,10 @@ def _bare_byline(post_html):
     """(names, rest) for a byline written without "by": a first paragraph that
     holds nothing but names, at least two of them linked to their old author
     pages ("<a>A</a>, <a>B</a> and C"). ([], post_html) otherwise."""
-    m = re.match(r"(?is)\s*<p\b[^>]*>(.*?)</p>", post_html)
+    m = re.match(r"(?is)\s*(?:<div\b[^>]*>\s*)*<p\b[^>]*>(.*?)</p>", post_html)
     if not m or len(re.findall(r"""<a\b[^>]*href="[^"]*/author-[^"/]*\.html""", m.group(1))) < 2:
         return [], post_html
-    names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*",
+    names = [n.strip() for n in re.split(_BETWEEN,
                                          strip_tags(m.group(1).replace("</a>", "</a> ")).rstrip(". ").replace(" ,", ",")) if n.strip()]
     if any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 4 for n in names):
         return [], post_html
@@ -125,10 +129,10 @@ def byline(post_html):
                     return names, first.group(0) + rest
         return _bare_byline(post_html)
     text = strip_tags(m.group("names")).rstrip(". ")
-    names = [n.strip() for n in re.split(r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*", text) if n.strip()]
+    names = [n.strip() for n in re.split(_BETWEEN, text) if n.strip()]
     if not names or len(names) > 15 or any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 5 for n in names):
         return [], post_html
-    return names, post_html[m.end():]
+    return names, (m.group("style") or "") + post_html[m.end():]
 
 
 def kind(post):

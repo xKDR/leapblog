@@ -29,6 +29,7 @@ import re
 import subprocess
 import sys
 import urllib.parse
+from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -76,6 +77,9 @@ def full_size(url):
 
 
 def fetch(url, dest):
+    if url.startswith("repair:"):                # a picture kept with the repair files
+        dest.write_bytes((REPAIRS / "pictures" / url[len("repair:"):]).read_bytes())
+        return "image/png"
     r = subprocess.run(["curl", "-sL", "-m", "90", "-A", "Mozilla/5.0", "-o", str(dest), url])
     if r.returncode or not dest.exists() or dest.stat().st_size < 200:
         raise SystemExit(f"could not fetch {url}")
@@ -377,8 +381,23 @@ def empty_lines(md):
         if lines and lines[-1].endswith("\\") and not lines[-1].endswith("\\\\"):
             lines[-1] = lines[-1][:-1].rstrip()
         if lines and "".join(lines).strip():
-            out.append("\n".join(lines))
+            out.append(paragraphs("\n".join(lines)))
     return "\n\n".join(out) + "\n"
+
+
+def paragraphs(block):
+    """Older posts part their paragraphs with two line breaks (<br><br>), which
+    leaves one long paragraph with empty lines in it. Each part is made a
+    paragraph of its own, as it reads on the page; not in a table or caption,
+    and not where italics or bold run across the gap."""
+    if re.match(r"\s*(?:[|+:]|#|-{3,})", block) or _is_table(block):
+        return block
+    parts = re.split(r"[ \t]*\\\n(?:[ \t]*\\[ \t]*\n)+", block)
+    if len(parts) < 2 or any(len(re.findall(r"(?<!\\)\*", p)) % 2 or p.count("[") != p.count("]") for p in parts):
+        return block
+    # a number typed by the author stays a number, and does not start a list
+    parts = [parts[0]] + [re.sub(r"^(\s*\d+)([.)])(?=\s)", r"\1\\\2", p) for p in parts[1:]]
+    return "\n\n".join(p for p in parts if p.strip())
 
 
 def references_line(md):
@@ -414,7 +433,10 @@ def lists(html_):
     the items 1, 2, 3; pandoc makes the first stray <p> an empty item 1 and
     every real item comes out one number too high. The stray tags are dropped,
     as the browser drops them."""
+    html_ = re.sub(r"(?i)(</li>|<[ou]l\b[^>]*>)\s*(?:<p>\s*</p>\s*)+(?=<li\b|</[ou]l>)", r"\1", html_)
     html_ = re.sub(r"(?i)<p>\s*(?=<li\b)", "", html_)
+    # <li><p>...</li></p>: the paragraph closed after its item
+    html_ = re.sub(r"(?is)(<li\b[^>]*>\s*<p>(?:(?!</?p\b|</?li\b|</?[ou]l\b).)*)</li>\s*</p>", r"\1</p></li>", html_)
     html_ = re.sub(r"(?i)(<li\b[^>]*>(?:(?!<p\b|</li>).)*?)</p>(\s*</li>)", r"\1\2", html_, flags=re.S)
     # paragraphs written between two items, outside both: a browser shows them
     # in line with the item above and goes on numbering; pandoc loses the
@@ -428,6 +450,84 @@ def lists(html_):
     # (<ol><span><li>...</li></span><li>): a browser still shows a list of
     # items, pandoc loses it. The spans between items are dropped.
     return re.sub(r"(?i)(<[ou]l\b[^>]*>|</li>)((?:\s*</?span\b[^>]*>)+)(?=\s*(?:<li\b|</[ou]l>))", r"\1", html_)
+
+
+def after_lists(md):
+    """pandoc indents a simple table by two spaces. Straight after a list that
+    is the list's own indent, and the table, or its caption, is read back as
+    part of the last item. An HTML comment, which prints nothing, ends the
+    list (pandoc's own way of doing it)."""
+    blocks = re.split(r"\n\s*\n", md.strip("\n"))
+    out, in_list = [], False
+    for b in blocks:
+        item = re.match(r"(?:[-*+]|\d+[.)]|[a-z][.)]|\(?[ivx]+[.)])\s", b)
+        if in_list and _is_table(b) and re.match(r" {2,}(?! *\|)", b) and not re.match(r" {2,}[-+:]{2,}", b.split("\n")[0] if len(b.split("\n")) < 2 else ""):
+            pad = len(_indent(b)[0])
+            if pad <= 2:
+                out.append("<!-- -->")
+                in_list = False
+        if item:
+            in_list = True
+        elif not b.startswith(" "):
+            in_list = False
+        out.append(b)
+    return "\n\n".join(out) + "\n"
+
+
+def into_items(html_):
+    """What stands between two items of a list, outside both (a paragraph, a
+    table, an inner list), a browser shows in line with the item above, and
+    goes on numbering. pandoc loses the whole list. It goes into the item
+    above; a stray <p> or </p> is dropped, as the browser drops it."""
+    def balanced(t):
+        out, n = [], 0
+        for x in re.split(r"(?i)(</?p\b[^>]*>)", t):
+            if re.match(r"(?i)<p\b", x):
+                n += 1
+            elif re.match(r"(?i)</p", x):
+                if n == 0:
+                    continue
+                n -= 1
+            out.append(x)
+        t = "".join(out)
+        while n:                                   # opened and never closed here
+            i = [m for m in re.finditer(r"(?i)<p\b[^>]*>", t)][-1]
+            rest = t[i.end():]
+            t = t[:i.start()] + rest if not B.strip_tags(rest).strip() and "<img" not in rest else t + "</p>"
+            n -= 1
+        return t
+    out, stack = [], []                            # for each open list: None, "open" or "shut" (its last item)
+    for x in re.split(r"(?i)(</?(?:ol|ul|li)\b[^>]*>)", html_):
+        tag = (re.match(r"(?i)<(/?(?:ol|ul|li))\b", x) or [0, ""])[1].lower()
+        if tag in ("ol", "ul"):
+            stack.append(None)
+            out.append(x)
+        elif tag == "li" and stack:
+            out.append(("</li>" if stack[-1] else "") + x)
+            stack[-1] = "open"
+        elif tag == "/li" and stack and stack[-1]:
+            stack[-1] = "shut"
+        elif tag in ("/ol", "/ul") and stack:
+            out.append(("</li>" if stack[-1] else "") + x)
+            stack.pop()
+        elif not tag and stack and stack[-1] == "shut":
+            out.append(balanced(x))
+        else:
+            out.append(x)
+    return "".join(out) if not stack else html_
+
+
+def after_items(md):
+    """A table straight under the first line of a list item needs an empty
+    line above it to be read as a table."""
+    lines = md.split("\n")
+    for i in range(len(lines) - 1, 1, -1):
+        if re.fullmatch(r"\s+-{3,}[- ]*", lines[i]) and re.match(r"\s*(?:[-*+]|\d+\.)\s", lines[i - 2]) and re.match(r"\s{3,}\S", lines[i - 1]):
+            lines.insert(i - 1, "")
+            end = next((j for j in range(i + 2, len(lines)) if re.match(r"\s*(?:[-*+]|\d+\.)\s", lines[j]) or not lines[j].strip()), None)
+            if end and lines[end].strip():
+                lines.insert(end, "")
+    return "\n".join(lines)
 
 
 def caption_attrs(md):
@@ -462,6 +562,11 @@ def table_rules(html_):
             reach = max([reach - 1, 0] + [x - 1 for x in spans])
         for a, b in reversed(gone):
             t = t[:a] + t[b:]
+        # a line break that ends a cell, or is all it holds, shows nothing;
+        # Markdown would print it as a backslash
+        t = re.sub(r"(?i)(?:\s|&nbsp;)*(?:<br\b[^>]*>(?:\s|&nbsp;)*)+(?=</t[hd]>)", "", t)
+        # <tr></tr>: a row with no cells at all
+        t = re.sub(r"(?i)<tr\b[^>]*>\s*</tr>", "", t)
         # an empty <tr> opened just before the next one: an empty row, unseen
         t = re.sub(r"(?i)<tr\b[^>]*>\s*(?=<tr\b)", "", t)
         # a second <thead> after the body (a table with a heading half way
@@ -489,6 +594,7 @@ def table_rules(html_):
                 or not re.match(r"Table\s*\d+\s*[:.]", B.strip_tags(cells[0][1])):
             return t
         words = re.sub(r"(?i)</?(?:p|center|div)\b[^>]*>", "", cells[0][1]).strip()
+        words = re.sub(r"(?i)(?:\s*<br\b[^>]*>)+\Z", "", words)
         t = t[:row.start()] + t[row.end():]
         under = re.compile(r"(?is)<tr\b[^>]*>(.*?)</tr>").search(t, row.start())
         if under and not re.search(r"(?i)<th\b", t):
@@ -578,39 +684,205 @@ def tables(html_):
     return re.sub(r"(?i)<table\b(?![^>]*tr-caption-container)[^>]*>", "<table>", html_), n[0]
 
 
+class _Table(HTMLParser):
+    """Reads the HTML of one table as a browser does: a new <td>, <th> or <tr>
+    closes the one before it, a row opens by itself when a cell has none,
+    unknown order of <thead> and <tr> does not matter, and words written
+    outside any cell stand above the table."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.rows, self.caption, self.outside = [], "", ""
+        self.row = self.cell = None
+        self.in_caption, self.depth = False, 0
+
+    def put(self, raw):
+        if self.depth or self.cell is not None and not self.in_caption:
+            self.cell[2] += raw
+        elif self.in_caption:
+            self.caption += raw
+        else:
+            self.outside += raw
+
+    def close_row(self):
+        self.cell = self.row = None
+
+    def handle_starttag(self, tag, attrs):
+        raw = self.get_starttag_text()
+        if self.depth or (tag == "table" and self.cell is not None):
+            self.depth += tag == "table"
+            self.put(raw)
+        elif tag.startswith("table"):                       # also the slip <table;>
+            pass
+        elif tag == "caption":
+            self.close_row()
+            self.in_caption = True
+        elif tag in ("thead", "tbody", "tfoot", "tr"):
+            self.in_caption = False
+            self.close_row()
+            if tag == "tr":
+                self.row = []
+                self.rows.append(self.row)
+        elif tag in ("td", "th"):
+            self.in_caption = False
+            if self.row is None:
+                self.row = []
+                self.rows.append(self.row)
+            a = {k: v for k, v in attrs if k in ("colspan", "rowspan") and (v or "").strip().isdigit() and int(v) > 1}
+            self.cell = [tag, a, ""]
+            self.row.append(self.cell)
+        elif tag not in ("col", "colgroup", "hr", "center"):
+            self.put(raw)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag not in ("hr", "col"):
+            self.put(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        if self.depth:
+            self.put("</%s>" % tag)
+            self.depth -= tag == "table"
+        elif tag == "caption":
+            self.in_caption = False
+        elif tag in ("td", "th"):
+            self.cell = None
+        elif tag in ("tr", "thead", "tbody", "tfoot"):
+            self.close_row()
+        elif tag not in ("table", "colgroup", "center"):
+            self.put("</%s>" % tag)
+
+    def handle_data(self, d):
+        self.put(d)
+
+    def handle_entityref(self, n):
+        self.put("&%s;" % n)
+
+    def handle_charref(self, n):
+        self.put("&#%s;" % n)
+
+
+def as_browser(html_):
+    """Every table written out again with its rows and cells properly closed.
+    Used only for a post whose tables pandoc could not all read: a <tr>
+    typed for </tr>, a row with no <tr>, a caption inside <thead>. The words
+    and their order are untouched."""
+    def one(m):
+        if "tr-caption-container" in m.group(0):
+            return m.group(0)
+        p = _Table()
+        p.feed(m.group(0))
+        p.close()
+        said = lambda h: bool(B.strip_tags(h).replace("&nbsp;", " ").replace("\u00a0", " ").strip()) or bool(re.search(r"(?i)<(img|iframe)\b", h))
+        rows, reach = [], 0
+        for r in p.rows:
+            spans = [int(c[1].get("rowspan", 1)) for c in r]
+            if r and (reach or max(spans) > 1 or any(said(c[2]) for c in r)):
+                rows.append(r)
+            reach = max([reach - 1, 0] + [s - 1 for s in spans])
+        caption, outside = p.caption.strip(), p.outside.strip()
+        if not caption and re.match(r"Table\s*\d+", B.strip_tags(outside).strip()):
+            caption, outside = outside, ""
+        top = 0
+        while top < len(rows) and any(c[0] == "th" for c in rows[top]) \
+                and all(c[0] == "th" or not said(c[2]) for c in rows[top]):
+            top += 1
+        if top == len(rows):
+            top = 0
+        if top:
+            for r in rows[:top]:
+                for c in r:
+                    c[0] = "th"
+        line = lambda r: "<tr>" + "".join("<%s%s>%s</%s>" % (t, "".join(' %s="%s"' % kv for kv in a.items()), h.strip(), t)
+                                          for t, a, h in r) + "</tr>\n"
+        return (outside + "\n" if said(outside) else "") + "<table>" + ("<caption>%s</caption>" % caption if caption else "") \
+            + ("<thead>" + "".join(map(line, rows[:top])) + "</thead>" if top else "") \
+            + "<tbody>" + "".join(map(line, rows[top:])) + "</tbody></table>"
+    return re.sub(r"(?is)<table\b.*?</table>", one, html_)
+
+
+def count_tables(md):
+    """how many tables a reader gets from this Markdown"""
+    return len(re.findall(r"<table\b", B.run_pandoc(md, ["-f", "markdown", "-t", "html", "--wrap=none"])))
+
+
 # words that a closing line about the authors has, and the last paragraph of an
 # argument seldom does: who they are, where they work, whom they thank
 _ABOUT = re.compile(r"(?i)\b(authors?|thank(s|ful)?|grateful|acknowledge|researchers?|research (associate|fellow|scholar|director|lead)|fellows?"
-                    r"|professors?|student|scholar|director|founder|candidate|advocate|consultant|economist|lawyer|counsel|partner|associate"
+                    r"|professors?|student|scholar|director|founder|candidate|advocate|consultant|economist|lawyer|counsel|partner|principal|associate"
                     r"|teach(es)?|works? (at|with|for|as|in)|is (at|with)|are (at|with)|historian|university|school of|college|institute|forum|NIPFP|XKDR|IGIDR)\b")
 
 
-def end_note(md):
+def _about_authors(text, names):
+    """Is this paragraph plainly about the authors? It opens with one of them
+    by name ("Diya Uday is ..."), with "The authors ...", or with thanks."""
+    t = " ".join(re.sub(r"[*\\\[\]]", "", text).split())
+    if not 15 < len(t) <= 900:
+        return False
+    if re.match(r"(The )?[Aa]uthors? (is|are|thanks?|would|wants?|wish(es)?|acknowledges?|works?|gratefully)\b", t):
+        return True
+    if re.match(r"(I|We) (would (also )?like to |wish to |want to |gratefully )?(thank|acknowledge)\b|(I am|We are) (very |deeply )?(thankful|grateful)\b", t):
+        return True
+    for n in names:
+        for w in {n.get("given", "").split(" ")[0], n.get("given", ""), n.get("family", ""), n.get("literal", "")}:
+            if len(w) > 1 and re.match(r"(?:(?:Dr|Prof)\.? )?%s\b(?:(?!\b(?:is|are|works?)\b)[^:;()]){0,220}\b(is|are|works?)\b" % re.escape(w), t) and _ABOUT.search(t):
+                return True
+    return False
+
+
+_BLANK = r"\n(?:[ \t]*\\[ \t]*\n)+"            # one or more empty lines inside a paragraph
+
+
+def end_note(md, names=()):
     """The post's closing lines about its authors, set off by a blank line or
     a rule on the old blog, become the article's author note: the site sets
     it in italics above the citation. The words are untouched."""
+    rule = lambda b: b.strip() == "\\" or re.fullmatch(r"-{5,}", b.strip())
     blocks = re.split(r"\n\s*\n", md.strip())
-    cut = max((i for i, b in enumerate(blocks) if b.strip() in ("\\", "------------------------------------------------------------------------") or re.fullmatch(r"-{5,}", b.strip())), default=-1)
-    tail = blocks[cut + 1:]
-    # no rule or blank line before it: the last paragraph, when it plainly is about the authors
-    # (an empty line pasted above it in the same paragraph is not part of it)
+    while len(blocks) > 1 and rule(blocks[-1]):
+        blocks.pop()
+    note = lambda a, b: "\n\n".join(blocks[:a] + ["::: {.leap-author-note}"] + blocks[a:b] + [":::"] + blocks[b:]) + "\n"
     if blocks[-1].startswith("\\\n"):
         blocks[-1] = re.sub(r"\A(?:\\\n)+", "", blocks[-1])
-    if cut < 0 and re.match(r"(The authors? (is|are|thanks?|would)\b|[A-Z][\w.\- ]{2,60}? (is|are) (a|an|the|researchers?|with|at)\b)", blocks[-1]) \
-            and len(blocks[-1]) <= 900 and _ABOUT.search(blocks[-1]):     # not "This is a field ..."
-        return "\n\n".join(blocks[:-1] + ["::: {.leap-author-note}", blocks[-1], ":::"]) + "\n", True
-    if cut < 0 or not 1 <= len(tail) <= 2 or sum(len(b) for b in tail) > 900 or any(b.lstrip().startswith(("#", "|", "!", "-", "[^")) for b in tail):
-        # set off by line breaks alone, just above the references: a block of
-        # empty lines around one sentence about the authors
-        for i, b in enumerate(blocks):
-            lines = [l.rstrip("\\").strip() for l in b.split("\n")]
-            said = [l for l in lines if l]
-            if len(said) == 1 and len(lines) > 1 and len(said[0]) <= 900 \
-                    and re.match(r"The authors? (is|are|thanks?|would)\b", said[0]) \
-                    and (i == len(blocks) - 1 or re.match(r"#+ (Selected )?(References|Bibliography)\s*$", blocks[i + 1])):
-                return "\n\n".join(blocks[:i] + ["::: {.leap-author-note}", said[0], ":::"] + blocks[i + 1:]) + "\n", True
-        return md, False
-    return "\n\n".join(blocks[:cut] + ["::: {.leap-author-note}"] + tail + [":::"]) + "\n", True
+    # the last line of a longer paragraph, after an empty line in it
+    parts = re.split(_BLANK, blocks[-1])
+    if len(parts) > 1:
+        k = len(parts)
+        while k > 0 and _about_authors(parts[k - 1], names):
+            k -= 1
+        if k < len(parts):
+            head = blocks[-1]
+            for p in reversed(parts[k:]):                   # cut from the end, so what stays is as it was
+                head = re.sub(r"(?:%s)?\Z" % _BLANK, "", head[:head.rindex(p)])
+            blocks[-1:] = ([head.rstrip("\\").rstrip()] if k else []) + [p.strip().rstrip("\\").rstrip() for p in parts[k:]]
+    # the last paragraphs, when they plainly are about the authors
+    k = len(blocks)
+    while k > 1 and (_about_authors(blocks[k - 1], names) or (k < len(blocks) and rule(blocks[k - 1]))):
+        k -= 1
+    while k < len(blocks) and rule(blocks[k]):
+        k += 1
+    if k < len(blocks):
+        blocks = blocks[:k] + [b for b in blocks[k:] if not rule(b)]
+        # the line before it, set off together with it by a rule
+        if k > 2 and rule(blocks[k - 2]) and len(blocks[k - 1]) < 500 and not blocks[k - 1].lstrip().startswith(("#", "|", "!", "-", "[^", ":", "1")):
+            k -= 1
+        while k > 1 and rule(blocks[k - 1]):
+            del blocks[k - 1]
+            k -= 1
+        return note(k, len(blocks)), True
+    # set off by a rule or an empty line, in other words: who they are is said
+    cut = max((i for i, b in enumerate(blocks) if rule(b)), default=-1)
+    tail = blocks[cut + 1:]
+    if cut >= 0 and 1 <= len(tail) <= 2 and sum(len(b) for b in tail) <= 900 and any(_ABOUT.search(b) for b in tail) \
+            and not any(b.lstrip().startswith(("#", "|", "!", "-", "[^", ":")) for b in tail):
+        return "\n\n".join(blocks[:cut] + ["::: {.leap-author-note}"] + tail + [":::"]) + "\n", True
+    # just above the references
+    for i in range(1, len(blocks) - 1):
+        if re.match(r"#+ +\**(Selected )?(References?|Bibliography):?\**\s*$", blocks[i + 1]) or re.fullmatch(r"\*{0,3}References?:?\*{0,3}", blocks[i + 1].strip()):
+            said = re.sub(r"\A(?:\\\n)+", "", blocks[i]).strip().rstrip("\\").rstrip()
+            if _about_authors(said, names) and not blocks[i].lstrip().startswith(("-", "1")):
+                blocks[i] = said
+                return note(i, i + 1), True
+    return md, False
 
 
 def front_matter(meta, cats, url):
@@ -705,6 +977,18 @@ def convert(post, row, reg, name=None):
     # an address typed with a space at either end (href="https://… "): browsers
     # ignore the space, pandoc would keep it as %20 and break the link
     body = re.sub(r'(?i)(\bhref\s*=\s*")\s*([^"]*?)\s*(")', r"\1\2\3", body)
+    # <a href="href="https://...">, <a href=-"https://...">: one address,
+    # typed with a slip in front of it
+    body = re.sub(r'(?i)(<a\b[^>]*?\bhref=)(?:"href=|-)("https?://)', r"\1\2", body)
+    # a closing bracket in an address with no opening one: Markdown would end
+    # the link there. %29 is the same address.
+    body = re.sub(r'(?i)(\bhref\s*=\s*")([^"]*)(")',
+                  lambda m: m.group(1) + (m.group(2).replace(")", "%29").replace("(", "%28") if m.group(2).count("(") != m.group(2).count(")") else m.group(2)) + m.group(3), body)
+    # a space written without its semicolon (&nbsp)
+    body = re.sub(r"(?i)&nbsp(?!;)", "&nbsp;", body)
+    # <math> used round plain words: a browser shows the words, pandoc drops them
+    if not re.search(r"(?i)<m(?:i|o|n|row|sup|sub|frac|text)\b", body):
+        body = re.sub(r"(?i)</?math\b[^>]*>", "", body)
     # a line break or tab inside an address: a browser takes it out; pandoc
     # would keep it as %0A and break the link
     body = re.sub(r'(?i)(\b(?:href|src)\s*=\s*")([^"]*)(")',
@@ -718,13 +1002,24 @@ def convert(post, row, reg, name=None):
     # makes the link; pandoc drops it
     body = re.sub(r"(?is)(<a\b[^>]*>\s*<(i|em|b|strong)\b[^>]*>(?:(?!</?a\b|</?\2\b).)*)</a>\s*</\2>", r"\1</\2></a>", body)
     folder.mkdir(parents=True, exist_ok=True)
+    # a table with pictures and no words only laid them out side by side
+    body = re.sub(r"(?is)<table\b(?:(?!</?table\b).)*</table>",
+                  lambda m: "".join("<p>%s</p>" % i for i in re.findall(r'(?is)<a\b[^>]*>\s*<img\b[^>]*>\s*</a>|<img\b[^>]*>', m.group(0)))
+                  if "<img" in m.group(0).lower() and not B.strip_tags(m.group(0)).replace("&nbsp;", "").replace("\u00a0", "").strip() else m.group(0), body)
     body, n_img = pictures(body, folder)
     body = lift_headings(B.references_heading(tidy(anchors(B.table_notes(body)))))
     body, promoted = tables(table_rules(body))
-    body = lists(body)
+    body = into_items(lists(body))
     abstract, body = abstract_of(body)
-    md, notes = captions(caption_attrs(pandoc(body)), folder)
-    md, noted = end_note(md)
+    want = len(re.findall(r"(?i)<table\b", body))
+    raw = after_items(pandoc(body))
+    if want and count_tables(raw) < want:
+        again, promoted_again = tables(as_browser(body))
+        other = after_items(pandoc(again))
+        if count_tables(other) > count_tables(raw):
+            raw, promoted = other, promoted_again
+    md, notes = captions(after_lists(caption_attrs(raw)), folder)
+    md, noted = end_note(md, [a["name"] for a in authors])
     md = small_notes(frames(empty_lines(references_line(md))))
     if promoted:
         notes.append(f"first row of {promoted} table(s) taken as the header: check")

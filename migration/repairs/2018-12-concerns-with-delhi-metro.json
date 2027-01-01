@@ -1,0 +1,22 @@
+{
+  "old_url": "/2018/12/concerns-with-delhi-metro.html",
+  "why": "The four charts were kept on plot.ly, which has deleted them (410 Gone on 2027-01-01), and web.archive.org has no copy. Each chart's caption stays where the chart was.",
+  "replace": [
+    [
+      "<figure><figcaption>User Charges for Metro</figcaption><a href=\"https://plot.ly/~shubho.roy85/24/?share_key=Vury2v5LEdFNSiaCwfp2Gi\" style=\"display: block; text-align: center;\" target=\"_blank\" title=\"PriceMetro\"><img alt=\"PriceMetro\" onerror=\"this.onerror=null;this.src='https://plot.ly/404.png';\" src=\"https://plot.ly/~shubho.roy85/24.png?share_key=Vury2v5LEdFNSiaCwfp2Gi\" style=\"max-width: 100%; width: 600px;\" width=\"600\" /></a>   <script async=\"\" data-plotly=\"shubho.roy85:24\" sharekey-plotly=\"Vury2v5LEdFNSiaCwfp2Gi\" src=\"https://plot.ly/embed.js\"></script></figure>",
+      "<p><b>User Charges for Metro</b></p>"
+    ],
+    [
+      "<figure><figcaption>Rides per Km</figcaption>     <a href=\"https://plot.ly/~shubho.roy85/20/?share_key=PYkqGKD1YQ6DD7wDKRLjhU\" style=\"display: block; text-align: center;\" target=\"_blank\" title=\"ridership\"><img alt=\"ridership\" onerror=\"this.onerror=null;this.src='https://plot.ly/404.png';\" src=\"https://plot.ly/~shubho.roy85/20.png?share_key=PYkqGKD1YQ6DD7wDKRLjhU\" style=\"max-width: 100%; width: 600px;\" width=\"600\" /></a>     <script async=\"\" data-plotly=\"shubho.roy85:20\" sharekey-plotly=\"PYkqGKD1YQ6DD7wDKRLjhU\" src=\"https://plot.ly/embed.js\"></script> </figure>",
+      "<p><b>Rides per Km</b></p>"
+    ],
+    [
+      "<figure><figcaption>Rides and User Charges</figcaption>    <a href=\"https://plot.ly/~shubho.roy85/26/?share_key=JshRTugGQsmpWQL6m8s32X\" style=\"display: block; text-align: center;\" target=\"_blank\" title=\"rdkmPricePlot\"><img alt=\"rdkmPricePlot\" onerror=\"this.onerror=null;this.src='https://plot.ly/404.png';\" src=\"https://plot.ly/~shubho.roy85/26.png?share_key=JshRTugGQsmpWQL6m8s32X\" style=\"max-width: 100%; width: 600px;\" width=\"600\" /></a>   <script async=\"\" data-plotly=\"shubho.roy85:26\" sharekey-plotly=\"JshRTugGQsmpWQL6m8s32X\" src=\"https://plot.ly/embed.js\"></script></figure>",
+      "<p><b>Rides and User Charges</b></p>"
+    ],
+    [
+      "<figure><figcaption>Rides per Capita</figcaptixon>\n      <a href=\"https://plot.ly/~shubho.roy85/22/?share_key=BEtQUtTwLzBBAkiZsqKISK\" target=\"_blank\" title=\"riderpercapita\" style=\"display: block; text-align: center;\"><img src=\"https://plot.ly/~shubho.roy85/22.png?share_key=BEtQUtTwLzBBAkiZsqKISK\" alt=\"riderpercapita\" style=\"max-width: 100% ;width: 600px;\"  width=\"600\" onerror=\"this.onerror=null;this.src='https://plot.ly/404.png';\" /></a>\n    <script data-plotly=\"shubho.roy85:22\" sharekey-plotly=\"BEtQUtTwLzBBAkiZsqKISK\" src=\"https://plot.ly/embed.js\" async></script>\n</figure>",
+      "<p><b>Rides per Capita</b></p>"
+    ]
+  ]
+}
