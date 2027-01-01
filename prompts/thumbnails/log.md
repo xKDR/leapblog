@@ -1386,6 +1386,18 @@ Identifying roadblocks in highway contracting: Lessons from NHAI litigation
 - Yellow: the barriers, nearly all of them in the third lane.
 - Drawn: 2027-01-02.
 
+## 2022-07-13 · more-ammo-improving-resilience-against
+
+More ammo: Improving resilience against extreme surges in demand
+
+- Folder: `posts/2022/07/more-ammo-improving-resilience-against/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/more-ammo-improving-resilience-against.py`.
+- Idea: In a war, demand for ammunition can jump to twenty times the peacetime level, and the cheapest way to be ready is to pay several private firms to keep spare capacity.
+- Shows: Real rifle cartridges lying in machine gun belts, under a chart of ordinary days and one day of twenty times as much. In the wide picture the belt stands beside the chart. They replace the artillery shells of the first version, which the editor found unclear. The twenty is the article's planning example, not a measured figure.
+- Yellow: the surge, exactly twenty times as tall as an ordinary day.
+- Picture from: 0.303 disintegrating belt, Aviation Museum of Central Finland, MKFI, 2015, public domain, https://commons.wikimedia.org/wiki/File:0.303_disintegrating_belt_Keski-Suomen_ilmailumuseo.JPG
+- Drawn: 2027-01-02.
+
 ## 2022-07-03 · measuring-financial-inclusion-how-much
 
 Measuring financial inclusion: How much do households participate in the formal financial system?
@@ -2139,6 +2151,42 @@ Executive discretion in regulating private schools in India: Evidence from Delhi
 - Yellow: the ruler, the measure that changes with the person who holds it.
 - Drawn: 2027-01-02.
 
+## 2020-02-18 · applicability-of-ibc-to-public-sector
+
+Applicability of the IBC to public sector enterprises: The case of Hindustan Antibiotics Ltd
+
+- Folder: `posts/2020/02/applicability-of-ibc-to-public-sector/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/applicability-of-ibc-to-public-sector.py`.
+- Idea: An old antibiotic bottle with a cross on its label beside three yellow demands for payment.
+- Shows: A medicine bottle beside three demands for payment.
+- Yellow: The three demands.
+- Picture from: Wikimedia Commons, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bottle_of_Terramycin_with_original_contents_and_original_car_Wellcome_L0058544.jpg
+- Drawn: 2027-01-02.
+
+## 2020-01-13 · fiduciary-relationships-as-means-to
+
+Fiduciary relationships as a means to protect privacy: Examining the use of the fiduciary concept in the draft Personal Data Protection Bill, 2019
+
+- Folder: `posts/2020/01/fiduciary-relationships-as-means-to/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/fiduciary-relationships-as-means-to.py`.
+- Idea: Two clasped hands, one arm reaching out of a phone whose yellow screen carries a shield that is only a dotted outline.
+- Shows: Two clasped hands from an old iron plate, one arm reaching out of a phone whose shield is only a dotted outline.
+- Yellow: The phone's screen.
+- Picture from: Wikimedia Commons, public domain, https://commons.wikimedia.org/wiki/File:Fire_mark_for_Mutual_Fire_Insurance_Company_of_Germantown_and_Vicinity_in_Philadelphia,_Pennsylvania.jpg
+- Drawn: 2027-01-02.
+
+## 2020-01-10 · a-gap-has-opened-up-between-performance
+
+A gap has opened up between the performance of listed and unlisted companies
+
+- Folder: `posts/2020/01/a-gap-has-opened-up-between-performance/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/a-gap-has-opened-up-between-performance.py`.
+- Idea: An old factory and two lines of profit that run together and then part, with the gap between them in yellow.
+- Shows: An old works and the article's two lines of operating profit, which run together and part in 2012.
+- Yellow: The gap between the lines since 2012.
+- Picture from: Wikimedia Commons, public domain, https://commons.wikimedia.org/wiki/File:LOSSING(1876)_p179_REVERE_SUGAR_REFINERY,_BOSTON,_MA.jpg
+- Drawn: 2027-01-02.
+
 ## 2020-01-03 · facial-recognition-technologies-in
 
 Facial recognition technologies in India: Why we should be concerned
@@ -2149,6 +2197,41 @@ Facial recognition technologies in India: Why we should be concerned
 - Shows: A real statue of Justice, blindfolded and holding up her scales, with her head in the frame of a face scan. The statue stands for the law and is not in the article; the file does not say where it is or who made it. The measuring points are placed by eye.
 - Yellow: the scan, which is the frame and the points on the face.
 - Picture from: Justice, statue, Sang Hyun Cho, 2017, CC0, https://commons.wikimedia.org/wiki/File:Justice-2060093_1920.jpg
+- Drawn: 2027-01-02.
+
+## 2019-12-25 · a-glitch-in-payments-at-u2-concert-and
+
+A glitch in the payments at the U2 concert, and lessons for design principles
+
+- Folder: `posts/2019/12/a-glitch-in-payments-at-u2-concert-and/`
+- Paper: sage. Kind: object. In code: `scripts/thumbnail-drawings/a-glitch-in-payments-at-u2-concert-and.py`.
+- Idea: A payment card snapped in two, with its yellow chip on one piece and its yellow radio sign on the other.
+- Shows: A tap-to-pay card snapped in two.
+- Yellow: The card's chip and its radio sign, on separate pieces.
+- Drawn: 2027-01-02.
+
+## 2019-12-24 · chennai-2015-novel-approach-to
+
+Chennai 2015: A novel approach to measuring the impact of a natural disaster
+
+- Folder: `posts/2019/12/chennai-2015-novel-approach-to/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/chennai-2015-novel-approach-to.py`.
+- Idea: An old railway station standing in flood water under a line of spending that jumps, the jump filled in yellow.
+- Shows: Madras Central station standing in drawn flood water, under the article's line of monthly spending in Chennai.
+- Yellow: The jump in spending during and after the flood.
+- Picture from: Wikimedia Commons, public domain, https://commons.wikimedia.org/wiki/File:Central_Railway_Station,_Madras_1880.jpg
+- Drawn: 2027-01-02.
+
+## 2019-10-17 · towards-administrative-framework-for
+
+Towards an administrative framework for building public trust in vaccination
+
+- Folder: `posts/2019/10/towards-administrative-framework-for/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/towards-administrative-framework-for.py`.
+- Idea: An old syringe between a yellow speech bubble with a question mark and an empty dotted bubble.
+- Shows: An old syringe between a question and the dotted outline of an answer.
+- Yellow: The parents' question.
+- Picture from: Wikimedia Commons, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Hypodermic_syringe,_Paris,_France,_1851-1900_Wellcome_L0058157.jpg
 - Drawn: 2027-01-02.
 
 ## 2019-04-09 · delays-in-deposit-insurance

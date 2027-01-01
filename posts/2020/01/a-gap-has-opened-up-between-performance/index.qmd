@@ -16,6 +16,7 @@ editors-abstract: >
   the economy is doing.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Revere Sugar Refinery, Boston. Engraving by John A. Lowell and Co., published in 1876, public domain, via Wikimedia Commons, changed."
 categories: [The Firm, Business Cycle, Securities Regulation, Statistical System]
 aliases:
   - /2020/01/a-gap-has-opened-up-between-performance.html
