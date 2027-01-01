@@ -26,6 +26,7 @@ editors-abstract: >
   caution.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "New Eden Hospital for Women and Children, Calcutta. Engraving, 1882, artist unknown, public domain, via Wikimedia Commons, changed."
 categories: [Insurance, Health Policy, Public Goods, History, Financial Sector Regulation]
 aliases:
   - /2019/01/the-rise-of-government-funded-health.html

@@ -1998,6 +1998,77 @@ Constitutionalism during a crisis: The case of Aarogya Setu
 - Yellow: the support that is not there: the law.
 - Drawn: 2027-01-02.
 
+## 2020-04-07 · rbi-vs-covid-19-understanding
+
+RBI vs. Covid-19: Understanding the announcements of March 27
+
+- Folder: `posts/2020/04/rbi-vs-covid-19-understanding/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/rbi-vs-covid-19-understanding.py`.
+- Idea: Money alone will not make banks lend when they cannot judge the risk.
+- Shows: An old steam fire engine throws a jet of coins at the virus, and the jet falls short.
+- Yellow: The coins, the money that the RBI put into the banks.
+- Picture from: Amoskeag Manufacturing Company print of a steam fire engine, 1874, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Amoskeag_Double_Plunger_Steam_Fire_Engine,_Class_II,_1874.jpg
+- Drawn: 2027-01-02.
+
+## 2020-04-06 · street-level-officials-in-indias-covid
+
+Street-level officials in India's Covid-19 response
+
+- Folder: `posts/2020/04/street-level-officials-in-indias-covid/`
+- Paper: beige. Kind: object. In code: `scripts/thumbnail-drawings/street-level-officials-in-indias-covid.py`.
+- Idea: What the lockdown means for a person depends on the officer they meet.
+- Shows: A khaki police cap above a face mask with no face between them; side by side in the wide picture.
+- Yellow: The mask, which says Covid-19.
+- Drawn: 2027-01-02.
+
+## 2020-04-06 · release-of-v20-of-exchange-market
+
+Release of v2.0 of the exchange market pressure dataset associated with PFM 2017
+
+- Folder: `posts/2020/04/release-of-v20-of-exchange-market/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/release-of-v20-of-exchange-market.py`.
+- Idea: The whole pressure on a currency is larger than the movement of the exchange rate shows.
+- Shows: A real coin pushed by a large arrow and held by a stepped block; a dotted arc marks where it stood before. The wide picture turns the push to come from the left.
+- Yellow: The arrow, the whole pressure.
+- Picture from: Photograph by Justine Philip, Museums Victoria, of a one dollar coin of China, 1914, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Yuan_Shikai_Dollar_Year_3_Reverse.jpg
+- Drawn: 2027-01-02.
+
+## 2020-04-03 · holding-their-breath-indian-firms-in
+
+Holding their breath: Indian firms in an interruption of revenue
+
+- Folder: `posts/2020/04/holding-their-breath-indian-firms-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/holding-their-breath-indian-firms-in.py`.
+- Idea: With no revenue, more than half of 16,300 firms cannot last 90 days.
+- Shows: A real diving helmet with its air running low, and coins rising from it like bubbles.
+- Yellow: The air that is left, and the coins that escape.
+- Picture from: Photograph by Daderot, 2014, of a Siebe Gorman diving helmet in the Marinmuseum, Karlskrona, CC0, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Diving_helmet,_Siebe_Gorman_%26_Co._Submarine_Engineers_London_-_Marinmuseum,_Karlskrona,_Sweden_-_DSC08864.JPG
+- Drawn: 2027-01-02.
+
+## 2020-04-03 · comments-on-draft-personal-data
+
+Comments on the draft Personal Data Protection Bill, 2019
+
+- Folder: `posts/2020/04/comments-on-draft-personal-data/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/comments-on-draft-personal-data.py`.
+- Idea: The draft Bill lets the government exempt its own agencies from the whole law.
+- Shows: An old drawing of an iron gate, one half locked and the other open on a government building.
+- Yellow: The open half of the gate, the way left open for the state.
+- Picture from: Drawing by Al Curry, about 1936, National Gallery of Art (Index of American Design), CC0, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Al_Curry,_Wrought_and_Cast_Iron_Gates,_c._1936,_NGA_23986.jpg
+- Drawn: 2027-01-02.
+
+## 2020-03-14 · linking-welfare-distribution-to-land
+
+Linking welfare distribution to land records in India: Part 1
+
+- Folder: `posts/2020/03/linking-welfare-distribution-to-land/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/linking-welfare-distribution-to-land.py`.
+- Idea: A land record that names only owners leaves tenant farmers out of income support.
+- Shows: A drawn land passbook with a plan, one banknote and an empty dotted place, beside a real ear of rice; the book lies open in the wide picture.
+- Yellow: The one payment, which goes to the owner on the record.
+- Picture from: Rice from Franz Eugen Köhler, Köhler's Medizinal-Pflanzen, 1897, public domain, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Oryza_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-232.jpg
+- Drawn: 2027-01-02.
+
 ## 2020-01-03 · facial-recognition-technologies-in
 
 Facial recognition technologies in India: Why we should be concerned
@@ -2021,6 +2092,17 @@ Delays in deposit insurance
 - Yellow: the twenty extra months, and the money at the end of them.
 - Drawn: 2027-01-02.
 
+## 2019-03-30 · delays-in-liquidated-and-resolved-firms
+
+Delays in liquidated and resolved firms: Visualisation of an output measure of the Indian bankruptcy reform
+
+- Folder: `posts/2019/03/delays-in-liquidated-and-resolved-firms/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/delays-in-liquidated-and-resolved-firms.py`.
+- Idea: Over half of the delays in finished bankruptcy cases are worse than the legal limit of 270 days.
+- Shows: An old sand glass, its sand nearly run through, with a factory sunk in the sand below. The wide picture adds two pale copies of the glass. It draws neither the 270 days nor the share.
+- Yellow: The sand that has run through: the time already spent.
+- Picture from: Half-hour sand glass, German, first quarter of the 16th century, The Metropolitan Museum of Art, CC0, via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Half-hour_sand_glass_MET_12102.jpg
+
 ## 2019-03-29 · estimates-of-household-debt-in-india
 
 Estimates of household debt in India
@@ -2031,6 +2113,58 @@ Estimates of household debt in India
 - Shows: A shop and a bank's safe above one house, with five lines of credit from the shop and two from the safe. It answers who India's households borrow from at a glance.
 - Yellow: borrowing from informal lenders: shops, moneylenders, relatives and friends.
 - Drawn: 2027-01-02.
+
+## 2019-03-01 · the-geography-of-firms-and-firm
+
+The geography of firms and firm formation in India
+
+- Folder: `posts/2019/03/the-geography-of-firms-and-firm/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-geography-of-firms-and-firm.py`.
+- Idea: New firms are not being born where the old ones are: five states led in 2016, while West Bengal, which has many old firms, had few new ones.
+- Shows: The real hills and coasts of the region, with no national border. The five states that led each carry a works, and a black tile at Kolkata marks West Bengal. Telangana is drawn with Andhra Pradesh, as in the article's map, and Delhi is too small to show.
+- Yellow: Haryana, Maharashtra, Karnataka, Andhra Pradesh and Tamil Nadu.
+- Picture from: Terrain Tiles on AWS (Mapzen), from NASA SRTM and other open data, open data, https://registry.opendata.aws/terrain-tiles/ ; state outlines from Natural Earth, public domain, https://www.naturalearthdata.com/
+
+## 2019-02-22 · data-localisation-in-india-questioning
+
+Data localisation in India: Questioning the means and ends
+
+- Folder: `posts/2019/02/data-localisation-in-india-questioning/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/data-localisation-in-india-questioning.py`.
+- Idea: Making every company keep its data inside India is likely to cost more than it brings.
+- Shows: Servers on one side of a wall and the globe on the other. The data sets out in dots and stops at the wall. This is the strictest form of the rule.
+- Yellow: The wall: the rule that stops data from crossing the border.
+
+## 2019-02-19 · disclosures-in-privacy-policies-does
+
+Disclosures in privacy policies: Does 'notice and consent' work?
+
+- Folder: `posts/2019/02/disclosures-in-privacy-policies-does/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/disclosures-in-privacy-policies-does.py`.
+- Idea: Students who read privacy policies understood only about half of them, and did worst on long and vague ones.
+- Shows: A phone on a policy so long that it runs off both ends of the picture. On its screen, one box is ticked. The length is illustrative.
+- Yellow: The ticked box: consent given in one tap.
+
+## 2019-01-21 · the-rise-of-government-funded-health
+
+The rise of government-funded health insurance in India
+
+- Folder: `posts/2019/01/the-rise-of-government-funded-health/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-rise-of-government-funded-health.py`.
+- Idea: Government in India is turning from running health care to paying for it through insurance, with 48 schemes by early 2018.
+- Shows: A hospital in Calcutta under a large umbrella, with one square for each of the 48 schemes.
+- Yellow: The umbrella: the insurance that government now pays for.
+- Picture from: New Eden Hospital for Women and Children, Calcutta, engraving, 1882, artist unknown, public domain, via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:%22New_Eden_Hospital_for_Women_and_Children,_Calcutta,%22_an_engraving,_1882.jpg
+
+## 2019-01-01 · state-capacity-in-regulation-in-india
+
+State capacity in regulation in India, 2018
+
+- Folder: `posts/2019/01/state-capacity-in-regulation-in-india/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/state-capacity-in-regulation-in-india.py`.
+- Idea: India took several steps in 2018 to build better regulators; the article lists six by date.
+- Shows: A public office being built. A crane lowers the sixth floor onto five.
+- Yellow: The six floors, one for each dated step in the article.
 
 ## 2018-07-17 · building-state-capacity-for-regulation
 

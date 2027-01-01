@@ -19,6 +19,7 @@ editors-abstract: >
   record decides who can receive a benefit tied to it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Rice, from Köhler's Medizinal-Pflanzen, Franz Eugen Köhler, 1897, public domain, via Wikimedia Commons, changed."
 categories: [Agriculture, Publicfinance.expenditure.transfers, Land, Land Records]
 aliases:
   - /2020/03/linking-welfare-distribution-to-land.html

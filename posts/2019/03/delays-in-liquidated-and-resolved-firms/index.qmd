@@ -22,6 +22,7 @@ editors-abstract: >
   process.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Half-hour sand glass, German, first quarter of the 16th century. The Metropolitan Museum of Art, CC0, via Wikimedia Commons, changed."
 categories: [The Firm, Empirical Finance, Bankruptcy]
 aliases:
   - /2019/03/delays-in-liquidated-and-resolved-firms.html
