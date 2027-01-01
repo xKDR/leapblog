@@ -42,3 +42,7 @@ migration/old-addresses-without-a-page.csv
 
 # Local Netlify folder
 .netlify
+
+# pages Quarto writes beside their source while it builds
+/posts/**/index.html
+/announcements/**/index.html
