@@ -1,0 +1,14 @@
+{
+  "old_url": "/2018/03/estimating-impact-of-draft-drone.html",
+  "why": "The words of the figure stood before the picture, on one line with it and inside the link to the picture's own file, so the map ran off the page of the PDF. They are its caption here.",
+  "replace": [
+    [
+      "<i>Figure: Area covered by drone ban</i><img border=\"0\"",
+      "<img border=\"0\""
+    ],
+    [
+      "width=\"704\" /></a></div>",
+      "width=\"704\" /></a><center><i>Figure: Area covered by drone ban</i></center></div>"
+    ]
+  ]
+}
