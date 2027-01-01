@@ -1089,7 +1089,10 @@ def convert(post, row, reg, name=None):
     body = into_items(lists(body))
     abstract, body = abstract_of(body)
     want = len(re.findall(r"(?i)<table\b", body))
-    raw = re.sub(r"\*{4}([^*\n]+)\*{4}", r"**\1**", after_items(pandoc(body)))
+    # bold inside bold; a cell of a grid table keeps its width, or its closing
+    # bar would be read as part of the words
+    raw = re.sub(r"(?m)^ *\|.*\|$", lambda m: re.sub(r"\*{4}([^*|\n]+)\*{4}", r"**\1**    ", m[0]), after_items(pandoc(body)))
+    raw = re.sub(r"\*{4}([^*\n]+)\*{4}", r"**\1**", raw)
     if want and count_tables(raw) < want:
         again, promoted_again = tables(as_browser(body))
         other = after_items(pandoc(again))
