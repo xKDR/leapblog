@@ -1,0 +1,14 @@
+{
+  "old_url": "/2020/02/does-synchronization-of-elections.html",
+  "why": "The title of each group of pictures was a line of its own under the last picture, and floated away from it in the PDF. It now ends that picture's caption; no word is changed.",
+  "replace": [
+    [
+      "Case 2: Synchronized Elections</center>\n<center>\n<b>Figure 1: Prob (Same Party winning both PC and AC)</b></center>",
+      "Case 2: Synchronized Elections <b>Figure 1: Prob (Same Party winning both PC and AC)</b></center>"
+    ],
+    [
+      "Panel D: Election Issues</center>\n<center>\n<b>Figure 2: Micro-data Evidence</b></center>",
+      "Panel D: Election Issues <b>Figure 2: Micro-data Evidence</b></center>"
+    ]
+  ]
+}

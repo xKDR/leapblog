@@ -42,9 +42,7 @@ Figure 1 below highlights the approach we take to this study with heat maps for 
 
 ![Case 1: Unsynchronized Elections](01-unsyncsame-180.png){fig-alt="Map of India shading constituencies in some states by the chance that one party wins both the parliamentary and assembly seat when elections are held on different days."}
 
-![Case 2: Synchronized Elections](02-syncsame-180.png){fig-alt="The same map for elections held on the same day. More areas fall in the highest band, two thirds or above, than when elections are held apart."}
-
-**Figure 1: Prob (Same Party winning both PC and AC)**
+![Case 2: Synchronized Elections **Figure 1: Prob (Same Party winning both PC and AC)**](02-syncsame-180.png){fig-alt="The same map for elections held on the same day. More areas fall in the highest band, two thirds or above, than when elections are held apart."}
 
 This significant consequence of synchronized elections may not occur in isolation. We characterize the voting environment and find that the winning margin in any given contest at a constituency is on average no different between synchronized and non-synchronized setup. However, there is an increase in turnout for national elections to level with the average turnout for state elections during non-synchronized elections. This suggests that the fraction that participates in state elections is in general much higher than in national polls.
 
@@ -58,9 +56,7 @@ On the supply side, political parties could homogenize information sets and hold
 
 ![Panel C: Voting Consideration](05-lokniti-partyvscandidate.jpg){fig-alt="Dot plot of effect sizes for what mattered most in voting. With synchronized elections, more chose party and fewer chose caste or were not sure."}
 
-![Panel D: Election Issues](06-lokniti-electionissue.jpg){fig-alt="Dot plot of effect sizes for the main election issue. With synchronized elections, many more said they did not know and fewer named national or other issues."}
-
-**Figure 2: Micro-data Evidence**
+![Panel D: Election Issues **Figure 2: Micro-data Evidence**](06-lokniti-electionissue.jpg){fig-alt="Dot plot of effect sizes for the main election issue. With synchronized elections, many more said they did not know and fewer named national or other issues."}
 
 We present the evidence from micro-data in Figure 2. We find that voters spend more time deliberating on elections when they are synchronized (Panel A), voters are less clear about objective functions for electing their representative for the two governments (Panel B). Additionally, we find that voters reduce the dimensionality of their choice by looking at political parties more than individual candidates (Panel C). Lastly, we find that voters are more ambiguous about the issue that matter the most for their choice of the vote (Panel D). These observations strengthen our claim that the cognitive challenges of choosing two candidates at once may not be a trivial constraint, especially in a parliamentary democracy where the elected representative matters to how the citizens voice their concerns to the state. And the objective function for the voter for the two elections is compromised with synchronized elections. Thus, we observe a rise in a simple solution of voting for the same political party during synchronized elections.
 
