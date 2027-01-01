@@ -22,6 +22,7 @@ editors-abstract: >
   build its capability at the same time.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A Modern Road-Roller, from the magazine Good Roads, 1893. Unknown engraver, public domain, via Wikimedia Commons, changed."
 categories: [Government Contracting, Public Procurement, State Capacity, Publicfinance (Expenditure)]
 aliases:
   - /2022/11/learning-by-doing-and-public.html

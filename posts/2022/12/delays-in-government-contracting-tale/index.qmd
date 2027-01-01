@@ -19,6 +19,7 @@ editors-abstract: >
   and not pick only the easiest fix.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Metropolitan Railway being built at King's Cross, London. Engraving after Percy William Justyne, The Illustrated London News, 2 February 1861, public domain, via Wikimedia Commons, changed."
 categories: [Government Contracting, Public Finance, State Capacity, Infrastructure]
 aliases:
   - /2022/12/delays-in-government-contracting-tale.html

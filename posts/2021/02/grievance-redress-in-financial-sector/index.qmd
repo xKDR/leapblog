@@ -23,6 +23,7 @@ editors-abstract: >
   simpler.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An old post box in Visakhapatnam. Photograph by Adityamadhav83, 2023, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Financial, Financial Inclusion, Household Finance, Grievance Redress, Financial Sector Regulation]
 aliases:
   - /2021/02/grievance-redress-in-financial-sector.html

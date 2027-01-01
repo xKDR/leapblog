@@ -20,6 +20,7 @@ editors-abstract: >
   better before publishing the tender.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Public tender of the Overijssel canal company, Opregte Haarlemsche Courant, 8 November 1852, public domain, via Wikimedia Commons, changed."
 categories: [State Capacity, Publicfinance (Expenditure)]
 aliases:
   - /2020/11/what-ails-public-procurement-analysis.html

@@ -16,6 +16,7 @@ editors-abstract: >
   the public.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A bank vault of the Cleveland Trust Company, Cleveland, Ohio, from a book the company published in 1908, public domain, via Wikimedia Commons, changed."
 categories: [Regulatory Governance, State Capacity, Regulatory Effectiveness, Legal Framework, Publicfinance (Expenditure)]
 aliases:
   - /2022/09/preparing-for-financially-self-reliant.html

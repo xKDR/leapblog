@@ -1292,6 +1292,78 @@ Examining grievances and redress for banking products
 - Picture from: Postcard of the Bank of Bengal, Calcutta, author unknown, about 1900 (the date given on Commons), public domain, https://commons.wikimedia.org/wiki/File:Old_Bank_Of_Bengal_building.jpg
 - Drawn: 2026-12-31.
 
+## 2022-12-23 · delays-in-government-contracting-tale
+
+Delays in government contracting: A tale of two metros
+
+- Folder: `posts/2022/12/delays-in-government-contracting-tale/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/delays-in-government-contracting-tale.py`.
+- Idea: Calcutta's first metro line opened about 17 years after it was due, Delhi's first phase about one.
+- Shows: The mouth of an underground railway tunnel while it was being dug, and under it the two metros as tracks with a sleeper for each year from sanction to full opening: 24 for Calcutta, 11 for Delhi. The tunnel is in London.
+- Yellow: the years after the line was due, 17 for Calcutta and one for Delhi, and the arch of the tunnel.
+- Picture from: The Metropolitan Railway being built at King's Cross, London, engraving after Percy William Justyne, The Illustrated London News, 2 February 1861, public domain, https://commons.wikimedia.org/wiki/File:Constructing_the_Metropolitan_Railway.png
+- Drawn: 2027-01-02.
+
+## 2022-11-28 · the-litigant-perspective-upon-courts
+
+The litigant perspective upon courts
+
+- Folder: `posts/2022/11/the-litigant-perspective-upon-courts/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-litigant-perspective-upon-courts.py`.
+- Idea: A court should be judged by the five things a litigant looks for: independence, efficiency, effectiveness, predictability and access.
+- Shows: A real brass balance with five weights of the same size pressing one pan down. In the wide picture the five weights are drawn a second time, large. The balance was made to measure medicines and stands for weighing things up.
+- Yellow: the five weights, one for each thing a litigant looks for, equal because the article gives each the same weight.
+- Picture from: An apothecary's balance, Europe, 1901 to 1930, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Apothecary%27s_balance,_Europe,_1901-1930_Wellcome_L0057866.jpg
+- Drawn: 2027-01-02.
+
+## 2022-11-05 · learning-by-doing-and-public
+
+Learning by doing and public procurement in India
+
+- Folder: `posts/2022/11/learning-by-doing-and-public/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/learning-by-doing-and-public.py`.
+- Idea: Ministries that buy steadily, year after year, come closer to spending what they planned to spend.
+- Shows: A real steam road roller from an engraving of 1893, with loose blocks in front of it and a smooth road behind. The blocks are not a count, and the roller is not in the article.
+- Yellow: the road, broken before the roller and solid behind it.
+- Picture from: A Modern Road-Roller, from the magazine Good Roads, 1893, unknown engraver, public domain, https://commons.wikimedia.org/wiki/File:A_Modern_Road-Roller_in_1893.jpg
+- Drawn: 2027-01-02.
+
+## 2022-09-22 · preparing-for-financially-self-reliant
+
+Preparing for financially self-reliant and accountable regulators
+
+- Folder: `posts/2022/09/preparing-for-financially-self-reliant/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/preparing-for-financially-self-reliant.py`.
+- Idea: Regulators that live on their own fees are free of government grants, but no rule makes them explain or limit those fees.
+- Shows: A real bank vault of 1908 with its door open, full of coins, and a line of payments running in. The vault stands for a regulator's fund, and the numbers of coins and payments are illustrative.
+- Yellow: the regulator's own money: the fees coming in and the coins they have become.
+- Picture from: A bank vault of the Cleveland Trust Company, Cleveland, Ohio, from a book the company published in 1908, public domain, https://commons.wikimedia.org/wiki/File:Safe_deposit_vault_1908.jpg
+- Drawn: 2027-01-02.
+
+## 2022-09-22 · how-are-securities-laws-enforced-in
+
+How are securities laws enforced in India: Some facts from a new data-set of SEBI orders
+
+- Folder: `posts/2022/09/how-are-securities-laws-enforced-in/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/how-are-securities-laws-enforced-in.py`.
+- Idea: SEBI enforces securities law mostly by fines: 61 per cent of 8,032 orders from 2011 to 2020.
+- Shows: A real share certificate of a Bombay company with a drawn official seal over one corner. The company has nothing to do with the orders, and the seal is not SEBI's own. No number is drawn.
+- Yellow: the seal, which is the regulator's order on a security.
+- Picture from: Share certificate of the Bombay Electric Supply and Tramways Company, photograph by BOMBMAN, 2006, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Best_share_certificate.jpg
+- Drawn: 2027-01-02.
+
+## 2022-09-18 · the-make-vs-buy-decision-of-union
+
+The make vs. buy decision of the union government
+
+- Folder: `posts/2022/09/the-make-vs-buy-decision-of-union/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-make-vs-buy-decision-of-union.py`.
+- Idea: The Union government buys with about 17 per cent of its money and does the rest itself.
+- Shows: A real ten-rupee note of 1910 cut in two at one sixth, with a factory by the large piece and a shopping trolley by the small one. Most of the large piece is in fact salaries, pensions and grants.
+- Yellow: the sixth of the note that goes on buying.
+- Picture from: Ten-rupee note of the Government of India, dated 1910, National Numismatic Collection, National Museum of American History, public domain, https://commons.wikimedia.org/wiki/File:IND-A10a-Government_of_India-10_Rupees_(1910).jpg
+- Drawn: 2027-01-02.
+
 ## 2022-08-12 · timeliness-in-government-contracting
 
 Timeliness in government contracting: Evidence from the country's largest metro-rail network
@@ -1560,6 +1632,77 @@ Measuring institutional capacity in property tax systems: A case study of ten ci
 - Shows: Houses on the riverfront of Varanasi, one of the ten cities, in a photograph of the 1860s, with a drawn measuring rule along the river. The rule carries no result.
 - Yellow: the rule, which has ten long divisions, one for each city.
 - Picture from: Benares, General View of Bathing Ghats, Samuel Bourne, late 1860s, Los Angeles County Museum of Art, public domain, https://commons.wikimedia.org/wiki/File:Benares,_General_View_of_Bathing_Ghats_LACMA_M.90.24.60.jpg
+- Drawn: 2027-01-02.
+
+## 2021-02-26 · grievance-redress-in-financial-sector
+
+Grievance redress in the financial sector in India: Lessons from the field
+
+- Folder: `posts/2021/02/grievance-redress-in-financial-sector/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/grievance-redress-in-financial-sector.py`.
+- Idea: Customers of banks and lenders mostly put up with a problem, change their habits or drop the product, and do not complain.
+- Shows: A real Indian post box, and beside it five letters that were never posted. The article's table lists five kinds of problem among the village customers, and none led to a complaint. The post box is a sign for complaining, since a complaint today often goes by phone or online. Its stone base is redrawn, and its lettering is left out.
+- Yellow: the five complaints that nobody sent. Their dotted edges say they do not exist.
+- Picture from: An old post box in Visakhapatnam, Adityamadhav83, 2023, CC BY 4.0, https://commons.wikimedia.org/wiki/File:An_old_post_box_in_India.jpg
+- Drawn: 2027-01-02.
+
+## 2021-01-15 · inflation-got-back-into-target-zone
+
+Inflation got back into the target zone
+
+- Folder: `posts/2021/01/inflation-got-back-into-target-zone/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/inflation-got-back-into-target-zone.py`.
+- Idea: Inflation fell to 4.59 per cent in December 2020, back inside the target range of 2 to 6 per cent, after most of a year above it.
+- Shows: A real mercury thermometer used as an inflation gauge. The mercury stands at 4.59 per cent, and the dots beyond it show where it stood in October 2020, 7.61 per cent, read off the article's chart. The numbers on the glass are degrees: one percentage point is ten degrees, so the target of 4 per cent sits on the zero. The mercury is drawn in. In the wide picture the thermometer lies on its side.
+- Yellow: the target range, 2 to 6 per cent.
+- Picture from: Mercury thermometer in the greenhouse at Osaby, Sweden, Pieter Kuiper, 2009, public domain, https://commons.wikimedia.org/wiki/File:Quicksilvertermometer_Osaby.JPG
+- Drawn: 2027-01-02.
+
+## 2020-11-26 · what-ails-public-procurement-analysis
+
+What ails public procurement: An analysis of tender modifications in the pre-award process
+
+- Folder: `posts/2020/11/what-ails-public-procurement-analysis/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/what-ails-public-procurement-analysis.py`.
+- Idea: Government tenders keep changing after they are published, about five times each, mostly to move the dates.
+- Shows: A real public tender, for digging a canal in 1852, with five correction slips pasted over its terms. Five is about the average number of changes to a tender in the article's sample. The notice is Dutch and was not really corrected: the slips are drawn.
+- Yellow: the five corrections.
+- Picture from: Public tender of the Overijssel canal company, Opregte Haarlemsche Courant, 8 November 1852, public domain, https://commons.wikimedia.org/wiki/File:Overijsselsche_Kanaal-Maatschappij_Aanbesteding_kanaal_met_Keerplaatsen_Opregte_Haarlemsche_Courant_08-11-1852.png
+- Drawn: 2027-01-02.
+
+## 2020-11-23 · the-problems-of-public-procurement-and
+
+The problems of public procurement and payment delays: A review of the recent literature
+
+- Folder: `posts/2020/11/the-problems-of-public-procurement-and/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-problems-of-public-procurement-and.py`.
+- Idea: When the state pays its suppliers late, firms lose profit and more of them fail.
+- Shows: A real old iron safe from a museum in Pune, shut and locked, with a pile of bills in front of it that nobody has paid. The safe stands for the state that holds back the money and is not in the article. The bills are drawn, and three is not a count of anything.
+- Yellow: the unpaid bills.
+- Picture from: Safe in the Raja Dinkar Kelkar Museum, Pune, Alexkom000, 2024, CC BY 4.0, https://commons.wikimedia.org/wiki/File:2024-03-22_Safes_in_Raja_Dinkar_Kelkar_Museum,_Pune.jpg
+- Drawn: 2027-01-02.
+
+## 2020-11-18 · the-problem-of-minimum-public
+
+The problem of minimum public shareholding in public sector enterprises
+
+- Folder: `posts/2020/11/the-problem-of-minimum-public/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/the-problem-of-minimum-public.py`.
+- Idea: A quarter of every listed government company must belong to the public, but once the shares held by other state firms are taken out, 13 of the 22 companies studied fall short.
+- Shows: A real share certificate of 1853 with its last quarter, the public's, cut off. The government's seal is on the large piece, and on most of the quarter too. The sizes are those of the article's own example, National Fertilizers: 25.29 per cent is called public, and 15.53 of that is held by other state firms. The certificate is a private bank's, and the two seals are drawn.
+- Yellow: the strip that is left for the real public, 9.76 per cent.
+- Picture from: Share certificate of the Oriental Bank Corporation, 1853, public domain, https://commons.wikimedia.org/wiki/File:Share_certificate_of_Oriental_Bank_Corporation.jpg
+- Drawn: 2027-01-02.
+
+## 2020-11-16 · get-by-with-little-help-from-my-friends
+
+Get by with a little help from my friends (and shopkeepers): Household borrowing in response to Covid 19
+
+- Folder: `posts/2020/11/get-by-with-little-help-from-my-friends/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/get-by-with-little-help-from-my-friends.py`.
+- Idea: In the lockdown it was shops, friends and family that gave households credit, and fewer households borrowed from banks.
+- Shows: A neighbourhood shop, open, with its account book on the counter, next to a bank with its shutter down. The squares below count twenty households with loans: eleven owe a shop and four owe a bank. They are rounded from 55 and 20 per cent, worked out from the article's rural and urban shares. The banks did not really shut, and friends and family are not drawn.
+- Yellow: the open shop, and the eleven households that owe it money.
 - Drawn: 2027-01-02.
 
 ## 2020-05-25 · constitutionalism-during-crisis-case-of

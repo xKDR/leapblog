@@ -21,6 +21,7 @@ editors-abstract: >
   help them decide whether to go to court.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An apothecary's balance, Europe, 1901 to 1930. Photograph: Wellcome Collection, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Statistical System, Legal System]
 aliases:
   - /2022/11/the-litigant-perspective-upon-courts.html
