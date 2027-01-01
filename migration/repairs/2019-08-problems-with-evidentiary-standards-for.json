@@ -1,10 +1,10 @@
 {
   "old_url": "/2019/08/problems-with-evidentiary-standards-for.html",
-  "why": "Table 1 was a few millimetres wider than the page of the PDF. The longest column heading is broken after its second word, as the old blog's narrow column showed it.",
+  "why": "Table 1 was a few millimetres wider than the page of the PDF. The longest column heading is broken into three short lines, as the old blog's narrow column showed it.",
   "replace": [
     [
       "<td width=\"22%\"> <b>Rakhi Trading Volumes</b>",
-      "<td width=\"22%\"> <b>Rakhi Trading<br />Volumes</b>"
+      "<td width=\"22%\"> <b>Rakhi<br />Trading<br />Volumes</b>"
     ]
   ]
 }
