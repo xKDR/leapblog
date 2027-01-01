@@ -19,6 +19,7 @@ editors-abstract: >
   abroad becomes as easy as paying at home.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "One rupee, East India Company, 1835: photograph by Windrain, 2024, CC0, via Wikimedia Commons. One dollar, Straits Settlements, 1904: photograph by 5snake5, 2019, CC0, via Wikimedia Commons. Terrain: Mapzen terrain tiles, from NASA SRTM and other open data. All recoloured and changed."
 categories: [Trade, Currency Regime, Payments, Policy Process, Capital Controls, Online Business, Drafting of Law]
 aliases:
   - /2021/09/instant-cross-border-payments-vs.html

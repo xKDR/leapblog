@@ -14,6 +14,7 @@ editors-abstract: >
   moved to IMF data. The data and code are free to download.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Steam gauge, figure 7 in Andrew Cassius West, Practical Stationary Engineering, 1909. Public domain, via Wikimedia Commons, changed."
 categories: [Global Macro, Currency Regime]
 aliases:
   - /2021/06/exchange-market-pressure-data-release.html

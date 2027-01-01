@@ -1647,6 +1647,148 @@ Lessons from the COVID-19 vaccine procurement of 2021
 - Picture from: Jeringa de Pravaz, from a first aid book by Cecilia Grierson, Buenos Aires, 1909, public domain, https://commons.wikimedia.org/wiki/File:Grierson_162a_Jeringa_de_Pravaz.jpg
 - Drawn: 2027-01-02.
 
+## 2021-10-24 · resolving-municipal-distress-in-india
+
+Resolving municipal distress in India
+
+- Folder: `posts/2021/10/resolving-municipal-distress-in-india/`
+- Paper: blush. Kind: object. In code: `scripts/thumbnail-drawings/resolving-municipal-distress-in-india.py`.
+- Idea: Indian cities borrow more from bond markets, but no one knows what lenders can do if a city cannot pay.
+- Shows: A city bond torn in two. A city hall is on one half, and what the city owes, with its coupons, is on the other. The bond is drawn and copies no real one.
+- Yellow: the half that the lenders hold.
+- Drawn: 2027-01-02.
+
+## 2021-10-11 · but-clouds-got-in-my-way-bias-and-bias
+
+But clouds got in my way: Bias and bias correction of nighttime lights data in the presence of clouds
+
+- Folder: `posts/2021/10/but-clouds-got-in-my-way-bias-and-bias/`
+- Paper: black. Kind: real picture. In code: `scripts/thumbnail-drawings/but-clouds-got-in-my-way-bias-and-bias.py`.
+- Idea: Clouds make a city's lights look dimmer from space than they are, by 28 per cent in July for Bombay.
+- Shows: The real lights at night of Bombay, Nashik and Pune, with a drawn cloud over Bombay. The city shows through it, dimly. The amount of dimming drawn is not to measure.
+- Yellow: the lights, full in the open and pale under the cloud.
+- Picture from: NASA Black Marble, 2016, through NASA GIBS, public domain, https://earthdata.nasa.gov/gibs
+- Drawn: 2027-01-02.
+
+## 2021-09-30 · distribution-of-self-reported-health-in
+
+Distribution of self-reported health in India: The role of income and geography
+
+- Folder: `posts/2021/09/distribution-of-self-reported-health-in/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/distribution-of-self-reported-health-in.py`.
+- Idea: How often people say they are unwell depends on where they live, and the poor are in worse health in only half the country.
+- Shows: A drawn stethoscope on part of the article's own map of ill health, in central and eastern India. Darker regions have more people unwell. No outer border is shown.
+- Yellow: the regions around eastern Uttar Pradesh and the chest piece on them.
+- Picture from: the figure 01-pred-hr-model3-2018-19.png in this article, by its authors, redrawn in four tones
+- Drawn: 2027-01-02.
+
+## 2021-09-21 · instant-cross-border-payments-vs
+
+Instant cross-border payments vs. current account inconvertibility
+
+- Folder: `posts/2021/09/instant-cross-border-payments-vs/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/instant-cross-border-payments-vs.py`.
+- Idea: A fast link between the payment systems of India and Singapore may stay an empty promise, because of barriers to ordinary payments abroad.
+- Shows: The real coasts between India and Singapore, an old rupee and an old Straits Settlements dollar. A payment leaves the rupee and stops at a barrier in the sea.
+- Yellow: the payment that sets out and the barrier that stops it.
+- Picture from: One rupee, 1835, Windrain, 2024, CC0, https://commons.wikimedia.org/wiki/File:1_Rupee_William_IV_-_1835.png ; one dollar, 1904, 5snake5, 2019, CC0, https://commons.wikimedia.org/wiki/File:Straits_Settlements,_One_Dollar,_Edward_VII,_1904,_-_reverse.jpg ; land from Mapzen terrain tiles (NASA SRTM and other open data)
+- Drawn: 2027-01-02.
+
+## 2021-09-13 · zombie-laws
+
+Management takeover under SARFAESI Act - A zombie law
+
+- Folder: `posts/2021/09/zombie-laws/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/zombie-laws.py`.
+- Idea: The power of banks to take over a defaulting company's whole business without a court has outlived its reason, yet stays in force.
+- Shows: A real pile of old law books under a drawn cobweb, with one book bright. The books are Canadian law reports, with their titles painted out.
+- Yellow: the old law that is still live.
+- Picture from: Canadian law books, David Whelan, 2016, CC0, https://commons.wikimedia.org/wiki/File:Canadian_law_books_(31460630695).jpg
+- Drawn: 2027-01-02.
+
+## 2021-08-25 · what-year-in-history-of-advanced
+
+What year in the history of an advanced economy is like India today?
+
+- Folder: `posts/2021/08/what-year-in-history-of-advanced/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/what-year-in-history-of-advanced.py`.
+- Idea: There is no single year: by cars India today is like the United States of 1915.
+- Shows: A real Ford Model T of 1910, and eleven squares, one for each decade from 1915 to 2021.
+- Yellow: the first decade, where India's car ownership is today.
+- Picture from: 1910 Ford Model T, Harry Shipler, 1910, public domain, https://commons.wikimedia.org/wiki/File:1910Ford-T.jpg
+- Drawn: 2027-01-02.
+
+## 2021-08-19 · how-elements-of-indian-state-purchase
+
+How elements of the Indian state purchase drugs
+
+- Folder: `posts/2021/08/how-elements-of-indian-state-purchase/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/how-elements-of-indian-state-purchase.py`.
+- Idea: Several parts of the Indian state buy medicines, and the article takes a first step by describing how they do it.
+- Shows: Three medicine jars from an engraving on a shelf, each with a tag for a different buyer: a hospital, a government office and a medical store. The jars are a sign for medicine, and the three buyers are illustrative.
+- Yellow: the tags, which say who is buying.
+- Picture from: An apothecary's apparatus, wood engraving, 1861, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:An_apothecary%27s_apparatus._Wood_engraving,_1861._Wellcome_L0006844.jpg
+- Drawn: 2027-01-02.
+
+## 2021-08-09 · sudden-rise-of-floaters
+
+Sudden rise of the floaters
+
+- Folder: `posts/2021/08/sudden-rise-of-floaters/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/sudden-rise-of-floaters.py`.
+- Idea: India's new floating rate bonds, long rare, were about 7 per cent of company bond issues from April to June 2021.
+- Shows: A real old bond certificate afloat on drawn water, and thirteen other bonds lying on the bottom. One in fourteen floats. The certificate is an American state bond of 1873 that paid a fixed rate, and stands for a bond.
+- Yellow: the floating bond.
+- Picture from: Consolidation bond of the State of South Carolina, 1873, reproduced in Roland Mulville Smythe, Obsolete American Securities and Corporations, 1911, public domain, https://commons.wikimedia.org/wiki/File:South_Carolina_consolidation_bond.jpg
+- Drawn: 2027-01-02.
+
+## 2021-06-23 · exchange-market-pressure-data-release
+
+Exchange Market Pressure: Data release version 2.1
+
+- Folder: `posts/2021/06/exchange-market-pressure-data-release/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/exchange-market-pressure-data-release.py`.
+- Idea: The article releases monthly data on the pressure on currencies, including the part that central banks hold back.
+- Shows: An old steam pressure gauge with a coin at its centre and its needle in the high part of the scale. The reading is illustrative, and the dial measures steam.
+- Yellow: the high part of the scale and the coin under pressure.
+- Picture from: Steam gauge, figure 7 in Andrew Cassius West, Practical Stationary Engineering, 1909, public domain, https://commons.wikimedia.org/wiki/File:West_-_Practical_stationary_engineering_-_Figure_7.png
+- Drawn: 2027-01-02.
+
+## 2021-06-01 · incentive-compatibility-and-state-level
+
+Incentive compatibility and state-level regulation in Indian drug quality
+
+- Folder: `posts/2021/06/incentive-compatibility-and-state-level/`
+- Paper: blush. Kind: object. In code: `scripts/thumbnail-drawings/incentive-compatibility-and-state-level.py`.
+- Idea: Many drugs in India are not of standard quality, and states that host drug factories have little reason to inspect them well.
+- Shows: One large capsule with part of what should be inside it missing, drawn as dotted outlines. The share missing is illustrative: the article gives no figure for it.
+- Yellow: the medicine that is really there.
+- Drawn: 2027-01-02.
+
+## 2021-05-26 · should-consumers-be-restricted-from
+
+Should consumers be restricted from storing their card data on the internet?
+
+- Folder: `posts/2021/05/should-consumers-be-restricted-from/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/should-consumers-be-restricted-from.py`.
+- Idea: A ban on websites saving card details is the wrong answer to data leaks, and makes people type sixteen digits at every payment.
+- Shows: An old drawing of a padlock hanging from a large payment card with a chip and sixteen digits.
+- Yellow: the card, which the rule locks away.
+- Picture from: A padlock, drawing by Pearson Scott Foresman, undated, public domain, https://commons.wikimedia.org/wiki/File:Padlock_2_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2021-05-26 · litigation-in-public-contracts-some
+
+Litigation in public contracts: Some estimates from court data
+
+- Folder: `posts/2021/05/litigation-in-public-contracts-some/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/litigation-in-public-contracts-some.py`.
+- Idea: Public contracts with businesses make up only about 7 per cent of the government's cases in the Delhi High Court.
+- Shows: Two arches of a real public bridge in Lucknow, with a drawn contract and gavel above and fourteen squares below. The bridge is an example of a public work: the article names no bridge.
+- Yellow: the contract, and the one case in fourteen that comes from a public contract.
+- Picture from: Bruce's Bridge, Lucknow, from The Lucknow Album by Darogha Ubbas Alli, 1874, British Library, public domain, https://commons.wikimedia.org/wiki/File:Lucknow_Album_(29)_-_Bruce%27s_Bridge.jpg
+- Drawn: 2027-01-02.
+
 ## 2021-05-10 · backdoors-to-encryption-analysing
 
 Backdoors to encryption: Analysing an intermediary's duty to provide 'technical assistance'

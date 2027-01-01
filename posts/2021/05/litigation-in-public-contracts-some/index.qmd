@@ -26,6 +26,7 @@ editors-abstract: >
   not take longer than others.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Bruce's Bridge, Lucknow, from The Lucknow Album by Darogha Ubbas Alli, 1874, British Library, public domain, via Wikimedia Commons, changed."
 categories: [Court Reforms, Public, State Capacity, Finance, Legal System]
 aliases:
   - /2021/05/litigation-in-public-contracts-some.html

@@ -25,6 +25,7 @@ editors-abstract: >
   it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Night lights: NASA Black Marble, 2016, public domain, changed."
 categories: [Information Technology, Geography, Statistical System]
 aliases:
   - /2021/10/but-clouds-got-in-my-way-bias-and-bias.html
