@@ -105,6 +105,9 @@
 % quotations indented on both sides; footnotes at the foot under a short rule.
 \providecommand{\tightlist}{}
 \renewcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% A term of a definition list too long for one line, set where LaTeX would
+% have put it, but free to wrap (leap-pdf.lua).
+\newcommand\leaplongterm[1]{\hspace*{-\labelsep}{\bfseries #1}\hspace{\labelsep}}
 \interfootnotelinepenalty=10000
 
 % ---- figures ----------------------------------------------------------------

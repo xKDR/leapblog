@@ -962,6 +962,35 @@ local function small_notes(blocks)
 end
 
 -- ---------------------------------------------------------------------------
+-- Long terms in a definition list
+-- ---------------------------------------------------------------------------
+-- LaTeX sets the term of a definition list in a box, which cannot be broken:
+-- a term longer than the line (a whole question, say) runs off the page. Such
+-- a term is set as the first words of its definition instead, in the same
+-- type and place, and wraps. Terms that fit are left alone.
+local function long_terms(list)
+  local changed = false
+  for _, item in ipairs(list.content) do
+    local term, first = item[1], item[2][1] and item[2][1][1]
+    if em_width(stringify(term)) * 11 * 1.15 > 0.95 * TEXT_PT then      -- bold 11 pt
+      local inlines = pandoc.Inlines({ ilatex("\\leaplongterm{") })
+      inlines:extend(term)
+      inlines:insert(ilatex("}"))
+      if first and (first.t == "Plain" or first.t == "Para") then
+        inlines:extend(first.content)
+        first.content = inlines
+      elseif item[2][1] then
+        item[2][1]:insert(1, pandoc.Plain(inlines))
+      end
+      item[1] = pandoc.Inlines({})
+      changed = true
+    end
+  end
+  if changed then return list end
+  return nil
+end
+
+-- ---------------------------------------------------------------------------
 -- Captions and long addresses
 -- ---------------------------------------------------------------------------
 -- The PDF numbers the figures the web page numbers, and no others. A picture
@@ -1238,6 +1267,7 @@ return {
   { Blocks = small_notes },
   { Blocks = keep_headings },
   { Figure = unnumbered_figure },
+  { DefinitionList = long_terms },
   {
     -- A paragraph that is nothing but a line break (a spacer carried over
     -- from the old blog) has no words: on paper it would only open a gap,
