@@ -234,10 +234,11 @@ html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grays
     padding: 3.5rem 4rem 3rem 2rem;
     max-width: 620px;
     h1.title {
-      font-family: $font-heading;
-      font-weight: 500;
+      font-family: $font-ui;
+      font-weight: 600;
       font-size: 3.125rem;
       line-height: 1.1;
+      letter-spacing: -0.01em;
       margin: 0.5rem 0 1.25rem 0;
     }
     .leap-subtitle {
@@ -249,8 +250,8 @@ html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grays
       margin: -0.5rem 0 1.25rem 0;
     }
     .leap-authors {
-      font-family: $font-body;
-      font-weight: 300;
+      font-family: $font-ui;
+      font-weight: 400;
       font-size: 1.1875rem;
       margin-bottom: 2rem;
     }
@@ -351,28 +352,38 @@ main.content {
     .leap-figure-actions { display: flex; align-items: center; gap: 8px; }        // 2187:644
   }
 
-  // Code blocks per the design: beige card, caps language label, mono body
-  div.sourceCode {
-    background: $leap-panel;
-    border: 0.5px solid rgba($leap-grey, 0.5); border-radius: 0;
-    margin: 2.5rem auto; max-width: 60rem;
-    position: relative;
-    padding: 3rem 2rem 1.5rem 2rem;
-    &::before {
-      content: "Code";
-      position: absolute; top: 1.1rem; left: 2rem;
-      font-family: $font-mono; font-weight: 300; font-size: 0.8125rem;
-      letter-spacing: 0.04em; text-transform: uppercase; color: $leap-grey;
-    }
-    &:has(code.python)::before { content: "Python"; }
-    &:has(code.r)::before      { content: "R"; }
-    &:has(code.julia)::before  { content: "Julia"; }
-    &:has(code.yaml)::before   { content: "YAML"; }
-    &:has(code.bash)::before   { content: "Shell"; }
-    pre { background: transparent; border: none; margin: 0; padding: 0; }
-    // quieter code type: smaller, never bold (syntax themes bold keywords)
-    code { font-family: $font-mono; font-size: 0.8125rem; line-height: 1.55;
-           font-weight: 300; }
+  // Code starts folded (Quarto's `code-fold`; scripts/leap-article.lua for
+  // plain blocks): one line that says what is inside and opens it
+  details.code-fold { max-width: 60rem; margin: 24px auto; border: 1px solid rgba($leap-grey, 0.5); background: $leap-panel;
+    font-family: $font-ui; letter-spacing: normal; color: $leap-black;
+    > summary { display: flex; align-items: center; gap: 16px; min-height: 44px; margin: 0; padding: 0 24px; cursor: pointer; list-style: none;
+      font-size: 14px; font-weight: 500; line-height: 18px; color: $leap-black;
+      &::-webkit-details-marker { display: none; }
+      // the language, at the right
+      &::before { content: ""; order: 1; margin-left: auto; font-size: 13px; font-weight: 400; color: if($leap-dark, #B5B3A9, #5f5f59); }
+      &::after { content: ""; order: 2; flex: none; width: 12px; height: 8px; background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") center / 12px 8px no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
+      @media (hover: hover) { &:hover { background: rgba($leap-grey, 0.16); } }
+      &:active { background: $leap-yellow; color: $ink; }
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+    &:has(code.python) > summary::before { content: "Python"; }
+    &:has(code.r) > summary::before      { content: "R"; }
+    &:has(code.julia) > summary::before  { content: "Julia"; }
+    &:has(code.yaml) > summary::before   { content: "YAML"; }
+    &:has(code.bash) > summary::before   { content: "Shell"; }
+    &:has(code.stata) > summary::before  { content: "Stata"; }
+    &:has(code.sql) > summary::before    { content: "SQL"; }
+    &[open] > summary::after { transform: rotate(180deg); }
+    // when open, Copy stands in the same line, left of the arrow
+    &[open] > summary::before { margin-right: 62px; }
+    > div.sourceCode, > pre { border-top: 1px solid rgba($leap-grey, 0.5); }
+    // (a plain block with no language is a bare <pre>)
+    > pre { margin: 0; padding: 18px 24px 20px; background: transparent; overflow-x: auto; }
+  }
+  div.sourceCode { position: relative; margin: 0; padding: 0; border: 0; background: transparent;
+    pre { background: transparent; border: none; margin: 0; padding: 18px 24px 20px; }
+    // never bold (syntax themes bold keywords)
     code span { font-weight: 400; }
   }
 }
@@ -694,6 +705,18 @@ main.content .plotly-graph-div { position: relative; }
 .plotly-graph-div:not(.js-plotly-plot) { position: relative; }
 .plotly-graph-div.leap-plot-loading { background: $paper;
   &::after { content: "Loading"; position: absolute; inset: 0; @include leap-loading(var(--leap-loading-ink)); } }
+
+// A chart that did not arrive, after a second try: the mark stands still
+.plotly-graph-div.leap-plot-lost { position: relative; background: $paper;
+  > .leap-lost { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 60px 16px 0; background: url("/assets/logo/leap-logomark.svg") center calc(50% - 44px) / 44px auto no-repeat;
+    font-family: $font-ui; letter-spacing: normal; text-align: center;
+    p { margin: 0; font-size: 14px; font-weight: 400; line-height: 18px; color: #62625c; }
+    button { min-height: 44px; padding: 0 18px; border: 1px solid $ink; border-radius: 0; appearance: none; background: transparent; color: $ink;
+      cursor: pointer; font-family: $font-ui; font-size: 15px; font-weight: 500; line-height: 18px;
+      @media (hover: hover) { &:hover { background: rgba($leap-grey, 0.16); } }
+      &:active { background: $leap-yellow; }
+      &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; } } } }
 
 // A picture opened full screen, until its large file arrives (js/figure-viewer.js)
 .leap-viewer-canvas.is-loading::after { content: "Loading"; position: absolute; inset: 0; pointer-events: none;
@@ -1481,7 +1504,7 @@ main.content {
     p { font-family: $font-heading; font-weight: 500; font-size: 24px;
       line-height: 28px; margin: 0; color: $leap-black; }
   }
-  .leap-figure, div.sourceCode, .quarto-figure { margin-top: 48px; margin-bottom: 48px; }
+  .leap-figure, .quarto-figure { margin-top: 48px; margin-bottom: 48px; }
   // figure captions and footnotes stay small
   figcaption, .footnotes, .csl-entry, table { font-size: 16px; line-height: 1.4; }
   .footnotes li, .csl-entry { font-size: 16px; line-height: 1.5; }
@@ -1492,14 +1515,6 @@ main.content .leap-toc-mobile {
   ul, li { font-family: $font-ui; font-weight: 400; line-height: 1.2; margin: 0; }
   .leap-toc-list { padding-left: 0; }
   .leap-toc-sub li + li { margin-top: 12px; }
-}
-
-// Code card (Figma 2095:222): 24px padding, label 14px above the code
-main.content div.sourceCode {
-  padding: 57px 24px 24px 24px;
-  &::before { top: 24px; left: 24px; font-family: $font-mono; font-weight: 300;
-    font-size: 16px; line-height: 19px; letter-spacing: 0; }
-  code, pre code { font-family: $font-mono; font-weight: 300; font-size: 16px; line-height: 19px; }
 }
 
 // ---- Article header grid (Figma 2095:113): 122 | 600 | 24 | 572 | 122
@@ -1808,10 +1823,10 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
       > * { margin: 0; }
       .leap-kicker { font-family: $font-ui; font-weight: 300; font-size: 11px;
         line-height: normal; letter-spacing: 0; color: $leap-black; margin: 0; }
-      h1.title { font-size: 28px; line-height: 36px; margin: 0; }
+      h1.title { font-size: 27px; line-height: 33px; margin: 0; }
       .leap-subtitle { font-size: 14px; line-height: 21px; margin: 2px 0 0 0; }
       // title + authors close on a 0.5px rule, 12px under the authors
-      .leap-authors { align-self: stretch; font-weight: 300; font-size: 16px; line-height: 24px;
+      .leap-authors { align-self: stretch; font-weight: 400; font-size: 16px; line-height: 24px;
         letter-spacing: -0.02em; margin: 2px 0 0 0; padding-bottom: 12px; border-bottom: $m-rule; }
       .leap-rule { display: none; }
       // THE GIST (180:1300): no box; label Public Sans Light 14/21, 12px
@@ -1849,14 +1864,14 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
   // 24px margins; Spectral Light 16/24, 20px between paragraphs;
   // H2 Loretta Medium 24/1.2, 12px above its text, 24px between sections
   main.content {
-    font-size: 16px; line-height: 24px; letter-spacing: -0.02em;
+    font-size: var(--read-size, 16px); line-height: var(--read-lh, 24px); letter-spacing: -0.02em;
     p { margin: 0 0 20px 0; }
-    ul, ol { margin: 24px 0; padding-left: 24px; line-height: 24px; }
+    ul, ol { margin: 24px 0; padding-left: 24px; line-height: var(--read-lh, 24px); }
     h2 { font-size: 24px; line-height: 1.2; margin: 24px 0 12px 0; }
     h3 { font-size: 18px; line-height: 21px; margin: 24px 0 12px 0; }   // card H3 18/21
     > p:has(+ section) { margin-bottom: 20px; }        // Quarto: 2rem
     section > h2:first-child, section > h3:first-child { margin-top: 24px; }
-    .leap-figure, div.sourceCode, .quarto-figure { margin-top: 24px; margin-bottom: 24px; }
+    .leap-figure, .quarto-figure { margin-top: 24px; margin-bottom: 24px; }
     blockquote, blockquote.blockquote { margin-top: 24px; margin-bottom: 24px; padding: 16px 0 12px 16px; }
     figcaption, .footnotes, .csl-entry, table { font-size: 14px; line-height: 21px; }
     .footnotes li, .csl-entry { font-size: 14px; line-height: 21px; }
@@ -2321,10 +2336,6 @@ main.content :where(p, li, td, dd, figcaption, blockquote) a:not(.btn-leap):hove
   line-height: 20px; letter-spacing: 0.04em; }
 main.content strong, main.content b { font-weight: 600; }
 
-// ---- 15f. The end of an article: the burst -------------------------
-main.content .leap-cite::before { content: ""; display: block; width: 26px; height: 28.5px;
-  background: if($leap-dark, $burst-on-ink, $burst-on-paper) no-repeat center / contain; margin-bottom: 8px; }
-
 // ---- 15h. The light / night switch ------------------------------------
 // No box: a filled moon by day, which becomes a solid yellow sun at night.
 // Quarto supplies the element (an <a> holding an empty <i class="bi">) and
@@ -2462,8 +2473,8 @@ main.content .leap-menu .leap-menu-item.is-hot[aria-selected="true"] { border-le
 }
 
 // ---- 15k. The end of an article, and the small things in it ----------
-// Every article ends the same way: the text, the author note, the burst and
-// the two citation boxes, the references (folded), the footnotes.
+// Every article ends the same way: the text and its footnotes, the journal's
+// mark with the author note, the references (folded), the two citation boxes.
 
 // The author note: who wrote it and whom they thank. Always italic.
 main.content .leap-author-note { font-style: italic; margin-top: 48px;
@@ -2486,13 +2497,13 @@ main.content li:has(> p + p) { margin-bottom: 14px; }
 // (It was 16px beside 16px text on phones, where mono reads larger than serif.)
 main.content {
   :not(pre) > code { font-family: $font-mono; font-weight: 300; font-size: 0.82em; }
-  div.sourceCode code, div.sourceCode pre code, pre code { font-weight: 300; font-size: 15px; line-height: 21px; }
-  div.sourceCode::before { font-size: 13px; line-height: 19px; }
+  div.sourceCode code, div.sourceCode pre code, pre code { font-family: $font-mono; font-weight: 400; font-size: 14px; line-height: 21px; }
 }
 @media (max-width: 991.98px) {
   main.content {
-    div.sourceCode code, div.sourceCode pre code, pre code { font-size: 12px; line-height: 18px; }
-    div.sourceCode::before { font-size: 11px; line-height: 16px; }
+    div.sourceCode code, div.sourceCode pre code, pre code { font-size: 12.5px; line-height: 19px; }
+    details.code-fold > summary { padding: 0 16px; }
+    div.sourceCode pre, details.code-fold > pre { padding: 14px 16px 16px; }
     // the pull quote: a step above the 16px text, not a headline
     blockquote p, blockquote.blockquote p { font-size: 19px; line-height: 25px; }
   }
@@ -2888,9 +2899,9 @@ $row-thumb: 200px;
     .leap-article-header-text { display: flex; flex-direction: column; justify-content: flex-start; gap: $s2; padding: 0;
       .leap-article-titles { gap: $s1; padding: 0 0 $s2 0;
         .leap-kicker { font-size: $d-small; letter-spacing: 0.04em; }
-        h1.title { font-size: $d-title; line-height: 1.15; }
+        h1.title { font-size: clamp(32px, 3.4vw, 40px); line-height: 1.15; margin-bottom: 12px; }
         .leap-subtitle { font-size: 18px; }
-        .leap-authors { font-size: 19px; line-height: 1.3; } }
+        .leap-authors { font-size: 17px; line-height: 22px; } }
       .leap-article-extras { gap: $s2; padding-left: 0; }
       .leap-gist .leap-kicker { font-size: 12px; letter-spacing: 0.06em; margin-bottom: $s1; }
       .leap-gist .leap-gist-body { font-size: 16px; line-height: 1.5; }
@@ -2900,15 +2911,16 @@ $row-thumb: 200px;
     }
   }
   // the text (Figma 2095:133: 48 between blocks, 12 under a heading, 20 between paragraphs)
-  main.content { font-size: $d-text; line-height: $d-text-lh;
+  // (--read-size: the reader's own choice, theme/leap-reading.scss)
+  main.content { font-size: var(--read-size, #{$d-text}); line-height: var(--read-lh, #{$d-text-lh});
     p { margin: 0 0 20px 0; }
-    ul, ol { margin: 0 0 20px 0; padding-left: 36px; line-height: $d-text-lh; }
+    ul, ol { margin: 0 0 20px 0; padding-left: 36px; line-height: var(--read-lh, #{$d-text-lh}); }
     h2 { font-size: $d-h2; line-height: 1.2; margin: $s3 auto $s1 auto; }
     h3 { font-size: $d-h3; line-height: 1.25; margin: 36px auto $s1 auto; }
     section > h2:first-child, section > h3:first-child { margin-top: $s3; }
     blockquote, blockquote.blockquote { margin-top: $s3; margin-bottom: $s3; padding: $s2 0 20px 28px;
       p { font-size: 22px; line-height: 28px; } }
-    .leap-figure, div.sourceCode, .quarto-figure { margin-top: $s3; margin-bottom: $s3; }
+    .leap-figure, .quarto-figure { margin-top: $s3; margin-bottom: $s3; }
     figcaption, .footnotes, .csl-entry, table { font-size: 15px; }
     .footnotes li, .csl-entry { font-size: 15px; }
     // the chart card: Figma's 48 / 24 / 14, three quarters size with the column it sits in
@@ -3438,7 +3450,16 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
 // Boards: Article, PhoneArticle, PhoneContents. The id in the selectors is
 // there to outrank sections 10 to 17, which set the same things.
 
-// the two buttons under the abstract, and the topic tags
+// headings in the text
+#quarto-content main.content:has(> header.leap-article-header) {
+  section > h2, > h2 { font-family: $font-ui; font-weight: 600; font-size: 25px; line-height: 32px; letter-spacing: -0.01em; }
+  section > h3, > h3 { font-family: $font-ui; font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: -0.01em; }
+  @media (max-width: 991.98px) {
+    section > h2, > h2 { font-size: 21px; line-height: 27px; }
+    section > h3, > h3 { font-size: 18px; line-height: 23px; }
+  }
+}
+// the buttons under the abstract, and the topic tags
 #quarto-content main.content > header#title-block-header.leap-article-header {
   .leap-article-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
   .leap-act { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0;
@@ -3474,6 +3495,12 @@ main.content .leap-arrived:focus { outline: none; }
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center / 24px no-repeat; } }
     &[open] summary::after { transform: rotate(180deg); } }
   .leap-author-note { margin: 48px 0 0; }
+  // the end of the text (js/article-cite.js): the journal's small mark, and
+  // the note on the author beside it
+  .leap-end { display: flex; align-items: center; gap: 14px; margin: 40px auto 56px; font-style: italic;
+    .leap-end-mark { flex: none; display: block; color: $leap-black; }
+    > div { min-width: 0; > :last-child, p:last-child { margin-bottom: 0; } }
+    .leap-author-note { margin: 0; } }
   .leap-cite { margin: 48px 0 0; gap: 24px; max-width: none;
     .leap-cite-box, .leap-bibtex { border: 1px solid $line; }
     .leap-bib-open { display: none; } }
@@ -3484,6 +3511,9 @@ main.content .leap-arrived:focus { outline: none; }
 // ---- after the article ----------------------------------------------------
 #quarto-content > .leap-after {
   .leap-after-head { gap: 12px 24px; padding-bottom: 12px; }
+  .leap-card-title, .leap-after-text > h3.leap-after-name { font-family: $font-ui; font-weight: 600; letter-spacing: -0.01em; }
+  .leap-card-title { font-size: 18px; line-height: 23px; }
+  .leap-after-text > h3.leap-after-name { font-size: 16px; line-height: 21px; }
   .leap-after-head > h2.leap-after-title { line-height: 1.2; letter-spacing: normal; }
   .leap-after-box { border: 1px solid $line; }
   .leap-card-grid .leap-card { border: 1px solid $line; border-radius: 0; background: $leap-white; }
@@ -3528,12 +3558,10 @@ main.content .leap-arrived:focus { outline: none; }
     padding: 10px 15.5px 11px; border: 0; border-radius: 0; appearance: none; background: $strip; color: $leap-black; cursor: pointer;
     font-family: $font-ui; text-align: left; letter-spacing: normal;
     svg { flex: none; }
+    min-height: 44px;
     &[aria-expanded="true"] svg { transform: rotate(180deg); }
     &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
-  .leap-bar-words { flex: 1 1 0; min-width: 0; }
-  .leap-bar-label { display: block; font-weight: 400; font-size: 11px; line-height: 14px; letter-spacing: 0.66px; text-transform: uppercase; }
-  .leap-bar-name { display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    font-weight: 500; font-size: 15px; line-height: 20px; }
+  .leap-bar-name { font-weight: 500; font-size: 15px; line-height: 20px; }
   .leap-bar-track { height: 3px; background: $strip; }
   .leap-bar-done { height: 3px; width: 1%; background: $leap-yellow; }
   // the list drops over the text
@@ -3561,7 +3589,8 @@ main.content .leap-arrived:focus { outline: none; }
 @media (max-width: 991.98px) {
   #quarto-content main.content > header#title-block-header.leap-article-header {
     .leap-article-actions { width: 100%; gap: 8px; align-self: stretch; }
-    .leap-act { flex: 1 1 0; padding: 0 10px; font-size: 13px; line-height: 16px; letter-spacing: -0.32px; white-space: nowrap; }
+    // two to a row; a third ("Listen") takes the next one
+    .leap-act { flex: 1 1 40%; padding: 0 10px; font-size: 13px; line-height: 16px; letter-spacing: -0.32px; white-space: nowrap; }
     .leap-chip { line-height: 13px; }
     border-bottom: 1px solid $line;
     .leap-article-header-media { border-bottom: 1px solid $line; }
@@ -3571,6 +3600,7 @@ main.content .leap-arrived:focus { outline: none; }
     .leap-refs { margin: 24px 0;
       .leap-refs-list { padding-top: 16px; ol, ul { padding-left: 24px; } } }
     .leap-author-note { margin-top: 48px; }
+    .leap-end .leap-author-note { margin-top: 0; }
     .leap-cite { margin: 24px 0; gap: 16px;
       // drawn as the board, with a full finger's room around it
       .leap-copy-btn { position: relative; &::after { content: ""; position: absolute; inset: -8px; } } }
@@ -3591,7 +3621,9 @@ main.content .leap-arrived:focus { outline: none; }
   #quarto-content > .leap-after {
     .leap-after-recommended .leap-after-head { flex-wrap: nowrap; align-items: center; gap: 8px; }
     // on the narrowest phones the heading takes a second line beside the buttons
-    .leap-after-recommended .leap-after-head > h2.leap-after-title { flex: 1 1 0; letter-spacing: -0.32px; font-size: 24px; }
+    .leap-after-recommended .leap-after-head > h2.leap-after-title { flex: 1 1 0; letter-spacing: -0.32px; }
+    .leap-after .leap-after-head > h2.leap-after-title, .leap-after-head > h2.leap-after-title {
+      font-family: $font-ui; font-weight: 600; font-size: 21px; line-height: 27px; }
     .leap-after-recommended .leap-card-grid { display: flex; align-items: stretch; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
       scroll-padding: 0 24px; scrollbar-width: none; margin: 0 -24px; padding: 24px 24px 0;
       &::-webkit-scrollbar { display: none; } }
@@ -3599,7 +3631,7 @@ main.content .leap-arrived:focus { outline: none; }
       box-sizing: border-box; scroll-snap-align: start; padding: 15.5px; }
     .leap-card-body { flex: 1 1 auto; }
     .leap-card-image { margin-bottom: 12px; }
-    .leap-card-title { margin: 0 0 8px; font-size: 18px; line-height: 21px; }
+    .leap-card-title { margin: 0 0 8px; font-size: 16px; line-height: 21px; }
     .leap-card-authors { margin: 0; font-size: 12px; line-height: 18px; letter-spacing: -0.24px; }
     .leap-card-date { font-size: 11px; line-height: normal; letter-spacing: normal; }
   }
@@ -3618,7 +3650,7 @@ main.content .leap-arrived:focus { outline: none; }
   #quarto-content > .leap-after {
     .leap-after-box { align-items: center; gap: 16px; padding: 16px; }
     .leap-after-pic { align-self: center; width: 88px; height: 88px; }
-    .leap-after-text > h3.leap-after-name { font-size: 16px; line-height: 21px; }
+    .leap-after-text > h3.leap-after-name { font-size: 15px; line-height: 20px; }
     .leap-after-authors { font-size: 13px; line-height: 18px; }
     .leap-after-date { margin: 0; }
   }

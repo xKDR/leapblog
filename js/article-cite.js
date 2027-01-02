@@ -1,8 +1,9 @@
 // The end of an article: how to cite it, then its references.
 //
-//   1. Two copyable boxes after the last paragraph of text, before the
-//      references: the formatted citation and the BibTeX entry.
+// In this order:
+//   1. The journal's small mark and the note on the author, closing the text.
 //   2. The reference list, folded away until the reader clicks its heading.
+//   3. Two copyable boxes: the formatted citation and the BibTeX entry.
 //
 // Quarto writes both citations (`citation:` in posts/_metadata.yml) from the
 // article's own title, authors, date and URL, into a "Citation" block in the
@@ -16,6 +17,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   if (!content || !document.querySelector(".leap-article-header")) return;
   var notes = [];                      // on the author, and acknowledgments
+  var MARK = '<svg class="leap-end-mark" aria-hidden="true" width="26" height="28.5" viewBox="0 0 48.83 53.53">' +
+    '<path fill="#FFCE00" d="M0 4.87h4.88v48.65H0zM0 48.66l4.88 4.87L34.17 4.87 29.29 0zM7.32 21.89l4.88 4.87-7.32 26.76L0 48.66zM29.29 38.93l4.88 4.86-29.29 9.73L0 48.66zM0 48.66l34.17-29.2 4.88 4.87L4.88 53.52zM0 48.66h48.83v4.86H0z"/>' +
+    '<path fill="currentColor" d="M0 4.87h4.88v4.86H0zM29.29 0h4.88v4.87h-4.88zM7.32 21.89h4.88v4.87H7.32zM29.29 38.93h4.89v4.86h-4.89zM34.17 19.46h4.88v4.87h-4.88zM43.95 48.66h4.88v4.86h-4.88z"/></svg>';
   var refs = foldReferences();
   var block = document.getElementById("quarto-citation");
   if (!block) return;
@@ -87,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // The end of the article, in this order: the text and its footnotes, the
-  // references, the note on the author, then the citation boxes
+  // mark with the note on the author, the references, then the citation boxes
   var cite = document.createElement("div");
   cite.className = "leap-cite";
   cite.id = "cite-this-article";        // the contents box links here (js/article-toc.js)
@@ -110,8 +114,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // nothing else in the appendix (no footnotes): drop the empty block
     if (appendix && !appendix.children.length) appendix.remove();
     else if (appendix) content.appendChild(appendix);
+    // acknowledgments, which have a heading, stay a section of the text
+    var end = document.createElement("div");
+    end.className = "leap-end";
+    end.innerHTML = MARK + "<div></div>";
+    notes.forEach(function (el) {
+      if (el.tagName === "SECTION") content.appendChild(el);
+      else end.lastChild.appendChild(el);
+    });
+    content.appendChild(end);
     if (refs) content.appendChild(refs);
-    notes.forEach(function (el) { content.appendChild(el); });
     content.appendChild(cite);
   }
 
