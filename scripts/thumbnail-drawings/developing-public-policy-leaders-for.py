@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import thumblib as tl  # noqa: E402
 
-FOLDER = "2019/05/developing-public-policy-leaders-for"
+FOLDER = "announcements/2019/05/developing-public-policy-leaders-for"
 PAPER = "beige"
 KIND = "real picture"
 CREDIT = "Muir Central College, Allahabad. Postcard by Raphael Tuck and Sons, about 1922, from TuckDB Postcards, CC BY 4.0, via Wikimedia Commons, changed."

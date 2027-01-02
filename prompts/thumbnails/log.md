@@ -2650,7 +2650,7 @@ Household debt over time
 
 Developing public policy leaders for a better tomorrow
 
-- Folder: `posts/2019/05/developing-public-policy-leaders-for/`
+- Folder: `announcements/2019/05/developing-public-policy-leaders-for/`
 - Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/developing-public-policy-leaders-for.py`.
 - Idea: India makes more policy but lacks trained people for it, and a new school offers a one-year course where others take two.
 - Shows: Muir Central College, Allahabad, on an old postcard, with a graduate's cap above it and 24 months below, 12 filled. The college stands for higher education and is not the school in the article.
