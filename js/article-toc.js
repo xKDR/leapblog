@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // the end of it that the reader is moving towards is in view, and then rests.
   //   PIN   where its head rests: clear of the header when that slides back
   //   LEAD  the contents starts this far under the article header
-  var PIN = 96, LEAD = 46, GAP = 24;
+  var PIN = 96, LEAD = 58, GAP = 24;
   var held = PIN, lastY = window.scrollY;
   function shown(el) { return getComputedStyle(el).display !== "none"; }
   function startTop() {

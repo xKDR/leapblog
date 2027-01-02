@@ -76,7 +76,7 @@ html.is-reading .leap-reading { transform: none; visibility: visible; transition
 // ---- The phone's bar and its line along the bottom ---------------------------
 .leap-reading-line { display: none; }
 @media (max-width: 767.98px) {
-  .leap-reading { height: 72px; padding: 0 12px 0 24px; }
+  .leap-reading { height: 73px; padding: 0 12px 0 24px; }
   .leap-reading-name, .leap-reading-aa ~ .leap-reading-word { display: none; }
   .leap-reading-time { display: block; }
   .leap-reading-tools { gap: 0; }

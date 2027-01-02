@@ -88,7 +88,10 @@
     var lost = document.createElement("div");
     lost.className = "leap-lost";
     lost.innerHTML = '<p role="status">This graph did not load.</p><button type="button">Try again</button>';
-    lost.lastChild.addEventListener("click", function () { ensure(div); });
+    lost.lastChild.addEventListener("click", function (e) {
+      e.stopPropagation();   // or the full-screen viewer takes the click: the button is gone by then
+      ensure(div);
+    });
     div.classList.add("leap-plot-lost");
     div.appendChild(lost);
   }

@@ -486,8 +486,17 @@ main.content {
     &:has(code.sql) > summary::before    { content: "SQL"; }
     &[open] > summary::after { transform: rotate(180deg); }
     // when open, Copy stands in the same line, left of the arrow
-    &[open] > summary::before { margin-right: 62px; }
-    > div.sourceCode, > pre { border-top: 1px solid rgba($leap-grey, 0.5); }
+    &[open] > summary::before { margin-right: 68px; }
+    div.sourceCode, > pre { border-top: 1px solid rgba($leap-grey, 0.5); }
+    // Quarto's wrapper starts where the summary ends: Copy goes up into that line
+    .code-copy-outer-scaffold > .code-copy-button { position: absolute; top: -45px; right: 44px; height: 44px; margin: 0; padding: 0 12px;
+      font-size: 13px; font-weight: 500; line-height: 44px; color: $leap-black;
+      > .bi { display: none; }
+      &::after { content: "Copy"; }
+      &-checked::after { content: "Copied"; }
+      @media (hover: hover) { &:hover { background: rgba($leap-grey, 0.16); } }
+      &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+    &:not([open]) .code-copy-button { display: none; }
     // (a plain block with no language is a bare <pre>)
     > pre { margin: 0; padding: 18px 24px 20px; background: transparent; overflow-x: auto; }
   }
@@ -2026,7 +2035,7 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
       > * { margin: 0; }
       .leap-kicker { font-family: $font-ui; font-weight: 300; font-size: 11px;
         line-height: normal; letter-spacing: 0; color: $leap-black; margin: 0; }
-      h1.title { font-size: 27px; line-height: 33px; margin: 0; }
+      h1.title { font-size: 26px; line-height: 33px; margin: 0; }
       .leap-subtitle { font-size: 14px; line-height: 21px; margin: 2px 0 0 0; }
       // title + authors close on a 0.5px rule, 12px under the authors
       .leap-authors { align-self: stretch; font-weight: 400; font-size: 16px; line-height: 24px;
@@ -3843,10 +3852,10 @@ $about-w: 280px;
 
 // headings in the text
 #quarto-content main.content:has(> header.leap-article-header) {
-  section > h2, > h2 { font-family: $font-ui; font-weight: 600; font-size: 25px; line-height: 32px; letter-spacing: -0.01em; }
+  section > h2, > h2, summary > h2 { font-family: $font-ui; font-weight: 600; font-size: 25px; line-height: 32px; letter-spacing: -0.01em; }
   section > h3, > h3 { font-family: $font-ui; font-weight: 600; font-size: 20px; line-height: 26px; letter-spacing: -0.01em; }
   @media (max-width: 991.98px) {
-    section > h2, > h2 { font-size: 21px; line-height: 27px; }
+    section > h2, > h2, summary > h2 { font-size: 21px; line-height: 27px; }
     section > h3, > h3 { font-size: 18px; line-height: 23px; }
   }
 }
