@@ -3189,7 +3189,7 @@ $chip:   rgba($leap-black, if($leap-dark, 0.14, 0.09));   // a topic's tag
 @media (max-width: 575.98px) { #quarto-content .leap-writers { grid-template-columns: minmax(0, 1fr); } }
 // a row that scrolls by a card (recommended authors)
 #quarto-content .leap-writers.is-row[data-turn="ends"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; margin-top: 24px; padding: 2px; margin-left: -2px; margin-right: -2px;
+  scrollbar-width: none; margin-top: 24px; padding: 2px; margin-left: -2px; margin-right: -2px; scroll-padding: 0 2px;
   &::-webkit-scrollbar { display: none; }
   &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
   > .leap-writer { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; padding: 20px 24px 14px; }
@@ -3866,7 +3866,16 @@ main.content #listing-author-articles { padding-bottom: 22px;
 
 @media (hover: hover) { .leap-person .leap-mail:hover:not(:active) { background: $point; } }
 // "Show all N articles", and the authors under the list
-main.content #listing-author-articles { .leap-show-all { display: flex; margin: 24px auto 0; &[hidden] { display: none; } } }
+// (at the list's left edge, as the board has it)
+main.content #listing-author-articles { .leap-show-all { display: flex; width: max-content; margin: 24px 0 0 max(0px, calc(50% - 560px)); &[hidden] { display: none; } } }
+@media (max-width: 1199.98px) { main.content #listing-author-articles .leap-show-all { margin-left: 4vw; } }
+@media (max-width: 991.98px) { main.content #listing-author-articles .leap-show-all { margin-left: 24px; } }
+@media (max-width: 575.98px) {
+  #quarto-content .leap-recommended { padding: 0 24px; margin-top: 48px; .leap-head { gap: 12px; h2 { font-size: 24px; } } }
+  // the arrows alone on a phone (the place in the row is still said aloud)
+  #quarto-content .leap-latest .leap-turn-where, #quarto-content .leap-recommended .leap-turn-where {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 #quarto-content .leap-recommended { box-sizing: content-box; max-width: 1120px; margin: 72px auto 24px; padding: 0 $frame-pad; }
 
 // ---- below the width for a side column --------------------------------------
