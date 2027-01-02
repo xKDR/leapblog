@@ -65,10 +65,12 @@ format:
         - brand                  # _brand.yml — official palette + typography
         - theme/leap-fonts.scss  # Loretta @font-face (licensed, self-hosted)
         - theme/leap.scss        # component layer built on the brand
+        - theme/leap-player.scss # the read-aloud player (js/read-aloud.js)
       dark:                      # the same three, then the dark switch + corrections
         - brand
         - theme/leap-fonts.scss
         - theme/leap.scss
+        - theme/leap-player.scss
         - theme/leap-dark.scss
     respect-user-color-scheme: true   # follow the reader's system setting; the nav toggle overrides it
     template-partials:
