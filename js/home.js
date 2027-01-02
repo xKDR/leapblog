@@ -186,6 +186,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(function () { /* no pile, no button: the five stay */ });
     }
+    button.addEventListener("click", shuffle);
     window.addEventListener("resize", function () { height = 0; grid.style.minHeight = ""; });
     if (!window.IntersectionObserver) { load(); return; }
     var near = new IntersectionObserver(function (seen) {

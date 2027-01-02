@@ -138,6 +138,7 @@
     buttons[0].addEventListener("click", function () { turn(-1); });
     buttons[1].addEventListener("click", function () { turn(1); });
     if (wrap) {
+      row.classList.add("is-turned");              // the style sheet showed the first three till now
       changed(phone, show);
       changed(tablet, show);
       show();
