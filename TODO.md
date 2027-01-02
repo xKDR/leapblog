@@ -101,8 +101,10 @@ From each article, make what goes on X, LinkedIn, Instagram and WhatsApp.
 
 ### 7. About and Authoring pages; the blog and the material about it
 
-- Now: About is the old page as published. Submit a Manuscript is a
-  placeholder. Guides for editors sit in the project folder, not on the site.
+- Now: About, Instructions for Authors and Submit a Manuscript hold joke
+  gibberish that says it needs a rewrite (2027-01-02), so nobody takes it for
+  the real copy. The text from before is in git (`git show 2ec7772:about.qmd`,
+  and the same for the two in `authoring/`) and on the old blog. Guides for editors sit in the project folder, not on the site.
 - [ ] Decide what is for readers (the journal), what is for authors (how to
       write and submit), and what is for the team (how it all runs), and where
       each lives.

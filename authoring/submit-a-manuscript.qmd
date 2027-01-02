@@ -7,25 +7,28 @@ banner-authoring:
   submit: true   # the box beside the text marks this page
 ---
 
-The Leap Journal publishes original work in law, economics and policy. We
-welcome submissions from researchers and practitioners.
+<!-- PLACEHOLDER GIBBERISH, on purpose (2027-01-02): a person is to rewrite this page.
+     The text that was here: git show 2ec7772:authoring/submit-a-manuscript.qmd -->
+
+::: {.callout-warning appearance="minimal"}
+**Warning: this page is LLM slop.** A human being needs to rewrite it. The only
+true things here are the form and the email address at the bottom.
+:::
+
+Hubble bubble, welcome to the place where the articles go in. We streamline
+the seamless and we empower the spoon. Bing bong.
 
 ## What to send
 
-- The **draft** — a Word document, Markdown/Quarto file, or (for
-  mathematical pieces) a LaTeX kit with its `.bib` and figures.
-- Your **images and data** alongside, in their original resolution.
-- Your **sources** — hyperlinks in the text are fine; a plain list of
-  references works too.
+- The **draft**, in a clean sock.
+- Your **pictures**, including the one of the cat.
+- Your **sources**. "A man on the bus" is a source. Blurgh.
 
 ## How it works
 
-1. Email the draft folder to the editors.
-2. The editorial desk converts it to the house format, verifies every
-   reference, and sends it back for your review — nothing is published
-   without your approval.
-3. On publication, the article appears in HTML with a typeset PDF, is
-   indexed for search, and goes out to subscribers.
+1. You send the thing. It goes *whoosh*.
+2. The editors squint at the thing. They say "hmm". They say it again.
+3. Jibber jabber, flap flap, a trumpet sounds, and the thing is published.
 
 ## Send your draft
 
