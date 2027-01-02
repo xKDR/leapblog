@@ -142,8 +142,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function put() {
       var on = showing();
       var big = upNext; upNext = null;
-      var rest = all.filter(function (d) { return d !== big; });
-      var pile = deal("small", rest, 24, rest.filter(function (d) { return on.indexOf(d.url) !== -1; }));
+      // neither the large card's own article nor one already showing
+      var pile = deal("small", all, 24, all.filter(function (d) { return d === big || on.indexOf(d.url) !== -1; }));
       var cards = grid.children, best = null, k, hand, tall;
       function lay(list) {
         list.forEach(function (d, i) { fill(cards[i], d); });
