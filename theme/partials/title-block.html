@@ -11,6 +11,8 @@
      Every other page gets a plain title. -->
 $if(leap-article)$
 <header id="title-block-header" class="quarto-title-block leap-article-header column-screen">
+  <!-- the reader's text size and page colour (js/reading-bar.js), before anything is drawn -->
+  <script>try{var h=document.documentElement,z=localStorage.getItem('leap-text-size'),n=localStorage.getItem('quarto-color-scheme')==='alternate';if(z!==null)h.setAttribute('data-size',z);if(localStorage.getItem('leap-page')==='cream'&&!n)h.classList.add('leap-cream')}catch(e){}</script>
   <div class="leap-article-header-media">
 $if(image-square)$
     <img class="leap-article-image" src="$image-square$" alt="" />
@@ -21,7 +23,7 @@ $endif$
   <div class="leap-article-header-text">
     <div class="leap-article-titles">
 $if(date)$
-    <p class="leap-kicker">$date$</p>
+    <p class="leap-kicker"$if(read-minutes)$ data-read-minutes="$read-minutes$"$endif$>$date$$if(read-minutes)$ · $read-minutes$ min read$endif$</p>
 $endif$
     <h1 class="title">$title$</h1>
 $if(subtitle)$

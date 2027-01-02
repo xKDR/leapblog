@@ -18,7 +18,10 @@ citation:
 # so announcements and other pages never claim to be papers.
 google-scholar: true
 format:
-  html: default
+  html:
+    # reading time, and folded code (scripts/leap-article.lua)
+    filters:
+      - ../scripts/leap-article.lua
   # The article's PDF: a plain academic paper in Computer Modern, the
   # standard LaTeX `article` layout (theme/pdf/). PDF.md explains how it is
   # made, built and checked.
