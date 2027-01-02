@@ -48,6 +48,7 @@ by-hand route: the same prompt, pasted into Claude, and the same two files.
 - `CITATIONS.md`: how articles are cited (Chicago, author-date) and how names are split.
 - `NAMING.md`: what every file is called.
 - `PDF.md`: how each article's PDF is made, built and checked, and what an author supplies for it.
+- `AUDIO.md`: how articles are recorded, read aloud in two voices.
 - `TODO.md`: what is known to be unfinished.
 
 ## Layout

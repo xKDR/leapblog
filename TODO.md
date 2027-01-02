@@ -139,11 +139,16 @@ journal, read an article and cite it properly.
 
 A play button that reads the article aloud.
 
-- Now: nothing.
-- [ ] Compare voices on one article: quality, Indian names, price.
-- [ ] Decide how to read tables, formulas, footnotes and charts.
-- [ ] Make the sound file once, at publication, not each time someone presses
-      play. Work out the cost for all 1,831 articles.
+- Now (2027-01-02): two voices, George and Lily, made once on our own computer
+  at no cost and stored as MP3s. `AUDIO.md` is the guide. One article is
+  recorded. The player is being built with the new design.
+- Tables are announced, not read; formulas are short or pointed to; footnotes,
+  captions and references are left out.
+- [ ] Open a Cloudflare account for the MP3s (`AUDIO.md`, Where the MP3s live).
+- [ ] Check how every author's name is said (`audio/pronunciation.yml`).
+- [ ] Record the rest, newest first. All of them take about 36 hours of
+      computer time and 3.5 GB.
+- [ ] Try it on a real iPhone and Android phone with the screen locked.
 - [ ] Ask authors whether they agree to it.
 
 ### 11. Subscribe, and each article as an email

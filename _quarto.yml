@@ -18,6 +18,7 @@ project:
     - scripts/relate-articles.py   # after each article: recommended, more by, more on
     - scripts/optimize-site.py     # load only what each page needs, when it needs it
     - scripts/label-articles.py    # structured data and the Scholar tags Quarto leaves out
+    - scripts/add-audio.py         # the addresses of an article's recordings, for the player (AUDIO.md)
 
 website:
   title: "The Leap Journal"

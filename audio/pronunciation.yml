@@ -1,0 +1,36 @@
+# How the recorded voices say words they would otherwise get wrong.
+# Used by scripts/make-audio.py. AUDIO.md explains how to add a word.
+#
+# Left: the word exactly as it is printed (capitals matter; "SEBI's" and other
+# 's forms follow by themselves). Right: its sounds, in Kokoro's alphabet.
+#   ˈ goes before the vowel that is stressed
+#   A = ay (day)   I = eye   O, Q = oh   W = ow (now)   Y = oy
+#   ɑː = aa (father)   iː = ee   uː = oo   ɔː = aw   ə = the "a" in about
+#   ʃ = sh   ʧ = ch   ʤ = j   θ, ð = th   ŋ = ng
+
+words:
+  SEBI: sˈɛbi                     # SEH-bee
+  lakh: lˈɑːk
+  lakhs: lˈɑːks
+  crore: kɹˈɔː
+  crores: kɹˈɔːz
+  TrustBridge: tɹˈʌstbɹɪʤ
+
+# Said letter by letter, where the voice would read a word or stumble.
+letters:
+  AO: ˌAˈQ
+  AOs: ˌAˈQz
+  WTM: dˌʌbᵊljuːtˌiːˈɛm
+  WTMs: dˌʌbᵊljuːtˌiːˈɛmz
+  SAT: ˌɛsˌAtˈiː
+  UPSI: jˌuːpˌiːˌɛsˈI
+
+# People. Check each with the person, or with someone who knows them.
+# None of these has been confirmed yet.
+names:
+  Amol: əmˈQl                     # uh-MOLE
+  Bhavin: bˈɑːvɪn                 # BAA-vin
+  Kulkarni: kʊlkˈɑːni             # kul-KAA-nee
+  Renuka: ɹˈAnʊkə                 # RAY-nu-ka
+  Sane: sˈɑːnA                    # SAA-nay
+  Sonam: sˈQnəm                   # SOH-num

@@ -46,3 +46,9 @@ migration/old-addresses-without-a-page.csv
 # pages Quarto writes beside their source while it builds
 /posts/**/index.html
 /announcements/**/index.html
+
+# Recordings of articles (AUDIO.md): too large for git; they are kept on the
+# audio host. Only the timings (audio/**/*.json) are committed.
+/audio/**/*.mp3
+/audio/**/*.wav
+/.venv-audio/
