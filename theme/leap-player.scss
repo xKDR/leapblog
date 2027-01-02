@@ -8,10 +8,10 @@
 
 // ---- The header's button ------------------------------------------------
 .leap-listen span { font-weight: 400; }
-// hidden until the script finds a recording
-.leap-act.leap-listen[hidden] { display: none; }
+// (hidden until the script finds a recording: Bootstrap's [hidden] rule sees to that)
+// a phone gives it a line of its own; as specific as the buttons' phone rule in leap.scss
 @media (max-width: 767.98px) {
-  .leap-article-header .leap-article-actions .leap-act.leap-listen { flex: 1 0 100%; }
+  #quarto-content main.content > header#title-block-header.leap-article-header .leap-article-actions .leap-act.leap-listen { flex: 1 0 100%; }
 }
 
 // ---- The same button, small, in the reading bar ([data-listen-slot]) ---
