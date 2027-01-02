@@ -3295,6 +3295,8 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
   &:has(.leap-cover:active) { background: $leap-yellow; color: $ink;
     h2, .leap-who, .leap-say, .leap-date { color: $ink; } }
 }
+// side by side, the picture fills the height of the tallest slide's words
+@media (min-width: 900px) { #quarto-content .leap-slide > .leap-pic { align-self: stretch; aspect-ratio: auto; min-height: 100%; } }
 // the pause button is drawn only for the keyboard
 #quarto-content .leap-lead-tools { position: absolute; right: calc(#{$frame-pad} + 8px); bottom: 8px; z-index: 4; }
 #quarto-content .leap-pause { appearance: none; width: 36px; height: 40px; display: flex; align-items: center; justify-content: center;
