@@ -8,6 +8,7 @@
 // 3. Rows that turn with arrows: the home page's authors and latest articles,
 //    an author's page's recommended authors.
 // 4. "Email the author": one button that turns into the address and copies it.
+// 5. Every page: a jump within it stops just short of the bar.
 (function () {
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -138,6 +139,7 @@
     buttons[0].addEventListener("click", function () { turn(-1); });
     buttons[1].addEventListener("click", function () { turn(1); });
     if (wrap) {
+      row.classList.add("is-turned");              // the style sheet showed the first three till now
       changed(phone, show);
       changed(tablet, show);
       show();
@@ -172,6 +174,13 @@
       }, select);
     });
   }
+
+  // The style sheet's scroll-padding already keeps a target clear of the bar,
+  // and Quarto then steps back by the bar's height again: put it right after.
+  window.addEventListener("hashchange", function () {
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
+  });
 
   document.addEventListener("DOMContentLoaded", function () {
     dress(document);

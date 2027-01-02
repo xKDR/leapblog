@@ -3201,7 +3201,7 @@ $chip:   rgba($leap-black, if($leap-dark, 0.14, 0.09));   // a topic's tag
 @media (max-width: 575.98px) { #quarto-content .leap-writers { grid-template-columns: minmax(0, 1fr); } }
 // a row that scrolls by a card (recommended authors)
 #quarto-content .leap-writers.is-row[data-turn="ends"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-  scrollbar-width: none; margin-top: 24px; padding: 2px; margin-left: -2px; margin-right: -2px;
+  scrollbar-width: none; margin-top: 24px; padding: 2px; margin-left: -2px; margin-right: -2px; scroll-padding: 0 2px;
   &::-webkit-scrollbar { display: none; }
   &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; }
   > .leap-writer { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; padding: 20px 24px 14px; }
@@ -3278,6 +3278,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     &::-webkit-scrollbar { display: none; }
+    &:empty { display: none; }
     a { flex: none; padding: 6px 10px; background: $chip; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
       color: $leap-black; text-decoration: none; white-space: nowrap;
       &:focus-visible { outline-offset: -2px; }
@@ -3306,6 +3307,8 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
   &:has(.leap-cover:active) { background: $leap-yellow; color: $ink;
     h2, .leap-who, .leap-say, .leap-date { color: $ink; } }
 }
+// side by side, the picture fills the height of the tallest slide's words
+@media (min-width: 900px) { #quarto-content .leap-slide > .leap-pic { align-self: stretch; aspect-ratio: auto; min-height: 100%; } }
 // the pause button is drawn only for the keyboard
 #quarto-content .leap-lead-tools { position: absolute; right: calc(#{$frame-pad} + 8px); bottom: 8px; z-index: 4; }
 #quarto-content .leap-pause { appearance: none; width: 36px; height: 40px; display: flex; align-items: center; justify-content: center;
@@ -3317,7 +3320,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
 #quarto-content .leap-tile { position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid $line; background: $leap-white;
   h3 { margin: 0 0 8px; font-size: 19px; line-height: 25px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .leap-tile-body { display: flex; flex-direction: column; flex: 1 0 auto; padding: 20px; }
-  .leap-tile-foot { border-top: 1px solid $line; min-height: 35px; }
+  .leap-tile-foot { border-top: 1px solid $line; min-height: 35px; &[hidden] { display: none; } }
   .leap-tile-pic { display: block; min-width: 0; }
   &:has(.leap-cover:active) { background: $leap-yellow; color: $ink;
     .leap-date, .leap-say, .leap-strip a, .leap-who { color: $ink; } }
@@ -3371,7 +3374,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
   .leap-writer h3 { font-size: 27px; line-height: 36px; }
   .leap-writer.is-long h3 { font-size: 24.8px; }
   p.leap-writer-say { min-height: 44px; margin-top: 8px; -webkit-line-clamp: 2; }
-  .leap-writer li a { padding: 7px 0; }
+  .leap-writer li a { padding: 7px 0; > span { display: block; } }     // whole titles here
   p.leap-writer-all { padding-top: 6px; margin-bottom: -6px; a { padding: 9px 0; } }
 }
 
@@ -3897,7 +3900,16 @@ main.content #listing-author-articles { padding-bottom: 22px;
 
 @media (hover: hover) { .leap-person .leap-mail:hover:not(:active) { background: $point; } }
 // "Show all N articles", and the authors under the list
-main.content #listing-author-articles { .leap-show-all { display: flex; margin: 24px auto 0; &[hidden] { display: none; } } }
+// (at the list's left edge, as the board has it)
+main.content #listing-author-articles { .leap-show-all { display: flex; width: max-content; margin: 24px 0 0 max(0px, calc(50% - 560px)); &[hidden] { display: none; } } }
+@media (max-width: 1199.98px) { main.content #listing-author-articles .leap-show-all { margin-left: 4vw; } }
+@media (max-width: 991.98px) { main.content #listing-author-articles .leap-show-all { margin-left: 24px; } }
+@media (max-width: 575.98px) {
+  #quarto-content .leap-recommended { padding: 0 24px; margin-top: 48px; .leap-head { gap: 12px; h2 { font-size: 24px; } } }
+  // the arrows alone on a phone (the place in the row is still said aloud)
+  #quarto-content .leap-latest .leap-turn-where, #quarto-content .leap-recommended .leap-turn-where {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 #quarto-content .leap-recommended { box-sizing: content-box; max-width: 1120px; margin: 72px auto 24px; padding: 0 $frame-pad; }
 
 // ---- below the width for a side column --------------------------------------
