@@ -159,6 +159,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var now = [big].concat(best ? best.hand : pile.slice(0, cards.length - 1));
       lay(now);
       for (k in piles) piles[k] = piles[k].filter(function (d) { return now.indexOf(d) === -1; });
+      // none fitted: keep the taller height, so the page does not jump back later
+      if (grid.scrollHeight > height) { height = grid.scrollHeight; grid.style.minHeight = height + "px"; }
       picture(cards[0], big);
       pickNext();
       grid.classList.remove("is-turning");
