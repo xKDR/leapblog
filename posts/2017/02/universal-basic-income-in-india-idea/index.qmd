@@ -16,6 +16,7 @@ editors-abstract: >
   richer.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A quarter anna coin of the East India Company, 1858. Photograph by 5snake5, 2019, CC0, via Wikimedia Commons, changed."
 categories: [Publicfinance.expenditure.transfers]
 aliases:
   - /2017/02/universal-basic-income-in-india-idea.html

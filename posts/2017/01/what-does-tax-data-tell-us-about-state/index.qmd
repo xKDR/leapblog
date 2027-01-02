@@ -16,6 +16,7 @@ editors-abstract: >
   extra revenue for every tax.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An old petrol pump in Centreville, Alabama. Photograph by John Margolies, 1979, Library of Congress, public domain, via Wikimedia Commons, changed."
 categories: [Public Finance (Tax)]
 aliases:
   - /2017/01/what-does-tax-data-tell-us-about-state.html

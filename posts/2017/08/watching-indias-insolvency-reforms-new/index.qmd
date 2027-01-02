@@ -22,6 +22,7 @@ editors-abstract: >
   can still be corrected.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Mr Buckingham's telescope. Engraving from The Engineer, artist not named, 1869, public domain, via Wikimedia Commons, changed."
 categories: [The Firm, Court Reforms, Legal Framework, Data Release, Bankruptcy, Legal System]
 aliases:
   - /2017/08/watching-indias-insolvency-reforms-new.html

@@ -15,6 +15,7 @@ editors-abstract: >
   a detailed plan for building the agency.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Plan of a garden maze, from De koninglycke hovenier. Engraving by Hendrik Causé, 1676, public domain, via Wikimedia Commons, changed."
 categories: [Financial Sector Policy, Consumer Protection]
 aliases:
   - /2017/01/establishing-financial-redress-agency.html

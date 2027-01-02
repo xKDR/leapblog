@@ -19,6 +19,7 @@ editors-abstract: >
   benefits.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Kolar Mission Plough, from the Mysore Agricultural Calendar. Artist not known, 1915, public domain, via Wikimedia Commons, changed."
 categories: [Politics, Publicfinance (Expenditure), Credit Market, Regulatory Effectiveness]
 aliases:
   - /2017/07/implementing-loan-waivers-lessons-from.html

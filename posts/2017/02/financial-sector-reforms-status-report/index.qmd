@@ -16,6 +16,7 @@ editors-abstract: >
   putting in more capital have not solved it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A steam engine. Ink and watercolour drawing, artist not named, 1870, public domain, via Wikimedia Commons, changed."
 categories: [Financial Sector Policy]
 aliases:
   - /2017/02/financial-sector-reforms-status-report.html

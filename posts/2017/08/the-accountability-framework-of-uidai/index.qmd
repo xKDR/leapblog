@@ -22,6 +22,7 @@ editors-abstract: >
   agencies.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A thumb print from a book page of eight fingerprints. Maker not known, about 1893 to 1903, Rijksmuseum, CC0, via Wikimedia Commons, changed."
 categories: [Aadhaar, Legal Framework]
 aliases:
   - /2017/08/the-accountability-framework-of-uidai.html

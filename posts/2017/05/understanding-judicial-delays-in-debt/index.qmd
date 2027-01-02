@@ -19,6 +19,7 @@ editors-abstract: >
   their processes.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An old hourglass, perhaps Georgian. Photograph by the Wellcome Collection, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Public Administration, Legal System]
 aliases:
   - /2017/05/understanding-judicial-delays-in-debt.html

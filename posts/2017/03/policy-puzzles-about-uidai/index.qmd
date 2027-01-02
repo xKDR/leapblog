@@ -15,6 +15,7 @@ editors-abstract: >
   standards of performance.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A drawing of a fingerprint, from the archives of Pearson Scott Foresman, public domain, via Wikimedia Commons, changed."
 categories: [Civil Liberties, Public Goods, Publicfinance.expenditure.transfers]
 aliases:
   - /2017/03/policy-puzzles-about-uidai.html

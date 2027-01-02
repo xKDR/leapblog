@@ -19,6 +19,7 @@ editors-abstract: >
   a fixed time.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A silver bedroom candlestick by Anthony Nelme, London, 1699 or 1700. Metropolitan Museum of Art, CC0, via Wikimedia Commons, changed."
 categories: [Bankruptcy, Credit Market, Banking, Legal System]
 aliases:
   - /2016/12/how-will-ibc-2016-deal-with-existing.html

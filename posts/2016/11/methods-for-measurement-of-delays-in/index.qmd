@@ -19,6 +19,7 @@ editors-abstract: >
   The method can be applied to large datasets.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Callipers by Moore & Wright of Sheffield, Second World War. Photograph by Auckland Museum, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Empirical Finance, Bankruptcy, Statistical System]
 aliases:
   - /2016/11/methods-for-measurement-of-delays-in.html

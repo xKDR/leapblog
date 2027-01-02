@@ -22,6 +22,7 @@ editors-abstract: >
   make such a measure possible.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The cargo steamer Sithonia, plate from the Zeitschrift des Vereines deutscher Ingenieure, 1902, public domain, via Wikimedia Commons, changed."
 categories: [Financial Sector Regulation, Statistical System]
 aliases:
   - /2017/05/measurement-of-exports-in-india.html

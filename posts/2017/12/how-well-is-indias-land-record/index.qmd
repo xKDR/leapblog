@@ -19,6 +19,7 @@ editors-abstract: >
   it.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A surveyor's transit, ink drawing by Pearson Scott Foresman, date not given, public domain, via Wikimedia Commons, changed."
 categories: [Public Administration, State Capacity, Land]
 aliases:
   - /2017/12/how-well-is-indias-land-record.html

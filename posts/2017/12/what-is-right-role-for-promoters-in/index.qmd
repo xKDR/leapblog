@@ -16,6 +16,7 @@ editors-abstract: >
   which is inefficient.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Revere Sugar Refinery, Boston. Engraving by John A. Lowell and Co., 1876, public domain, via Wikimedia Commons, changed."
 categories: [The Firm, Bankruptcy, Credit Market]
 aliases:
   - /2017/12/what-is-right-role-for-promoters-in.html

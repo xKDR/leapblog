@@ -25,6 +25,7 @@ editors-abstract: >
   than to collect land revenue.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Account book of the Hochstetter general store, before 1828, Wuerttemberg State Museum. Photograph by Andreas Praefcke, 2007, public domain, via Wikimedia Commons, changed."
 categories: [Public Administration, Infrastructure, Data Release, Land, Legal System]
 aliases:
   - /2017/12/digitising-land-record-management-in.html

@@ -21,6 +21,7 @@ editors-abstract: >
   daytime traffic, and that policy should differ by place.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "The Qutb Minar, Delhi. Photochrom print published by the Photoglob Co., about 1890, Library of Congress, public domain, via Wikimedia Commons, changed."
 categories: [Environment, Health Policy, Public Goods, Statistical System]
 aliases:
   - /2016/10/describing-delhis-air-quality-crisis.html

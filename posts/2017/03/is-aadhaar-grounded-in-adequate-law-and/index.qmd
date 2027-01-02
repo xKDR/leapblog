@@ -19,6 +19,7 @@ editors-abstract: >
   vacuum.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "An eye from Eight eyes, an engraving after Charles Le Brun. Photograph by Wellcome Collection, CC BY 4.0, via Wikimedia Commons, changed."
 categories: [Aadhaar, Legal Framework]
 aliases:
   - /2017/03/is-aadhaar-grounded-in-adequate-law-and.html

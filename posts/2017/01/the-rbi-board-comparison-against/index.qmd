@@ -19,6 +19,7 @@ editors-abstract: >
   then hold the RBI to them.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Account book of John Carlin, portrait painter, 1835 to 1856, The Metropolitan Museum of Art, CC0, via Wikimedia Commons, changed."
 categories: [Monetary Policy, Legal System]
 aliases:
   - /2017/01/the-rbi-board-comparison-against.html

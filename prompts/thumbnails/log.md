@@ -3376,3 +3376,1168 @@ India's visa policy reforms
 - Shows: An open passport. On the left are stamps for the three purposes in the article: tourism, business and medical care. On the right is a visa with two entries filled in and a third left open. The stamps and the visa are invented and copy no real document.
 - Yellow: the visa, on which the number of entries is not clear.
 - Drawn: 2027-01-02.
+
+## 2017-12-14 · how-well-is-indias-land-record
+
+How well is India's land record digitisation programme doing: Findings from Rajasthan
+
+- Folder: `posts/2017/12/how-well-is-indias-land-record/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/how-well-is-indias-land-record.py`.
+- Idea: In Rajasthan the land records on the computer often do not match the land: in 24 percent of the plots measured, the area was off by more than 20 percent.
+- Shows: A real drawing of a surveyor's transit on a drawn tripod, standing in invented fields. The dotted line is the plot as recorded, the solid one the plot as measured, 22 percent larger. That figure is an example and not one plot from the article.
+- Yellow: the plot as measured.
+- Picture from: Transit (PSF), Pearson Scott Foresman, date not given, public domain, https://commons.wikimedia.org/wiki/File:Transit_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2017-12-13 · commercial-wisdom-to-judicial
+
+Commercial wisdom to judicial discretion: NCLT reorients IBC
+
+- Folder: `posts/2017/12/commercial-wisdom-to-judicial/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/commercial-wisdom-to-judicial.py`.
+- Idea: A tribunal approved a rescue plan for a failed firm though too few of its creditors had voted for it.
+- Shows: A pile of eight ticked ballots, each a twelfth of the voting power, which makes 66.67 percent. The ninth, only dotted, would have reached the line at 75 percent. A gavel comes down all the same.
+- Yellow: the votes cast for the plan.
+- Drawn: 2027-01-02.
+
+## 2017-12-09 · what-is-right-role-for-promoters-in
+
+What is the right role for promoters in the bankruptcy process?
+
+- Folder: `posts/2017/12/what-is-right-role-for-promoters-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/what-is-right-role-for-promoters-in.py`.
+- Idea: Most Indian firms rest on hidden arrangements that only the owner knows about, so outsiders are afraid to bid for a failed firm and the owner wins it cheaply.
+- Shows: A real engraving of a factory over ground cut open, with seven drawn bombs buried in it, one for each kind of hidden arrangement the article lists. The article itself calls them buried IEDs. The factory stands for any firm, and nothing is said about the real one.
+- Yellow: the seven bombs.
+- Picture from: Revere Sugar Refinery, Boston, engraving by John A. Lowell and Co., 1876, public domain, https://commons.wikimedia.org/wiki/File:LOSSING(1876)_p179_REVERE_SUGAR_REFINERY,_BOSTON,_MA.jpg
+- Drawn: 2027-01-02.
+
+## 2017-12-08 · digitising-land-record-management-in
+
+Digitising land record management in Maharashtra
+
+- Folder: `posts/2017/12/digitising-land-record-management-in/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/digitising-land-record-management-in.py`.
+- Idea: Maharashtra has put the written land records of nearly all its talukas (sub-districts) on computers, but hardly any of the maps.
+- Shows: A real old account book, open. Its left page is ink on paper, and its right page has turned into 357 pixels, one for each taluka whose records are digital. The one dark place in the middle of the page is the taluka left out. The book is a German shop's ledger and stands for a land register.
+- Yellow: the 357 talukas whose written records are digital.
+- Picture from: Account book of the Hochstetter general store, before 1828, Andreas Praefcke, 2007, public domain, https://commons.wikimedia.org/wiki/File:Hauptbuch_Hochstetter_vor_1828.jpg
+- Drawn: 2027-01-02.
+
+## 2017-12-07 · understanding-recent-ibc-amendment
+
+Understanding the recent IBC (Amendment) Ordinance, 2017
+
+- Folder: `posts/2017/12/understanding-recent-ibc-amendment/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/understanding-recent-ibc-amendment.py`.
+- Idea: The Ordinance bars eight kinds of bidders from buying a failed firm, which leaves few to bid.
+- Shows: A real bentwood chair, shown three times, two of them behind a drawn rope. Above are nine bidding paddles, eight of them only dotted outlines, one for each barred category. The chairs and the ninth paddle are not counts.
+- Yellow: the rope that keeps bidders out.
+- Picture from: Bentwood Side Chair, Henry I. Seymour, 1870 to 1878, The Metropolitan Museum of Art, CC0, https://commons.wikimedia.org/wiki/File:Bentwood_Side_Chair_MET_235591.jpg
+- Drawn: 2027-01-02.
+
+## 2017-12-01 · estimating-potential-number-of-personal
+
+Estimating the potential number of personal insolvency cases at the DRT
+
+- Folder: `posts/2017/12/estimating-potential-number-of-personal/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/estimating-potential-number-of-personal.py`.
+- Idea: The debt recovery tribunals were full before they were asked to hear personal insolvency cases as well.
+- Shows: A crowd of dots pressing towards a door that is open only a crack, each dot about a thousand cases: 110 black ones pending in June 2017 and 26 yellow ones still to come. The 26 are our sum over the 20 districts in the article's Table 2, at its lowest default rate. The door is invented.
+- Yellow: the personal insolvency cases still to come.
+- Drawn: 2027-01-02.
+
+## 2017-11-23 · measuring-pre-and-post-gst-tax-cost-of
+
+Measuring the pre-and post-GST tax cost of investment
+
+- Folder: `posts/2017/11/measuring-pre-and-post-gst-tax-cost-of/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/measuring-pre-and-post-gst-tax-cost-of.py`.
+- Idea: The GST cut the tax on a new investment in India from 28 to 22 percent of what it earns.
+- Shows: A real drawing of a dynamo with a slice cut off it. The slice is 22 percent of its width, and the dotted strip is the 6 percent that is no longer taken. The labels on the original are taken off. In electricity the tax went up, which the picture does not show.
+- Yellow: the slice that goes to tax.
+- Picture from: Dynamo (PSF), Pearson Scott Foresman, date not given, public domain, https://commons.wikimedia.org/wiki/File:Dynamo_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2017-11-21 · bank-recapitalisation-myth-around
+
+Bank recapitalisation: The myth around growth capital
+
+- Folder: `posts/2017/11/bank-recapitalisation-myth-around/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/bank-recapitalisation-myth-around.py`.
+- Idea: The Rs. 2.11 trillion put into the public sector banks is too little even to cover their bad loans, so it cannot bring new lending.
+- Shows: A real drawing of a pail with a drawn hole in it. Money is poured in and runs out, and the level stands at 47 percent of the height, which is 2.11 out of the 4.5 trillion rupees needed to lend again. The dotted line is the level needed.
+- Yellow: the money put into the banks.
+- Picture from: Pail (PSF), Pearson Scott Foresman, date not given, public domain, https://commons.wikimedia.org/wiki/File:Pail_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2017-11-17 · dont-rush-to-ban-promoters-from-ibc
+
+Don't rush to ban promoters from the IBC process
+
+- Folder: `posts/2017/11/dont-rush-to-ban-promoters-from-ibc/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/dont-rush-to-ban-promoters-from-ibc.py`.
+- Idea: The owners of a failing firm are often the people best placed to save it, so a rule that bars them all can sink it.
+- Shows: The deck of a real ship in rough water in 1934, with nobody at the wheel. A drawn line of dots on the water is its course, which wanders and is invented. The ship stands for a firm in trouble. The real one was not in trouble as far as we know.
+- Yellow: the wheel, which waits for someone who knows how to steer.
+- Picture from: Aboard a ship on the open sea off Iceland, Willem van de Poll, 1934, CC0, https://commons.wikimedia.org/wiki/File:Aan_boord_van_een_schip_in_volle_zee_stuurrad_met_luchtkokers,_Bestanddeelnr_190-0420.jpg
+- Drawn: 2027-01-02.
+
+## 2017-11-13 · regulating-consumer-finance-do
+
+Regulating consumer finance: Do disclosures matter? The case of life insurance
+
+- Folder: `posts/2017/11/regulating-consumer-finance-do/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/regulating-consumer-finance-do.py`.
+- Idea: People offered life insurance took in one disclosure, the rate of return, and tuned out when they were told more.
+- Shows: A real drawing of spectacles in front of an invented policy full of small print, in which only one line can be read through the glasses.
+- Yellow: the one line that gets through.
+- Picture from: Spectacles (PSF), Pearson Scott Foresman, date not given, public domain, https://commons.wikimedia.org/wiki/File:Spectacles_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2017-09-20 · an-analysis-of-puttaswamy-supreme
+
+An analysis of Puttaswamy: The Supreme Court's privacy verdict
+
+- Folder: `posts/2017/09/an-analysis-of-puttaswamy-supreme/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/an-analysis-of-puttaswamy-supreme.py`.
+- Idea: Nine judges agreed that privacy is a fundamental right, and five of them share a test for when the state may override it.
+- Shows: A window at home with its shutters closed and, above them, a half round light of nine panes. The count is the article's: two of the judgments represent "the views of five judges", out of nine. Which panes are lit means nothing. All is drawn here, and no picture was fetched.
+- Yellow: five of the nine panes, lit: the majority of the nine judges who share a test for when privacy may be overridden.
+- Drawn: 2027-01-02.
+
+## 2017-09-02 · cost-of-compliance-for-clinical
+
+Cost of compliance for clinical establishments
+
+- Folder: `posts/2017/09/cost-of-compliance-for-clinical/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/cost-of-compliance-for-clinical.py`.
+- Idea: Meeting the new standard for a basic doctor's clinic would cost about 50 rupees a patient, and nobody has shown what patients gain.
+- Shows: A real old stethoscope with a large price tag tied to it. The tag and its string are drawn, and the tag carries no figure. The stethoscope is a historical one and stands for doctors in general.
+- Yellow: the price tag, what the rules cost a small clinic.
+- Picture from: Allison's differential binaural stethoscope, London, photograph by the Wellcome Collection, undated, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Allison%E2%80%99s_differential_binaural_stethoscope,_London,_England_Wellcome_L0058150.jpg
+- Drawn: 2027-01-02.
+
+## 2017-08-30 · watching-indias-insolvency-reforms-new
+
+Watching India's insolvency reforms: A new dataset of insolvency cases
+
+- Folder: `posts/2017/08/watching-indias-insolvency-reforms-new/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/watching-indias-insolvency-reforms-new.py`.
+- Idea: A new dataset of the first 110 cases decided lets anyone see how the insolvency law works in practice.
+- Shows: A real engraved telescope trained on eleven case files, each of them ten cases. Each black square is a case: eleven files of ten make 110. The observatory, the man and the yard in the engraving are left out. The telescope stands for close watching and is not in the article.
+- Yellow: the eleven files: the 110 decided cases that the authors collected and read.
+- Picture from: Buckingham telescope, engraving in The Engineer, artist unknown, 1869, public domain, https://commons.wikimedia.org/wiki/File:Buckingham_telescope_-_Im1869EnV27-p005.jpg
+- Drawn: 2027-01-02.
+
+## 2017-08-23 · flat-buyers-under-ibc-creditors-or
+
+Flat buyers under IBC: Creditors or consumers?
+
+- Folder: `posts/2017/08/flat-buyers-under-ibc-creditors-or/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/flat-buyers-under-ibc-creditors-or.py`.
+- Idea: People who paid in advance for flats that were never finished do not know where they stand when the builder goes bankrupt.
+- Shows: A real tower that is still a bare steel frame, with eight of its bays filled in. The building is the Flatiron Building in New York, which was finished in 1902 and was offices. It stands for any unfinished block. Eight flats is not a figure from the article. The street behind it is left out.
+- Yellow: the eight bays, the flats that people have paid for and do not have.
+- Picture from: Framework of Flatiron Building, unknown photographer, about 1901, public domain, https://commons.wikimedia.org/wiki/File:Framework_of_Flatiron_Building.jpg
+- Drawn: 2027-01-02.
+
+## 2017-08-20 · the-accountability-framework-of-uidai
+
+The accountability framework of UIDAI: Concerns and solutions
+
+- Folder: `posts/2017/08/the-accountability-framework-of-uidai/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/the-accountability-framework-of-uidai.py`.
+- Idea: The authority behind Aadhaar checks everyone's fingerprints, but the law asks for no account of how well it does so.
+- Shows: A real thumb print under a magnifying glass. In the glass is a form with three boxes, none of them ticked. The magnifying glass and the form are drawn. The three boxes stand for the three things in the line quoted: enrolment, failures and breaches. The print is an old one from a French book on police photography and has nothing to do with Aadhaar.
+- Yellow: the glass with the empty form: the checks on the authority's own work that the law does not ask for.
+- Picture from: Acht vingerafdrukken (eight fingerprints), maker unknown, about 1893 to 1903, Rijksmuseum, CC0, https://commons.wikimedia.org/wiki/File:Acht_vingerafdrukken,_RP-F-2001-7-117-26.jpg
+- Drawn: 2027-01-02.
+
+## 2017-08-12 · indian-corporations-have-weak-earnings
+
+Indian corporations have weak earnings growth
+
+- Folder: `posts/2017/08/indian-corporations-have-weak-earnings/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/indian-corporations-have-weak-earnings.py`.
+- Idea: Share prices are near their highest ever for what firms earn, yet the earnings of Indian firms have not grown in ten years.
+- Shows: A real engraved balloon in the sky at the end of a climbing row of candlesticks, over a flat row of bars. The bars use three figures: the index of earnings at 996 in 2010 and 784 in late 2016, and a value of 817 for 2006 worked back from the growth rate of -0.41 per cent a year. The years between are straight lines. The candlesticks are illustrative. The balloon stands for high valuations and is not in the article. Its wings are left out.
+- Yellow: the eleven bars, company earnings from 2006 to 2016, which end no higher than they began.
+- Picture from: Blanchard's Balloon, engraving in Wonderful Balloon Ascents by Fulgence Marion, 1870, public domain, https://commons.wikimedia.org/wiki/File:Wonderful_Balloon_Ascents,_1870_-_Blanchard%27s_Balloon.jpg
+- Drawn: 2027-01-02.
+
+## 2017-08-02 · rbis-proposal-for-public-credit-registry
+
+RBI's proposal for a Public Credit Registry
+
+- Folder: `posts/2017/08/rbis-proposal-for-public-credit-registry/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/rbis-proposal-for-public-credit-registry.py`.
+- Idea: India already has many databases of who has borrowed what, and nobody has explained why it needs one more.
+- Shows: A real card index cabinet, full of drawers, with one drawer pulled out. The cabinet held a library catalogue in Indianapolis and stands for any register. The number of drawers is the photograph's. A paper sign on top, a handwritten tab and the floor are left out.
+- Yellow: the cards in the open drawer, the one more registry of who owes what that the Reserve Bank proposes.
+- Picture from: Can You Believe They Are Giving These Away?, cogdogblog, 2009, CC BY 2.0, https://commons.wikimedia.org/wiki/File:2009-365-155_Can_You_Believe_They_Are_Giving_These_Away%3F_(3597095794).jpg
+- Drawn: 2027-01-02.
+
+## 2017-07-21 · implementing-loan-waivers-lessons-from
+
+Implementing loan waivers: Lessons from the 2008 All India Debt Waiver Scheme experience
+
+- Folder: `posts/2017/07/implementing-loan-waivers-lessons-from/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/implementing-loan-waivers-lessons-from.py`.
+- Idea: When farm loans were cancelled in 2008, in about a third of cases there was no proof that the farmer got the certificate.
+- Shows: A real engraved plough from Mysore over a field sown with 25 coins, eight of which are missing. Eight of 25 is 32 per cent. A missing acknowledgment is not proof that money was lost. Two spare shares shown beside the plough in the engraving are left out.
+- Yellow: the coins that are there, 17 of 25. The eight dotted rings are the 32 per cent of cases with no proof that the farmer was told.
+- Picture from: Kolar Mission Plough, from the Mysore Agricultural Calendar, 1915, possibly by Ranganayaklu Naidu, public domain, https://commons.wikimedia.org/wiki/File:Kolar_Mission_Plough.jpg
+- Drawn: 2027-01-02.
+
+## 2017-07-13 · the-indian-bankruptcy-reform-state-of
+
+The Indian bankruptcy reform: The state of the art, 2017
+
+- Folder: `posts/2017/07/the-indian-bankruptcy-reform-state-of/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/the-indian-bankruptcy-reform-state-of-2017.py`.
+- Idea: The new bankruptcy system needs nine parts that work together, and a year on some are still missing.
+- Shows: The wheels of a real engraved clock. One large wheel has been lifted out, and a dotted ring marks its place. The plate shows a striking clock. Its wheels do not stand one by one for the nine inputs. The bell, weights and pendulum are left out. The letters are the engraver's.
+- Yellow: the wheel that is not in place. The clearest case in the article is the information utilities, one of the nine things the reform needs.
+- Picture from: Clocks; a clock face (top), and mechanism (below), engraving by Andrew Bell, undated, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Clocks;_a_clock_face_(top),_and_mechanism_(below)._Engraving_Wellcome_V0023843.jpg
+- Drawn: 2027-01-02.
+
+## 2017-07-13 · replacing-fipb-with-standard-operating
+
+Replacing FIPB with Standard Operating Procedure not enough
+
+- Folder: `posts/2017/07/replacing-fipb-with-standard-operating/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/replacing-fipb-with-standard-operating.py`.
+- Idea: The board that cleared foreign investment is gone, but the notice with deadlines that replaced it is not law, so approvals can take as long as before.
+- Shows: A real 18th century door from Rajasthan, shut and locked, with a new notice pinned on it. The notice, padlock, beam and step are drawn. The door stands for a government approval and is not in the article. The carved lintel over it and the museum's label are left out.
+- Yellow: the notice with a clock on it: the new procedure and its time limits, which bind nobody.
+- Picture from: 18th century ivory door from Rajasthan in Raja Dinkar Kelkar Museum, Pune, Alexkom000, 2024, CC BY 4.0, https://commons.wikimedia.org/wiki/File:2024-03-22_18th_century_ivory_door_from_Rajastan_in_Raja_Dinkar_Kelkar_Museum,_Pune.jpg
+- Drawn: 2027-01-02.
+
+## 2017-07-12 · issues-with-regulation-of-information
+
+Issues with the regulation of Information Utilities
+
+- Folder: `posts/2017/07/issues-with-regulation-of-information/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/issues-with-regulation-of-information.py`.
+- Idea: The rules for information utilities leave debt records open to misuse and loss, so courts may not trust them.
+- Shows: A real iron safe that burglars cut open, in a police museum in 1922, with five drawn sheets of records spilling out. The burglary stands for gaps in the rules and is not in the article.
+- Yellow: the records of debt that were meant to be safe.
+- Picture from: An iron safe cracked with an oxygen cutter, police museum, Dresden, photographer not named, 1922, Spaarnestad collection, public domain, https://commons.wikimedia.org/wiki/File:Een_ijzeren_brandkast,_die_met_een_zuurstofapparaat_is_gekraakt,_in_het_politiemuseum_in_Dresden,_SFA022818117.jpg
+- Drawn: 2027-01-02.
+
+## 2017-07-06 · essar-steel-v-rbi-what-lies-ahead
+
+Essar Steel v. RBI: What lies ahead?
+
+- Folder: `posts/2017/07/essar-steel-v-rbi-what-lies-ahead/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/essar-steel-v-rbi-what-lies-ahead.py`.
+- Idea: In June 2017 the RBI picked defaulters by how they stood in March 2016, and did not say why.
+- Shows: A steel converter, cut open and tipped, pours its steel onto the first of sixteen squares. The squares are the months from March 2016 to June 2017, both included. The converter is not a picture of the company's works.
+- Yellow: the steel, and the month it lands on, March 2016.
+- Drawn: 2027-01-02.
+
+## 2017-07-03 · bankruptcy-process-and-utilisation-of
+
+Bankruptcy process and the utilisation of assets
+
+- Folder: `posts/2017/07/bankruptcy-process-and-utilisation-of/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/bankruptcy-process-and-utilisation-of.py`.
+- Idea: A good bankruptcy process keeps an airline's planes flying while its debts are sorted out. Forty Kingfisher planes sat idle for a year.
+- Shows: Forty parked airliners seen from above, the article's number, and one airliner flying over them. Some of the forty are partly hidden by it. The planes carry no airline's mark.
+- Yellow: the plane that keeps flying.
+- Drawn: 2027-01-02.
+
+## 2017-07-01 · using-bankruptcy-code-for-privatisation
+
+Using the bankruptcy code for privatisation of state owned firms that have a negative value
+
+- Folder: `posts/2017/07/using-bankruptcy-code-for-privatisation/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/using-bankruptcy-code-for-privatisation.py`.
+- Idea: A state firm that owes more than it is worth has a price below zero, and the bankruptcy code gives a way to sell it.
+- Shows: A real engraving of an old factory standing on the zero line of a scale. Its price tag hangs three steps below, and each step is 50 rupees, so it hangs at minus 150 as in the article's example. The factory is an American refinery and stands for any factory.
+- Yellow: the price, which is less than nothing.
+- Picture from: LOSSING(1876) p179 Revere Sugar Refinery, Boston, engraved by John A. Lowell & Co., 1876, public domain, https://commons.wikimedia.org/wiki/File:LOSSING(1876)_p179_REVERE_SUGAR_REFINERY,_BOSTON,_MA.jpg
+- Drawn: 2027-01-02.
+
+## 2017-07-01 · concerns-about-how-medical-council-of
+
+Concerns about how the Medical Council of India thinks about medical malpractice
+
+- Folder: `posts/2017/07/concerns-about-how-medical-council-of/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/concerns-about-how-medical-council-of.py`.
+- Idea: The Medical Council writes its code of ethics as moral advice and has no means to enforce it.
+- Shows: A real doctor's bag with a drawn page of three rules standing in it: patient records, names of drugs, and money from drug companies, the three parts the article reviews. The box for checking each rule is only dotted.
+- Yellow: the code of ethics, which nobody enforces.
+- Picture from: Leather doctor's bag with contents, English, 1890 to 1930, Science Museum, London, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Leather_doctor%27s_bag_with_contents,_English,_1890-1930._The_Wellcome_L0058359.jpg
+- Drawn: 2027-01-02.
+
+## 2017-06-30 · npa-ordinance-impact-of-secrecy-in-30
+
+NPA Ordinance: The impact of secrecy in ordinance making
+
+- Folder: `posts/2017/06/npa-ordinance-impact-of-secrecy-in-30/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/npa-ordinance-impact-of-secrecy-in-30.py`.
+- Idea: Bank shares climbed while the text of the ordinance was secret and fell sharply once it was public.
+- Shows: A drawn envelope shut with a real wax seal of 1790, and above it a price that climbs and then falls. The line follows the order of events in the text and is not the article's data.
+- Yellow: the fall, from the moment the text was made public.
+- Picture from: Cachet blason Christian von Bellawary 1790, National Archives of Estonia, CC0, https://commons.wikimedia.org/wiki/File:Cachet_blason_Christian_von_Bellawary_1790.jpg
+- Drawn: 2027-01-02.
+
+## 2017-06-30 · what-happens-to-private-airlines-when
+
+What happens to private airlines when Air India is privatised?
+
+- Folder: `posts/2017/06/what-happens-to-private-airlines-when/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/what-happens-to-private-airlines-when.py`.
+- Idea: A firm kept alive on subsidy hurts the healthy firms around it, so its exit is good news for them.
+- Shows: Four small airliner tail fins in front of one huge fin that is breaking up into pixels. Four is not a count from the article, and the fins carry no airline's mark.
+- Yellow: the four small fins, the healthy airlines that gain.
+- Drawn: 2027-01-02.
+
+## 2017-06-19 · movement-on-law-for-resolution
+
+Movement on the law for the Resolution Corporation
+
+- Folder: `posts/2017/06/movement-on-law-for-resolution/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/movement-on-law-for-resolution.py`.
+- Idea: The new law would let a financial firm fail in good order, with people's money safe.
+- Shows: A bank's safe sinks in deep water while a lifebuoy holds up the savings that were in it. The coins are not counted from the article.
+- Yellow: the depositors' money, which stays afloat.
+- Drawn: 2027-01-02.
+
+## 2017-05-27 · improved-measurement-of-exchange-market
+
+Improved measurement of exchange market pressure (EMP)
+
+- Folder: `posts/2017/05/improved-measurement-of-exchange-market/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/improved-measurement-of-exchange-market.py`.
+- Idea: A steady exchange rate can hide a currency under strong pressure, and a new measure shows that pressure.
+- Shows: A real engraving of a fitter's vice closed on a drawn coin. The coin does not move, and a level row of squares on both sides stands for a fixed rate. The row is a sign and not data.
+- Yellow: the coin, a currency under pressure that its price does not show.
+- Picture from: Fitter's vice (Parkinson's Perfect), from Rankin Kennedy, The Book of the Motor Car, 1912, public domain, https://commons.wikimedia.org/wiki/File:Fitter%27s_vice_(Parkinson%27s_Perfect).jpg
+- Drawn: 2027-01-02.
+
+## 2017-05-25 · regulatory-policy-in-india-moving
+
+Regulatory policy in India: Moving towards regulatory governance
+
+- Folder: `posts/2017/05/regulatory-policy-in-india-moving/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/regulatory-policy-in-india-moving.py`.
+- Idea: In India the State often owns firms in a market and also regulates it, so its interests conflict.
+- Shows: A football field from above with a referee's whistle on it, its cord tied to one of the players. Five counters a side is a choice for the picture and not a count.
+- Yellow: the whistle and the player who owns it: the State, referee and player at once.
+- Drawn: 2027-01-02.
+
+## 2017-05-15 · measurement-of-exports-in-india
+
+Measurement of exports in India
+
+- Folder: `posts/2017/05/measurement-of-exports-in-india/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/measurement-of-exports-in-india.py`.
+- Idea: Two separate official measures of India's exports, one from banks and one from customs, tell much the same story.
+- Shows: A cargo steamer from an engineer's plan of 1902, filled in black, between two drawn rulers that give almost the same length. The small difference between the rulers is illustrative, and the ship is not in the article.
+- Yellow: the two rulers, the two measures of exports.
+- Picture from: Sithonia 1902, plate from the Zeitschrift des Vereines deutscher Ingenieure, artist not named, 1902, public domain, https://commons.wikimedia.org/wiki/File:Sithonia_1902.JPG
+- Drawn: 2027-01-02.
+
+## 2017-05-09 · policy-implications-of-tata-docomo-order
+
+Policy implications of the Tata-Docomo order
+
+- Folder: `posts/2017/05/policy-implications-of-tata-docomo-order/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/policy-implications-of-tata-docomo-order.py`.
+- Idea: A foreign partner that wanted to leave an Indian telephone company had to fight for years, and the rules on leaving should be made simpler.
+- Shows: An Ericsson table telephone from the maker's own drawing of about 1890, filled in black. Its drawn cord is unplugged and runs out through a drawn open door. The telephone stands for a telephone company and is neither firm's product.
+- Yellow: the cord and its plug, the partner that is leaving.
+- Picture from: Ericsson Taxen ritn, Ericsson, about 1890, public domain, https://commons.wikimedia.org/wiki/File:Ericsson_Taxen_ritn.jpg
+- Drawn: 2027-01-02.
+
+## 2017-05-08 · understanding-recent-banking-regulation
+
+Understanding the recent Banking Regulation (Amendment) Ordinance, 2017
+
+- Folder: `posts/2017/05/understanding-recent-banking-regulation/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/understanding-recent-banking-regulation.py`.
+- Idea: The Ordinance gives the Reserve Bank two new powers over bad loans, when it already had wide powers to direct banks.
+- Shows: A row of five railway levers in their frame, three upright and two pulled over. The levers stand for the regulator's powers and are not in the article, and the number of black ones is illustrative.
+- Yellow: the two levers that have been pulled, for the two new sections, 35AA and 35AB.
+- Drawn: 2027-01-02.
+
+## 2017-05-05 · grievance-redress-and-enforcement
+
+Grievance redress and enforcement problems in the Aadhaar legal framework
+
+- Folder: `posts/2017/05/grievance-redress-and-enforcement/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/grievance-redress-and-enforcement.py`.
+- Idea: People whose Aadhaar goes wrong have nowhere effective to take a complaint.
+- Shows: A real window in England that has been filled in with bricks, with its stone frame made black. The counter and the six letters of complaint are drawn, and their number is illustrative.
+- Yellow: the letters, which nobody is there to take.
+- Picture from: Bricked-up window by the Rochdale Canal, Brearley (5212774004), Tim Green, 2010, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Bricked-up_window_by_the_Rochdale_Canal,_Brearley_(5212774004).jpg
+- Drawn: 2027-01-02.
+
+## 2017-05-03 · why-are-so-many-houses-vacant
+
+Why are so many houses vacant?
+
+- Folder: `posts/2017/05/why-are-so-many-houses-vacant/`
+- Paper: black. Kind: drawn scene. In code: `scripts/thumbnail-drawings/why-are-so-many-houses-vacant.py`.
+- Idea: Indian cities are short of housing and yet have millions of empty homes.
+- Shows: Three new blocks of flats at night with 48 windows, two of them lit. That is 4.2 per cent, against the 4.1 per cent of centrally sponsored homes in Delhi that were lived in in May 2016, the most extreme case in the article. The buildings are invented.
+- Yellow: the two lit windows, the only homes with someone in them.
+- Drawn: 2027-01-02.
+
+## 2017-05-01 · understanding-judicial-delays-in-debt
+
+Understanding judicial delays in debt tribunals
+
+- Folder: `posts/2017/05/understanding-judicial-delays-in-debt/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/understanding-judicial-delays-in-debt.py`.
+- Idea: More than half of the hearings in cases to recover bank debts fail, so the case does not move.
+- Shows: A real old hourglass turned on its side, so that no sand runs, above a row of twelve squares. Seven of the twelve are yellow, for the 58 per cent of hearings that failed (274 of 474). The hourglass is not in the article.
+- Yellow: the sand that has stopped and the seven failed hearings.
+- Picture from: Georgian? hourglass (L0011323), Wellcome Collection, undated, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Georgian%3F_hourglass_Wellcome_L0011323.jpg
+- Drawn: 2027-01-02.
+
+## 2017-05-01 · a-critique-of-rbis-proposal-to-regulate
+
+A critique of RBI's proposal to regulate pre-paid payment instruments in India
+
+- Folder: `posts/2017/05/a-critique-of-rbis-proposal-to-regulate/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/a-critique-of-rbis-proposal-to-regulate.py`.
+- Idea: The draft rules give banks' prepaid wallets an easier run than everyone else's.
+- Shows: Two lanes of a running track. A bank card has a clear run to the finish, and a wallet has four hurdles in front of it, one for each of the four advantages that the article lists.
+- Yellow: the four hurdles, which stand only in the lane of the companies that are not banks.
+- Drawn: 2027-01-02.
+
+## 2017-04-27 · building-blocks-of-jios-predatory
+
+Building blocks of Jio's predatory pricing analysis
+
+- Folder: `posts/2017/04/building-blocks-of-jios-predatory/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/building-blocks-of-jios-predatory.py`.
+- Idea: Before asking whether Jio's price is predatory, the Competition Commission must decide whether data is a market of its own.
+- Shows: A mobile phone standing on three toy blocks for voice, data and content, the three parts of a tariff plan. The phone is no particular model.
+- Yellow: the data block, the one the case is likely to turn on.
+- Drawn: 2027-01-02.
+
+## 2017-04-13 · retreat-from-private-infrastructure
+
+Retreat from private infrastructure projects
+
+- Folder: `posts/2017/04/retreat-from-private-infrastructure/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/retreat-from-private-infrastructure.py`.
+- Idea: Private companies have pulled back from building infrastructure, and the government has taken over.
+- Shows: The Forth Bridge in Scotland half built in 1887, with the missing span dotted in and the two sides brought closer together. Below is a row of 25 squares for the Rs. 25 trillion of private projects in 2011, five of them gone by 2017. The bridge is not in the article.
+- Yellow: the missing span and the five squares, the building that private companies no longer do.
+- Picture from: Forth Bridge, part of Inchgarvie and Queensferry works, showing the span to be bridged, Philip Phillips, 1887, public domain, https://commons.wikimedia.org/wiki/File:Forth_Bridge_-_Part_of_Inchgarvie_and_Queensferry_works,_showing_the_span_to_be_bridged.jpg
+- Drawn: 2027-01-02.
+
+## 2017-04-12 · emerging-themes-around-privacy-and-data
+
+Emerging themes around privacy and data protection
+
+- Folder: `posts/2017/04/emerging-themes-around-privacy-and-data/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/emerging-themes-around-privacy-and-data.py`.
+- Idea: India has no general law on privacy, so the protection that people get is patchy.
+- Shows: An open laptop with tape stuck over its camera and a padlock on a page of personal details. Taped cameras are not in the article.
+- Yellow: the tape, the small thing people do for themselves when nothing else protects their privacy.
+- Drawn: 2027-01-02.
+
+## 2017-04-11 · replace-voice-votes
+
+Replace voice votes
+
+- Folder: `posts/2017/04/replace-voice-votes/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/replace-voice-votes.py`.
+- Idea: When a bill is passed by shouting, nobody can know who voted for it. Electronic voting would record every member's vote.
+- Shows: The seats of a legislature from above, round the Speaker's table, each showing its own vote: a tick, a cross, or a dotted ring for a member who was absent. The votes and the number of seats are invented and are no real house.
+- Yellow: the seats that voted aye.
+- Drawn: 2027-01-02.
+
+## 2017-04-06 · does-nclt-have-enough-judges
+
+Does the NCLT have enough judges?
+
+- Folder: `posts/2017/04/does-nclt-have-enough-judges/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/does-nclt-have-enough-judges.py`.
+- Idea: With 14 benches the company law tribunal could dispose of only a fifth of the new cases that reach it in a year. It needs 69 benches just to keep up.
+- Shows: A real wooden office chair, empty, beside a taller tower of ten tied bundles of case papers. Two bundles of ten are black, for the 6,620 cases of 32,670 that could be heard (20.3 per cent). The chair comes from a museum in New Zealand and stands for a judge's. The bundles are drawn.
+- Yellow: the eight bundles that the judges cannot reach.
+- Picture from: Chair, office (AM 2003.83.4-1), Auckland War Memorial Museum, photograph by the museum, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Chair,_office_(AM_2003.83.4-1).jpg
+- Drawn: 2027-01-02.
+
+## 2017-04-03 · predatory-pricing-and-telecom-sector
+
+Predatory pricing and the telecom sector
+
+- Folder: `posts/2017/04/predatory-pricing-and-telecom-sector/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/predatory-pricing-and-telecom-sector.py`.
+- Idea: Very cheap phone service looks like an attempt to capture the market, but a customer who can take his number elsewhere cannot be captured.
+- Shows: A mast for mobile telephones with its signal in dots, and a large price tag tied to it whose arrow points down. The mast is no real mast and the tag shows no real price.
+- Yellow: the cut price.
+- Drawn: 2027-01-02.
+
+## 2017-03-31 · competition-issues-in-indias-online
+
+Competition issues in India's online economy
+
+- Folder: `posts/2017/03/competition-issues-in-indias-online/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/competition-issues-in-indias-online.py`.
+- Idea: Online firms lose large sums on discounts. The firm that can pay for them longest may end with the market to itself and raise prices.
+- Shows: A real Ambassador taxi printed on a discount coupon that a pair of scissors is cutting out. The article is about app taxis and this is an old street taxi. Its number plate, door number and badge are painted over. The coupon and the scissors are drawn.
+- Yellow: the taxi, sold under its cost.
+- Picture from: Ambassador taxi (7169255255), Kolkata, shankar s. from Dubai, 2009, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Ambassador_taxi_(7169255255).jpg
+- Drawn: 2027-01-02.
+
+## 2017-03-30 · drafting-hall-of-shame-mistake-in
+
+Drafting hall of shame: A mistake in the Reserve Bank of India Act, 1934
+
+- Folder: `posts/2017/03/drafting-hall-of-shame-mistake-in/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/drafting-hall-of-shame-mistake-in.py`.
+- Idea: Section 45ZL of the Reserve Bank of India Act sends the reader to its own sub-section (11), which does not exist.
+- Shows: A real printer's pointing hand, cut in wood, points at a gap in a drawn page of law. The hand is turned round as it would be when printed. The page copies no real page.
+- Yellow: the gap where the sub-section should be.
+- Picture from: Manicules en bois et en métal, Musée de l'imprimerie, Lyon, Romainbehar, 2022, CC0, https://commons.wikimedia.org/wiki/File:Lyon_2e_-_Mus%C3%A9e_de_l%27imprimerie_-_Ic%C3%B4nes_by_Susan_Kare_-_Manicules_en_bois_et_en_m%C3%A9tal.jpg
+- Drawn: 2027-01-02.
+
+## 2017-03-23 · policy-puzzles-about-uidai
+
+Policy puzzles about UIDAI
+
+- Folder: `posts/2017/03/policy-puzzles-about-uidai/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/policy-puzzles-about-uidai.py`.
+- Idea: The article lists nine policy questions about the authority that runs Aadhaar, in a debate that is not over.
+- Shows: A real drawing of a fingerprint cut into a jigsaw of nine pieces, one for each question. One piece is out and its place is a dotted hole. That it is one piece is a picture and not a count.
+- Yellow: the loose piece, a question that is still open.
+- Picture from: Fingerprint (PSF), archives of Pearson Scott Foresman, year not given, public domain, https://commons.wikimedia.org/wiki/File:Fingerprint_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2017-03-22 · is-aadhaar-grounded-in-adequate-law-and
+
+Is Aadhaar grounded in adequate law and regulations?
+
+- Folder: `posts/2017/03/is-aadhaar-grounded-in-adequate-law-and/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/is-aadhaar-grounded-in-adequate-law-and.py`.
+- Idea: A scheme that holds the records of a billion people should stand on sound law, but its rules leave important matters to be settled later by the authority itself.
+- Shows: An identity card with a real engraved eye on it, since Aadhaar records the iris, standing on a foundation of stone blocks with six blocks missing. Six of fifteen is a picture and not a count. The card copies no real card.
+- Yellow: the gaps in the foundation, the rules that were never written.
+- Picture from: Eight eyes, engraving after Charles Le Brun, Wellcome Collection, year not given, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Eight_eyes._Engraving_after_C._Le_Brun._Wellcome_V0009409.jpg
+- Drawn: 2027-01-02.
+
+## 2017-03-16 · irdas-commission-notification-hikes
+
+IRDAI’s commission notification hikes total compensation for insurance intermediaries
+
+- Folder: `posts/2017/03/irdas-commission-notification-hikes/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/irdas-commission-notification-hikes.py`.
+- Idea: The new rules let the seller of a life policy take up to 48 per cent of the first year's premium and 10 per cent at each renewal, which rewards new sales over keeping old policies alive.
+- Shows: A real old leather bag with a drawn umbrella, the sign of insurance, and under it the seller's commission in coins. The faces of the coins are as 48 to 10, for a pure risk policy with a premium every year. Four renewals are drawn and a real policy has more.
+- Yellow: the coin of the first year.
+- Picture from: Gladstone bag made of ox leather, puuikibeach, 2011, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Gladstone_bag_made_of_ox_leather.jpg
+- Drawn: 2027-01-02.
+
+## 2017-03-07 · the-size-of-personal-bank-credit-in
+
+The size of personal bank credit in India
+
+- Folder: `posts/2017/03/the-size-of-personal-bank-credit-in/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-size-of-personal-bank-credit-in.py`.
+- Idea: Loans to households are 98 per cent of all bank loan accounts and 44.3 per cent of the money lent.
+- Shows: Fifty loans as fifty coins: one huge coin with a factory on it, resting in a heap of 49 small ones with houses. In the wide picture it stands beside them. The count is 98 per cent of the accounts and the areas are 44.3 to 55.7, both to scale. Within each group the coins are drawn at the average size.
+- Yellow: the 49 small coins, the households.
+- Drawn: 2027-01-02.
+
+## 2017-03-01 · judicial-review-of-speakers-certificate
+
+Judicial review of the Speaker's certificate on the Aadhar Bill
+
+- Folder: `posts/2017/03/judicial-review-of-speakers-certificate/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/judicial-review-of-speakers-certificate.py`.
+- Idea: The Speaker certified the Aadhaar Bill as a money bill, so the upper house had no say. The Constitution calls that decision final, but the authors argue that the Supreme Court may still question it.
+- Shows: A printed bill with a large round stamp on it, a rupee sign for a money bill, and the hand stamp lifted above it. The Speaker certifies a bill in writing, so the stamp stands for the certificate and copies no real one.
+- Yellow: the mark of the stamp, which is the certificate.
+- Drawn: 2027-01-02.
+
+## 2017-02-28 · sustainable-strategy-to-eliminate
+
+Sustainable strategy to eliminate vector-borne diseases
+
+- Folder: `posts/2017/02/sustainable-strategy-to-eliminate/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/sustainable-strategy-to-eliminate.py`.
+- Idea: A disease that has been driven out comes back when nobody watches for it, and half of India's watch is not working.
+- Shows: A real scientific drawing of the mosquito Aedes aegypti inside a ring of 72 posts, one for each zonal malaria office in the article. Half are solid and half only dotted. Which posts stand together is illustrative.
+- Yellow: the 36 posts that work, 50 per cent of 72.
+- Picture from: A mosquito (Aedes aegypti), A. J. E. Terzi, Wellcome Collection, undated, CC BY 4.0, https://commons.wikimedia.org/wiki/File:A_mosquito_(Aedes_aegypti)._Coloured_drawing_by_A_Wellcome_V0022549.jpg
+- Drawn: 2027-01-02.
+
+## 2017-02-27 · protecting-retail-investors-interest-in
+
+Protecting retail investors' interest in the bond market
+
+- Folder: `posts/2017/02/protecting-retail-investors-interest-in/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/protecting-retail-investors-interest-in.py`.
+- Idea: The documents that sell bonds to small investors make even the return hard to find.
+- Shows: A real interest coupon of 1810 with its interest covered by drawn squares. Under it are fifteen squares for the fifteen people in the article's survey. The survey used an Indian offer document of our own time, and on the real coupon the interest is plain to read.
+- Yellow: the return that is hidden, and the three people of fifteen (20 per cent) who found the yield for the longest tenure.
+- Picture from: Coupon of a bond of 1000 guilders at two and a half per cent, signed J.N. Bosch, 1810, public domain, https://commons.wikimedia.org/wiki/File:Coupon_van_een_obligatie_van_f_1000,-_met_interest_van_2,5_%25,_objectnr_16280_cropped.jpg
+- Drawn: 2027-01-02.
+
+## 2017-02-17 · financial-sector-reforms-status-report
+
+Financial sector reforms: A status report, 2017
+
+- Folder: `posts/2017/02/financial-sector-reforms-status-report/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/financial-sector-reforms-status-report.py`.
+- Idea: Most of the financial reforms are moving in the right direction, and two are not.
+- Shows: A real engineer's drawing of a steam engine heading right, over a row of eleven coins, nine going right and two going left. The article says most and gives no count: eleven subjects less the two exceptions it names is our count.
+- Yellow: the nine subjects that are moving forward.
+- Picture from: A Steam Engine, artist not named, 1870, public domain, https://commons.wikimedia.org/wiki/File:Anon_-_A_Steam_Engine_-_11911.jpg
+- Drawn: 2027-01-02.
+
+## 2017-02-16 · monetary-policy-strategy-for-2017
+
+Monetary policy strategy for 2017
+
+- Folder: `posts/2017/02/monetary-policy-strategy-for-2017/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/monetary-policy-strategy-for-2017.py`.
+- Idea: Small cuts in the interest rate do little in India, so the cut has to be a large one.
+- Shows: A staircase with three small steps and then a very deep one. At its foot is a percent sign whose rings are a real half rupee coin, used twice. The heights of the steps are illustrative.
+- Yellow: the percent sign and the long fall to it, the large cut that is needed.
+- Picture from: Half rupee of British India, 1945, reverse, 5snake5, 2019, CC0, https://commons.wikimedia.org/wiki/File:India_-_British,_Half_Rupee_1945_-_reverse.jpg
+- Drawn: 2027-01-02.
+
+## 2017-02-16 · rbi-reforms-in-light-of-demonetisation
+
+RBI reforms in the light of the demonetisation episode
+
+- Folder: `posts/2017/02/rbi-reforms-in-light-of-demonetisation/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/rbi-reforms-in-light-of-demonetisation.py`.
+- Idea: Weaknesses that the Reserve Bank has had for years are what let demonetisation happen.
+- Shows: The real Reserve Bank building in Kolkata, cut out of a photograph, with one storey slid out of line and a dotted outline where it belongs. The slipped storey is our change.
+- Yellow: the storey that is out of place, the fault in the institution.
+- Picture from: Reserve Bank of India, 9 Netaji Subash Road, Kolkata, Biswarup Ganguly, 2016, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Reserve_Bank_of_India_-_9_Netaji_Subash_Road_-_Eastern_View_-_Kolkata_2016-06-02_4337.JPG
+- Drawn: 2027-01-02.
+
+## 2017-02-12 · universal-basic-income-in-india-idea
+
+Universal basic income in India: An idea whose time has not come
+
+- Folder: `posts/2017/02/universal-basic-income-in-india-idea/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/universal-basic-income-in-india-idea.py`.
+- Idea: Paying every person half a dollar a day would cost more than the whole revenue of the central government.
+- Shows: Four drawn homes, with a real quarter anna coin coming down on each of three and only the dotted outline of a coin over the fourth. Revenue of 9 per cent of GDP against a cost of 11.9 per cent is about three coins of four. Which home goes without means nothing.
+- Yellow: the three coins there is money for.
+- Picture from: East India Company, One Quarter Anna, 1858, reverse, 5snake5, 2019, CC0, https://commons.wikimedia.org/wiki/File:East_India_Company,_One_Quarter_Anna_1858_-_reverse.jpg
+- Drawn: 2027-01-02.
+
+## 2017-02-09 · notes-on-union-budget-2017-18
+
+Notes on Union Budget 2017-18
+
+- Folder: `posts/2017/02/notes-on-union-budget-2017-18/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/notes-on-union-budget-2017-18.py`.
+- Idea: The budget does three things well and leaves seven older fiscal problems mostly where they were.
+- Shows: A real leather despatch box, which is not a budget box, with ten drawn sheets: three ticked and seven only dotted outlines. On some of the seven the article sees a small step forward.
+- Yellow: the three ticked sheets, what the budget did well.
+- Picture from: Box, despatch (AM 1961.65-1), Auckland Museum, undated, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Box,_despatch_(AM_1961.65-1).jpg
+- Drawn: 2027-01-02.
+
+## 2017-02-01 · distortions-in-indian-land-collateral
+
+Distortions in the Indian land collateral market
+
+- Folder: `posts/2017/02/distortions-in-indian-land-collateral/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/distortions-in-indian-land-collateral.py`.
+- Idea: A bank may sell tribal land without going to court but may not sell a home with a protected tenant, though both are governed by state laws.
+- Shows: Two slabs of ground, one with a field and an open padlock, one with a block of flats and a shut padlock. The crop and the windows count nothing.
+- Yellow: the two padlocks, the same right of the same bank, open in one case and shut in the other.
+- Drawn: 2027-01-02.
+
+## 2017-01-29 · are-states-really-at-centre-myth-and
+
+Are states really at the centre? Myth and reality
+
+- Folder: `posts/2017/01/are-states-really-at-centre-myth-and/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/are-states-really-at-centre-myth-and.py`.
+- Idea: The states' share of taxes seemed to jump from 32 to 42 per cent, but the real rise was from 39 to 42.
+- Shows: A real quarter anna coin of 1862 with a wedge of 42 per cent pulled out. Seven drawn squares along its rim are the seven points of other grants that were folded in. The angles are drawn to the article's figures.
+- Yellow: the thin slice of 3 per cent, which is all that was really added.
+- Picture from: One Quarter Anna of British India, 1862, reverse, 5snake5, 2019, CC0, https://commons.wikimedia.org/wiki/File:India_-_British,_One_Quarter_Anna_1862_-_reverse.jpg
+- Drawn: 2027-01-02.
+
+## 2017-01-27 · establishing-financial-redress-agency
+
+Establishing the Financial Redress Agency
+
+- Folder: `posts/2017/01/establishing-financial-redress-agency/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/establishing-financial-redress-agency.py`.
+- Idea: A customer with a complaint is sent from one office to another, and a single agency would take every complaint.
+- Shows: A real plan of a garden maze of 1676 with six black squares for the six forums the article names. A straight road is drawn through the hedges to a tick. Where the squares stand is illustrative.
+- Yellow: the straight road and the answer at its end, the single agency.
+- Picture from: De koninglycke hovenier, plate of garden mazes, Hendrik Causé, 1676, public domain, https://commons.wikimedia.org/wiki/File:De_koninglycke_hovenier_aanwyzende_de_middelen_om_boomen_(8270491720).jpg
+- Drawn: 2027-01-02.
+
+## 2017-01-25 · how-would-demonetisation-have-shaped-up
+
+How would demonetisation have shaped up under an improved RBI board?
+
+- Folder: `posts/2017/01/how-would-demonetisation-have-shaped-up/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/how-would-demonetisation-have-shaped-up.py`.
+- Idea: The board that recommended demonetisation was mostly empty: of its 21 seats 11 were vacant, and only four of the members present could vote.
+- Shows: A board table from above with its 21 chairs and a crossed-out banknote on it. Eleven chairs are only dotted, for the vacant seats. Four black chairs attended without a vote, and two grey ones were appointed but did not attend. Who sits where is invented, and the note copies no real one.
+- Yellow: the four members who could vote.
+- Drawn: 2027-01-02.
+
+## 2017-01-24 · the-rbi-board-comparison-against
+
+The RBI board: Comparison against international benchmarks
+
+- Folder: `posts/2017/01/the-rbi-board-comparison-against/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/the-rbi-board-comparison-against.py`.
+- Idea: Other central banks publish full minutes of their board meetings. The RBI puts out a short press release with a two line summary.
+- Shows: A real old account book, written full, with 15 squares under it, and one slip with two lines and one square. Each square is 142 words: about 2,100 for the minutes of the Bank of England's court, and 142 for the RBI's press release. The book holds a painter's accounts and stands for a full record. The slip is invented.
+- Yellow: the slip and its one square, all that the RBI says.
+- Picture from: Account Book Ledger, John Carlin, 1835 to 1856, The Metropolitan Museum of Art, CC0, https://commons.wikimedia.org/wiki/File:Account_Book_Ledger_MET_DP214203.jpg
+- Drawn: 2027-01-02.
+
+## 2017-01-24 · judicial-procedures-will-make-or-break
+
+Judicial procedures will make or break the Insolvency and Bankruptcy Code
+
+- Folder: `posts/2017/01/judicial-procedures-will-make-or-break/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/judicial-procedures-will-make-or-break.py`.
+- Idea: The bankruptcy law gives the tribunal 14 days to admit a case, but its rules still want applications on paper, stitched together as a book.
+- Shows: An engraving of Singer's original sewing machine, stitching drawn pages together, and 14 squares for the 14 days. The maker's name is painted out. The pages are invented, and the rule asks for stitching, not for a machine.
+- Yellow: the thread, from its spool down the edge of the pages.
+- Picture from: EB1911 Sewing Machine - Singer's original, Encyclopaedia Britannica, 11th edition, artist not named, 1911, public domain, https://commons.wikimedia.org/wiki/File:EB1911_Sewing_Machine_-_Singer%27s_original.jpg
+- Drawn: 2027-01-02.
+
+## 2017-01-23 · trais-consultation-towards-net
+
+TRAI's consultation towards a net neutrality framework in India
+
+- Folder: `posts/2017/01/trais-consultation-towards-net/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/trais-consultation-towards-net.py`.
+- Idea: The net neutrality debate is about whether an internet company may block, slow or favour some traffic.
+- Shows: A real network plug with eight lanes of square packets running from its eight wires. Seven lanes are thinly filled and one is packed. The number of packets is invented, and in a real cable the wires do not each carry a different service.
+- Yellow: the lane that is favoured.
+- Picture from: Stecker RJ45 568B, Markus Bärlocher, 2014, CC0, https://commons.wikimedia.org/wiki/File:Stecker_RJ45_568B.jpg
+- Drawn: 2027-01-02.
+
+## 2017-01-16 · what-does-tax-data-tell-us-about-state
+
+What does the tax data tell us about the state of the economy?
+
+- Folder: `posts/2017/01/what-does-tax-data-tell-us-about-state/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/what-does-tax-data-tell-us-about-state.py`.
+- Idea: Excise duty rose fast in 2016, but nearly all of the rise came from higher rates and not from a growing economy.
+- Shows: A real old petrol pump beside two stacks of squares, one square for each percentage point of the rise: 45 in April to October 2016 and 34 in November, rounded from 45 and 33.7. The black squares, four and none, are what is left without the higher rates. The pump stands for petrol, from which most excise comes, and how full its glass is means nothing.
+- Yellow: the part of the rise that came from higher rates, and the petrol in the pump.
+- Picture from: Visible gas pump, Centreville, Alabama, John Margolies, 1979, Library of Congress, public domain, https://commons.wikimedia.org/wiki/File:Visible_gas_pump,_Centreville,_Alabama_LCCN2017707804.tif
+- Drawn: 2027-01-02.
+
+## 2017-01-13 · south-africa-vs-india-alternative-paths
+
+South Africa vs. India: Alternative paths to financial reforms
+
+- Folder: `posts/2017/01/south-africa-vs-india-alternative-paths/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/south-africa-vs-india-alternative-paths.py`.
+- Idea: South Africa put its financial reform into one complete law that is still not final. India made a complete plan and carries it out in many small steps.
+- Shows: A river from above, with one long bridge that stops short of the far bank and a line of stepping stones below it. Seven stones are the seven steps the article lists for India. How much of the bridge is missing and the two dotted stones are illustrative.
+- Yellow: the seven stones, the steps India had taken.
+- Drawn: 2027-01-02.
+
+## 2017-01-06 · measuring-outputs-v-outcomes-did
+
+Measuring outputs v. outcomes: Did the restriction on foreign investment in rupee-debt work?
+
+- Folder: `posts/2017/01/measuring-outputs-v-outcomes-did/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/measuring-outputs-v-outcomes-did.py`.
+- Idea: Making a rule is an output. The rule on foreign investment in rupee debt was made, but the money did not move to long-term debt as intended.
+- Shows: An engraving of an Edison lamp whose switch has been turned. The lamp is dark and its rays are only dotted. The switch is drawn larger than it was. The lamp is a picture of cause and effect and is not in the article.
+- Yellow: the switch, the rule that was made.
+- Picture from: The Edison Incandescent Lamp detached from and screwed in socket, maker not known, 1883, public domain, https://commons.wikimedia.org/wiki/File:The_Edison_Incandescent_Lamp_detached_from_and_screwed_in_socket.jpg
+- Drawn: 2027-01-02.
+
+## 2017-01-06 · should-we-be-uploading-firs-on-internet
+
+Should we be uploading FIRs on the internet?
+
+- Folder: `posts/2017/01/should-we-be-uploading-firs-on-internet/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/should-we-be-uploading-firs-on-internet.py`.
+- Idea: Once a police report is online, anyone can find it and use it against the person it names.
+- Shows: A web browser with a police report open in it, real old handcuffs lying on the report, and five mouse pointers. The report is invented and copies no real one. The handcuffs stand for an accusation of crime and are not in the article. Five pointers is not a count.
+- Yellow: the report, open to all.
+- Picture from: Houdini's Handcuffs, McCord Museum, Montreal, Kaldari, 2017, CC0, https://commons.wikimedia.org/wiki/File:Houdini%27s_Handcuffs.jpg
+- Drawn: 2027-01-02.
+
+## 2016-12-26 · whats-meaning-of-250-change-sa
+
+What's the meaning of a 250% change, SA annualised?
+
+- Folder: `posts/2016/12/whats-meaning-of-250-change-sa/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/whats-meaning-of-250-change-sa.py`.
+- Idea: Lorry sales fell by 15.1% in November 2016. An annualised figure takes that one month's fall and repeats it for a year, so it looks like a collapse.
+- Shows: A real early motor lorry with a bar chart of lorry sales: a black bar for October, 31,845, a bar for November, 27,049, and eleven dotted bars that repeat the same fall. The bars are to scale. The lorry is an English one of about a century earlier, and the lettering on it is painted over.
+- Yellow: November, the one real fall.
+- Picture from: Early lorry, Beacon Laundry, Crowborough, photographer not known, before 1920, public domain, https://commons.wikimedia.org/wiki/File:Early_lorry,_Beacon_Laundry,_Crowborough.JPG
+- Drawn: 2027-01-02.
+
+## 2016-12-08 · designing-payout-phase-of-new-pension
+
+Designing the payout phase of the National Pension System
+
+- Folder: `posts/2016/12/designing-payout-phase-of-new-pension/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/designing-payout-phase-of-new-pension.py`.
+- Idea: On retiring, a member of the National Pension System must put 40% of the savings into an annuity, which pays out a little at a time.
+- Shows: A drawn tank of savings in ten equal parts with a real brass tap on its side. Coins drip from the tap one at a time. The number of coins is illustrative.
+- Yellow: four of the ten parts, the 40% that must become an annuity, and the coins it pays.
+- Picture from: Brass water tap, Anita Martinz, 2007, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Brass_water_tap.jpg
+- Drawn: 2027-01-02.
+
+## 2016-12-05 · how-will-ibc-2016-deal-with-existing
+
+How will IBC 2016 deal with existing bank NPAs?
+
+- Folder: `posts/2016/12/how-will-ibc-2016-deal-with-existing/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/how-will-ibc-2016-deal-with-existing.py`.
+- Idea: The new bankruptcy law can end old cases, but after years of delay only about a quarter of the money can still be got back.
+- Shows: A real silver candlestick of 1699 or 1700 holding a drawn candle made of coins, alight and burned low. The dotted outline is its height at the start. 6 coins are left of 23, which is the 26 cents in the dollar that the article quotes for India. The candle is not in the article.
+- Yellow: the coins that are left and the flame, the money that can still be recovered.
+- Picture from: Chamberstick by Anthony Nelme, London, 1699 or 1700, Metropolitan Museum of Art, CC0, https://commons.wikimedia.org/wiki/File:Chamberstick_MET_193763.jpg
+- Drawn: 2027-01-02.
+
+## 2016-12-04 · watching-markets-work-dramatic-events
+
+Watching markets work: The dramatic events of 8 November 2016
+
+- Folder: `posts/2016/12/watching-markets-work-dramatic-events/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/watching-markets-work-dramatic-events.py`.
+- Idea: Two great shocks, the end of the large rupee notes and the election of Donald Trump, reached India's markets on one morning.
+- Shows: Two real bolts of lightning striking one candlestick of a drawn share chart. One bolt is mirrored, one is turned, and they are brought together. The candlesticks follow the course the article tells and are not drawn from the price data.
+- Yellow: the two bolts and the day they hit.
+- Picture from: Lightning (3762199212), John Fowler, 2009, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Lightning_(3762199212).jpg
+- Drawn: 2027-01-02.
+
+## 2016-12-02 · the-demonetisation-decision-event
+
+The demonetisation decision: Event, impact, narrative and meaning
+
+- Folder: `posts/2016/12/the-demonetisation-decision-event/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-demonetisation-decision-event.py`.
+- Idea: A blow aimed at hidden wealth fell on everyone who lives by cash, and is likely to cost more than it gains.
+- Shows: A gullak, the clay money pot of Indian households, broken open with its coins spilling out. The pot stands for household savings and is not in the article. The number of coins counts nothing.
+- Yellow: the coins, the cash of ordinary people.
+- Drawn: 2027-01-02.
+
+## 2016-12-01 · demonetisation-needs-parliamentary-law
+
+Demonetisation needs a parliamentary law to be fool-proof
+
+- Folder: `posts/2016/12/demonetisation-needs-parliamentary-law/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/demonetisation-needs-parliamentary-law.py`.
+- Idea: A notification can end a note's use as money, but only a law can end the promise printed on it.
+- Shows: A real five rupee note of the Government of India of 1871, crossed out with black squares that pass behind the printed promise. The note is far older than the ones the article is about, but carries the same kind of promise.
+- Yellow: the promise to pay the bearer, which still stands.
+- Picture from: Five rupees, Government of India, Calicut or Madras, 24 June 1871, public domain, https://commons.wikimedia.org/wiki/File:Government_of_India_-_Five_Rupees_-_Uniface_with_Green_under_print.jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-30 · intrusive-detail-in-rules-associated
+
+Intrusive detail in the rules associated with de-monetisation
+
+- Folder: `posts/2016/11/intrusive-detail-in-rules-associated/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/intrusive-detail-in-rules-associated.py`.
+- Idea: The rules on taking out one's own cash changed every few days and grew so detailed that the authorities were tied up in them.
+- Shows: A cash machine with a note half out, wound round with four bands of tape, one for each of the four changes of the rules that the article lists in November 2016.
+- Yellow: the tape, the rules.
+- Drawn: 2027-01-02.
+
+## 2016-11-25 · problematic-terms-in-demonetisation
+
+Problematic terms in the demonetisation debate
+
+- Folder: `posts/2016/11/problematic-terms-in-demonetisation/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/problematic-terms-in-demonetisation.py`.
+- Idea: the debate took its words from the Government, and the main one hides the act it names, so its place in the dictionary has no meaning.
+- Shows: an open dictionary. The left page has neat entries; on the right page a small banknote is the picture for one large entry, and the space for the meaning holds only dots. The dictionary is a sign and is not in the article.
+- Yellow: the missing meaning.
+- Drawn: 2027-01-02.
+
+## 2016-11-25 · methods-for-measurement-of-delays-in
+
+Methods for measurement of delays in the bankruptcy process
+
+- Folder: `posts/2016/11/methods-for-measurement-of-delays-in/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/methods-for-measurement-of-delays-in.py`.
+- Idea: The delay in a bankruptcy should be counted from the day the firm ran out of money, not from the day a case was filed.
+- Shows: A real pair of callipers closed on a drawn clock. The face stands for the 3,520 days from Kingfisher Airlines meeting all three tests of distress to the order to wind it up. The callipers are opened a little wider than in the photograph.
+- Yellow: 57 in 100 of the clock, the days before any case was filed, which the usual measure leaves out. The start is taken as 31 March 2007.
+- Picture from: Callipers by Moore & Wright, Sheffield, Second World War, Auckland Museum, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Callipers_(AM_2001.25.47-1).jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-22 · sebis-proposals-on-advisors-and
+
+SEBI's proposals on advisors and distributors
+
+- Folder: `posts/2016/11/sebis-proposals-on-advisors-and/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/sebis-proposals-on-advisors-and.py`.
+- Idea: SEBI wants sellers of funds to describe them without giving advice, but the two cannot be told apart cleanly.
+- Shows: Two speech bubbles that overlap, one with a small share chart (describing a fund) and one with a tick (recommending it), and a dotted line that tries to run between them. The size of the overlap measures nothing.
+- Yellow: the overlap, where describing already sounds like recommending.
+- Drawn: 2027-01-02.
+
+## 2016-11-18 · legal-questions-about-demonetisation
+
+Legal questions about demonetisation: What happens to the assets that back extinguished rupee notes
+
+- Folder: `posts/2016/11/legal-questions-about-demonetisation/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/legal-questions-about-demonetisation.py`.
+- Idea: If old notes never come back, the central bank is left with assets that back nothing, and the law does not say whose they are.
+- Shows: A real vault stacked with gold bars, about 1935, with a drawn label hung in front of it whose name line is blank. The vault is not the Reserve Bank's; gold is one of the three kinds of asset the article names.
+- Yellow: the gold, the assets left over.
+- Picture from: Photograph of a vault with gold bars, about 1935, US National Archives 296609, public domain, https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-18 · long-journey-to-sound-capital-controls
+
+Long journey to sound capital controls on foreign currency borrowing
+
+- Folder: `posts/2016/11/long-journey-to-sound-capital-controls/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/long-journey-to-sound-capital-controls.py`.
+- Idea: Firms that borrow in dollars should have to insure against the exchange rate, but the rule came late and for a few firms only.
+- Shows: A real parasol of the 1850s, turned upright, in heavy rain, over one dollar coin. The other coins stand in the rain. The number of coins is illustrative, and the stick of the parasol is drawn again.
+- Yellow: the one dollar coin that is covered.
+- Picture from: Parasol, European, 1850-59, The Metropolitan Museum of Art, CC0, https://commons.wikimedia.org/wiki/File:Parasol_MET_56.30.2_CP4.jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-18 · drafting-hall-of-shame-2-mistakes-in
+
+Drafting hall of shame #2: Mistakes in the Insolvency and Bankruptcy Code
+
+- Folder: `posts/2016/11/drafting-hall-of-shame-2-mistakes-in/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/drafting-hall-of-shame-2-mistakes-in.py`.
+- Idea: The bankruptcy law sends its readers to the wrong clause, to either of two clauses, and once to a clause that does not exist.
+- Shows: Two pages of a law joined by threads. One thread forks to two clauses, one ends at a clause, and the last ends at an empty dotted space. The pages are drawn and hold no real text.
+- Yellow: the thread that leads to the clause that is not there.
+- Drawn: 2027-01-02.
+
+## 2016-11-18 · questions-of-law-in-demonetisation
+
+Questions of law in demonetisation
+
+- Folder: `posts/2016/11/questions-of-law-in-demonetisation/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/questions-of-law-in-demonetisation.py`.
+- Idea: The debate on withdrawing the old notes was about economics and administration, and left three questions of law open.
+- Shows: A real old book of statutes with three page markers sticking out of it, each with a question mark, and a banknote drawn on its cover. The book holds the statutes of a Scottish order and stands for law in general.
+- Yellow: the three markers, one for each question of law in the article.
+- Picture from: Statutes and orders of the most ancient and most noble Order of the Thistle, upper cover, 19th century binding, British Library, CC0, https://commons.wikimedia.org/wiki/File:Statutes_and_orders_of_the_most_ancient_and_most_noble_Order_of_the_Thistle,_-_Upper_cover_(C64h4).jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-16 · runs-on-real-estate-companies
+
+Runs on real estate companies?
+
+- Folder: `posts/2016/11/runs-on-real-estate-companies/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/runs-on-real-estate-companies.py`.
+- Idea: When a court orders a builder to refund some buyers, the others have a reason to run too, and the trouble spreads from one project to the next.
+- Shows: Five blocks of flats falling like dominoes, with only the last still standing. The number of blocks is illustrative.
+- Yellow: the first block, the builder that is told to pay its buyers back.
+- Drawn: 2027-01-02.
+
+## 2016-11-14 · trumping-black-money
+
+Trumping black money
+
+- Folder: `posts/2016/11/trumping-black-money/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/trumping-black-money.py`.
+- Idea: The move took 86 per cent of the cash from everybody, and will do little to black money.
+- Shows: Seven banknotes held like a hand of playing cards, with the ace of spades on top. Six notes in seven are 86 per cent. The notes copy no real one.
+- Yellow: the six notes that were withdrawn.
+- Drawn: 2027-01-02.
+
+## 2016-11-11 · direct-participation-in-indian-equity
+
+Direct participation in the Indian equity market: First estimates of some basic facts
+
+- Folder: `posts/2016/11/direct-participation-in-indian-equity/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/direct-participation-in-indian-equity.py`.
+- Idea: The few Indians who own shares directly own very few different ones: more than half hold fewer than three.
+- Shows: A big woven egg basket with two eggs in it, each marked with a share price candlestick. Dotted outlines are the eggs that are missing, and their number is illustrative.
+- Yellow: the two eggs, the few shares that a typical small investor owns.
+- Drawn: 2027-01-02.
+
+## 2016-11-10 · early-trends-in-election-results-and
+
+Early trends in election results and financial trading
+
+- Folder: `posts/2016/11/early-trends-in-election-results-and/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/early-trends-in-election-results-and.py`.
+- Idea: The first election results shown on television often mislead, so traders should wait till noon before believing them.
+- Shows: A real television set of 1960. On its screen two parties' seats cross all morning and settle far apart after noon, the dotted line. The seats at 10 in the morning (180 and 100) and at the end (225 and 50) are those of Uttar Pradesh in 2012; the other swings are illustrative. The set is American, and its maker's name is painted out.
+- Yellow: the party that wins in the end.
+- Picture from: Predicta television, Philco, 1960, Museum für Angewandte Kunst Köln, Daderot, 2015, CC0, https://commons.wikimedia.org/wiki/File:Predicta_television,_Philco,_Philadelphia_PA,_1960,_plastic,_sheet_steel,_glass,_wood_-_Museum_f%C3%BCr_Angewandte_Kunst_K%C3%B6ln_-_Cologne,_Germany_-_DSC09668.jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-09 · watching-markets-work-surgical-strikes
+
+Watching markets work: The ‘surgical strikes’ of 29 September 2016
+
+- Folder: `posts/2016/11/watching-markets-work-surgical-strikes/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/watching-markets-work-surgical-strikes.py`.
+- Idea: News of the strikes had not leaked, and share prices fell sharply the moment it was given, at 12:15.
+- Shows: A wall clock at a quarter past twelve, and below it candlesticks that fall at that moment. The pale dotted line is the level before the news. The time is the article's; the candlesticks are illustrative.
+- Yellow: the one long candlestick, the fall when the news came out.
+- Drawn: 2027-01-02.
+
+## 2016-11-09 · surgical-strike-on-old-rs5001000-notes
+
+Surgical strike on old Rs.500,1000 notes
+
+- Folder: `posts/2016/11/surgical-strike-on-old-rs5001000-notes/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/surgical-strike-on-old-rs5001000-notes.py`.
+- Idea: Withdrawing the old notes hurts people who hold piles of them, and does little to black money or corruption.
+- Shows: A real surgeon's scalpel cutting a drawn banknote in two. The dotted line is the cut still to come. The note copies no real one, and the scalpel is far larger than it would be beside a note.
+- Yellow: the old note.
+- Picture from: Steel and ivory amputation set, London, 1866-71, Arnold and Sons, Science Museum, London, Wellcome Collection, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Steel_and_ivory_amputation_set,_London,_England,_1866-1871_Wellcome_L0057275.jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-07 · expressing-view-on-trump-win
+
+Expressing a view on a Trump win
+
+- Folder: `posts/2016/11/expressing-view-on-trump-win/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/expressing-view-on-trump-win.py`.
+- Idea: A trader who expects a Trump win should expect the dollar and gold to rise and Indian shares to fall.
+- Shows: The real White House in about 1901, with its windows darkened. Above it a price line forks on the day of the vote, one branch up and a dotted one down. The lines are not real prices.
+- Yellow: the branch that rises, the dollar and gold.
+- Picture from: The White House, Washington c1901 (panorama), Detroit Publishing Co., about 1901, public domain, https://commons.wikimedia.org/wiki/File:The_White_House,_Washington_c1901_(panorama).jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-05 · constitutional-law-brexit-and-bhopal
+
+Constitutional law, Brexit and the Bhopal encounter
+
+- Folder: `posts/2016/11/constitutional-law-brexit-and-bhopal/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/constitutional-law-brexit-and-bhopal.py`.
+- Idea: A majority cannot set aside a law that Parliament has made; only Parliament can.
+- Shows: The real Houses of Parliament in London in a print of 1852. A marked ballot paper on its way to them is stopped by a lowered barrier. The ballot paper copies no real one.
+- Yellow: the ballot paper, the vote of the majority in the referendum.
+- Picture from: The New Houses of Parliament, lithograph by Thomas Picken after Edmund Walker, 1852, public domain, https://commons.wikimedia.org/wiki/File:The_New_Houses_of_Parliament_(BM_1880,1113.5915).jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-02 · evaluating-irdas-orders
+
+Evaluating IRDA's orders
+
+- Folder: `posts/2016/11/evaluating-irdas-orders/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/evaluating-irdas-orders.py`.
+- Idea: The insurance regulator has punished similar offences in different ways and has not said why.
+- Shows: The same old lace umbrella twice, with a price tag hanging from each. One tag carries ten coins for a fine of Rs 100,000, ten thousand to a coin. The other carries an exclamation mark, for a warning. The umbrella stands for insurance and is not in the article.
+- Yellow: the price tags, what each insurer had to pay for the same offence.
+- Picture from: Parasol (DP272977), French, 1860s, The Metropolitan Museum of Art, CC0, https://commons.wikimedia.org/wiki/File:Parasol_MET_DP272977.jpg
+- Drawn: 2027-01-02.
+
+## 2016-11-02 · towards-privacy-framework-for-india-in
+
+Towards a privacy framework for India in the age of the internet
+
+- Folder: `posts/2016/11/towards-privacy-framework-for-india-in/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/towards-privacy-framework-for-india-in.py`.
+- Idea: People on the internet need privacy from firms as well as from the State, and India has no general law that gives it.
+- Shows: A laptop with curtains half drawn across its screen. Behind them is a heart in square pixels, for a person's private life. The curtains stand for a privacy law and are not in the article.
+- Yellow: what can still be seen between the curtains.
+- Drawn: 2027-01-02.
+
+## 2016-10-29 · weaknesses-of-recent-moves-on-capital
+
+Weaknesses of recent moves on capital controls for outbound capital flows
+
+- Folder: `posts/2016/10/weaknesses-of-recent-moves-on-capital/`
+- Paper: beige. Kind: real picture. In code: `scripts/thumbnail-drawings/weaknesses-of-recent-moves-on-capital.py`.
+- Idea: Indians may invest abroad only with many permissions, and the new proposal keeps them.
+- Shows: A real drawing of a sailing ship with a coin on its sail, and a heavy chain hung across its way out of the harbour. The ship and the chain stand for capital and the controls on it, and are not in the article.
+- Yellow: the chain, the controls on money going abroad.
+- Picture from: Frigate (PSF), Pearson Scott Foresman, artist and date not named, public domain, https://commons.wikimedia.org/wiki/File:Frigate_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2016-10-28 · the-diwali-effect-in-delhi-air-quality
+
+The Diwali effect in Delhi air quality
+
+- Folder: `posts/2016/10/the-diwali-effect-in-delhi-air-quality/`
+- Paper: black. Kind: drawn idea. In code: `scripts/thumbnail-drawings/the-diwali-effect-in-delhi-air-quality.py`.
+- Idea: Diwali adds to the fine dust in Delhi's air, which is already bad at that time of year.
+- Shows: A clay lamp at night with a firework above it. The sky holds 340 grey specks, the monthly average in micrograms of fine dust in a cubic metre of air, and the firework is made of 135 sparks, what Diwali adds. The 135 is the figure for Anand Vihar. The other four places gained less.
+- Yellow: the flame and the 135 sparks, what Diwali adds.
+- Drawn: 2027-01-02.
+
+## 2016-10-16 · household-finance-in-india-state-of-art
+
+Household finance in India: The state of the art, 2016
+
+- Folder: `posts/2016/10/household-finance-in-india-state-of-art/`
+- Paper: beige. Kind: drawn idea. In code: `scripts/thumbnail-drawings/household-finance-in-india-state-of-art.py`.
+- Idea: Many Indian households stay out of formal finance and hold gold, houses and cash in place of financial products.
+- Shows: An Indian kitchen spice box from above. Four of its seven bowls are full, with gold, a house, notes and coins. The three for shares, insurance and a pension hold only a dotted ring. The box stands for the household and is not in the article, which gives no shares by product.
+- Yellow: gold, houses and cash, which families use in place of financial products.
+- Drawn: 2027-01-02.
+
+## 2016-10-15 · sebis-proposal-to-regulate-social-media
+
+SEBI's proposal to regulate social media: Where did we go wrong?
+
+- Folder: `posts/2016/10/sebis-proposal-to-regulate-social-media/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/sebis-proposal-to-regulate-social-media.py`.
+- Idea: SEBI wanted to stop anyone from giving share tips on social media unless registered as an adviser, which goes too far.
+- Shows: A phone with a chat on it, in which one message, a small share chart, is held shut by a padlock. The chat and the chart are invented and follow no real app or share.
+- Yellow: the message about shares, which nobody could send without a registration.
+- Drawn: 2027-01-02.
+
+## 2016-10-13 · describing-delhis-air-quality-crisis
+
+Describing Delhi's air quality crisis
+
+- Folder: `posts/2016/10/describing-delhis-air-quality-crisis/`
+- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/describing-delhis-air-quality-crisis.py`.
+- Idea: Delhi's air is worst at night, when fine dust averages 140 micrograms in a cubic metre, against 108 by day.
+- Shows: The Qutb Minar in Delhi, in a photograph of about 1890, under a sky of 140 specks, one for each microgram. The places and sizes of the specks are random. The dust was not measured at the Qutb Minar, which stands for the city.
+- Yellow: the 140 specks of dust.
+- Picture from: Delhi. Kutub Minar, photochrom print, Photoglob Co., 1890, Library of Congress LCCN 2017657609, public domain, https://commons.wikimedia.org/wiki/File:Delhi._Kutub_Minar_LCCN2017657609.jpg
+- Drawn: 2027-01-02.
+
+## 2016-10-12 · how-will-your-armed-forces-perform
+
+How will your armed forces perform?
+
+- Folder: `posts/2016/10/how-will-your-armed-forces-perform/`
+- Paper: blush. Kind: real picture. In code: `scripts/thumbnail-drawings/how-will-your-armed-forces-perform.py`.
+- Idea: Nobody can know how good an army is in peace time, because years go by without a test.
+- Shows: A real drawing of a heavy gun aimed at a target that has no mark on it. The dotted line is the shot nobody has fired. The gun and the target stand for armed forces in general and are not in the article.
+- Yellow: the untouched target.
+- Picture from: Howitzer (PSF), Pearson Scott Foresman, artist and date not named, public domain, https://commons.wikimedia.org/wiki/File:Howitzer_(PSF).png
+- Drawn: 2027-01-02.
+
+## 2016-10-06 · legislative-strategy-for-setting-up
+
+Legislative strategy for setting up an independent debt management agency
+
+- Folder: `posts/2016/10/legislative-strategy-for-setting-up/`
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/legislative-strategy-for-setting-up.py`.
+- Idea: The central bank also manages the government's debt, and the law can be changed in steps to move that work to an agency of its own.
+- Shows: A railway line from above with its points set for a new branch. The old line runs on to piles of coins, the central bank's work on money, and the new one leads to a government bond. The railway stands for the change of law and is not in the article. The bond copies no real one.
+- Yellow: the new line, the lever of its points and the bond.
+- Drawn: 2027-01-02.
+
+## 2016-10-04 · how-to-identify-manufacturing-companies
+
+How to identify manufacturing companies for GDP estimation
+
+- Folder: `posts/2016/10/how-to-identify-manufacturing-companies/`
+- Paper: blush. Kind: drawn idea. In code: `scripts/thumbnail-drawings/how-to-identify-manufacturing-companies.py`.
+- Idea: Official data counts some trading firms as makers of goods, which distorts the estimate of GDP.
+- Shows: A tray of nine compartments, eight with a gear wheel and one with a shopping bag that bears a dotted gear as its label. The wide picture has ten compartments. One in nine is not a count: the article says the extent of the error is not known.
+- Yellow: the shopping bag, a trading firm counted as a manufacturer.
+- Drawn: 2027-01-02.

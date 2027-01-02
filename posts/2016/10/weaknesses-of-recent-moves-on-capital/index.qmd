@@ -19,6 +19,7 @@ editors-abstract: >
   approval.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A frigate under sail. Pen drawing from the school books of Pearson Scott Foresman, artist and date not named, public domain, via Wikimedia Commons, changed."
 categories: [Capital Controls]
 aliases:
   - /2016/10/weaknesses-of-recent-moves-on-capital.html

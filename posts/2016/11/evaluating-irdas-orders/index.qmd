@@ -18,6 +18,7 @@ editors-abstract: >
   penalties. This leaves them open to challenge as arbitrary.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A French parasol of the 1860s, The Metropolitan Museum of Art, photographed by the museum, CC0, via Wikimedia Commons, changed."
 categories: [Financial Sector Regulation, Legal System]
 aliases:
   - /2016/11/evaluating-irdas-orders.html
