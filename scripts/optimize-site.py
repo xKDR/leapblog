@@ -25,7 +25,7 @@ partial `quarto render some/page.qmd` is safe.
    Every raster image in the page gets
      - width/height from the file, so nothing jumps while it loads
      - loading="lazy" decoding="async" (except the article's header image
-       and the first hero slide, which get fetchpriority="high": they are
+       and the home page's first slide, which get fetchpriority="high": they are
        what the reader sees first)
      - WebP versions at several widths (srcset + sizes), so a phone gets a
        ~480 px file instead of a 1600 px PNG. Animated GIFs become animated
@@ -38,7 +38,7 @@ partial `quarto render some/page.qmd` is safe.
    The site shows an article's picture in one shape only: square. Wherever a
    page names thumbnail.png or thumbnail-square.png, the square is put in a
    .leap-thumb box, which the stylesheet keeps square at every width, so the
-   picture is the same drawing, whole, in the hero, the lists, the cards and
+   picture is the same drawing, whole, in the lists, the cards and
    the article's own header. --paper (the picture's corner colour) fills the
    box until the file arrives. thumbnail.png (wide) is for link previews and
    the feed; thumbnail-tall.png is not used by the site.
@@ -94,7 +94,7 @@ def thumbnails(html, page):
     def box(m):
         tag, folder = m.group(0), m.group(1)
         before = html[max(0, m.start() - 200):m.start()]
-        if "leap-thumb-" in tag:
+        if "leap-thumb-" in tag or "leap-wide" in tag:     # the home page's 16:9 pictures stay wide
             return tag
         first = resolve(attr(tag, "src"), page)
         if not first:
@@ -106,7 +106,7 @@ def thumbnails(html, page):
             shutil.copyfile(source / SQUARE, built)
         if not built.is_file():
             return tag                      # no square drawn: the stylesheet crops what there is
-        slot = next((s for s in ("leap-article-image", "leap-hero", "leap-card", "leap-row")
+        slot = next((s for s in ("leap-article-image", "leap-tile", "leap-card", "leap-row")
                      if s in before + tag), "leap-card")
         return (f'<span class="leap-thumb" style="--paper: {paper(built)}">'
                 f'<img class="leap-thumb-square {slot}-shape" src="{folder}{SQUARE}" alt=""></span>')
@@ -196,7 +196,8 @@ SIZES = [   # (class or marker in the tag, sizes) — first match wins
     # thumbnails are square; these are the widths theme/leap.scss section 16 gives them
     ("leap-article-image", "(max-width: 991px) min(100vw, 476px), 420px"),
     ("hx-slide", "(max-width: 767px) 100vw, 560px"),       # carousel: height-capped
-    ("leap-hero", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 560px"),
+    ("leap-wide", "(max-width: 899px) 100vw, 656px"),     # the home page's lead and announcement
+    ("leap-tile", "(max-width: 575px) 104px, 340px"),     # the home page's square pictures
     ("leap-after-pic", "96px"),                           # the small boxes after an article
     ("leap-card", "(max-width: 575px) 100vw, (max-width: 991px) 50vw, 340px"),
     ("leap-row", "(max-width: 575px) 100vw, 200px"),
@@ -300,18 +301,14 @@ def images(html, page):
             return tag
         tag = set_attr(tag, "width", str(w))
         tag = set_attr(tag, "height", str(h))
-        first_hero = "leap-hero" in html[max(0, m.start() - 200):m.start()] and "is-on" in html[max(0, m.start() - 200):m.start()]
-        lead = "leap-article-image" in tag or first_hero
-        eager = lead
-        if eager:
+        lead = "leap-article-image" in tag or "leap-first" in tag     # painted with the page
+        if lead:
             # the lead image is painted with the page, never after it
             tag = set_attr(tag, "decoding", "sync")
             tag = set_attr(tag, "fetchpriority", "high")
         else:
             tag = set_attr(tag, "decoding", "async")
             tag = set_attr(tag, "loading", "lazy")
-            if lead:
-                tag = set_attr(tag, "fetchpriority", "high")
 
         sizes = pick_sizes(html, m.start(), tag)
         srcset = []

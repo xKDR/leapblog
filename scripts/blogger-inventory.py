@@ -62,6 +62,9 @@ def main():
         # a post that names nobody: what an editor decided stays
         if row["author_source"] == "none" and old.get(post["id"], {}).get("author_source") == "by hand":
             row["authors"], row["author_source"] = old[post["id"]]["authors"], "by hand"
+        # an article an editor moved to the announcements stays there
+        if row["new_path"].startswith("announcements/"):
+            row["kind"] = "announcement"
         rows.append(row)
     if deal:
         nxt = max([int(r["batch"]) for r in rows if r["batch"].isdigit()] or [0]) + 1

@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/05/why-are-so-many-houses-vacant.html",
+  "why": "One link's tag is never closed (the > is missing), so its words vanish.",
+  "replace": [
+    [
+      "1177/0956247815620316\"Decline",
+      "1177/0956247815620316\">Decline"
+    ]
+  ]
+}

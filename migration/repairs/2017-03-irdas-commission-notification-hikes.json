@@ -1,0 +1,26 @@
+{
+  "old_url": "/2017/03/irdas-commission-notification-hikes.html",
+  "why": "Two tables have two captions each (the group's name, then the table's own): they are joined in one caption. The sub-list is opened twice where it goes on after a table, which shows an empty item.",
+  "replace": [
+    [
+      "more commission</caption> <caption>Table 1a",
+      "more commission. Table 1a"
+    ],
+    [
+      "</OL></OL><table ><caption>Table 3: Total payouts on life insurance policies from 1 April 2017</caption> <caption>",
+      "</OL><table ><caption>Table 3: Total payouts on life insurance policies from 1 April 2017. "
+    ],
+    [
+      "<ol><ol TYPE=a START=2>",
+      "<ol TYPE=a START=2>"
+    ],
+    [
+      "</LI> </OL></OL><table ><caption>Table2",
+      "</LI> </OL><table ><caption>Table2"
+    ],
+    [
+      "<ol><ol TYPE=a START=3>",
+      "<ol TYPE=a START=3>"
+    ]
+  ]
+}

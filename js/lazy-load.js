@@ -82,21 +82,41 @@
   var all = [], io = null;
 
   function drawn(div) { return !!div._fullLayout; }
+  // load() has already tried twice: say so where the chart would be, and let
+  // the reader ask again
+  function say(div) {
+    var lost = document.createElement("div");
+    lost.className = "leap-lost";
+    lost.innerHTML = '<p role="status">This graph did not load.</p><button type="button">Try again</button>';
+    lost.lastChild.addEventListener("click", function (e) {
+      e.stopPropagation();   // or the full-screen viewer takes the click: the button is gone by then
+      ensure(div);
+    });
+    div.classList.add("leap-plot-lost");
+    div.appendChild(lost);
+  }
+  function unsay(div) {
+    var lost = div.querySelector(":scope > .leap-lost");
+    if (lost) lost.remove();
+    div.classList.remove("leap-plot-lost");
+  }
   function ensure(div) {
     var p = all.find(function (x) { return x.div === div || x.div.contains(div) || div.contains(x.div); });
     if (!p) return Promise.resolve();
     if (drawn(p.div)) return Promise.resolve();
     if (jobs.has(p.div)) return jobs.get(p.div);
+    unsay(p.div);
     p.div.classList.add("leap-plot-loading");
     var job = Promise.all([
       plotly(), fonts, p.script.dataset.leapPlot === "mathjax" ? needMath() : null
     ]).then(function () {
       if (!drawn(p.div)) (new Function(p.script.textContent))();
       // Plotly.newPlot is async inside that code: wait until it has drawn
-      return new Promise(function (resolve) {
+      return new Promise(function (resolve, reject) {
         var t0 = Date.now();
         (function wait() {
-          if (drawn(p.div) || Date.now() - t0 > 8000) resolve();
+          if (drawn(p.div)) resolve();
+          else if (Date.now() - t0 > 15000) reject(new Error("the chart was not drawn"));
           else setTimeout(wait, 30);
         })();
       });
@@ -107,6 +127,7 @@
       jobs.delete(p.div);
       p.div.classList.remove("leap-plot-loading");
       console.error("Chart failed to load:", e);
+      say(p.div);
     });
     jobs.set(p.div, job);
     return job;
@@ -131,24 +152,4 @@
     found.forEach(function (p) { io.observe(p.div); });
   }
   watch(document);
-
-  // an article unfolded on the home page (js/unfold-article.js): its formulas
-  // and its charts, the same way
-  document.addEventListener("leap:content", function (e) {
-    var root = e.detail.root;
-    if (root.querySelector(".math")) {
-      var had = window.MathJax && window.MathJax.version;     // else it typesets the whole page on arrival
-      document.documentElement.classList.add("leap-math-wait");
-      needMath().then(function () {
-        return window.MathJax.startup && window.MathJax.startup.promise;
-      }).then(function () {
-        return had ? window.MathJax.typesetPromise([root]) : null;
-      }).then(showMath, function (err) {
-        showMath();
-        console.error("Formulas failed to load:", err);
-      });
-    }
-    watch(root);
-  });
-
 })();

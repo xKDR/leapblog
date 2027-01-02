@@ -1,0 +1,61 @@
+---
+title: "Implementing loan waivers: Lessons from the 2008 All India Debt Waiver Scheme experience"
+author:
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Amey
+      family: Sapre
+date: 2017-07-21
+description: "Promising to cancel farm loans is easier than doing it. The audits of the 2008 national waiver show who was paid by mistake and who was left out, a warning for the states."
+editors-abstract: >
+  Several states have announced waivers of farm loans. Beyond the usual doubts
+  about the policy, we ask whether they can be carried out. Audits of the
+  national waiver of 2008 found wrong beneficiaries, poor records, tampered
+  documents and weak monitoring. State schemes may be harder still, since
+  states do not control banks. Each rupee spent also costs taxpayers more than
+  a rupee to raise. We expect the costs of these waivers to outweigh their
+  benefits.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Kolar Mission Plough, from the Mysore Agricultural Calendar. Artist not known, 1915, public domain, via Wikimedia Commons, changed."
+categories: [Politics, Publicfinance (Expenditure), Credit Market, Regulatory Effectiveness]
+aliases:
+  - /2017/07/implementing-loan-waivers-lessons-from.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+This has been the season of farm loan waiver announcements. Starting with Uttar Pradesh, state governments of Maharashtra, Madhya Pradesh, Punjab and Karnataka have made similar announcements. Details regarding eligibility criteria for the loan waivers, and the delivery mechanisms have yet to emerge. The [estimated](http://indianexpress.com/article/business/economy/farm-loan-waivers-by-states-might-hit-rs-257000-crore-by-2019-elections-bofa-ml-report-4690775/) fiscal burden of these schemes is likely to be INR 2 Lakh Crore, or close to 2% of GDP by 2019. These numbers have led to concerns regarding [further deterioration](http://www.financialexpress.com/economy/loan-waivers-add-to-fiscal-burden-of-states-rbi/665999/) of already weak state government finances, as well as the [adverse impact on credit culture](http://indianexpress.com/article/india/farm-loan-waiver-undermines-honest-credit-culture-urjit-patel-4602916/). Loan waivers have primarily been [criticised](http://home.iitk.ac.in/~tanika/files/research/LoanWaiverAT.pdf) as a bad [policy](https://openknowledge.worldbank.org/handle/10986/12110) decision.
+
+In this article, we explore a less discussed aspect, that of implementation. Towards this end, we summarise key findings of the audit reports of the 2008 All India Debt Waiver Scheme. Past experience suggests that the ability of public administration in India to deliver the intended benefits is limited.
+
+## The audits of The All India Debt Waiver Scheme, 2008
+
+The [All India Agricultural Debt Waiver and Debt Relief Scheme](https://www.psbindia.com/abwd.pdf) was launched in February, 2008. The scheme was aimed at providing relief to farmers through a complete debt waiver to small and marginal farmers, and a partial relief to other farmers. The guidelines on the implementation of the scheme were issued by the [Department of Financial Services](http://financialservices.gov.in/) (DFS) and also covered the details of the scheme such as eligibility conditions, categorisation of beneficiaries, cutoff dates for eligible amount, types of loans and the implementation structure to be followed by lending agencies.
+
+Post implementation, the scheme was audited by the Comptroller and Auditor General of India and a [report](http://www.cag.gov.in/sites/default/files/audit_report_files/Union_Performance_Civil_Sector_3_2013.pdf) was presented to the Public Accounts Committee (PAC) of the Lok Sabha in March 2013. Based on the findings of the audit report and evidence from the DFS, the PAC submitted its [report](http://164.100.47.193/lsscommittee/Public%20Accounts/16_Public_Accounts_16.pdf) in January, 2014.
+
+## Audit findings
+
+The CAG report pointed numerous irregularities in implementation and concluded that the scheme did not achieve its intended objectives. Irregularities in identification of beneficiaries and a cavalier approach of the nodal agencies led to the failure of the scheme. The audit was conducted in 715 bank branches covering over 90,000 accounts spread over 25 states. There were three main problems.
+
+1.  *Identification of beneficiaries*: Errors in inclusion and exclusion of beneficiaries was one of the major problem in successful implementation of the 2008 loan waiver scheme. As per the audit report, inclusion of in-eligible beneficiaries and excess benefits given due to errors in identification costed nearly INR 270 crores. The Public Accounts Committee noted in its report that due to administrative indiscipline of the nodal agencies, errors in identification of beneficiaries led to problems of over payment, non-extension of benefits to eligible farmers and funds lying idle with banks. The problem was complicated further as reimbursements were given to several micro-finance institutions in violation of the guidelines of the scheme.
+
+2.  *Lack of proper documentation*: For successful identification, banks were required to prepare lists of farmers eligible for loan waivers and partial relief. However, the audit report revealed that lists were prepared in a cavalier manner leading to major financial lapses in the scheme. In almost 32% of cases, nodal agencies were unable to obtain an acknowledgment from the beneficiaries on the issuance of loan waiver certificates.
+
+3.  *Lack of monitoring*: The Public Accounts Committee (PAC) after taking evidence from the audits and representatives of the nodal agencies concluded that lack of monitoring and administrative indiscipline resulted in bad implementation of the scheme. In nearly 2800 cases, there was evidence of tampering of records, manipulations and forging of documents to claim benefits. Based on the CAG's audit report, the PAC ordered a re-examination of the claims in December 2012 and initiated disciplinary action against officials of nodal agencies and lending institutions. Cases were also filed against banks and recovery proceedings were initiated against NABARD and other lending institutions. In its report, the PAC states that disciplinary action was taken in over 5400 cases, and nearly 600 crores were recovered on account of financial lapses.
+
+## Conclusion
+
+The findings of the audit suggest that any loan waiver scheme is likely to face at least three administrative challenges - a) of identifying and reaching beneficiaries; (b) verifying eligibility and subsequently receipts; (c) coordinating across budgets, treasuries and payment channels. State loan waivers might get more complicated as banks are not even subject to state government control, unlike the 2008 waiver which was a central government initiative. It is unclear what role (if any) the DFS will play in monitoring the banks. In addition, the audit of such schemes is time consuming, and additional resources will have to be spent on cleaning up the mess they create.
+
+Against this background, it is useful to ask if this is the most optimal use of tax-payer funds. Leaving aside questions of credit culture, in the best of circumstances, every rupee of benefit to the farmers from the waiver, should not cost tax-payers more than a rupee. Put differently, when the government spends INR 2 lakh crore on farm waivers, the opportunity cost is the Rs.2 lakh crore *plus* the welfare cost in acquiring the funds. In the public finance literature, this is known as the [Marginal Cost of Public Funds (MCPF)](http://people.missouristate.edu/davidmitchell/Public/The%20Marginal%20Cost%20of%20Public%20Funds.pdf). In India, the MCPF is expected to be [very high](https://ajayshahblog.blogspot.in/2016/08/marginal-cost-of-public-funds-valuable.html). As an example, [healthcare spending](http://www.bmj.com/content/350/bmj.h556/rr-0) in India has been found to be highly inefficient. The leakages demonstrated in the 2008 debt waiver indicate that inefficiencies in administration will lead to the state waiver programs doing worse. The costs of loan waivers will outweigh the potential benefits.
+
+::: {.leap-author-note}
+
+Renuka Sane is a researcher at the National Institute of Public Finance and Policy. Amey Sapre is a PhD student at IIT Kanpur.
+
+:::

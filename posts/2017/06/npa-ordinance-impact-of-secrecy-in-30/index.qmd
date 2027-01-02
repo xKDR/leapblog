@@ -1,0 +1,81 @@
+---
+title: "NPA Ordinance: The impact of secrecy in ordinance making"
+author:
+  - name:
+      given: Pratik
+      family: Datta
+  - name:
+      given: Rajeswari
+      family: Sengupta
+date: 2017-06-30
+description: "Bank shares climbed while the text of a 2017 ordinance on bad loans was kept secret, and fell once it appeared. We argue that the Cabinet should publish a draft ordinance when it approves it."
+editors-abstract: >
+  India keeps the text of an ordinance secret until the President signs it,
+  while the government may release parts of it to the media. We ask what this
+  did to share prices when an ordinance on bad bank loans was made in 2017.
+  Bank shares, above all of public sector banks, rose on partial news and fell
+  sharply once the full text came out. The secrecy left the market with wrong
+  expectations. The government should release a draft ordinance as soon as the
+  Cabinet approves it.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A wax seal of the von Bellawary family, 1790, National Archives of Estonia, CC0, via Wikimedia Commons, changed."
+categories: [PSU Banks, Bankruptcy, Financial Sector Regulation, Drafting of Law]
+aliases:
+  - /2017/06/npa-ordinance-impact-of-secrecy-in_30.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In a liberal democracy law making should be a transparent affair. Transparency allows constructive public debate before a law is imposed on the society. In USA, the secrecy surrounding the drafting of the Senate Health Care bill meant to repeal Obamacare has been [widely criticised](https://www.vox.com/policy-and-politics/2017/6/13/15785332/senate-republicans-health-care-bill-secret). In contrast, we in India are so used to secrecy in legislative drafting that we do not even question it. We are content that bills introduced in the Lok Sabha and Rajya Sabha are at least publicly available.
+
+Even this minimal transparency is denied to Indian citizens when the same bill is sent by the Cabinet to the President for 'promulgation' as an ordinance. The draft of the ordinance is not released in public domain till the President signs it and brings it into force. Unlike Parliamentary laws, there is no opportunity for public debate and discussion around a draft ordinance that has been approved by the Cabinet till it is imposed on the society. We saw this happen with the recent [Banking Regulation (Amendment) Ordinance, 2017](http://www.prsindia.org/uploads/media/Banking%20Ordinance%202017/The%20Banking%20Regulation%20Amendment%20Ordinance%202017.pdf):
+
+- There had been speculation in the media since March 2017 that the Government was planning to take steps to resolve the stressed assets problem in the banking sector.
+
+![Google searches on 'NPA Resolution'](01-google-searches-on-npa-resolution.png){#fig-1 fig-alt="Line chart of web searches for NPA Resolution, weekly from 5 March to 14 May 2017. Interest rises sharply from mid March, dips in late April and climbs again in the week of 30 April."}
+
+  The graph above plots data from Google Trends. It shows the interest over time in the words 'NPA Resolution'. The graph plots the number of web searches done between the weeks starting March 5, 2017 and May 14, 2017. From March 19 onward, there was a sharp increase in the number of searches that used the words 'NPA Resolution'. The interest subsided in the week starting April 23 and picked up significantly in the week starting April 30, the same week when the NPA ordinance was first announced and then publicly released. From March 2017 onward, there were also news in the media that the Government was planning to empower the Reserve Bank of India to deal with stressed asset problem (see [here](http://www.business-standard.com/article/finance/bad-debt-woes-rbi-set-to-take-driver-s-seat-in-banks-fight-against-npas-117032401436_1.html) and [here](http://economictimes.indiatimes.com/news/economy/policy/reserve-bank-of-india-set-to-get-more-power-to-deal-with-stressed-assets/articleshow/57998598.cms)).
+
+- On May 3, 2017 the Cabinet approved the Banking Regulation (Amendment) Ordinance, 2017. The media carried reports about the Cabinet approval but the text of the draft ordinance was not publicly available (see [here](http://www.business-standard.com/article/economy-policy/cabinet-approves-amendment-in-banking-regulation-act-to-tackle-npas-117050301130_1.html) and [here](http://www.livemint.com/Politics/OSXnYZJPLnGoL3xJKqZBzM/Cabinet-clears-ordinance-to-amend-Banking-Act-to-tackle-bad.html)). Around 7:49 pm on May 3, 2017, the Finance Minister mentioned in a [media briefing](https://www.youtube.com/watch?v=Yo3HiiwdWiQ) that the Cabinet's recommendation has been sent to the President. He did not disclose any further detail [on the ground](http://www.livemint.com/Politics/OSXnYZJPLnGoL3xJKqZBzM/Cabinet-clears-ordinance-to-amend-Banking-Act-to-tackle-bad.html) that: *There is a convention that when some proposal is referred to the President, then details of it cannot be disclosed till it is approved (sic).*
+
+- On May 4, 2017 the President signed the Ordinance. The text of the signed ordinance was still not publicly available.
+
+- On May 5, 2017 the ordinance was released in public domain when it was uploaded onto the e-gazette at 12:38 PM.
+
+In other words, even after the Cabinet approval on May 3, the text of the ordinance was withheld from the public till May 5. What was the impact of this secrecy convention? In this post we answer this question by examining the movement of the Nifty, the Bank Nifty and the PSU Bank Nifty indices before and after the public release of the ordinance.
+
+## Impact of the secrecy convention
+
+Once the Cabinet provisionally agrees that an ordinance is needed, a bill is drafted. The draft bill is then sent to the President for promulgation as ordinance. As per the unwritten convention cited by the Finance Minister, the text of the ordinance is kept secret from the public till it gets uploaded on the egazette website. However, as seen during the promulgation of the Banking Regulation (Amendment) Ordinance, although the text was kept secret, selected information about the ordinance was released by the government to the media. There was much speculation in the media about the details of the proposed ordinance.
+
+![Prices](02-prices.png){#fig-2 fig-alt="Three intraday line charts for 2 to 8 May 2017: Bank Nifty, PSU Bank Nifty and Nifty. The bank series rise until the ordinance is released at 12:38 on 5 May, then fall, most sharply for PSU banks."}
+
+The graphs above plot the three stock indices for the trading days around May 5. They run from the start of the trading day on May 2 to the close of trading on May 8. Trading was closed on the weekend of May 6 and May 7. The first two graphs from the top show the cumulated market model residuals of the Bank Nifty index and the PSU Bank Nifty index, respectively. The bottom-most graph shows the movement in the Nifty index around the event. The event identified in the graphs is the public release of the NPA ordinance at 12:38pm on May 5.
+
+After the Finance Minister's press briefing on the evening of May 3, Nifty traded higher on May 4 than on the previous two trading days. Right after the ordinance was made public at 12:38pm on May 5, it fell till about 1:40pm before correcting marginally and ended the day lower than the previous two trading days.
+
+A similar price movement is seen in the Bank Nifty index. The movement is much more pronounced in the PSU Bank Nifty index. Both the Bank Nifty and the PSU Bank Nifty indices went up between May 3 and May 5 (before 12:38 pm), the time period during which the secrecy convention was supposedly being followed. This suggests that the Finance Minister's media briefing on the evening of May 3 and the selective release of information was treated as positive news by the market. However the upward price movement came to a halt when the full text of the NPA ordinance was made public at 12:38pm on May 5 following which the prices fell sharply. The decline was more pronounced for the PSU banks.
+
+It is worth noting that the prices had actually started falling a little before 12:38pm on May 5, particularly for the PSU banks. So it is possible that news of the text of the ordinance got leaked to the market even before the official release of the ordinance.
+
+![Volatility](03-volatility.png){#fig-3 fig-alt="Three intraday charts of return volatility for Bank Nifty, PSU Bank Nifty and Nifty, 2 to 8 May 2017. The bank indices show spikes after the release at 12:38 on 5 May, larger for PSU banks."}
+
+The graphs above show the volatility in the returns of the three indices around the release of the NPA ordinance. There was an increase in the volatility of both the Bank Nifty and the PSU Bank Nifty indices after the ordinance was made public on May 5. The volatility increase was much more prominent for the PSU banks.
+
+## Market's negative reaction
+
+The negative reaction of the market following the public release of the ordinance reflects the mismatch between market expectations and the final text of the ordinance. Between May 3 and May 5 (before 12:38 pm), market expectations were fuelled in the absence of the full text of the proposed ordinance. The selective release of information by the government triggered expectations in the market that the proposed ordinance would offer a comprehensive solution to the stressed asset problem of the banking sector. However, once the text of the ordinance was made publicly available at 12:38 pm on May 5, it was not evident to the market how the ordinance would be able to tackle the NPA crisis. The ordinance gave rise to more questions than it answered (see [here](https://ajayshahblog.blogspot.in/2017/05/understanding-recent-banking-regulation.html)). Consequently, the market reacted negatively.
+
+## Conclusion
+
+Secrecy has been an inherent trait in ordinance-making since the times of the British Raj. Post-independence, while giving ordinance making powers to the President, the Constitution framers did extensively deliberate on the potential misuses of such powers. But they never questioned the secrecy around ordinance making. Consequently, Article 123 of the Constitution empowers the President to promulgate ordinances but does not explicitly require transparency in the ordinance-making process. It is then hardly suprising that even the [Supreme Court has over time accepted](https://indiankanoon.org/doc/107225908/) that open legislative debates and discussions do not apply to ordinances.
+
+It is high time we question this secrecy. As we have seen above, the secrecy convention coupled with the discretionary release of partial information about the recent [Banking Regulation (Amendment) Ordinance, 2017](http://www.prsindia.org/uploads/media/Banking%20Ordinance%202017/The%20Banking%20Regulation%20Amendment%20Ordinance%202017.pdf) led to information asymmetry in the stock market, causing market inefficiencies. To avoid such inefficiencies, the government should make the ordinance-making process transparent by discarding the age-old secrecy convention and officially releasing the proposed ordinance immediately after it is approved by the Cabinet. Complete transparency in ordinance-making will also be in sync with the broader philosophy of legislation-making in a modern liberal democracy.
+
+::: {.leap-author-note}
+
+Pratik Datta is a researcher at the National Institute of Public Finance and Policy, New Delhi and Rajeswari Sengupta is a researcher at the Indira Gandhi Institute of Development Research
+
+:::

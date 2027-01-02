@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/02/notes-on-union-budget-2017-18.html",
+  "why": "A paragraph stands inside a list, after its last item: it is given its own paragraph.",
+  "replace": [
+    [
+      "(Statement 11).</li>\nThe opportunity",
+      "(Statement 11).<br />\n<br />\nThe opportunity"
+    ]
+  ]
+}

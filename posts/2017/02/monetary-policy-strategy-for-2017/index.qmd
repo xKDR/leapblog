@@ -1,0 +1,78 @@
+---
+title: "Monetary policy strategy for 2017"
+author:
+  - name:
+      given: Ila
+      family: Patnaik
+  - name:
+      given: Ajay
+      family: Shah
+date: 2017-02-16
+description: "Demand looks weak, and inflation could slide to the bottom of its target range. We argue that the Reserve Bank of India needs to cut its short-term rate by a lot in 2017, not by small steps."
+editors-abstract: >
+  India now targets inflation, and we argue that it is time to worry about
+  inflation falling towards the low end of the target range. A simple forecast
+  from past price changes is already benign. Weak exports, demonetisation,
+  stalled investment and a banking crisis will all hold back demand in 2017
+  and 2018. Monetary policy acts with a long lag and small rate changes have
+  little effect in India. Staying at the target calls for substantial cuts in
+  the short-term rate in 2017.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A half rupee coin of British India, 1945. Photograph by 5snake5, 2019, CC0, via Wikimedia Commons, changed."
+categories: [Business Cycle, Monetary Policy]
+aliases:
+  - /2017/02/monetary-policy-strategy-for-2017.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+India now has an inflation targeting central bank and a monetary policy committee. The first three monetary policy committee meetings have taken place. The first meeting cut the *de jure* policy rate, and the next two meetings chose to hold.
+
+Winston Churchill once said *If you put two economists in a room, you get two opinions, unless one of them is Lord Keynes, in which case you get three opinions*. However, all the three meetings of the MPC featured six economists with one opinion.
+
+In this article, we argue that conditions in the economy suggest that it is time to worry about forecasted inflation going closer to the low end of the target range.
+
+Let's start at the measure of inflation that is used in defining RBI's objective, i.e. the year-on-year change of CPI:
+
+![Headline inflation, i.e. year-on-year CPI inflation](01-a.png){fig-alt="Line chart of year-on-year CPI inflation, February 2014 to January 2017, falling unevenly from about 7 or 8 per cent to 3.17 per cent."}
+
+Y-o-y CPI inflation breached 5% in February 2006. After that, we had a long and painful bout of inflation. A recession began in India in 2012, and by mid-2013, inflation was on the decline. The latest value, for January 2017, shows 3.17%. This is benign when compared against the range from 2 to 6 per cent, which is coded into the RBI Act.
+
+Each reading of year-on-year inflation is the average of twelve changes for the latest twelve months. To understand what is going on in the economy in recent days, it's useful to look at month-on-month changes. This requires seasonal adjustment. We have [developed the models for seasonal adjustment](https://ajayshahblog.blogspot.in/2016/01/seasonal-adjustment-with-indian-data.html) at NIPFP, and will use this ahead.
+
+Roughly half the CPI basket is food and food inflation is thus critical for the overall CPI. What is going on with food inflation? We use the WPI Food to look at this:
+
+![Month-on-month WPI Food inflation (SA, Annualised)](02-a.png){fig-alt="Line chart of month-on-month WPI Food inflation, seasonally adjusted and annualised, through 2016. It swings between about 20 and minus 15: below zero in February, above it to July, below it again to November, ending at 1.63 per cent in December."}
+
+The values above are annualised month-on-month changes of seasonally adjusted WPI Food. This shows that from July onwards, we have had remarkably low food inflation. The CPI inflation that we have got stems from non-food inflation. Looking forward, the outlook for non-food inflation is limited because of softness in global prices of tradeables.
+
+The poor man's statistical model of y-o-y CPI inflation is to forecast the m-o-m values using univariate time-series methods, and add up the latest 11 facts with 1 forecast to get a one-month ahead forecast. When we do this, the forecasts for February, March and April work out to 3.32%, 3.65% and 3.43%. These benign forecasts use no economic knowledge - they only reflect the time series structure of month-on-month inflation. These should be treated as the baseline on top of which we layer on economic thinking.
+
+What about pressures on aggregate demand? There are four perspectives which suggest that the demand side will be weak in 2017 and 2018.
+
+1.  *Exports growth* is faring badly, partly owing to the difficulties of the global economy. The outlook for the global economy is poor, given the difficulties in China, Europe and the US.
+2.  From November 2016, we have been adversely affected by the *demonetisation* shock. We estimate that demonetisation induced a median -0.45 sigma shock to month-on-month seasonally adjusted changes in 27 macroeconomic series for November 2016, and a -0.15 sigma shock for 24 macroeconomic series in December 2016. For a comparison, when our surprise measurement methods are applied to 2008, we estimate there was a -0.25 sigma shock in September 2008 and a -0.44 sigma shock in October 2008. Demonetisation has adversely affected [optimism of households](http://consumersentimentsinindia.cmie.com/). We expect that demonetisation will exert a sustained negative impact upon the economy through 2017.
+3.  *Investment* in India is faring poorly. The best measure of investment activity is the stock of projects classified as being \`under implementation' in the CMIE Capex database. This stalled -- in nominal rupees! -- in 2012 and has not grown for five years. Things are likely to worsen on this front in the [aftermath of demonetisation](http://www.cmie.com/kommon/bin/sr.php?kall=warticle&dt=2017-01-02%2011:05:21&msec=703).
+4.  We are in the midst of a *banking crisis*. In December 2016, non-food credit grew by 5.32% nominal when compared with December 2015, which is 1.91% in real terms. The last time we saw lower values was at the time of the Lehman crisis in late 2008.
+
+These four problems are, of course, inter-related. We overstate the gloom when we think of them as four orthogonal issues. Each of the four is a difficult problem which resists quick solutions. As an example, consider the time series of cash in circulation:
+
+![Cash in circulation (Trillion rupees)](03-a.png){fig-alt="Line chart of cash in circulation in trillion rupees. It falls from about 18 in November to about 9 around January, then rises to about 10.5."}
+
+If you extrapolate the straight line at the end, it will be many months before cash is back to pre-shock conditions. Similarly, consider the year-on-year changes of imports by the US from China:
+
+![Imports by the US from China](04-fredgraph.png){fig-alt="FRED chart of the year-on-year change in US goods imports from China, 2007 to 2016. Growth is weak or negative in 2016, with a sharp fall early that year, and recession in 2008 and 2009 is shaded."}
+
+It is remarkable to see that the recent low value was as bad as that seen in the 2008 crisis. The sluggish values here bode ill for global demand for Indian exports.
+
+These four difficulties suggest that output and inflation will evolve in a more negative way as compared with the baseline statistical forecasts described above. In this case, CPI inflation outcomes could be knocking on the lower end of the target range.
+
+We feel that these issues will weigh on monetary policy in 2017 and 2018. Monetary policy acts with a long lag, so we have to look ahead when thinking about policy changes today. Further, monetary policy in India is relatively ineffectual, as the monetary policy transmission is weak. Mere 25 bps changes have little impact. When monetary policy in India has to move, large moves are required. We feel that substantial reductions of the short rate are required in 2017 in order to stay at the inflation target of 4%.
+
+::: {.leap-author-note}
+
+The authors are researchers at the National Institute for Public Finance and Policy.
+
+:::

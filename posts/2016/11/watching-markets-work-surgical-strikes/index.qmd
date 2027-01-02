@@ -1,0 +1,101 @@
+---
+title: "Watching markets work: The ‘surgical strikes’ of 29 September 2016"
+author:
+  - name:
+      given: Susan
+      family: Thomas
+date: 2016-11-09
+description: "We follow shares and the rupee through the day India announced its surgical strikes. Prices moved at once, and arbitrage traders could not keep linked markets in line."
+editors-abstract: >
+  On 29 September 2016, the government announced that it had made surgical
+  strikes in Pakistan-occupied Kashmir. Minute by minute market data show how
+  Indian markets absorbed the news. Share prices fell at once, the cost of
+  trading rose and options turnover surged. The rupee weakened. Prices in
+  linked markets drifted apart and stayed apart into the next day. We see
+  limits to arbitrage: there is not enough capital or algorithmic trading to
+  hold prices in line after such a shock.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Financial Market Liquidity, Equity]
+aliases:
+  - /2016/11/watching-markets-work-surgical-strikes.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+::: {.quarto-figure .quarto-figure-center}
+![](01-surgicalstrikes-2016-nifty.png){fig-alt="Line chart of the Nifty index and near-month futures, 28 to 30 September 2016. Both open higher on the 29th, then fall sharply after 12:15 and stay low on the 30th."}
+:::
+
+At 12:15 in the afternoon on 29 September, the Indian government said that \`surgical strikes' had been conducted in Pakistan-occupied-Kashmir in the early morning of 29 September. The graph above spans across the previous and the next trading days also, i.e. it runs from the start of trading on 28th to the close of trading on 30th.
+
+There was a close-to-open positive jump from 28th close to 29th open. There is no hint that news had leaked, ahead of time. Nifty and the near month futures fell sharply the moment this news came out. It looks like by late 30th the market had digested the information and was more calm.
+
+::: {.quarto-figure .quarto-figure-center}
+![](02-surgicalstrikes-2016-niftyic-5mn-5-min.png){fig-alt="Line chart of impact cost for a Rs 5 million trade in near-month Nifty futures, 28 to 30 September 2016. It is noisy throughout, with higher values in the hours after 12:15 on the 29th."}
+:::
+
+The best measure of overall equity market liquidity in India is the \`impact cost' faced when doing a portfolio trade on Nifty. We use the transaction size of Rs.5 million. In peacetime, the impact cost is very small, of around half a basis point. This tripled after the news was revealed at 12:15. By late 30th, we were back to the very low impact cost values of early 29th.
+
+What about traded volume?
+
+::: {.quarto-figure .quarto-figure-center}
+![](03-surgicalstrikes-2016-niftyvolumes.png){fig-alt="Dot chart of shares traded in Nifty futures and ATM options, 28 to 30 September 2016. Options turnover jumps after 12:15 on the 29th while futures stay low; both are high on the 30th."}
+:::
+
+The blue dots are turnover on the Nifty futures and the gray dots are turnover on the ATM Nifty options. Turnover for the options jumped on 29th, once the news came out, but this was not the case with the futures. Futures turnover along with options turnover was enhanced on 30th. We don't know why the futures turnover slumbered on 29th but not on the 30th.
+
+Turnover was also very large on the morning of 30th. People seem to have slept over the news of 29th and come back with views on the 30th. This may partly reflect the slow decision processes of institutional investors, particularly foreign institutional investors.
+
+Here, even by late 30th, the market had not found its pre-announcement levels.
+
+We now turn to measures of deviation from no-arbitrage on the Nifty futures market. When very large turnover takes place, this can stress the limited capital of rational arbitrageurs.
+
+::: {.quarto-figure .quarto-figure-center}
+![](04-surgicalstrikes-2016-niftynoarbitrageviolations.png){fig-alt="Line chart of no-arbitrage violations on Nifty futures in per cent, 28 to 30 September 2016. Swings grow after 12:15 on the 29th, and the gap widens to about minus 0.2 late on the 30th."}
+:::
+
+It's interesting to focus inside the 29th. There is a small violation of no-arbitrage and the basis was fluctuating to a modest extent. When the news broke, the violations got bigger and basis variability went up. This suggests there are \`limits of arbitrage' : there is not enough capital and not enough algorithmic trading to hold the futures price at the rational value in the aftermath of a news shock like the surgical strike.
+
+Similar issues are visible in the deviation from put-call parity on the Nifty options market.
+
+::: {.quarto-figure .quarto-figure-center}
+![](05-surgicalstrikes-2016-niftypcparity.png){fig-alt="Line chart of violations of put-call parity on Nifty options in per cent, 28 to 30 September 2016. Errors swing more after 12:15 on the 29th and reach about minus 0.2 late on the 30th."}
+:::
+
+Put call parity holds quite well before 12:15. Once the news breaks, the volatility of the pricing error goes up, and large errors are visible in absolute terms. It's interesting to see that with both the Nifty futures and the Nifty options, the largest pricing errors are found at the end of 30th.
+
+The picture seems to be one where there was a huge surge in futures and options turnover, and during this process of price discovery, the garbage collectors of the market (the arbitrageurs) were a bit overwhelmed.
+
+What about the USD/INR exchange rate?
+
+::: {.quarto-figure .quarto-figure-center}
+![](06-surgicalstrikes-2016-usdinr.png){fig-alt="Line chart of the USD-INR rate and near-month futures, 28 to 30 September 2016. Both jump after 12:15 on the 29th; on the 30th the futures open higher still while the spot rate eases."}
+:::
+
+The spot market for USD/INR trades 24 hours a day. That's the blue line above. The gray line is the USD/INR futures contract at NSE, which only trades for limited hours of the day. We see that there was a bit of a depreciation in this market even before 12:15 and it went further on 29th and also on the 30th. The futures in particular moved more.
+
+What happened to the turnover?
+
+::: {.quarto-figure .quarto-figure-center}
+![](07-surgicalstrikes-2016-usdinrvolumes.png){fig-alt="Dot chart of volume in near-month USDINR futures and ATM options, 28 to 30 September 2016. The dots marked futures surge after 12:15 on the 29th; those marked options stay low."}
+:::
+
+We see an enormous surge in turnover on the ATM options after 12:15. The extent of this surge is much bigger than that seen with Nifty. With Nifty, turnover went up by a factor of 5x. Here, options turnover seems to have gone up by 10x. It's striking how almost nothing happened with the futures. The market seems to be using ATM options as a way to express views on USD/INR and not USD/INR futures.
+
+With the Nifty futures and options, 30th was a very active day. With USD/INR, the market slumbered on 30th.
+
+Finally, we look at violations of no-arbitrage on the USD/INR futures.
+
+::: {.quarto-figure .quarto-figure-center}
+![](08-surgicalstrikes-2016-usdinrnoarbitrageviolations.png){fig-alt="Line chart of no-arbitrage violations on USDINR futures in per cent, 28 to 30 September 2016. Swings widen after 12:15 on the 29th, and on the 30th the gap sits near minus 0.15."}
+:::
+
+As with the Nifty futures, basis vol goes up after 12:15, the violations are larger in magnitude, and the ill effects are visible all the way to the end of 30th.
+
+::: {.leap-author-note}
+
+The author is at the Finance Research Group in the Indira Gandhi Institute for Development Research.
+
+:::

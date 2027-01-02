@@ -1,0 +1,14 @@
+{
+  "old_url": "/2017/12/estimating-potential-number-of-personal.html",
+  "why": "Table 3's heading is two rows of bold cells; they are marked as heading cells.",
+  "replace": [
+    [
+      "<tr> <td><b>District</b></td> <td><b>1% accounts </b> </td>  <td><b>10% defaults </b></td> </tr>",
+      "<tr> <th>District</th> <th>1% accounts</th>  <th>10% defaults</th> </tr>"
+    ],
+    [
+      "<tr> <td><b>without DRT </b></td> <td><b>default</b> </td>  <td><b> go through IBC </b></td> </tr>",
+      "<tr> <th>without DRT</th> <th>default</th>  <th>go through IBC</th> </tr>"
+    ]
+  ]
+}

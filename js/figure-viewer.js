@@ -18,12 +18,8 @@
 // An author can opt a block in or out by hand:
 //   <div data-viewer>…</div>        make any block openable (moved live)
 //   <figure data-viewer="off">…     never open this one
-// Set up at load, and again for an article unfolded on the home page
-// (js/unfold-article.js): inside the element given, nothing else.
-(function (setUp) {
-  document.addEventListener("DOMContentLoaded", function () { setUp(document.querySelector("main.content")); });
-  document.addEventListener("leap:content", function (e) { setUp(e.detail.root); });
-})(function (main) {
+document.addEventListener("DOMContentLoaded", function () {
+  var main = document.querySelector("main.content");
   if (!main) return;
 
   // ---- find the figures (same order and roots as js/figure-download.js) ----

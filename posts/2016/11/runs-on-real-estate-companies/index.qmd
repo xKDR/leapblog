@@ -1,0 +1,128 @@
+---
+title: "Runs on real estate companies?"
+author:
+  - name:
+      given: Shubho
+      family: Roy
+date: 2016-11-16
+description: "When a court orders a builder to refund a few buyers, the money may be other buyers' deposits. I argue that this invites a run, and that bankruptcy would treat everyone more fairly."
+editors-abstract: >
+  The Supreme Court has begun ordering developers to refund buyers of badly
+  delayed apartments. I worry that this could set off runs on real estate
+  companies. These firms use new buyers' advances as working capital, so each
+  refund makes it harder to finish projects and leaves other buyers and
+  creditors worse off. Unlike banks, they have no safety net. A developer that
+  cannot pay should go through the bankruptcy process, which treats all
+  creditors fairly and removes each buyer's reason to rush.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Financial Sector Policy, Land, Bankruptcy, Resolution, Banking, Legal System]
+aliases:
+  - /2016/11/runs-on-real-estate-companies.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+## A new threat
+
+Many households in India like to invest in real estate, even though this has not worked out as [a great asset class](http://www.mayin.org/ajayshah/MEDIA/2013/real_estate_dubious.html). The Indian real estate business has been facing considerable difficulties in the present business cycle downturn. The recent \`de-monetisation' is expected to adversely affect this sector, as there is considerable use of unaccounted cash. There is a natural analogy with the crisis of 2008, where real estate companies were [one of the first places](https://ajayshahblog.blogspot.in/2008/10/cash-crunch-at-real-estate-companies.html) where stress became visible.
+
+There is an additional looming problem that has not been as widely noticed. The Supreme Court has started passing orders asking real-estate companies to *refund* buyers of apartments in projects which have been significantly delayed:
+
+- Unitech was asked to refund Rs.20 Crores to 30 buyers on 19th October, [(See here)](http://economictimes.indiatimes.com/supreme-court-orders-unitech-to-refund-rs-15-crore-to-gurgaon-housing-project-investors/articleshow/53737976.cms?from=mdr).
+- Parsvnath Builders was ordered to refund Rs.22 crore to 70 buyers on 18th October [(See here)](http://profit.ndtv.com/news/property/article-supreme-court-orders-parsvnath-to-refund-22-crore-to-70-flat-buyers-1475673).
+- Supertech was ordered to return deposits of 17 buyers on 6th September, 2016 [(See here)](http://timesofindia.indiatimes.com/Sink-or-die-you-must-refund-homebuyers-Supreme-Court-to-builders/articleshow/54039754.cms).
+
+In this article, I worry that this could set the stage for runs on real estate companies. Thinking about this problem also helps us better understand the inter-relationships between corporate finance, consumer protection and bankruptcy process.
+
+## Corporate finance of Indian real estate companies
+
+Delays by real-estate developers are not new in India. People book apartments, putting down large deposits, then wait as the developer fails to meet deadline after deadline. Many buyers have dragged developers to court, trying to pressurise them to finish the buildings. What is new is that some of these buyers do not want the apartments; they just want their deposits back. This has adverse implications for the developers, *the buyers who do not want their deposits back*, the real estate industry as a whole, and all other creditors of such real estate companies. When a customer asks for the refund of deposits, there are two possibilities:
+
+1.  The buyer thinks that the real-estate developer will never be able to deliver the promised buildings; or
+2.  The buyer thinks that these buildings are not the worth the money they have committed to pay for.
+
+In a normal market, such exit by a few buyers should not matter. However, the structure of the real estate market in India is an unusual one. Most real estate firms lack formal financing. Real-estate companies usually launch a project and collect advances from the buyer. These advances are often used as fungible working capital by the company; they are pressed into service to meet the most urgent need for cash.
+
+While this seems to be an efficient way to employ capital while the going is good; it fails when the going gets bad. This system works as long as the real estate company is able to launch new projects and get advances from them. If new project launches do not generate advances, *previous* incomplete projects are also in jeopardy. The business model of the companies *presumes* an ever increasing demand for new projects at ever increasing prices with ever increasing number of buyers willing to make advance payments.
+
+The new real estate law \[Real Estate (Regulation and Development) Act, 2016\] recognises this problem and tries to partially address it. Section 4.(2).(l)(A) of the law mandates requires:
+
+> *...that seventy per cent. of the amounts realised for the real estate project from the allottees, from time to time, shall be deposited in a separate account to be maintained in a scheduled bank to cover the cost of construction and the land cost and shall be used only for that purpose*
+
+However, this law applies to deposits after 2017, and not the ones already made. There is no clarity where existing deposits of buyers have been used.
+
+## A bit like banks
+
+Under these conditions, real estate firms in India are a bit like banks.
+
+When you deposit money in a bank, the money enters the fungible pool of deposits of the bank. When someone else withdraws money from their account, this is withdrawn from the fungible pool. Banks do not match individual deposits to individual loans. They ensure that that the overall income from all loans is higher than the bank's liability to depositors (on the whole). This works fine as long as the depositing public is confident that the bank is making more money out of its loans than it has to pay the depositors. Banks do not keep the total deposits in liquid cash waiting to be withdrawn at any moment. If they did so, they would have no money to lend. Instead, banks keep a historical average of withdrawals (net of fresh deposits) in branches to meet the requirements. This is commonly known as fractional reserve banking.
+
+When many people lose faith in the ability of a bank to repay its depositors, we get a run on the bank. A run is when depositors try to quickly get their deposits out before everyone else. Depositors know that if they can withdraw money, before the liquid cash kept by banks runs out, they are safe. Late comers are left in the lurch, as the bank runs out of cash.
+
+Bank-runs are sometimes a *self-fulfilling prophecy*. Depositors worry that the bank is out of cash and start withdrawing their deposits at the same time. Since the loans made by the bank cannot be recalled quickly, the bank fails to refund some deposits. On the other hand, if the depositors do not panic, banks may be able to recover their loans and pay out depositors *in due course*.
+
+To address this problem of *bank runs*, multiple layered safety measures have been developed in law and in financial markets. First, banks are heavily regulated by the banking regulator which is supposed to keep a close eye on the loans they make and mandate banks to keep some of their deposits in liquid cash. Moreover, when one bank faces some unusually large withdrawals, it can borrow from other banks for a short time, at low interest rates -- commonly known as the inter-bank market. Finally, the central bank of the nation acts as the lender of last resort, if a bank is unable to borrow in the inter-bank market. This is the institutional machinery required to forestall runs on banks.
+
+## Runs on real estate companies
+
+There is no such safety system for the Indian real estate business.
+
+Capital expenditure by real estate companies is now in the decline. They cannot rely on the old model of launching new projects to obtain working capital which is used to complete older projects.
+
+Real estate companies can go to banks to borrow money when faced with the problem of refunding customers. Banks have cause for concern when buyers of the apartments *do not want those apartments but want their money back*. The fact that some buyers are approaching courts rather than finding another person to buy-out their claim means no one is willing to buy these unfinished apartments. Therefore, most of these apartments will be finished *at a loss*. This makes it commercially unwise for a bank to extend more loans to an entity which will not make profits.
+
+Apartments are not fungible in the way money is fungible. When a real estate company has multiple projects, it cannot shift buyers from one project to another. Buyers have been promised a specific apartment in a specific housing project. Real-estate companies cannot move these buyers to another project. The flexibility of real estate companies when faced with withdrawals is lower than that of a bank.
+
+The orders of the Supreme Court can possibly give a *run on real estate companies*. Before the Supreme Court orders, delays in delivery was a way for the real-estate companies to ride out the problem. They could wait for real-estate markets to turn around and then complete projects. Now the Court has taken away this choice.[\
+](http://www.mayin.org/ajayshah/MEDIA/2013/real_estate_dubious.html)
+
+On one hand, the order of the Supreme Court is just enforcing the law of the land:
+
+> *Promises in a contract must be kept*
+
+The more such orders the Supreme Court makes, the more money will be taken out of the real estate companies. We do not know where the builder will find the money to pay for the Court order. It could be that this money comes from someone else's deposits. As more money is taken out, this could increase the balance sheet stress in real estate companies, and make it harder for them to complete their projects. This imposes externalities: it has adverse implications for people *who have not filed cases against their builders to recover their deposits* (including people who have filed cases to force the builder to finish their apartments). Such people may end up being the *last guys in the line* in a *real-estate run*. Every person who gets his/her deposit back reduces the chance of the project getting completed. People who wait may *neither get an apartment, nor their deposits back*.
+
+The long term prospects of the real estate sector might be better. New projects under the new law will get better protection. However, the projects presently underway, and delayed, are a large block of capital, and a large block of bank loans. Many real estate firms may not survive this storm. The new law provides them no protection. In fact, the new law prevents real-estate developers from using new projects to fund older projects, thereby harming the chances of the older projects being completed.
+
+The orders thus have adverse consequences for the real estate sector. The Court is blindly asking the real-estate companies to return the deposits (with interest) without asking from where the money will come from. The advance/deposit money collected from individual buyers is not lying in some separate account which is clearly identifiable. It has been mixed with the general assets and resources of the company. Worse, it could have been spend in some other project. When you ask a company to return the money to these buyers: what is the guarantee that the company will not take money out of another project to pay these buyers?
+
+## Fair treatment requires the Bankruptcy Code
+
+Buyers are on sound ground when they demand a refund. When this refund does not materialise, the solution is not specific performance but bankruptcy. If a court jumps this step, and orders companies to repay large sums of money, the court may end up unfairly prejudicing other creditors of the company.
+
+To avoid this problem, whenever courts in the US impose a large fine on a company, it asks for a financial analysis to determine whether the company will remain solvent after paying the fine. If this analysis (by accountants) returns a negative answer; then the courts force the company into insolvency with the fine/court being the last creditor.
+
+The Supreme Court, by ordering real-estate companies to pay large sums of money to a *select* set of buyers, may be doing injustice to all other parties in the case. Fair treatment of all stakeholders requires the Insolvency Resolution Process under the [Insolvency and Bankruptcy Code](http://ifrogs.org/POLICY/blrc.html).
+
+The advance payed by these buyers has most likely been used up within the firm. That money no longer exists in liquid form. The financially and legally sound solution to these requests to return advances is to place these incomplete projects under liquidation and sell them at an auction to the highest bidder. The surplus from the auction should be equally distributed amongst the buyers, whether they have asked for their deposits back or not. Buyers will probably not get back their entire deposits, but at least some buyers will not unfairly prejudice others. If the new real-estate company in the auction decides to continue building, the last buyers may deposit their pay-outs to such company.
+
+Under the environment created by the Supreme Court, there is an incentive for each buyer to run. If, in contrast, failing or delayed projects led to a bankruptcy process, there would be no incentive for each buyer to run.
+
+## Where did we go wrong?
+
+Why did our legal and administrative system come up with the wrong answer? The root cause of this situation lies in two elements:
+
+1.  An unforeseen use of the Consumer Protection Act, 1986.
+2.  The Supreme Court trying to solve individual problems in the interim, rather than laying down an appropriate legal principle.
+
+The Consumer Protection Act, was envisaged as a quick and lightweight judicial system for small consumer disputes. While the law does not state it, debates about the law in Parliament indicate that the law was designed to solve minor disputes about consumer goods like blenders or phones. These are small value disputes, compared with the total capital of the companies which manufacture them. If a consumer goods company is asked to replace a blender, this will (*most probably*) not drive the company into insolvency.
+
+However, the law was not clearly drafted: there is no financial limit to the jurisdiction of consumer courts. Such limits are usually a feature in similar laws in other countries. This enables people to use this law to file cases involving large sums of money.
+
+When the dispute involves millions of rupees, the economics behind fines and compensation changes. Now a single dispute can bankrupt a company. Such disputes require more disciplined thinking about contract law, company law, bankruptcy law and laws of specific performance and monetary compensation. Disputes about real estate should not be decided by consumer courts. However, the vague drafting and the definitely pro-consumer slant of the law (low court fees, lax procedure, etc.) attracts litigants to file under this law.
+
+All the three orders of the Supreme Court are interim orders. These orders are done without finally deciding the case on merits. They seem to be minor/incidental orders where the Court has not really thought about the implications. The court is not clear about the financial implication of imposing such large financial burden on the companies. Courts have come to see bankruptcy law as inoperable. As reported [in the news](http://timesofindia.indiatimes.com/Sink-or-die-you-must-refund-homebuyers-Supreme-Court-to-builders/articleshow/54039754.cms) it seems that the bench remarked:
+
+> "*We are not concerned whether you sink or die. You will have to pay back the money to homebuyers. We are least bothered about your financial status*"
+
+Such a statement seems to indicate that the Court thinks that the effect of the fine will fall only one the management/owners/promoters of the company. But a company is a much more complicated being. The financial status of the company affects not only the management, but all creditors of the company, which include other buyers who have paid deposits/advances, banks which have lent money (in turn the public which put money in the banks and the taxpayers who will re-capitalise the banks), bond-holders of the company, employees, suppliers, etc. By making the company pay these buyers (*out of turn*) the Court orders may end up ensuring that all these creditors (who are not at fault) are left in the lurch and unfairly lose their rights to recover their dues from the company. It is very probable that some (if not most ) of these dues are superior (or at least of the same priority) as the rights of the buyers (who want their advances back). The Court is effectively paying some customers at the expense of others, and encouraging runs on real estate companies.
+
+The Court seems to equate the company with the promoters/management of the company, who at this point may have very little invested in the company. The company has no incentive to openly admit that these fines will affect the solvency of the company. If it does so, it is at risk of being put under administration. This would remove the current management and equity owners (who control the company's representations before the court).
+
+::: {.leap-author-note}
+
+The author is a researcher at the National Institute for Public Finance and Policy. He acknowledges the help of Dhananjay Ghei and Manya Nayar in this work.
+
+:::

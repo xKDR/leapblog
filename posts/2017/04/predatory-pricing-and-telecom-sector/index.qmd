@@ -1,0 +1,37 @@
+---
+title: "Predatory pricing and the telecom sector"
+author:
+  - name:
+      given: Ajay
+      family: Shah
+date: 2017-04-03
+description: "Reliance Jio is spending heavily to win users. Rivals can still reach them, and they are free to leave, so it would struggle to raise prices later. Payments are another matter."
+editors-abstract: >
+  When a business has network effects, discounting is often a plan to gain
+  market power and recoup the losses later, so we should be cautious about it.
+  Telecom is different. Interconnection rules, number portability and the open
+  standards of the internet mean that Reliance Jio cannot close off its users
+  from rivals, or stop them leaving if it raises prices. Payments through
+  JioMoney are another matter, since payment regulation has none of these
+  three safeguards.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Competition, Information Technology, Telecom Policy]
+aliases:
+  - /2017/04/predatory-pricing-and-telecom-sector.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+1.  [When there are network effects, we should be cautious about the business strategy of discounting](http://macrofinance.nipfp.org.in/releases/ParsheeraShahBose2017_onlineBusinesses.html). What looks like a gift to consumers today is often a plan to achieve market power and recoup those gains by extracting consumer surplus in the future.
+2.  The burn rate at Reliance Jio is likely to be pretty large. However, the question that we should be asking: *Can this subsidised user base set off a network effect?*
+3.  In telecom, interoperability regulation is in place. Even if Reliance Jio was able to establish a commanding market position through discounting, there is no way to close off its user base for rival firms. Interconnection regulation by TRAI imply that a phone call from a rival telecom company, to a Reliance Jio customer, will always go through. The open standards of TCP/IP mean that a data packet from a customer of any data communications company in the world will successfully reach a Reliance Jio customer. Even if all my friends and family are on Reliance Jio, it makes no difference to my decision to be on Reliance Jio. There is no network effect.
+4.  Recoupment test: If in the future, Reliance Jio tries to increase prices, nothing prevents customers from switching to rival firms. There is no reason for a consumer to stay with Reliance Jio at future dates if it turns out that Reliance Jio is expensive.
+5.  Market power in this industry has been checked by the three key building blocks -- interconnectivity regulation + mobile number portability + the open standards of TCP/IP.
+6.  In fact, there is a negative network effect, as follows. Suppose a lot of customers switch from rival telephone companies to Reliance Jio. This will clog the airwaves of Reliance Jio's base stations, so the performance of Reliance Jio will go *down* while the performance of rival companies will go *up*. Through this channel, if Reliance Jio succeeds a lot in gaining customers, it will fail in delivering the best mobile data services.
+
+Second order issues:
+
+1.  Interconnectivity regulation imposes costs upon all regulated persons and these costs should be placed in a fair manner.
+2.  There is an opportunity to obtain market power in JioMoney as payment regulation lacks all three components: interconnectivity regulation + number portability + open standards.

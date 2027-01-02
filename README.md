@@ -55,13 +55,13 @@ by-hand route: the same prompt, pasted into Claude, and the same two files.
 
 ```
 _quarto.yml        site config (nav, theme, formats)
-index.qmd          homepage (the newest article opens on it, latest articles, announcement band)
+index.qmd          homepage (scripts/build-home.py fills it)
 posts/             articles — one folder per article (see NAMING.md)
 announcements/     events and calls for papers
 articles/ authors/ authoring/ about.qmd subscribe.qmd    section pages
 theme/leap.scss    the entire design, as tokens + rules (from Figma)
 theme/partials/    custom title block (the split article header)
-ejs/               listing templates (article cards, announcement band)
+ejs/               listing templates
 includes/          fonts + the black site footer
 assets/            logo, placeholder images
 scripts/           new-post.py scaffolder

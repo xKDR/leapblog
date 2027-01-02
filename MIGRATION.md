@@ -32,6 +32,11 @@ Run everything from the repository folder, with `.venv/bin/python`.
    the Blogger post, and looks for empty headings, dead in-page links, stray
    asterisks and unbreakable superscripts, and must end "10 of 10 the same". A difference is fixed in the article, or
    explained in the tracker's `notes`.
+   Never run two conversions or checks at the same moment: each writes the
+   whole tracker when it ends, and the later one would undo the earlier.
+   Look at every picture for private people's names, numbers, signatures and
+   codes (land records, identity papers, letters) and cover them (see
+   `cover` below).
 5. **Read each article once** in `quarto preview`: headings in the right
    order, tables with the right header row, each figure with its caption,
    the closing author note in italics, references folded under "References".
@@ -66,7 +71,8 @@ Run everything from the repository folder, with `.venv/bin/python`.
 - "by A, B and C." becomes the article's `author:`, each name in the parts
   the registry gives.
   A first paragraph that is only names, two or more of them linked to their
-  old author pages, is the same line written without "by".
+  old author pages, is the same line written without "by". So is one that is
+  only names and ends in a full stop, with one of them linked.
 - The date is the Blogger date in Indian time. The old address is kept as an
   alias, so old links keep working.
 - The old labels become topics (`categories`), in Title Case, without the
@@ -109,6 +115,11 @@ Run everything from the repository folder, with `.venv/bin/python`.
   the broken piece of HTML and what it should have been, tags only, with
   the reason. The converter applies it first; the checker still compares
   the article with the untouched post.
+  The same file may hold `addresses` (a link that could never work as typed,
+  such as one with no `http://`, and the address that was meant) and `cover`
+  (boxes painted over private people's names and numbers in a picture, before
+  it is saved). A repair may move a table's own words, as when two captions
+  become one; the checker allows that only if not one letter is added or lost.
 - A closing heading "Bibliography" is renamed "References", the name this
   site uses. It is the only wording the converter changes, and the checker
   expects exactly that.
@@ -138,6 +149,14 @@ Run everything from the repository folder, with `.venv/bin/python`.
   heading of the closing list.
 - The old blog's empty lines (and lines of non-breaking spaces) are not kept:
   a run of them is one paragraph break.
+- A table used only to lay out pictures, each with its own "Figure N: ..."
+  line, is not a table: each picture becomes a numbered figure.
+- Marks a browser reads although they are typed wrong are read the same way:
+  `&nbsp` with no semicolon, a bare `&`, a link tag typed twice, italics
+  opened again inside italics, a list with nothing in it, column widths for
+  fewer columns than the table has.
+- "(1) and (2) cannot be ..." and "- C. S. Lewis" at the start of a paragraph
+  are words, not the start of a list.
 - On the page, every picture an author sent sits in the Leap frame with the
   logo, and its download carries the article's citation. Nothing is done to
   the picture itself.

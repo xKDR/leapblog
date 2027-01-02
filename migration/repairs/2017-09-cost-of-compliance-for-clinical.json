@@ -1,0 +1,14 @@
+{
+  "old_url": "/2017/09/cost-of-compliance-for-clinical.html",
+  "why": "The last line of each table asks for one column more than the table has.",
+  "replace": [
+    [
+      "colspan=\"3\"><i>Values are in Rs.",
+      "colspan=\"2\"><i>Values are in Rs."
+    ],
+    [
+      "colspan=\"3\"><i>Values are in Percentage",
+      "colspan=\"2\"><i>Values are in Percentage"
+    ]
+  ]
+}

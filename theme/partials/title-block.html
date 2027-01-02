@@ -11,6 +11,8 @@
      Every other page gets a plain title. -->
 $if(leap-article)$
 <header id="title-block-header" class="quarto-title-block leap-article-header column-screen">
+  <!-- the reader's text size and page colour (js/reading-bar.js), before anything is drawn -->
+  <script>try{var h=document.documentElement,z=localStorage.getItem('leap-text-size'),n=localStorage.getItem('quarto-color-scheme')==='alternate';if(z!==null)h.setAttribute('data-size',z);if(localStorage.getItem('leap-page')==='cream'&&!n)h.classList.add('leap-cream')}catch(e){}</script>
   <div class="leap-article-header-media">
 $if(image-square)$
     <img class="leap-article-image" src="$image-square$" alt="" />
@@ -21,14 +23,14 @@ $endif$
   <div class="leap-article-header-text">
     <div class="leap-article-titles">
 $if(date)$
-    <p class="leap-kicker">$date$</p>
+    <p class="leap-kicker"$if(read-minutes)$ data-read-minutes="$read-minutes$"$endif$>$date$$if(read-minutes)$ · $read-minutes$ min read$endif$</p>
 $endif$
     <h1 class="title">$title$</h1>
 $if(subtitle)$
     <p class="leap-subtitle">$subtitle$</p>
 $endif$
 $if(by-author)$
-    <p class="leap-authors">$for(by-author)$$it.name.literal$$sep$, $endfor$.</p>
+    <p class="leap-authors">$for(by-author)$$it.name.literal$$sep$, $endfor$</p>
 $endif$
     </div>
     <div class="leap-article-extras">
@@ -48,6 +50,7 @@ $if(pdf-url)$
       <a class="leap-act" href="$pdf-url$"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M2.5 13.5h11"/></svg>Download PDF</a>
 $endif$
       <a class="leap-act leap-cite-btn" href="#quarto-citation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M2.5 8.5h4v4h-4zM2.5 8.5c0-3 1-4.500 3-5M9.500 8.500h4v4h-4zM9.500 8.500c0-3 1-4.500 3-5"/></svg><span class="leap-cite-words"><span>Cite this Article</span></span></a>
+      <button type="button" class="leap-act leap-listen" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.500v13l11-6.500z"/></svg>Listen <span class="leap-listen-min"></span></button>
     </div>
 $if(categories)$
     <div class="leap-chips">

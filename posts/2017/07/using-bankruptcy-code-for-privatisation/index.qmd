@@ -1,0 +1,58 @@
+---
+title: "Using the bankruptcy code for privatisation of state owned firms that have a negative value"
+author:
+  - name:
+      given: Ajay
+      family: Shah
+date: 2017-07-01
+description: "Who will buy a state firm that owes more than it is worth? We compare paying a buyer to take it with sending it through bankruptcy, and show who bears the loss in each case."
+editors-abstract: >
+  Selling shares privatises a state firm only if the firm is worth more than
+  it owes. When debts exceed its value, no buyer will bid. The government can
+  allow negative bids and pay the buyer to take the firm, which protects the
+  lenders in full. Or, if creditors cooperate, the firm can be put through the
+  bankruptcy process. The debt is wiped out, the lenders get what a buyer pays
+  and the government gets nothing. Neither route creates value. They divide
+  the loss differently.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [The Firm, Privatisation, Bankruptcy]
+aliases:
+  - /2017/07/using-bankruptcy-code-for-privatisation.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In the past, we have seen privatisation as a *sale of equity shares*. As an example, consider the VSNL privatisation. Everything else about VSNL was held intact; there was just a change in the owner of the equity shares.
+
+This works for a firm like VSNL, where there is positive value after paying off all the liabilities. What about a firm that is so far gone that there is no bidder if we put up the shares for sale? What about the situation where the prospective cashflows from the firm don't pay for the liabilities that are in place.
+
+As an example, consider a firm that has Rs.100 of equity that is all owned by the government, the firm has Rs.200 of debt, and the firm is worth Rs.50 if it is sold as an all-equity firm. If we simply try to sell this firm, buyers will worry about having to take responsibility for Rs.200 of debt.
+
+India has not done a privatisation in such a situation so far. There are two ways out, one that was always possible, and one that is now possible using the Insolvency and Bankruptcy Code of 2016.
+
+## One way is to permit negative bids
+
+As an example, in Germany, in 1990 a government agency was created which was put in charge of all the property of the previous German Democratic Republic (GDR). It led the privatisation of 8,500 state owned firms with over 4 million employees. Many of those firms were in deep trouble. A key ingredient which made the privatisation strategy work was that negative bids were permitted.
+
+In our example, the auction will reveal a price of -150. The government will pay the buyer Rs.150, who will augment it with Rs.50 of his own, and pay off the debt of Rs.200. At the end of this, he is holding an all-equity firm which has cashflows worth Rs.50.
+
+In this case, the lenders get Rs.200, and the government gets Rs.-150. The payment of Rs.150 is an ordinary fiscal expenditure for the government.
+
+## The other possibility is to utilise the bankruptcy code
+
+1.  The firm defaults on one payment.
+2.  One creditor initiates the Insolvency Resolution Process under the Insolvency and Bankruptcy Code, 2016.
+3.  The creditors committee is formed.
+4.  The bidder comes in with a plan which offers Rs.50 for control of the company.
+5.  The creditors committee agrees to wipe out the debt, take the Rs.50 in the bargain, and walk away.
+6.  In the end, the bidder gets a clean all-equity firm for the price of Rs.50.
+
+This is a method for privatisation that can now be used in India, when we face firms which have a negative net worth and the creditors will cooperate with the government.
+
+In this case, the lenders  get Rs.50, and the government gets 0.
+
+## Conclusion
+
+Financial engineering cannot create value. The fact, in our example, is that the NPV of the cashflows of the company are worth Rs.50. The two solutions address this problem in two different ways. If we do a pure transaction involving equity shares only, then the government has to pay Rs.150, and the lenders are fully protected. If we put the firm into the bankruptcy process, the government (i.e. the equity shareholders) walks away with nothing, and the lenders walk away with Rs.50.

@@ -1,0 +1,14 @@
+{
+  "old_url": "/2017/03/drafting-hall-of-shame-mistake-in.html",
+  "why": "Italics opened after a bracket, in the middle of \"(a)\", print as asterisks. A line break in the middle of a quoted sentence is a space.",
+  "replace": [
+    [
+      "(a<i>) the resolution",
+      "<i>(a) the resolution"
+    ],
+    [
+      "proceedings of the<br />\nmeeting",
+      "proceedings of the meeting"
+    ]
+  ]
+}

@@ -18,12 +18,8 @@
 // the journal and the address). A picture an author sent in gets the same
 // band, so it carries the journal and the article wherever it is pasted.
 // Everything is drawn from files on this site, so nothing leaves the browser.
-// Set up at load, and again for an article unfolded on the home page
-// (js/unfold-article.js): inside the element given, nothing else.
-(function (setUp) {
-  document.addEventListener("DOMContentLoaded", function () { setUp(document.querySelector("main.content")); });
-  document.addEventListener("leap:content", function (e) { setUp(e.detail.root); });
-})(function (main) {
+document.addEventListener("DOMContentLoaded", function () {
+  var main = document.querySelector("main.content");
   if (!main || !document.createElement("canvas").getContext) return;
 
   // ---- tokens (theme/leap.scss, dataviz guide) ----------------------------
@@ -284,17 +280,13 @@
     });
   }
   function visible(el) { return !!(el && el.offsetParent !== null); }
-  // (an article unfolded on the home page says its own title, address and
-  // citation: the page it is on is not its page)
   function articleTitle() {
-    if (main.dataset.leapTitle) return main.dataset.leapTitle;
     var h = document.querySelector(".leap-article-header h1, h1.title");
     return clean(h ? h.textContent : document.title.split(" – ")[0]);
   }
   // The published address, not wherever the page is being viewed from: the
   // citation block (js/article-cite.js) carries it, built from site-url
   function pageUrl() {
-    if (main.dataset.leapUrl) return main.dataset.leapUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
     var c = document.querySelector('link[rel="canonical"]');
     var cite = document.querySelector(".leap-cite-text a[href^='http'], .quarto-appendix-citeas a[href^='http']");
     var url = (c && c.href) || (cite && cite.href) || location.href.split("#")[0];
@@ -302,7 +294,6 @@
   }
   // the same address, in full, for sharing
   function pageHref() {
-    if (main.dataset.leapUrl) return main.dataset.leapUrl;
     var c = document.querySelector('link[rel="canonical"]');
     var cite = document.querySelector(".leap-cite-text a[href^='http'], .quarto-appendix-citeas a[href^='http']");
     return ((c && c.href) || (cite && cite.href) || location.href).split("#")[0];
@@ -310,7 +301,6 @@
   // How to cite the article, word for word as the box at its end gives it
   // (js/article-cite.js). Pages without one get the title and the address.
   function citation() {
-    if (main.dataset.leapCite) return main.dataset.leapCite;
     var c = document.querySelector(".leap-cite-text, .quarto-appendix-citeas");
     var t = clean(c ? c.textContent : "");
     return t || clean(articleTitle() + ". The Leap Journal. " + pageHref());

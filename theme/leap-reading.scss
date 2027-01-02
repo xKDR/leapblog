@@ -1,0 +1,132 @@
+/*
+ * Reading an article (js/reading-bar.js): the bar that takes the top bar's
+ * place, the text settings, the text sizes, the cream page, and how far along.
+ * Listed after theme/leap.scss, whose variables it uses.
+ */
+
+/*-- scss:rules --*/
+
+// ---- Text size -------------------------------------------------------------
+// Five sizes; without a choice it is the third on a wide screen and the second
+// on a phone, which are the sizes in leap.scss.
+@each $i, $size, $lh, $small, $small-lh in (0, 18px, 28px, 15px, 23px), (1, 20px, 31px, 16px, 24px), (2, 22px, 34px, 17px, 26px),
+                                          (3, 25px, 39px, 19px, 29px), (4, 28px, 43px, 22px, 33px) {
+  html[data-size="#{$i}"] { --read-size: #{$size}; --read-lh: #{$lh};
+    @media (max-width: 991.98px) { --read-size: #{$small}; --read-lh: #{$small-lh}; } }
+}
+
+// ---- The bar ---------------------------------------------------------------
+.leap-reading { position: fixed; top: 0; left: 0; right: 0; z-index: 1040; box-sizing: border-box; height: 64px;
+  padding: 0 $frame-edge; background: $leap-white; border-bottom: 1px solid $line; color: $leap-black; font-family: $font-ui;
+  transform: translateY(-101%); visibility: hidden; transition: transform 0.2s ease-out, visibility 0s 0.2s; }
+html.is-reading .leap-reading { transform: none; visibility: visible; transition: transform 0.2s ease-out; }
+.leap-reading-in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 100%; }
+.leap-reading-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.leap-reading-home { display: flex; flex: none; align-items: center; min-width: 44px; min-height: 44px; color: $leap-black;
+  svg { display: block; }
+  &:hover { color: $leap-black; }
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
+.leap-reading-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; line-height: 20px; }
+.leap-reading-time { display: none; font-size: 14px; line-height: 18px; white-space: nowrap; }
+.leap-reading-tools { display: flex; flex: none; align-items: center; gap: 8px; }
+[data-listen-slot] { display: flex; &:empty { display: none; } }
+
+// its buttons, and those of the text menu
+.leap-rb { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding: 0 12px;
+  border: 0; border-radius: 0; appearance: none; background: transparent; color: $leap-black; cursor: pointer; white-space: nowrap;
+  font-family: $font-ui; font-size: 15px; font-weight: 500; line-height: 18px; letter-spacing: normal; -webkit-tap-highlight-color: transparent;
+  svg { flex: none; display: block; }
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+.leap-reading-aa { font-family: $font-body; font-size: 20px; line-height: 20px; }
+// open: a yellow field 30px high behind the words
+.leap-reading-tools .leap-rb[aria-expanded="true"] { color: $ink;
+  background: linear-gradient($leap-yellow, $leap-yellow) center / calc(100% - 14px) 30px no-repeat; }
+.leap-reading-contents { @media (min-width: 1280px) { display: none; } }   // the contents are beside the text
+
+.leap-text-menu { position: absolute; top: 100%; right: 0; margin-top: 6px; display: flex; background: $leap-white; border: 1px solid $leap-yellow;
+  &[hidden] { display: none; }
+  .leap-rb { width: 34px; min-height: 34px; padding: 0;
+    & + .leap-rb { border-left: 1px solid $line; }
+    &:active { background: $leap-yellow; color: $ink; }
+    &[aria-disabled="true"] { opacity: 0.35; cursor: default; background: transparent; color: $leap-black; } } }
+// the square shows the page colour that comes next
+.leap-page-dot { width: 16px; height: 16px; box-sizing: border-box; border: 1px solid $leap-grey;
+  &.is-next-cream { background: #FFE58A; }
+  &.is-next-night { background: $ink; }
+  &.is-next-white { background: $paper; } }
+
+.leap-reading-list { position: absolute; top: 100%; right: 0; width: 290px; margin-top: 2px; background: $leap-white; border: 1px solid $line;
+  &[hidden] { display: none; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+  li + li { border-top: 1px solid $line; }
+  a { display: block; padding: 12px 24px; font-size: 15px; line-height: 20px; color: $leap-black; text-decoration: none; overflow-wrap: anywhere;
+    &.is-sub { padding-left: 40px; }
+    &[aria-current] { font-weight: 600; box-shadow: inset 4px 0 0 $leap-yellow; }
+    &:hover { color: $leap-black; text-decoration: none; }
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } } }
+
+@media (hover: hover) {
+  .leap-rb:not([aria-disabled="true"]):hover { background-color: $point; }
+  .leap-reading-tools .leap-rb[aria-expanded]:hover { background: linear-gradient($point, $point) center / calc(100% - 14px) 30px no-repeat; }
+  .leap-reading-tools .leap-rb[aria-expanded="true"]:hover { background: linear-gradient($leap-yellow, $leap-yellow) center / calc(100% - 14px) 30px no-repeat; }
+  .leap-reading-list a:hover { background: $point; }
+}
+
+// ---- The phone's bar and its line along the bottom ---------------------------
+.leap-reading-line { display: none; }
+@media (max-width: 767.98px) {
+  .leap-reading { height: 73px; padding: 0 12px 0 24px; }
+  .leap-reading-name, .leap-reading-aa ~ .leap-reading-word { display: none; }
+  .leap-reading-time { display: block; }
+  .leap-reading-tools { gap: 0; }
+  .leap-text-menu { right: 0; }
+  .leap-reading-list { left: -24px; right: -12px; width: auto; border-left: 0; border-right: 0; }
+  .leap-reading-line { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; height: 6px;
+    background: linear-gradient(rgba($leap-grey, 0.35), rgba($leap-grey, 0.35)), $leap-white;
+    > div { position: relative; height: 6px; min-width: 10px; background: $leap-yellow; }
+    span { position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; background: $leap-black; } }
+  html.is-listening [data-reading-line] { display: none; }
+}
+// the narrowest phones: less room between the buttons, and the list's icon alone
+@media (max-width: 374.98px) {
+  .leap-reading { padding: 0 4px 0 12px; }
+  .leap-rb { padding: 0 8px; }
+  .leap-reading-contents .leap-reading-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+// ---- The squares under the contents beside the text -------------------------
+.leap-rail .leap-progress { background: $leap-white; border: 1px solid $line; padding: 12px 24px 16px; font-family: $font-ui; color: $leap-black;
+  p { margin: 0 0 10px; font-size: 13px; font-weight: 500; line-height: 18px; letter-spacing: normal; }
+  > div { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+  span { aspect-ratio: 1 / 1; box-sizing: border-box; border: 1px solid rgba($leap-grey, 0.6);
+    &.is-read { background: $leap-yellow; border-color: $leap-yellow; }
+    &.is-here { background: $leap-black; border-color: $leap-black; } } }
+
+// the in-text Contents bar (narrower screens) gives way to the reading bar
+@media (max-width: 1279.98px) {
+  html.is-reading #quarto-content main.content > nav.leap-bar { visibility: hidden; }
+}
+
+// ---- The cream page -----------------------------------------------------------
+// A colour of the day page only: night has its own stylesheet.
+@if not $leap-dark {
+  $page-cream: #FFF9E0;  $box-cream: #F6EFD0;
+  html.leap-cream {
+    body, #quarto-header > nav.navbar, .leap-reading, .leap-reading-list, .leap-text-menu, .leap-reading-line,
+    .leap-rail-card, .leap-rail .leap-toc, .leap-rail .leap-progress,
+    #quarto-content main.content > header#title-block-header.leap-article-header,
+    #quarto-content main.content > nav.leap-bar, .leap-bar-box,
+    #quarto-content main.content .leap-bar .leap-bar-box > ul,
+    #quarto-content > .leap-after .leap-card, #quarto-content > .leap-after .leap-after-box { background-color: $page-cream; }
+    .leap-reading-line { background: linear-gradient(rgba($leap-grey, 0.35), rgba($leap-grey, 0.35)), $page-cream; }
+    main.content {
+      .leap-cite .leap-cite-box, .leap-cite .leap-bibtex, .leap-cite pre.sourceCode, details.code-fold,
+      .leap-figure .leap-figure-head, .leap-figure .leap-figure-notes, .leap-figure .leap-figure-foot { background-color: $box-cream; }
+    }
+    .leap-rail-thumb { background-color: $box-cream; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .leap-reading, html.is-reading .leap-reading { transition: none; } }
+@media print { .leap-reading, .leap-reading-line, .leap-progress { display: none !important; } }

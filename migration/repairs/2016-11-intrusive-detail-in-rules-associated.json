@@ -1,0 +1,10 @@
+{
+  "old_url": "/2016/11/intrusive-detail-in-rules-associated.html",
+  "why": "A quotation mark opens inside italics and closes outside them, which prints as asterisks: the mark is moved one place, before the italics.",
+  "replace": [
+    [
+      "nts. It then says:<i>\"As it is",
+      "nts. It then says: \"<i>As it is"
+    ]
+  ]
+}

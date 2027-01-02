@@ -22,18 +22,12 @@ Show authors better, and make the home page more useful.
 - Built (2027-01-01): the final design from the design canvas, on every page:
   home, article, Articles list, Authors, author, announcements, authoring, and
   the phone pages. Section 18 of `theme/leap.scss`.
-- Built (2026-12-31), home page: it opens on the newest article (picture,
-  title, summary, authors, topics), then its first paragraphs with an "About
-  the author" box; "Continue reading" unfolds the whole article in place. Then
-  six latest articles with topic tags, and the announcement with its picture.
-  `scripts/open-home.py` and `js/unfold-article.js`. The carousel is gone.
+- Built (2027-01-02), home page (Idea 2): four lead slides, two picture
+  tiles, the latest articles, the announcement, More to Read with Shuffle, and
+  the authors. `scripts/build-home.py`, `js/home.js`, `js/cards.js`.
 - Built (2026-12-31), after an article: recommended articles, more by the
   author and more on a topic. `scripts/relate-articles.py`, with
   `scripts/articlelib.py` choosing the articles.
-- [ ] Look over the choices made without you on the home page: the article is
-      fetched on the click; the unfolded text ends after the author note and
-      footnotes; folding returns to the start of the text. ("Fold the article"
-      stands only at the end: the owner, 2027-01-01.)
 - [ ] Decide what else a reader should be able to do from the home page: browse
       by topic, find an author, see what is most read, search, subscribe.
 - [ ] Collect photographs and bios. The author page already has a place for

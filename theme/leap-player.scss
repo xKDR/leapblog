@@ -1,0 +1,110 @@
+/*-- scss:rules --*/
+// =====================================================================
+// The read-aloud player (js/read-aloud.js)
+// =====================================================================
+// Boards "ListenPage", "ListenPlaying" and their phone pair. Loaded after
+// leap.scss, whose $line, $point, $frame and colours it uses. The bar takes the
+// page's own ground (inherited from <body>), whatever that is set to.
+
+// ---- The header's button ------------------------------------------------
+.leap-listen span { font-weight: 400; }
+// (hidden until the script finds a recording: Bootstrap's [hidden] rule sees to that)
+// a phone gives it a line of its own; as specific as the buttons' phone rule in leap.scss
+@media (max-width: 767.98px) {
+  #quarto-content main.content > header#title-block-header.leap-article-header .leap-article-actions .leap-act.leap-listen { flex: 1 0 100%; }
+}
+
+// ---- The same button, small, in the reading bar ([data-listen-slot]) ---
+.leap-listen-mini { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; margin: 0;
+  padding: 0 12px; border: 0; border-radius: 0; appearance: none; background: transparent; color: $leap-black; cursor: pointer;
+  font-family: $font-ui; font-weight: 500; font-size: 15px; line-height: 18px; white-space: nowrap;
+  &[hidden] { display: none; }
+  svg { flex: none; display: block; }
+  &:active { background: $leap-yellow; color: $ink; }
+  &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; } }
+@media (hover: hover) { .leap-listen-mini:hover:not(:active) { background: $point; } }
+// a phone shows the triangle alone
+@media (max-width: 767.98px) { .leap-listen-mini { padding: 0;
+  span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } }
+
+// ---- The paragraph being read ------------------------------------------
+// A see-through yellow, so that it is right on every page colour. The shadow
+// is the margin around the words, and moves nothing.
+$heard: rgba($leap-yellow, if($leap-dark, 0.16, 0.24));
+[data-say].is-heard { background-color: $heard; box-shadow: 0 0 0 6px $heard; }
+html.is-listening [data-say] { cursor: pointer; }
+
+// ---- The bar -------------------------------------------------------------
+.leap-player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1045; background-color: inherit; color: $leap-black;
+  padding-bottom: env(safe-area-inset-bottom, 0); font-family: $font-ui; font-size: 13px; line-height: 18px; text-align: left;
+  &[hidden] { display: none; }
+  button { display: flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; height: 44px; margin: 0; padding: 0;
+    border: 0; border-radius: 0; appearance: none; background: transparent; color: inherit; cursor: pointer; white-space: nowrap;
+    font-family: $font-ui; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: normal; -webkit-tap-highlight-color: transparent;
+    svg { flex: none; display: block; }
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline: 2px solid $leap-black; outline-offset: -2px; }
+    &[aria-disabled="true"] { opacity: 0.35; cursor: default; background: transparent; color: inherit; } }
+}
+// the place in the recording: a yellow line along the top edge, a black square on it
+.leap-player .leap-player-line { appearance: none; -webkit-appearance: none; position: absolute; z-index: 1; left: 0; right: 0; top: -14px;
+  display: block; width: 100%; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; cursor: pointer;
+  background: linear-gradient($leap-yellow, $leap-yellow) left center / var(--at, 0%) 4px no-repeat,
+    linear-gradient(rgba($leap-grey, 0.45), rgba($leap-grey, 0.45)) center / 100% 4px no-repeat;
+  &::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border: 0; border-radius: 0; background: $leap-black; }
+  &::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 0; background: $leap-black; }
+  &:focus { outline: 0; }
+  &:focus-visible::-webkit-slider-thumb { outline: 2px solid $leap-black; outline-offset: 2px; background: $leap-yellow; }
+  &:focus-visible::-moz-range-thumb { outline: 2px solid $leap-black; outline-offset: 2px; background: $leap-yellow; }
+}
+.leap-player-row { display: flex; align-items: stretch; max-width: $frame; margin: 0 auto; background-color: inherit;
+  .leap-player-skip { width: 44px; }
+  .leap-player-play { width: 44px; background: $leap-black; color: $leap-white;
+    &:active { background: $leap-yellow; color: $ink; }
+    &:focus-visible { outline-color: $leap-white; outline-offset: -5px; } }
+  .leap-player-info { display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: space-between; gap: 24px; padding: 0 16px; }
+  // the section's name, cut short where it does not fit
+  .leap-player-where { display: block; flex: 0 1 auto; min-width: 0; height: 32px; overflow: hidden; text-overflow: ellipsis; text-align: left;
+    &[hidden] { display: none; } }
+  .leap-player-where[hidden] + .leap-player-clock { margin-left: auto; }
+  .leap-player-clock { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  // speed and voice: one joined strip on a computer
+  .leap-player-options { display: flex; flex: none; align-self: center; margin-right: 8px; border: 1px solid $line; background-color: inherit;
+    button { height: 32px; } }
+  .leap-player-slower, .leap-player-faster { width: 32px; font-size: 17px; font-weight: 400; }
+  .leap-player-rate { width: 36px; text-align: center; font-weight: 500; line-height: 32px; border: solid $line; border-width: 0 1px; box-sizing: border-box; }
+  .leap-player-voice { min-width: 84px; gap: 8px; justify-content: space-between; padding: 0 8px; border-left: 1px solid $line; }
+  .leap-player-speed { display: none; width: 44px; border-left: 1px solid $line;
+    &[aria-expanded="true"] { background: $leap-yellow; color: $ink; } }
+  .leap-player-close { width: 44px; border-left: 1px solid $line; }
+}
+@media (hover: hover) {
+  .leap-player-row button:not(.leap-player-play):not(.leap-player-where):not([aria-disabled="true"]):not([aria-expanded="true"]):hover:not(:active) { background: $point; }
+  .leap-player-row .leap-player-where:hover { text-decoration: underline; text-decoration-color: $leap-yellow; text-decoration-thickness: 2px;
+    text-underline-offset: 4px; }
+}
+// a phone: time and a speed button; the rest opens in a small box above it
+@media (max-width: 767.98px) {
+  .leap-player-row {
+    .leap-player-info { justify-content: center; padding: 0 4px; }
+    .leap-player-where { display: none; }
+    .leap-player-clock { flex: 0 1 auto; min-width: 0; text-align: center; }
+    .leap-player-speed { display: flex; }
+    .leap-player-options { display: none; position: absolute; z-index: 2; right: 12px; bottom: calc(100% + 14px); margin: 0; border-color: $leap-yellow; }
+    .leap-player-options.is-open { display: flex; }
+    // the speed button shows the number; here it is only said aloud
+    .leap-player-rate { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; }
+    .leap-player-faster { border-left: 1px solid $line; }
+  }
+  // an error has to be readable where the time was
+  .leap-player.has-failed .leap-player-clock { white-space: normal; font-size: 12px; line-height: 14px; }
+}
+
+// room to scroll what the bar would cover
+html.is-listening { scroll-padding-bottom: 72px;
+  .leap-footer { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)); } }
+
+@media print {
+  .leap-player, .leap-listen-mini { display: none !important; }
+  [data-say].is-heard { background: none; box-shadow: none; }
+}

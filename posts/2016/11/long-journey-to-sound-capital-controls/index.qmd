@@ -1,0 +1,80 @@
+---
+title: "Long journey to sound capital controls on foreign currency borrowing"
+author:
+  - name:
+      given: Pratik
+      family: Datta
+  - name:
+      given: Radhika
+      family: Pandey
+date: 2016-11-18
+description: "Indian firms borrow in dollars and often leave the exchange risk open. An expert committee asked for compulsory hedging. The RBI moved late, and only for some infrastructure borrowers."
+editors-abstract: >
+  Firms that borrow abroad without hedging expose the financial system to
+  exchange rate risk. An expert committee recommended in 2015 that Indian
+  firms hedging such borrowing be made the focus of capital controls. The RBI
+  acted late and only in part, requiring hedging only for short loans taken by
+  infrastructure firms. Hedging should be required for all such borrowing
+  unless the firm has a natural hedge. Reform works better when those who
+  understand the subject are closely involved in drafting the rules.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A European parasol of silk, ivory, wood and metal, 1850-59, The Metropolitan Museum of Art, CC0, via Wikimedia Commons, changed."
+categories: [Policy Process, Capital Controls]
+aliases:
+  - /2016/11/long-journey-to-sound-capital-controls.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Policy reform happens in three stages:
+
+Setting course
+:   Choosing the strategy for reforms.
+
+New law
+:   Enacting new Parliamentary or subordinate law.
+
+Implementation
+:   Building State capacity to enforce the new law.
+
+In India, the [expert committee process](https://ajayshahblog.blogspot.in/2015/02/expert-committee-reports-in-indian.html) is an important element of the first stage; we are learning [how to draft better laws](https://ajayshahblog.blogspot.in/2015/10/drafting-better-laws.html); and we have early insights on how to [build state capacity for the third](https://ajayshahblog.blogspot.in/2015/06/institution-building-for-fslrc-mof-has.html).
+
+A major bottleneck in the implementation phase arises out of [lack of coordination](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2725769&download=yes) in these three elements. Often, expert committees recommend vital policy changes after extensive deliberations. But then implementation suffers at the end of the government and regulators. New regulations are issued after considerable delay and in a piecemeal manner. Law is too important to be left to the lawyers;  when the law is drafted by people who lack the relevant domain knowledge, this gives faulty drafting.
+
+The recent changes in the framework governing dollar denominated borrowing (referred to as external commercial borrowing (ECB) in India) is one such example of delayed and piecemeal implementation. On November 7, 2016 RBI issued a [Circular No. 15](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10682&Mode=0) clarifying its regulation on hedging in relation to short-term ECB by infrastructure firms. RBI clarified that *wherever hedging has been mandated by the RBI, the ECB borrower will be required to cover principal as well as coupon through financial hedges.* Effectively, this clarifies RBI's [earlier March 30, 2016 circular](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=10314&Mode=0) which, for the first time, mandated 100% hedging for infrastructure firms engaging in short-term ECBs. This marks an important shift in RBI's stance towards hedging.
+
+## Why are regulations on hedging required?
+
+ECBs expose borrowers to [exchange rate risk](http://indiacorplaw.blogspot.in/2015/09/rbis-draft-framework-on-ecb-background.html). If left unhedged, this may expose the financial system to systemic risk. There is an extensive literature in international finance (see [here](http://www.econ.ucla.edu/people/papers/Tornell/Tornell501.pdf), and [here](http://www.nber.org/chapters/c0150.pdf)) on the adverse implications of unhedged currency exposure in the event of exchange rate fluctuations.  The international policy [discourse,](https://www.imf.org/external/pubs/ft/wp/2014/wp14232.pdf) and recent experiences of peer economies such as [Indonesia](http://www.hbtlaw.com/assets/uploads/testi/20141107%20-%20Indonesian%20Central%20Bank%20issues%20new%20regulations%20regarding%20foreign%20currency%20off-shore%20indebtedness%20by%20non-bank%20entities.htm) and [SouthAfrica](https://www.resbank.co.za/RegulationAndSupervision/FinancialSurveillanceAndExchangeControl/EXCMan/Section%20V/Section%20V.pdf), shows that addressing these concerns is helped by regulations that constrain borrowers to hedge their exchange rate exposure.
+
+Ideally, exchange rate flexibility should give private persons ample incentive to hedge. From 2007 to 2013, India was doing well on this, but from late 2013, India has gone into a soft exchange rate peg to the USD. Under these circumstances, private persons have an incentive to borrow in USD and leave it unhedged, hoping to free ride on the peg. Unhedged foreign currency borrowing is thus particularly problematic now.
+
+## RBI missed this point
+
+One of the most effective arguments in favour of capital controls is this issue, of  hedging requirements for foreign currency borrowing. However, for many years, while RBI had an elaborate system of capital controls on ECB, there were no hedging requirement.
+
+In the beginning of 2014, RBI took a [small step](https://www.rbi.org.in/scripts/BS_CircularIndexDisplay.aspx?Id=8747) towards addressing this. Around the same time, in order to discourage banks from providing credit facilities to companies that refrain from adequate hedging against currency risk, RBI prescribed guidelines on incremental capital and provisioning requirements for banks with exposures to entities with Unhedged Foreign Currency Exposure (UFCE).
+
+These changes did not succeed in nudging firms to hedge their exposure. In a [speech](https://www.rbi.org.in/scripts/FS_Speeches.aspx?Id=919&fn=5), the then RBI Deputy Governor raised an alarm about the reduced propensity of firms to hedge foreign currency exposure. He noted that the hedge ratio for *ECBs/FCCBs declined sharply from about 34 per cent in FY 2013-14 to 24 per cent during April-August, 2014 with very low ratio of about 15 per cent in July-August 2014*.
+
+The [IMF Article IV Report](http://www.imf.org/external/pubs/ft/scr/2015/cr1561.pdf) in March 2015 on India highlighted concerns of rising unhedged corporate exposure and underscored the need to strengthen regulatory oversight. The report recommended strengthened monitoring of corporate vulnerabilities in the wake of increased unhedged foreign currency exposure of banks. A year later, in March 2016 another IMF [report](https://www.imf.org/external/pubs/ft/scr/2016/cr1676.pdf) raised concerns about unhedged foreign currency exposure. But the RBI abstained from imposing a direct obligation on firms to hedge their foreign currency exposure.
+
+## Sahoo Committee recommended hedging
+
+In Februrary 2015, the [Sahoo Committee](http://finmin.nic.in/reports/SahooCommittee_ecbReport_20150225.pdf) for the first time recommended hedging to address the underlying systemic risk emanating from ECBs. The [Sahoo Committee](http://finmin.nic.in/reports/SahooCommittee_ecbReport_20150225.pdf) report recommended that the regulatory framework should require mandatory hedging by Indian firms which borrow in foreign currency. It recommended a complete dismantling of the extant regime of complicated controls on ECBs, as this merely introduced bureaucratic overhead and did not address any market failure; it recommended focusing the capital control on ECB on this one issue: hedging. The report recommended that the required hedge ratio should be decided by the MOF-RBI Committee keeping in view the financing needs of the firms and of the economy, the development of onshore currency derivatives markets and any other systemic concern such as volatility in global risk tolerance.
+
+## Partial and delayed implementation by RBI
+
+While the Sahoo Committee submitted its report in February, 2015, the RBI did not prescribe mandatory hedging till March 30, 2016. Even then, RBI mandated hedging only for infrastructure firms that borrow for less than 5 years. While this is a good step as most infrastructure firms do not have a natural hedge against the currency risk, this is only an incremental move towards the optimal framework of mandating a hedge ratio across all sectors and across all durations of borrowing. As recommended by the Sahoo report, hedging should be mandated for all kinds of ECBs unless there is a natural hedge.
+
+## Conclusion
+
+This episode illustrates how economic policy failures arise from communication gaps between expert committees, which figure out what is to be done, and the different arms of the State which implement it. Often the latter are either not fully aware of the committee's thinking, or have misaligned incentives. When the drafting of legal instruments is tightly linked to sound domain knowledge, the results are better.
+
+::: {.leap-author-note}
+
+The authors are researchers at the National Institute for Public Finance and Policy.
+
+:::

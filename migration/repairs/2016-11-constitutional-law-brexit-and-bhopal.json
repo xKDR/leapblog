@@ -1,0 +1,14 @@
+{
+  "old_url": "/2016/11/constitutional-law-brexit-and-bhopal.html",
+  "why": "The verse at the top is set a line to a block: it is one quotation.",
+  "replace": [
+    [
+      "<div align=\"right\">\n<quote><i>Your representative owes you,&nbsp;</i></quote></div>\n<div align=\"right\">\n<quote><i>not his industry only,&nbsp;</i></quote></div>\n<div align=\"right\">\n<quote><i>but his judgement;&nbsp;</i></quote></div>\n<div align=\"right\">\n<quote><i>he betrays, instead of serving you,&nbsp;</i></quote></div>\n<div align=\"right\">\n<quote><i>if he sacrifices it to your opinion.</i>&nbsp;</quote></div>\n<div align=\"right\">\n<br /></div>\n<div align=\"right\">\n<quote>-- <a",
+      "<blockquote><p><i>Your representative owes you,</i><br />\n<i>not his industry only,</i><br />\n<i>but his judgement;</i><br />\n<i>he betrays, instead of serving you,</i><br />\n<i>if he sacrifices it to your opinion.</i></p>\n<p>-- <a"
+    ],
+    [
+      "Edmund Burke (1774)</a></quote><br />\n<quote>&nbsp; </quote> </div>",
+      "Edmund Burke (1774)</a></p></blockquote>"
+    ]
+  ]
+}

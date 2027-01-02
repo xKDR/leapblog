@@ -15,9 +15,10 @@
 // down it travels up until its foot is in view, going up it comes back until
 // its head is, and it never goes past the end of the article.
 //
-// Narrower screens: a bar above the text that stays at the top of the window.
-// It names the part being read, with a yellow line for how far along; tapped,
-// the list of parts drops down over the text.
+// Narrower screens: a "Contents" bar above the text that stays at the top of
+// the window, with a yellow line for how far along; tapped, the list of parts
+// drops down over the text. While js/reading-bar.js has the top of the window
+// it offers the same list, and this bar is hidden.
 document.addEventListener("DOMContentLoaded", function () {
   var content = document.querySelector("main.content");
   var header = document.querySelector(".leap-article-header");
@@ -62,19 +63,20 @@ document.addEventListener("DOMContentLoaded", function () {
   var gist = header.querySelector(".leap-gist");
   if (gist) {
     if (!gist.id) gist.id = document.getElementById("abstract") ? "article-abstract" : "abstract";
-    sections.unshift({ id: gist.id, text: "Abstract", el: gist, subs: [] });
+    sections.unshift({ id: gist.id, text: "Abstract", el: gist, subs: [], outside: true });
   }
   if (refs) sections.push(refs);
   if (document.getElementById("quarto-citation") || document.getElementById("cite-this-article")) {
     // js/article-cite.js makes the box, and may not have run yet
     var citeBox = function () { return document.getElementById("cite-this-article"); };
-    sections.push({ id: "cite-this-article", text: "Citation", subs: [], el: {
+    sections.push({ id: "cite-this-article", text: "Citation", subs: [], outside: true, el: {
       getBoundingClientRect: function () {
         var box = citeBox();
         return box ? box.getBoundingClientRect() : { top: Infinity };
       } } });
   }
   var hasToc = sections.length > 0;
+  window.leapToc = { sections: sections };     // for js/reading-bar.js
 
   // ---- build --------------------------------------------------------------
   function buildList() {
@@ -237,20 +239,18 @@ document.addEventListener("DOMContentLoaded", function () {
   content.parentElement.insertBefore(rail, content);
 
   // ---- the bar (narrower screens) -----------------------------------------
-  var bar = null, barButton, barName, barDone, barList;
+  var bar = null, barButton, barDone, barList;
   if (hasToc) {
     bar = document.createElement("nav");
     bar.className = "leap-bar";
-    bar.setAttribute("aria-label", "On this page");
+    bar.setAttribute("aria-label", "Contents");
     bar.innerHTML =
       '<div class="leap-bar-box">' +
       '<button type="button" class="leap-bar-button" aria-expanded="false" aria-controls="leap-bar-list">' +
-      '<span class="leap-bar-words"><span class="leap-bar-label">On this page</span>' +
-      '<span class="leap-bar-name"></span></span>' +
+      '<span class="leap-bar-name">Contents</span>' +
       '<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l5 5 5-5"/></svg>' +
       '</button><div class="leap-bar-track" aria-hidden="true"><div class="leap-bar-done"></div></div></div>';
     barButton = bar.querySelector("button");
-    barName = bar.querySelector(".leap-bar-name");
     barDone = bar.querySelector(".leap-bar-done");
     barList = buildList();
     barList.id = "leap-bar-list";
@@ -297,32 +297,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---- going to a part ----------------------------------------------------
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function go(id, how) {
+  function go(id, fromReading) {
     var target = document.getElementById(id);
     if (!target) return false;
     var at = target.getBoundingClientRect().top;
-    // on the way up the header comes back, and needs its room
-    var clear = at < 0 ? mastheadHeight() : 0;
-    if (bar && getComputedStyle(bar).display !== "none") {
+    // the top bar (or the reading bar in its place) stands over the top
+    var clear = mastheadHeight();
+    if (bar && getComputedStyle(bar).display !== "none" && !fromReading) {
       // below the bar's own place in the page, the bar will be standing over it
       if (target.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_PRECEDING)
         clear += barButton.parentElement.offsetHeight + 8 + 24;
       else clear += 16;
-    } else clear = 96;
+    } else clear = fromReading && window.innerWidth < 1280 ? clear + 24 : 96;
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     target.classList.add("leap-arrived");
     target.focus({ preventScroll: true });       // the keyboard goes on from there
     window.scrollTo({ top: Math.max(0, at + window.scrollY - clear),
-                      behavior: how || (still.matches ? "instant" : "smooth") });
+                      behavior: still.matches ? "instant" : "smooth" });
     return true;
   }
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest(".leap-toc-list a");
+    var a = e.target.closest && e.target.closest(".leap-toc-list a, .leap-reading-list a");
     if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var id = a.getAttribute("href").slice(1);
     if (bar && bar.contains(a)) shut(true);
     // js/article-cite.js has by now opened a folded list that was asked for
-    if (!go(id)) return;
+    if (!go(id, !!a.closest(".leap-reading-list"))) return;
     e.preventDefault();
     history.pushState(null, "", "#" + id);
   });
@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // the end of it that the reader is moving towards is in view, and then rests.
   //   PIN   where its head rests: clear of the header when that slides back
   //   LEAD  the contents starts this far under the article header
-  var PIN = 96, LEAD = 46, GAP = 24;
+  var PIN = 96, LEAD = 58, GAP = 24;
   var held = PIN, lastY = window.scrollY;
   function shown(el) { return getComputedStyle(el).display !== "none"; }
   function startTop() {
@@ -388,7 +388,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var key = sec.id + "|" + (sub ? sub.id : "");
     if (key === lastKey) return;
     lastKey = key;
-    if (barName) barName.textContent = (sub || sec).text;
     [toc, bar].forEach(function (root) {
       if (!root) return;
       Array.prototype.forEach.call(root.querySelectorAll(".leap-toc-item"), function (li) {

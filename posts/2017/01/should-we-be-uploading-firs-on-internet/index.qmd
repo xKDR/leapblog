@@ -1,0 +1,101 @@
+---
+title: "Should we be uploading FIRs on the internet?"
+author:
+  - name:
+      given: Vrinda
+      family: Bhandari
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Bhargavi
+      family: Zaveri
+date: 2017-01-06
+description: "Police websites now carry FIRs so that the accused can see the case against her. So, with little effort, can almost anyone else. We ask what this does to privacy and what rules are missing."
+editors-abstract: >
+  The Supreme Court has directed that most FIRs, the police record that opens
+  a criminal case, be put online, so that the accused can get them early and
+  defend herself. We argue that without sound rules on who may retrieve them
+  and how they are secured, this will harm the person it is meant to help.
+  Strangers can find details of the accused and use them to harass or
+  blackmail. India needs a considered policy on releasing such data.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "Handcuffs of Harry Houdini, McCord Museum, Montreal. Photograph by Kaldari, 2017, CC0, via Wikimedia Commons, changed."
+categories: [Privacy, Data Release]
+aliases:
+  - /2017/01/should-we-be-uploading-firs-on-internet.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+On 7th September, 2016, the Supreme Court in a [widely](http://www.ndtv.com/india-news/must-upload-firs-online-within-24-hours-of-filing-case-supreme-court-to-states-1455562) [reported](http://supremecourtofindia.nic.in/FileServer/2016-09-07_1473255677.pdf) judgment, directed that copies of all FIRs, except FIRs relating to *sensitive* offences, be uploaded on the police or State government websites. Several High Courts have also made a similar direction ([2010 Delhi High Court](http://lobis.nic.in/ddir/dhc/DMA/judgement/06-12-2010/DMA06122010CRLW4682010.pdf), [2012 Orissa High Court](https://indiankanoon.org/doc/131847985/) , [2013 Punjab and Haryana High Court](http://punjabpolice.gov.in/News.aspx?enc=ukTBlzA8z5ZJBzTQ05BHRiPi8gS5SvNwzEeiQgzMIvwcgIiWqf1RZHIr+Ovqipn6Q/aAJF58W+OcYRBAKDaWUuCtueIE71V6eYUTuIsujD5baRzHN9FtqRLGAluTId8WjoZembKqYxMV/H02yz8sB7Kq9c/1lEfYQa4DaB77zNk=) , and [2014 Himachal Pradesh High Court](http://vlex.in/vid/rama-nand-rathore-vs-577437834)). These judgments, and the Supreme Court judgment in particular, were delivered in response to public interest litigations, in which the Petitioners contended that uploading copies of FIRs online would considerably ease the process of their retrieval and enable the accused to take appropriate legal action to remedy their grievances.
+
+Police stations across the country have begun acting on this directive. The practice of uploading FIRs online reduces the costs associated with dealing with the police machinery on crime reporting. However, the unhindered ability to retrieve FIRs raises questions relating to a) the privacy of the accused, b) the possibility of abuse of information, and c) the possible prejudices arising from a mere insinuation of crime. In this article, we argue that in the absence of robust data release policies and security standards for retrieval of FIRs uploaded on the internet, a directive that is intended to benefit the accused, will end up prejudicing her.
+
+## Why does the accused require access to the FIR?
+
+The FIR usually contains the identity of the complainant and the details of the alleged incident, including the role attributed to the accused. The right of the accused to obtain a copy of the FIR at the earliest stage, even before the commencement of trial, is directly linked to the need for an impartial investigation and her right to defend herself. There are three reasons why the accused should have access to the FIR at the earliest.
+
+1.  By knowing the exact nature of the case against her, it enables the accused to defend herself.\
+2.  It enables the accused to apply for anticipatory bail (to avoid pre-trial detention) or bail (in case she has been arrested), especially before the police files the charge-sheet and the trial starts.\
+3.  It helps the accused avoid making any incriminating statements, thus safeguarding her constitutional protection against self-incrimination. Knowledge of the contents of the FIR give the accused an idea about the nature of investigation being conducted by the police, and avoid undue harassment.
+
+In Indian law, the right of an accused to receive a copy of the FIR is codified under Section 207 of the Code of Criminal Procedure, 1973 (CrPC), which requires the Magistrate to furnish a copy of the FIR to the accused. Therefore, the CrPC, which governs criminal proceedings, contemplates that the accused receives a copy of the FIR only after a Magistrate has taken cognizance of the alleged offence. However, notwithstanding the scheme of the CrPC, the aforesaid judgments have now held that the an accused shall have almost immediate access to the FIR online, 24 hours after it has been registered by the police.
+
+Part of the reasoning of the High Courts and the Supreme Court stems from the FIR being considered a "public document" under Section 74 of the Indian Evidence Act (see [here](https://indiankanoon.org/doc/697724/), [here](https://indiankanoon.org/doc/1944548/), and [here](http://lobis.nic.in/ddir/dhc/DMA/judgement/06-12-2010/DMA06122010CRLW4682010.pdf)). The implication of a document being classified as a public document under the Evidence Act, is set out in Section 76 of the Evidence Act, which reads as under:
+
+> *Every public officer having the custody of a public document,* which any person has a right to inspect *(emphasis supplied), shall give that person on demand a copy of it on payment of the legal fees therefor, ... .*
+
+Thus, the obligation of a public officer to furnish a copy of a public document (such as a FIR), is restricted to *any person having a right to inspect the document*. The provision does not state that a public officer must give a copy of a public document to \*any\* member of the public who pays the fees. This interpretation has been reaffirmed in several cases (See [here](https://indiankanoon.org/doc/180435/), [here](https://indiankanoon.org/doc/1171829/), and [here](http://www.the-laws.com/Encyclopedia/Browse/Case?CaseId=011791011000)). These case-laws establish that the right to a public document under the Evidence Act, is limited to the interest a person has in it.
+
+The qualification in the language of section 76 of the Evidence Act indicates that a person wishing to see a public document must demonstrate her right to do so, or her interest, in relation to the document asked for. The judgements which hold that FIR is a public document and must be uploaded on the internet, must take cognizance of this.
+
+## How do online FIRs help?
+
+Uploading FIRs online eases the process of their retrieval by those *who have a right to inspect them*. This includes, most importantly, the accused, whose liberty is at stake once the criminal law has been set into motion. Uploading the FIR on the website of the police gives the accused notice of the case against her and enabler her to defend herself.
+
+Online FIRs reduce the incentives for corruption, the costs of enforcing the right to access the FIR as codified under the CrPC (such as by filing applications in Court), and enable a more effective and efficient enforcement of rights under the law. Uploading FIRs online also helps the complainants and victims by reducing the chances that the original FIR will be tampered with, once it has been uploaded on the website. The exercise is thus beneficial to those directly linked with the complaint.
+
+Ensuring easy digital access of the FIR also helps those individuals who might want to enter into ransactions/contracts with the accused, and want to verify her credentials. Such individuals may be said to have a *right to inspect* the FIR pertaining to the particular accused.
+
+## How can online FIRs hurt?
+
+The benefits of online FIRs have to be juxtaposed against the possible costs. The problems relate to how the data is stored online, and how easy it is for parties to access it.
+
+The costs of erosion of privacy through multiple small acts of surveillance and information collection, both by the State and private actors, has become the subject of policy debate, in India and across the world (Bhandari and Sane, 2016). The debate has also emphasised privacy as a shorthand for *breathing space* (Cohen, 2012). The ease of access of various details of the accused, complainant and scene of crime to unrelated parties, is problematic for two reasons:
+
+1.  It erodes the privacy of the individuals involved. It does not respect their right to keep their personal lives private. Even as the Supreme Court debates on whether the right to privacy is a fundamental right under the Constitution of India, there appears to be no policy-reason for allowing the public acces to the details of the accused at the FIR-stage. The oft-used policy argument for open criminal proceedings applies to trials. Transparency to the public at the stage of the trial creates incentives for good behaviour on the part of the judges and all parties involved such as lawyers and witnesses (Shapiro 1951).
+
+2.  It is possible that unhindered access to the personal data of the accused can potentially lead to mis-use of this data. This mis-use can occur because private actors use this information for commercial purposes, or just harassment, and lead to outcomes that are detrimental to the person. The mis-use can also occur because other branches of government can hold this information against them.
+
+## How does the current FIR policy fare?
+
+It is not that considerations of privacy were completely ignored in the Supreme Court's order. The order did provide directions on how to treat "sensitive" cases. Only a police officer of the rank of Deputy Superintendent of Police or above can make a decision on whether to upload the copy of the FIR in lieu of its sensitive nature, and an accused always has the right to challenge this in Court.
+
+Despite this, the current process of online FIRs is problematic. The first of the concerns relates to the idea of FIR being a public document under Section 76 of the Evidence Act. As explained in the previous section, public documents are only accessible to those who have a *right to inspect* them. This can be controlled in the offline world, where a person has to apply for a certified copy of a public document such as an FIR. However, in the digital world, once the FIR is online, anyone can search for this information (which includes some details about the residence and family of the accused), and use it as a tool of harassment and blackmail.
+
+Second, the process and steps for retrieval are largely non-standardised, and have incorporated varied levels of security features. For example, if you wish to retrieve a FIR filed in a police station in [Tamil Nadu](http://www.tnpolice.gov.in/CCTNSNICSDC/CitizenFIRView?1), you need to key in the name of the accused, victim, or complainant along with a mobile number. You receive an OTP, which must be keyed in to be able to retrieve the FIR sought for. If you wish to retrieve a FIR filed in a police station in [Delhi](http://www.delhipolice.nic.in/view-fir.html), you need to key in information such as the police station in which it was filed, the name of the accused, victim, or complainant, and if you know neither, then the FIR Number. Despite such barriers, it is fairly easy for complete strangers to retrieve copies of FIRs from the websites of the State police, with minimal time and effort. For instance, it is possible for a researcher to write a script to scrape this data off these websites without having to enter these details.
+
+There is very little by way of uniform standards of the kind of information and the manner in which the FIRs are being made available online; the security protections in hosting such large swathes of data on unsecure, centralised servers; and the enforceability of such judicial directives.
+
+## Way forward
+
+The cavalier attitude towards release of private data by the police leads to larger concerns of data release by government. We need to have better thought through data release policies. Issues such as who has access to data, in what form and how to secure such access, need to be resolved. In the case of health records, for example, we may not wish for everyone to have access to data, without permission from the person whose record is in question. In other cases, we may allow the public to have access, but with information of the key persons involved redacted. A debate on these questions has to take place in a universe where data that may have been acceptable to be publicly available offline, is now easily available online and we have to determine whether that makes a difference.
+
+## References
+
+Bhandari, V., and R. Sane (2016), *[Towards a privacy framework for India in the age of the internet](http://macrofinance.nipfp.org.in/releases/BhandariSane2016_privacy.html)*, NIPFP Working paper 179, October 2016.
+
+Cohen, Julie (2012). *[What Privacy is For](http://heinonline.org/HOL/LandingPage?handle=hein.journals/hlr126&div=88&id=&page=)*. In: Harv. L. Rev. 126, pp. 1904-1933
+
+Harold Shapiro, *[Right to a Public Trial](http://scholarlycommons.law.northwestern.edu/jclc/vol41/iss6/4/)*, 41 J. Crim. L. & Criminology 782 (1951)
+
+The Law Commission of India, *[185th Report on Review of the Indian Evidence Act, 1872](http://lawcommissionofindia.nic.in/reports/185thReport-PartIIIA.pdf)*, March 2003
+
+::: {.leap-author-note}
+
+Vrinda Bhandari is a practicing advocate in Delhi. Renuka Sane is a researcher at the Indian Statistical Institute, Delhi. Bhargavi Zaveri is a researcher at the Indira Gandhi Institute of Development Research, Mumbai.
+
+:::

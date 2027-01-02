@@ -1,0 +1,45 @@
+---
+title: "Policy puzzles about UIDAI"
+author:
+  - name:
+      literal: The Leap Journal Editors
+date: 2017-03-23
+description: "Is Aadhaar worth its cost, what should it charge, can its users get a grievance heard, and what about privacy? We gather our work and that of others on the open questions about UIDAI."
+editors-abstract: >
+  The debate about Aadhaar and UIDAI, the authority that runs it, raises more
+  than one question. We have worked on many of them, from whether the project
+  is worth its cost to what law, privacy protection and accountability it
+  needs. Our 2012 cost benefit analysis found that the answer on cost seems to
+  be yes. Other researchers find the legal foundation and the redress of
+  grievances inadequate, and argue that the authority should be held to
+  standards of performance.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+thumbnail-credit: "A drawing of a fingerprint, from the archives of Pearson Scott Foresman, public domain, via Wikimedia Commons, changed."
+categories: [Civil Liberties, Public Goods, Publicfinance.expenditure.transfers]
+aliases:
+  - /2017/03/policy-puzzles-about-uidai.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+A great debate is taking place about UIDAI. We have worked on many aspects of the policy puzzles about UIDAI.
+
+-- Is UIDAI worth building, in the sense of comparing the financial costs and the financial benefits? [In November 2012, we did a cost benefit analysis](http://macrofinance.nipfp.org.in/releases/uid_cba.html), and the answer seems to be Yes.
+
+-- How should UIDAI think about the user charges for the infrastructure services that it provides? We were part of [the UIDAI thought process on these questions](https://uidai.gov.in/images/costing_of_aadhaar_enabled_services_guide_to_pricing_approach_dec_16_23_12.pdf) in December 2013.
+
+-- The public administration side: What were the ingredients that led up to the successful launch? A good paper is [*UIDAI's public policy innovations*](http://macrofinance.nipfp.org.in/releases/Sharma2016_UID.html), by Ram Sewak Sharma, September 2016.  Building on this paper, Praveen Chakravarty has an article [*Building forts, not empires*](https://ajayshahblog.blogspot.in/2016/09/uidais-4th-big-public-policy-innovation.html), 9 September 2016.
+
+-- There are grave problems associated with privacy in India. How do we avoid [the China model](https://www.wsj.com/articles/no-privacy-chinese-feel-theyre-running-naked-online-1489147464)? An early paper on privacy in India is [*Towards a privacy framework for India in the age of the Internet*](http://macrofinance.nipfp.org.in/releases/BhandariSane2016_privacy.html), by Vrinda Bhandari and Renuka Sane, October 2016. This paper includes one section analysing the Aadhaar Act from the viewpoint of this proposed privacy framework.
+
+-- Can the judiciary review the Speaker's decision on classifying the Aadhaar Bill as a money bill? [Pratik Datta, Shefali Malhotra and Shivangi Tyagi have a paper](http://macrofinance.nipfp.org.in/releases/PSS2017_judicial-review_and_money-bills.html) from March 2017, in which they feel the answer is Yes.
+
+-- If a country had to build an Aadhaar like system, what kind of law and regulations would be required?  Is the Aadhaar Act and the associated regulations (both of which were issued in 2016) an adequate legal foundation? [Vrinda Bhandari and Renuka Sane feel this is not the case](https://ajayshahblog.blogspot.in/2017/03/is-aadhaar-grounded-in-adequate-law-and.html).
+
+-- As Aadhaar becomes the core around which the citizen's relationship with the state revolves, we need to ask if citizens have access to an adequate grievance redressal mechanism? [Vrinda Bhandari and Renuka Sane think the answer to this question is a resounding no](https://ajayshahblog.blogspot.in/2017/05/grievance-redress-and-enforcement.html).
+
+-- [Why do we need a fundamental right to privacy?](http://blogs.economictimes.indiatimes.com/et-commentary/privacy-as-fundamental-right-minding-our-business/) Smriti Parsheera argues that the potential ramifications of not recognising this right run much deeper than the Aadhaar issues of today.
+
+-- UIDAI is an important new organisation, and it should emerge as a high performance agency. [Vrinda Bhandari, Renuka Sane and Bhargavi Zaveri argue that](https://ajayshahblog.blogspot.in/2017/08/the-accountability-framework-of-uidai.html) under the present law, UIDAI is neither performance oriented nor is there accountability for failure. They propose that the UIDAI should be held to appropriate accountability standards, so as to create an environment where it will perform well.

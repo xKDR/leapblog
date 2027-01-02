@@ -14,7 +14,7 @@ project:
     - scripts/make-picture-credits.py   # one page of credits, from the articles' headers
   post-render:
     - scripts/localize-plotly.py   # self-host plotly.js — no CDN dependency
-    - scripts/open-home.py         # home page: the newest article's opening, the author box, linked names
+    - scripts/build-home.py        # the home page's sections, and the pile its Shuffle deals from
     - scripts/relate-articles.py   # after each article: recommended, more by, more on
     - scripts/optimize-site.py     # load only what each page needs, when it needs it
     - scripts/label-articles.py    # structured data and the Scholar tags Quarto leaves out
@@ -39,6 +39,7 @@ website:
     title: false
     background: "#FFFEFA"
     search: false          # no site-wide search: articles are searched from the Articles page
+    pinned: true           # the bar stays put; it never slides away (Idea 2)
     right:
       - text: About
         href: about.qmd
@@ -66,10 +67,14 @@ format:
         - brand                  # _brand.yml — official palette + typography
         - theme/leap-fonts.scss  # Loretta @font-face (licensed, self-hosted)
         - theme/leap.scss        # component layer built on the brand
-      dark:                      # the same three, then the dark switch + corrections
+        - theme/leap-reading.scss  # reading an article: the reading bar and what goes with it
+        - theme/leap-player.scss # the read-aloud player (js/read-aloud.js)
+      dark:                      # the same, then the dark switch + corrections
         - brand
         - theme/leap-fonts.scss
         - theme/leap.scss
+        - theme/leap-reading.scss
+        - theme/leap-player.scss
         - theme/leap-dark.scss
     respect-user-color-scheme: true   # follow the reader's system setting; the nav toggle overrides it
     template-partials:

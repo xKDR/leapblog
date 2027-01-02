@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/03/the-size-of-personal-bank-credit-in.html",
+  "why": "Table 1's heading is typed in two rows; each column's two lines are joined in one heading cell. The source line under the table is a note, not a row.",
+  "replace": [
+    [
+      "<tr>       <th align=\"left\"></th>       <th>Loan accounts</th>       <th>Loan value</th>     </tr>\n<tr>       <th align=\"left\">Categories</th>       <th>(million)</th>       <th>(Rs. trillion)</th>     </tr>\n<tr>       <th align=\"left\"><hr></th>       <th><hr></th>       <th><hr></th>       <th><hr></th>     </tr>\n",
+      "<tr>       <th align=\"left\">Categories</th>       <th>Loan accounts<br />(million)</th>       <th>Loan value<br />(Rs. trillion)</th>     </tr>\n"
+    ]
+  ]
+}
