@@ -89,7 +89,7 @@ _BYLINE = re.compile(
     # A <style> block may stand before it, and a new paragraph may open straight
     # after it with the byline's own never closed.
     r"(?is)^(?P<style>\s*<style\b[^>]*>.*?</style>)?\s*(?:<(?:div|p|i|em|span)[^>]*>(?:\s|&nbsp;)*)*by\s+(?P<names>.{2,4000}?)\.?\s*"
-    r"(?:</(?:i|em|span)>\s*)*(?:</p>|</div>|<br\s*/?>\s*<br\s*/?>|(?:<br\s*/?>\s*)?(?=<p\b)|\n\s*\n)")
+    r"(?:</(?:i|em|span)>\s*)*(?:</p>|</div>|<br\s*/?>\s*<br\s*/?>|<br\s*/?>\s*(?=<h\d)|(?:<br\s*/?>\s*)?(?=<p\b)|\n\s*\n)")
 # what stands between two names ("vs." in a debate: both sides wrote it)
 _BETWEEN = r"\s*,\s*and\s+|\s*,\s*|\s+and\s+|\s*&\s*|\s+vs\.?\s+"
 _NOT_A_NAME = re.compile(r"\d|appeared|anonymous|:|\bLtd\b|\bthey\b|\bI have\b", re.I)
@@ -104,8 +104,17 @@ def _bare_byline(post_html):
     holds nothing but names, at least two of them linked to their old author
     pages ("<a>A</a>, <a>B</a> and C"). ([], post_html) otherwise."""
     m = re.match(r"(?is)\s*(?:<div\b[^>]*>\s*)*<p\b[^>]*>(.*?)</p>", post_html)
-    if not m or len(re.findall(r"""<a\b[^>]*href="[^"]*/author-[^"/]*\.html""", m.group(1))) < 2:
-        return [], post_html
+    linked = r"""<a\b[^>]*href="[^"]*/author-[^"/]*\.html"""
+    if not m or len(re.findall(linked, m.group(1))) < 2:
+        # one linked name is enough where the line, closed by its full stop,
+        # is two or more names and nothing else ("<a>A</a>, B and C.")
+        m = re.match(r"(?is)\s*(?:<(?:div|p)\b[^>]*>\s*)*((?:(?!</?(?:p|div|br|table|h\d)\b).){5,900}?)\s*(?:</p>|</div>|<br\b[^>]*>)", post_html)
+        line = strip_tags(m.group(1)).replace(" ,", ",").replace(" .", ".") if m else ""
+        if not m or not re.search(linked, m.group(1)) or not line.endswith(".") or len(line) > 160:
+            return [], post_html
+        each = [n.strip() for n in re.split(_BETWEEN, line.rstrip(". ")) if n.strip()]
+        if len(each) < 2 or any(not re.fullmatch(r"(?:[A-Z][\w.'-]*\s+){1,3}[A-Z][\w.'-]*", n) for n in each):
+            return [], post_html
     names = [n.strip() for n in re.split(_BETWEEN,
                                          strip_tags(m.group(1).replace("</a>", "</a> ")).rstrip(". ").replace(" ,", ",")) if n.strip()]
     if any(_NOT_A_NAME.search(n) or len(n) > 40 or len(n.split()) > 4 for n in names):
@@ -174,6 +183,39 @@ def run_pandoc(text, args):
         return out.read_text(encoding="utf-8")
 
 
+def same_letters(post_html, old_url):
+    """The post as the checker should read it. A repair may put a table's own
+    words in a better place (a heading in two rows joined into one, two captions
+    made one). Where the repaired post has exactly the letters and figures of
+    the untouched one, none added and none lost, the article is compared with
+    the repaired post; otherwise with the untouched one."""
+    letters = lambda h: sorted(c for c in strip_tags(h) if c.isalnum())
+    fixed = post_html
+    for f in sorted((ROOT / "migration" / "repairs").glob("*.json")):
+        fix = json.loads(f.read_text(encoding="utf-8"))
+        if fix["old_url"] == old_url:
+            for old, new in fix.get("replace", []):
+                fixed = fixed.replace(old, new)
+    if letters(fixed) != letters(post_html):
+        fixed = post_html
+    return mended_addresses(fixed, old_url)
+
+
+def mended_addresses(post_html, old_url):
+    """A repair file may list addresses that could never have worked as typed
+    (no http://, a space in the middle) with the address that was meant. The
+    checker uses this too, so that it expects exactly these and nothing else."""
+    for f in sorted((ROOT / "migration" / "repairs").glob("*.json")):
+        fix = json.loads(f.read_text(encoding="utf-8"))
+        if fix["old_url"] != old_url:
+            continue
+        for old, new in fix.get("addresses", []):
+            if not post_html.count(f'"{old}"'):
+                raise SystemExit(f"{f.name}: this address is not in the post: {old}")
+            post_html = post_html.replace(f'"{old}"', f'"{new}"')
+    return post_html
+
+
 def references_heading(post_html):
     """The one change of wording the migration makes, by the editors' rule:
     the closing list is headed "References" on this site, so a heading that
@@ -184,6 +226,28 @@ def references_heading(post_html):
         word = "references" if m.group(3).islower() else "References"
         return m.group(1) + (m.group(2) or "") + word + m.group(4)
     return re.sub(r"(?i)(<h[1-6][^>]*>\s*)(selected\s+)?(bibliography)(\s*</h[1-6]>)", swap, post_html)
+
+
+def figures_in_tables(html_):
+    """A table used only to lay out pictures, each under its own line
+    "Figure N: ..." (a heading or bold), is not a table: every label and
+    picture becomes a paragraph, and then a numbered figure like any other."""
+    def plain(m):
+        t = m.group(0)
+        cells = re.split(r"(?i)</?t[dr]\b[^>]*>|</?table\b[^>]*>|</?tbody\b[^>]*>", t)
+        labels, pics = [], []
+        for c in cells:
+            here = re.findall(r"(?is)(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?", c)
+            words = strip_tags(c)
+            if words and not re.match(r"(?:Figure|Fig\.?)\s*\d+\s*[:.]", words):
+                return t
+            if words:
+                labels.append(words.replace("&", "&amp;").replace("<", "&lt;"))
+            pics += here
+        if not labels or len(labels) != len(pics):
+            return t
+        return "\n".join("<p><b>%s</b></p>\n<p>%s</p>" % pair for pair in zip(labels, pics))
+    return re.sub(r"(?is)<table\b(?:(?!</?table\b).)*</table>", plain, html_)
 
 
 def table_notes(post_html):

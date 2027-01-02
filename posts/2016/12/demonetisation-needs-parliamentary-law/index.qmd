@@ -1,0 +1,112 @@
+---
+title: "Demonetisation needs a parliamentary law to be fool-proof"
+author:
+  - name:
+      given: Pratik
+      family: Datta
+  - name:
+      given: Rajeswari
+      family: Sengupta
+date: 2016-12-01
+description: "Can a notification alone cancel the promise printed on a banknote? We read the cases from two earlier demonetisations and argue that the RBI must keep exchanging old notes until a law says otherwise."
+editors-abstract: >
+  The government withdrew the Rs. 500 and Rs. 1000 notes by notification,
+  without an ordinance or an Act. Case law from two earlier demonetisations
+  suggests that this is not enough. A notification can end a note's standing
+  as legal tender, but it cannot stop the notes changing hands or end the
+  RBI's statutory duty to exchange them. We argue that Parliament must pass a
+  law that does both and still gives holders a reasonable way and time to
+  exchange old notes.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Monetary Policy, Legal System]
+aliases:
+  - /2016/12/demonetisation-needs-parliamentary-law.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+On November 8, 2016 the Rs. 500 and 1000 notes were "demonetised". This move has raised [three interesting legal questions](https://ajayshahblog.blogspot.in/2016/11/questions-of-law-in-demonetisation.html). Writ petitions have been filed across the country challenging the legality of demonetisation. [Petitions are pending](http://barandbench.com/demonetisation-writs-filed/) before High Courts of Kerala, Bombay, Delhi, Hyderabad, Gujarat, Karnataka, [Calcutta](http://indianexpress.com/article/india/india-news-india/calcutta-hc-say-govt-did-no-homework-sc-refuses-to-bar-court-hearings-4382971/) and Allahabad. Till now, only [Madras High Court has held](https://indiankanoon.org/doc/137292652/) that the move is constitutionally valid and refrained from interfering since it is a policy decision of the government. [As per media reports](http://www.business-standard.com/article/economy-policy/supreme-court-refuses-to-stay-petitions-against-demonetisation-116112300301_1.html), the Supreme Court has consistently refused to stay the high court proceedings. The Apex Court itself is hearing [four petitions challenging demonetisation](http://thewire.in/81325/demonetisation-legally-unsound/).
+
+Demonetisation is not a novel idea in India. We have experienced two instances before - in 1946 and 1978. Those were also challenged in courts and a rich body of Indian case law exists on demonetisation. This case law suggests that although a demonetisation can be done through a notification, a Presidential Ordinance or Parliamentary Act is necessary to:
+
+1.  Prohibit transfer or receipt of the banknotes that have ceased to be legal tender, so that these do not reflect anymore as a liability on the Issue Department of the RBI.
+2.  Restrict RBI's legal obligation to exchange the old notes with new notes.
+
+\(1) and (2) cannot be done through a notification. They need a Presidential Ordinance or Parliamentary Act. Otherwise, although the demonetisation would be legal, RBI would continue to remain under a legal obligation to keep on exchanging the old notes with new ones. That would frustrate the ultimate aim of demonetisation - clamping down on black money stored in high denomination notes since RBI will have no option but to exchange them with new notes.
+
+In this article, we explain the concept of \`legal tender', give a brief overview of the legal challenges against demonetisation in 1946 and 1978, the jurisprudence developed by the courts and accordingly, explains why a Parliamentary law is necessary to make the 2016 demonetisation fool-proof. We thus answer [Question 2](https://ajayshahblog.blogspot.in/2016/11/questions-of-law-in-demonetisation.html) of the three interesting legal questions about demonetisation.
+
+## Demonetisation and legal tender
+
+Demonetisation is the act of taking away the 'legal tender' character of any specific denomination or series of banknotes. So, it is useful to first understand the legal meaning of 'legal tender'.\
+Across history, commodities have been widely used as medium of exchange. However, for a commodity to be accepted as a medium of payment, the receiver must be able to assess the exact intrinsic value of the commodity. Otherwise, the payer could easily get away by giving low quality commodities in return for more expensive goods. Therefore, transaction in commodities needs expertise and cannot be done any lay person. This effectively restricted usage of commodities as currency.
+
+To avoid this problem, [States started declaring certain commodities as 'legal tender'](http://www.monetary.org/wp-content/uploads/2016/04/Natelson-Study.pdf) and guaranteeing their value by law. Such value fixed by law would be independent of the intrinsic value of the underlying commodity and therefore, could be used as a medium of exchange by everyone without having to assess the quality of the commodity. For example, in 1637, the [government of Massachusetts declared](https://www.jstor.org/stable/2120490?seq=1#page_scan_tab_contents) white [wampum](https://en.wikipedia.org/wiki/Wampum) as 'legal tender' for debts under twelve pence at the rate of four white beads per penny. Today paper currency may have replaced commodities like white wampum as \`legal tender', but the basic logic remains the same.
+
+Black's Law Dictionary defines the word 'tender' to mean 'an unconditional offer of money or performance to satisfy a debt or obligation'. Anything can be 'tendered' in payment of debts as long as the creditor accepts it. A creditor will not accept any item whose intrinsic value is less than the value of debt. The only exception is a 'legal tender'. A creditor will accept legal tender even though it lacks equivalent intrinsic value because its value is guaranteed by the state itself through law. Hence, anything whose value for the purposes of payment is independent of its intrinsic value because of an explicit state guarantee through law is a 'legal tender'.
+
+In India, section 22 of the RBI Act, 1934 gives RBI the sole right to issue banknotes. Section 26(1) states that every banknote shall be a legal tender in India in payment or on account for the amount mentioned on it and shall be guaranteed by the Central Government. So by default a banknote issued by RBI commands the value mentioned on it for any transaction in India since it is a legal tender guaranteed by the Central Government. This default setting can be changed in three ways.
+
+1.  Under the current RBI Act, 1934, it can be done only if, on the recommendation by RBI, the Central Government issues a notification under section 26(2) declaring that any series of RBI banknote of any denomination will cease to be legal tender from a particular point of time. As we will see, this notification path has never been used to demonetise until now and can lead to some unique problems.
+2.  The current RBI Act, 1934 itself could be amended. As explained below, this was done in 1956 to give legal certainty to the demonetisation of 1946.
+3.  A Presidential Ordinance or a separate Parliamentary law could be passed. It could specifically override any other law including the RBI Act as may be necessary. As explained below, the 1978 demonetisation was effected through an Ordinance and then a Parliamentary law.
+
+## Demonetisation, 1946
+
+On January 12, 1946, the Governor General of India promulgated the High Denomination Bank Notes (Demonetisation) Ordinance, 1946. It declared that the high denomination bank notes of Rs. 500, 1000, and 10,000, issued by RBI would cease to be legal tender on expiry of January 12, 1946. Section 4 of the Ordinance specifically prohibited transfer or receipt of such notes after January 12. Section 6 provided that notwithstanding anything to the contrary in the RBI Act, 1934, such bank notes could be exchanged for valid legal tender subject to a detailed procedure within January 22, 1946. Extensions could be given by the Central Government. Section 7 of the Ordinance imposed penalties for providing false information during the exchange process. Section 9 imposed a blanket ban on any legal proceeding against any person for any action taken under the 1946 Ordinance.\
+This Ordinance led to three types of legal challenges.
+
+1.  *RBI's obligation to exchange old notes with new notes:* Section 39 of the RBI Act, 1934 imposes an obligation on RBI to exchange its banknotes with other legal tender. Section 6 (applicable to non-banks) of the 1946 Ordinance applied notwithstanding anything to the contrary in RBI Act including section 39. But section 5 (applicable to banks) of the 1946 Ordinance did not expressly override section 39 of the RBI Act. This resulted in confusion as to whether after January 22, 1946, RBI was still under an obligation under section 39 of RBI Act to keep on exchanging the non-legal tender banknotes. The Bombay High Court in [J.M. D'souza v. RBI (1946)](https://indiankanoon.org/doc/1541020/) held that an individual's right to exchange notes from RBI under section 39 of the RBI Act did not exist any longer since section 6 (which applied to individuals) of the 1946 Ordinance applied notwithstanding anything contrary in RBI Act. However, the Calcutta High Court in [Dominion of India v. Manindra Land And Building Corporation Ltd. (1952)](https://indiankanoon.org/doc/757557/) held that a bank still had the right to exchange non-legal tender banknotes from RBI under section 39 of RBI Act since section 5 (which applied to banks) of the 1946 Ordinance did not have a notwithstanding clause overriding RBI Act.
+2.  *Violation of right to property:* In [B. Ram Lal v. State (1954)](https://indiankanoon.org/doc/1355763/), constitutionality of sections 3 and 4 of the 1946 Ordinance was challenged before the Allahabad High Court for violating the fundamental right to acquire, hold and dispose property under Article 19(1)(f) of the Constitution as it stood then. The Court held that once these notes ceased to be legal tender, any restriction on their transfer to another person cannot be said to be unreasonable. Moreover, the Ordinance provided for the exchange of the high denomination notes for notes of smaller denominations on certain conditions. Therefore, the restriction imposed by section 4 of the Ordinance was found to be a reasonable restriction. This settled the question of constitutionality.
+3.  *Temporary nature of Ordinance:* The third problem with the 1946 Ordinance was whether it was a temporary measure or was it permanent in nature. An Ordinance is valid for six months. So the question was whether its effect would continue even after six months. In [Sridhar Achari v. Emperor (1947)](https://indiankanoon.org/doc/250651/), the petitioners had submitted documents for exchange of banknotes under the 1946 Ordinance. After six months, on March 4, 1947, a charge-sheet was issued against them under section 7 of the 1946 Ordinance alleging that they provided false information. The petitioners argued that the 1946 Ordinance was a temporary emergency measure and was no longer valid after six months. This argument was rejected by the Allahabad High Court which held that the intention was to give the Ordinance permanent character. A similar argument was taken in the Supreme Court in [Hansraj Moolji v. State of Bombay (1957)](https://indiankanoon.org/doc/794824/). In 1953, the petitioner was charge-sheeted for transferring some high denomination banknotes in violation of the Ordinance. The petitioner argued that the 1946 Ordinance was not effective in 1953 and so he could not be prosecuted under that law. The Supreme Court rejected this argument and upheld the permanent nature of the 1946 Ordinance. These ligitation possibly nudged the Government to clarify the law permanently. Schedule I of the [Jammu And Kashmir (Extension Of Laws) Act, 956](https://indiankanoon.org/doc/1326525/) amended the RBI Act and inserted section 26A to clarify that notwithstanding any law to the contrary, all high denomination notes of Rs. 500, 1000 and 10,000 shall cease to be legal tender from January 13, 1946.
+
+## Demonetisation, 1978
+
+The next round of demonetisation happened under the Janata Party government in 1978. Morarji Desai was the Prime Minister at the time. On January 16, 1978, the President promulgated the High denomination Bank Notes (Demonetisation) Ordinance, 1978. This Ordinance was subsequently repealed and replaced by the [High Denomination Bank Notes Demonetisation) Act, 1978](https://indiankanoon.org/doc/1547/) on March 30, 1978. By this law, banknotes of denominations 1000, 5000 and 10,000 issued by RBI ceased to be legal tender from January 17, 1978. Section 4 prohibited transfer or receipt of such notes after January 16, 1978. Section 7 provided for exchange of these high denomination banknotes with valid legal tender from January 17 to January 19, 1978. Section 8 provided for exchange of such notes even after January 19 but up to January 24, 1978 provided RBI was satisfied that there was genuine ground for delay. Section 10 provided for penalties and section 11 provided for offences. This 1978 Act also ran into the same legal challenges as the 1946 Ordinance:
+
+1.  *RBI's obligation to exchange old notes with new notes:* The 1978 Act was also challenged on the ground that RBI had a statutory obligation to exchange the non-legal tender banknotes even after expiry of the time limit provided in the 1978 Act. Section 34 of the RBI Act says:\
+    The liabilities of the Issue Department shall be an amount *equal to the total of the amount of* the currency notes of the Government of India and *banknotes for the time being in circulation*.\
+    The Delhi High Court in [Bimladevi v. Union of India (1982)](https://indiankanoon.org/doc/392856/) held that because of section 3 of the 1978 Act, the banknotes ceased to be a legal tender and by virtue of section 4 its transfer was also prohibited. Consequently, the liability of the issue department of the RBI under section 34 of the RBI Act also ceases. Hence, RBI is under no obligation to exchange such banknotes after the expiry of the period mentioned in the 1978 Act. The High Court also noted that section 7 of the 1978 Act overrides section 39 of the RBI Act. So RBI is under no obligation to exchange the notes under section 39 either.
+2.  *Violation of right to property:* The constitutionality of the 1978 Act was challenged. It was argued that the Act resulted in compulsory acquisition of property in violation of Articles 19(1)(f) and 31 of the Constitution as it stood then. However, the Gauhati High Court in [Somi Horam Tongkhul Naga v. Union of India (1980)](https://indiankanoon.org/doc/1699786/), was satisfied that the 1978 Act provided adequate procedure for exchange of notes to safeguard the fundamental right to property. Accordingly, the High Court refused to lay down guidelines on RBI in this regard and refrained from issuing any directions to RBI to exchange notes. In similar lines, the Delhi High Court in [Bimladevi v. Union of India (1982)](https://indiankanoon.org/doc/392856/) observed that Article 31 of the Constitution only requires that compensation be paid for an aquisition. It did not prohibit payment of compensation before aquisition - the exchange facility. Finally, the Supreme Court in [Jayantilal Ratanchand Shah v. RBI (1996)](https://indiankanoon.org/doc/1199635/) upheld the constitutionality of the 1978 Act since the acquisition was for public purpose to resolve the problem of unaccounted money. The Court also held that a time limit for exchange was a reasonable restriction in view of the purpose of the law - to clamp down on the circulation of high denomination notes. If a person could at anytime in future go to RBI and ask for exchange value of such notes, the purpose of the Act would be frustrated. Therefore, the constitutionality of the 1978 Act was upheld.
+
+## Demonetisation, 2016
+
+On November 8, 2016, demonetisation was effected through three legal instruments:
+
+1.  The Ministry of Finance (MoF) issued a [Gazette Notification](http://finmin.nic.in/172521.pdf) (MoF Notification 1) by which "banknotes of denominations of the existing series of the value of five hundred rupees and one thousand rupees" ceased to be legal tender with effect from November 9, 2016.
+2.  MoF issued another [Gazette notification](http://finmin.nic.in/172523.pdf) (MoF Notification 2) by which it specified the denomination of the new 2000 rupee note.
+3.  RBI issued a [notification](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=10684&Mode=0) mentioning that a new series of banknotes called Mahatma Gandhi (New) Series having different size and design will be issued. RBI also laid down a plan of action including the process for exchanging the old banknotes with new ones. MoF Notification 1 mentions that the exchange of the old banknotes with the new notes will be allowed till December 30, 2016.
+
+Both MoF and RBI issued subsequent notifications to clarify and adjust for additional circumstances. However, *unlike the methods adopted in 1946 and 1978, the 2016 demonetisation is not backed by a Presidential Ordinance or Act of Parliament.* Therefore, the 2016 demonetisation cannot be challenged on the ground of temporary nature of an Ordinance. Further, since the [Madras High Court has upheld](https://indiankanoon.org/doc/137292652/) the constitutionality of MoF Notification 1, let's assume that the right to property challenge cannot be taken anymore. Therefore, the only legal question that still remains unresolved is: *whether RBI's statutory obligation to exchange old notes with new ones continues?*
+
+## RBI's statutory obligation
+
+*RBI's liability continues even for cancelled legal tender*: RBI banknotes are issued by RBI's Issue Department, which is separate and wholly distinct from the Banking Department. According to section 34 of the RBI Act:
+
+> Liability of Issue Department = Total amount of currency notes of Government of India + banknotes for the time being *in circulation*
+
+MoF Notification 1 took away the legal tender status of Rs. 500 and Rs. 1000 bank notes. However, as on date, there is no legal prohibition on their circulation. Legally speaking, they can be presumed to be out of circulation only if there is a legal prohibition on their transfer or receipt. For instance, in 1946 and 1978, the Ordinances and the Parlimanentary Act specifically prohibited the transfer or receipt of banknotes which had ceased to be legal tender. In 2016, this has not yet been done. Neither can such prohibition be imposed through a notification under section 24 or 26 of the RBI Act.
+
+Therefore, the Rs 500 and 1000 notes that have ceased to be legal tender can still legally be in circulation in India. Following the Delhi High Court's decision in [Bimladevi v. Union of India (1982)](https://indiankanoon.org/doc/392856/), they will continue to form part of the liability of RBI's Issue Department till their transfer or receipt is prohibited by an Ordinance or Parliamentary law.
+
+*RBI's obligation to exchange continues*: Under section 39 of the RBI Act, RBI is under a statutory obligation to exchange banknotes with other legal tender. RBI cannot refuse to exchange the old Rs. 500 and 1000 with new legal tender based on a notification under section 26(2). An Ordinance or Parliamentary Act is necessary to specifically override this statutory duty of RBI. For instance, section 6 of the 1946 Ordinance and section 7 of the 1978 Act specifically mentioned that notwithstanding anything contained in the RBI Act exchange of notes held by persons (other than banks) will stand restricted after a certain date. In absence of such a provision in an Ordinance or Parliamentary law, RBI's obligation to exchange notes under section 39 of RBI Act will continue based on the Calcutta High Court's judgement in [Dominion of India v. Manindra Land And Building Corporation Ltd. (1952)](https://indiankanoon.org/doc/757557/) as discussed above. Further, to be constitutionally valid, the Ordinance or Parliamentary Act must provide for a reasonable mechanism to exchange the old notes with new legal tender. This does not prohibit imposition of a hard deadline for such exchange.
+
+## Conclusion
+
+The current demonetisation move is not legally fool-proof. To be legally ring-fenced, an Act of the Parliament is needed, although a Presidential Ordinance can serve the purpose in the interim. The Parliamentary Act must have at least three features:
+
+1.  It must prohibit transfer or receipt of the banknotes that have ceased to be legal tender, so that these do not reflect as a liability on the Issue Department of the RBI.
+2.  It must generally override any conflicting provision in the RBI Act, especially section 39.
+3.  It must provide a reasonable mechanism and time frame within which the old banknotes can be exchanged with new legal tender.
+
+In the absence of such a law, RBI's obligation to exchange the old banknotes for new banknotes subsists irrespective of any timeline mentioned in any notification. The RBI Governor's signed promise on every note to pay the bearer will have to be honoured till such a law is passed. This answers [Question 2](https://ajayshahblog.blogspot.in/2016/11/questions-of-law-in-demonetisation.html).
+
+It will be interesting to see if the Government considers using the [money bill route](https://ajayshahblog.blogspot.in/2016/03/the-controversy-about-aadhaar-as-money.html) to legislate on this.
+
+::: {.leap-author-note}
+
+Pratik Datta is a researcher at the National Institute of Public Finance and Policy. Rajeswari Sengupta is a researcher at the Indira Gandhi Institute of Development Research.
+
+:::

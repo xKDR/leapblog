@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/08/the-accountability-framework-of-uidai.html",
+  "why": "A link is opened again where it should close.",
+  "replace": [
+    [
+      "Federal Agencies,<a> J. Public",
+      "Federal Agencies,</a> J. Public"
+    ]
+  ]
+}

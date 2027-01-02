@@ -1,0 +1,10 @@
+{
+  "old_url": "/2016/12/designing-payout-phase-of-new-pension.html",
+  "why": "An empty item at the end of a list prints a colon.",
+  "replace": [
+    [
+      "annuities.</dd><dd><br /></dd></dl>",
+      "annuities.</dd></dl>"
+    ]
+  ]
+}

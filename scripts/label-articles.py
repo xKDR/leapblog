@@ -127,6 +127,13 @@ def label(page, meta, rel, reg):
     # Scholar's dates: slashes, not hyphens
     text = re.sub(r'(<meta name="citation_(?:publication_date|online_date|date|cover_date)" content=")(\d{4})-(\d{2})-(\d{2})(")',
                   r"\1\2/\3/\4\5", text)
+    # Quarto escapes the title twice over ("RBI&amp;#039;s") and leaves the
+    # asterisks of an italic word in it, in Scholar's label and in the citation
+    title = str(meta["title"])
+    text = re.sub(r'(<meta name="citation_title" content=")[^"]*(")',
+                  lambda m: m.group(1) + html.escape(plain(title), quote=True) + m.group(2), text)
+    for word in set(re.findall(r"(?<!\*)\*([^*\n]+)\*(?!\*)", title)):
+        text = text.replace(f"*{html.escape(word, quote=False)}*", word)
     block = [MARK]
     if has_pdf and 'name="citation_pdf_url"' not in text:
         block.append(f'<meta name="citation_pdf_url" content="{SITE}/{rel}/index.pdf">')

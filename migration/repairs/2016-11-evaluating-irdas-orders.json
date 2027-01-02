@@ -1,0 +1,10 @@
+{
+  "old_url": "/2016/11/evaluating-irdas-orders.html",
+  "why": "A heading cell is closed as an ordinary one.",
+  "replace": [
+    [
+      "<th>Charge</td>",
+      "<th>Charge</th>"
+    ]
+  ]
+}

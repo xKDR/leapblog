@@ -24,6 +24,7 @@ rebuilds index.qmd and the numbered pictures and leaves the thumbnails. Never
 use --redo on an article somebody has since edited by hand. After converting, run
 scripts/blogger-verify.py: nothing counts as migrated until that passes.
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -48,9 +49,12 @@ def title_case(label):
             out.append(w)                               # GDP, eKYC: leave alone
         elif i and w.lower() in SMALL:
             out.append(w.lower())
+        elif w[:1].isdigit():                           # "14th": leave alone
+            out.append(w)
         else:                                           # "(tax)" -> "(Tax)"
             out.append(re.sub(r"[^\W\d_]", lambda m: m.group(0).upper(), w, count=1))
-    return " ".join(out)
+    name = " ".join(out)
+    return {"Trai": "TRAI", "Publicfinance (Tax)": "Public Finance (Tax)"}.get(name, name)
 
 
 def registry():
@@ -80,13 +84,37 @@ def fetch(url, dest):
     if url.startswith("repair:"):                # a picture kept with the repair files
         dest.write_bytes((REPAIRS / "pictures" / url[len("repair:"):]).read_bytes())
         return "image/png"
-    r = subprocess.run(["curl", "-sL", "-m", "90", "-A", "Mozilla/5.0", "-o", str(dest), url])
-    if r.returncode or not dest.exists() or dest.stat().st_size < 200:
-        raise SystemExit(f"could not fetch {url}")
+    # a picture once fetched is kept in _cache/, so converting again needs no network
+    kept = B.ROOT / "_cache" / "migration" / "pictures" / hashlib.sha1(url.encode()).hexdigest()
+    if not kept.exists():
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        for _ in range(3):
+            r = subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0", "-o", str(dest), url])
+            if not r.returncode and dest.exists() and dest.stat().st_size >= 200:
+                break
+        else:
+            raise SystemExit(f"could not fetch {url}")
+        kept.write_bytes(dest.read_bytes())
+    dest.write_bytes(kept.read_bytes())
     kind = subprocess.run(["file", "-b", "--mime-type", str(dest)], capture_output=True, text=True).stdout.strip()
     if not kind.startswith("image/"):
         raise SystemExit(f"{url} is not a picture ({kind})")
     return kind
+
+
+def cover(picture, folder, number):
+    """Private people's names and numbers in a picture (a land record, an
+    identity paper) are covered before it is saved: "cover" in the post's
+    repair file gives, for picture 1, 2 ..., the boxes to paint over."""
+    here = "-".join(folder.relative_to(B.ROOT / "posts").parts)
+    f = REPAIRS / f"{here}.json"
+    boxes = json.loads(f.read_text(encoding="utf-8")).get("cover", {}).get(str(number)) if f.exists() else None
+    if boxes:
+        from PIL import Image, ImageDraw
+        im = Image.open(picture).convert("RGB")
+        for box in boxes:
+            ImageDraw.Draw(im).rectangle(box, fill=(70, 70, 70))
+        im.save(picture)
 
 
 def pictures(html_, folder):
@@ -129,6 +157,7 @@ def pictures(html_, folder):
                "image/webp": ".webp", "image/svg+xml": ".svg"}[mime]
         name = f"{n[0]:02d}-{stem[:48].strip('-')}{ext}"
         tmp.rename(folder / name)
+        cover(folder / name, folder, n[0])
         return f'<img src="{name}" alt="{alt.group(1) if alt else ""}">'
     return re.sub(r"<img\b[^>]*>", local, html_, flags=re.I), n[0]
 
@@ -173,6 +202,9 @@ def tidy(html_):
     for _ in range(3):
         html_ = re.sub(r"(?i)(%s*<br\b[^>]*>%s*)(</(?:i|em|b|strong)>)" % (gap, gap), r"\2\1", html_)
         html_ = re.sub(r"(?i)(<(?:i|em|b|strong)>)(%s*<br\b[^>]*>%s*)" % (gap, gap), r"\2\1", html_)
+    # the same for a space that does not break (<i>words&nbsp;</i>)
+    html_ = re.sub(r"(?i)((?:\s|&nbsp;|\u00a0)*(?:&nbsp;|\u00a0)(?:\s|&nbsp;|\u00a0)*)(</(?:i|em|b|strong)>)", r"\2\1", html_)
+    html_ = re.sub(r"(?i)(<(?:i|em|b|strong)>)((?:\s|&nbsp;|\u00a0)*(?:&nbsp;|\u00a0)(?:\s|&nbsp;|\u00a0)*)", r"\2\1", html_)
     # a footnote's asterisk set bold on its own (<b>*</b>57 cases): Markdown
     # cannot close bold there and prints more asterisks. The mark stays.
     html_ = re.sub(r"(?i)<(b|strong|i|em)\b[^>]*>(\s*\*+\s*)</\1>", r"\2", html_)
@@ -232,7 +264,7 @@ def lift_headings(html_):
     words = lambda t: " ".join(B.strip_tags(t).replace("\u00a0", " ").split())
     # the conclusion and the references are parts of the article, never of the
     # section above them, whatever size the old blog gave their headings
-    closing = lambda t: re.fullmatch(r"(?i)(?:\d+\.? )?(conclusions?|concluding (remarks|thoughts)|(selected )?references?|bibliography):?", words(t))
+    closing = lambda t: re.fullmatch(r"(?i)(?:\d+\.? )?(conclusions?(?: and (?:the )?way forward)?|concluding (remarks|thoughts)|acknowledge?ments?|(selected )?references?|bibliography):?", words(t))
     levels = sorted({int(n) for n, t in heads if words(t) and not closing(t)}) or sorted({int(n) for n, t in heads})
     html_ = re.sub(r"(?is)<h([1-6])\b([^>]*)>(.*?)</h\1>", lambda m: f"<h{levels[0]}{m.group(2)}>{m.group(3)}</h{levels[0]}>" if closing(m.group(3)) else m.group(0), html_)
     new = {l: min(6, i + 2) for i, l in enumerate(levels)}
@@ -399,25 +431,60 @@ def paragraphs(block):
         return block
     # a break typed in the middle of a sentence is where the author's editor
     # turned the line, not a line of its own
-    block = re.sub(r"(?m)^(\S.{39,}[a-z,]\*?)[ \t]*\\\n[ \t]*(?=[a-z(])", r"\1 ", block)
+    # (four short lines or more are a verse, and keep their lines)
+    if "\\\n" not in block or block.count("\\\n") < 3 or max(map(len, block.split("\n"))) > 70:
+        block = re.sub(r"(?m)^(\S.{39,}[a-z,]\*?)[ \t]*\\\n[ \t]*(?=[a-z(])", r"\1 ", block)
+    # "(1) and (2) cannot be done ..." is a sentence, not the start of a list
+    block = re.sub(r"\A(\(\d+\))(?= (?:and|or|to) \(\d)", r"\\\1", block)
     parts = re.split(r"[ \t]*\\\n(?:[ \t]*\\[ \t]*\n)+", block)
     if len(parts) < 2 or any(len(re.findall(r"(?<!\\)\*", p)) % 2 or p.count("[") != p.count("]") for p in parts):
         return block
     # a number typed by the author stays a number, and does not start a list
     # (pandoc writes the items of a real list with two spaces after the number)
-    parts = [parts[0]] + [re.sub(r"^(\d+)([.)])(?= \S)", r"\1\\\2", p) for p in parts[1:]]
+    # so does one in brackets, "(1) and (2) cannot be done", and a dash before a
+    # name ("- C. S. Lewis")
+    parts = [parts[0]] + [re.sub(r"^(\((?:\d+|[a-z]|[ivx]+)\)|[-+*])(?= \S)", r"\\\1",
+                                 re.sub(r"^(\d+)([.)])(?= \S)", r"\1\\\2", p)) for p in parts[1:]]
     return "\n\n".join(p for p in parts if p.strip())
 
 
 def references_line(md):
     """A line that reads only "References" (or "Reference", "References:")
     just above the closing list is its heading, so the site folds the list."""
-    md = re.sub(r"(?m)^\*{0,3}(References?:?)\*{0,3}[ \t]*\n(?=\n)", r"## \1\n", md)
+    md = re.sub(r"(?m)^\*{0,3}(References?:?)\*{0,3}(?: :)?[ \t]*\n(?=\n)", r"## \1\n", md)
     # the list of references is a part of its own, never a part of the last section
     return re.sub(r"(?mi)^#{3,6}(?= +\**(?:selected )?(?:references?|bibliography)\**:?\**[ \t]*$)", "##", md)
 
 
 REPAIRS = B.ROOT / "migration" / "repairs"
+
+
+def one_run(html_):
+    """Italics opened again inside italics, or bold inside bold: only the
+    outermost pair is kept, paragraph by paragraph, where the tags pair up."""
+    block = r"(?i)(</?(?:p|li|ol|ul|div|table|tr|td|th|blockquote|h\d)\b[^>]*>)"
+    out = []
+    for part in re.split(block, html_):
+        for tag in ("i", "b", "em", "strong"):
+            marks = list(re.finditer(r"(?i)<(/?)%s>" % tag, part))
+            depth, drop, deepest = 0, [], 0
+            for m in marks:
+                if m.group(1):
+                    if depth > 1:
+                        drop.append(m)
+                    depth -= 1
+                else:
+                    if depth:
+                        drop.append(m)
+                    depth += 1
+                deepest = max(deepest, depth)
+                if depth < 0:
+                    break
+            if depth == 0 and deepest > 1:
+                for m in reversed(drop):
+                    part = part[:m.start()] + part[m.end():]
+        out.append(part)
+    return "".join(out)
 
 
 def repaired(html_, old_url):
@@ -431,10 +498,11 @@ def repaired(html_, old_url):
         fix = json.loads(f.read_text(encoding="utf-8"))
         if fix["old_url"] != old_url:
             continue
-        for old, new in fix["replace"]:
+        for old, new in fix.get("replace", []):
             if html_.count(old) != 1:
                 raise SystemExit(f"{f.name}: a piece to repair is in the post {html_.count(old)} times, not once")
             html_ = html_.replace(old, new)
+        html_ = B.mended_addresses(html_, old_url)
     return html_
 
 
@@ -695,10 +763,19 @@ def tables(html_):
         t = m.group(0)
         if re.search(r"<th\b", t, re.I) or "tr-caption-container" in t:
             return t
+        # a name and a number in every line, from the first ("Employees", "5"):
+        # a list of facts, with no heading to take
+        lines = [[B.strip_tags(c).replace("\u00a0", " ").strip() for c in re.findall(r"(?is)<td\b[^>]*>(.*?)</td>", r)]
+                 for r in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", t)]
+        lines = [l for l in lines if any(l)]
+        if len(lines) > 1 and all(len(l) == 2 and l[0] and re.fullmatch(r"(?:Rs\.? ?)?[\d,.]+ ?%?", l[1]) for l in lines):
+            return t
         # a repair says so where a table has no heading at all
         if re.match(r"(?i)<table[^>]*no-header", t):
             return t
         rows = list(re.finditer(r"(?is)<tr\b.*?</tr>", t))
+        if not rows:
+            return t
         n[0] += 1
         # a cell of the first row that reaches down (rowspan="2") makes the
         # header that many rows deep; a shorter one shifts the row below
@@ -862,7 +939,7 @@ def count_tables(md):
 # argument seldom does: who they are, where they work, whom they thank
 _ABOUT = re.compile(r"(?i)\b(authors?|thank(s|ful)?|grateful|acknowledge|researchers?|research (associate|fellow|scholar|director|lead)|fellows?"
                     r"|professors?|student|scholar|director|founder|candidate|advocate|consultant|economist|lawyer|counsel|partner|principal|associate"
-                    r"|teach(es)?|works? (at|with|for|as|in)|is (at|with)|are (at|with)|historian|university|school of|college|institute|forum|NIPFP|XKDR|IGIDR)\b")
+                    r"|teach(es)?|work(?:s|ed)? (at|with|for|as|in)|consulting|is (at|with)|are (at|with)|historian|university|school of|college|institute|forum|NIPFP|XKDR|IGIDR)\b")
 
 
 def _about_authors(text, names):
@@ -879,7 +956,7 @@ def _about_authors(text, names):
         return True
     for n in names:
         for w in {n.get("given", "").split(" ")[0], n.get("given", ""), n.get("family", ""), n.get("literal", "")}:
-            if len(w) > 1 and re.match(r"(?:(?:Dr|Prof)\.? )?%s(?!\w)(?:(?!\b(?:is|are|works?)\b)[^:;()]){0,220}\b(is|are|works?)\b" % re.escape(w), t) and _ABOUT.search(t):
+            if len(w) > 1 and re.match(r"(?:(?:Dr|Prof)\.? )?%s(?!\w)(?:(?!\b(?:is|are|works?)\b)[^:;()]){0,220}\b(is|are|works?|has worked|have worked)\b" % re.escape(w), t) and _ABOUT.search(t):
                 return True
     return False
 
@@ -918,7 +995,8 @@ def end_note(md, names=()):
     if k < len(blocks):
         blocks = blocks[:k] + [b for b in blocks[k:] if not rule(b)]
         # the line before it, set off together with it by a rule
-        if k > 2 and rule(blocks[k - 2]) and len(blocks[k - 1]) < 500 and not blocks[k - 1].lstrip().startswith(("#", "|", "!", "-", "[^", ":", "1")):
+        # (not where the empty line only follows a heading: that is the section)
+        if k > 2 and rule(blocks[k - 2]) and not blocks[k - 3].lstrip().startswith("#") and len(blocks[k - 1]) < 500 and not blocks[k - 1].lstrip().startswith(("#", "|", "!", "-", "[^", ":", "1")):
             k -= 1
         while k > 1 and rule(blocks[k - 1]):
             del blocks[k - 1]
@@ -1040,12 +1118,19 @@ def convert(post, row, reg, name=None):
     # <a href="href="https://...">, <a href=-"https://...">: one address,
     # typed with a slip in front of it
     body = re.sub(r'(?i)(<a\b[^>]*?\bhref=)(?:"href=|-)("https?://)', r"\1\2", body)
+    # <a href="<a href="https://...">: the same, the whole tag typed twice
+    body = re.sub(r'(?i)<a\s+href\s*=\s*"?\s*(<a\s+href\s*=\s*")', r"\1", body)
     # a closing bracket in an address with no opening one: Markdown would end
     # the link there. %29 is the same address.
     body = re.sub(r'(?i)(\bhref\s*=\s*")([^"]*)(")',
                   lambda m: m.group(1) + (m.group(2).replace(")", "%29").replace("(", "%28") if m.group(2).count("(") != m.group(2).count(")") else m.group(2)) + m.group(3), body)
-    # a space written without its semicolon (&nbsp)
-    body = re.sub(r"(?i)&nbsp(?!;)", "&nbsp;", body)
+    # a mark written without its semicolon (&nbsp, &quot): a browser reads it
+    # all the same. Not inside an address, where "&lt=" is part of the address
+    body = re.sub(r"(?i)(<[^>]*>)|&(nbsp|quot|amp|lt|gt)(?!;)",
+                  lambda m: m.group(1) or f"&{m.group(2)};", body)
+    # any other bare & in the words (F&U/003): pandoc would make it "F&U;"
+    body = re.sub(r"(<[^>]*>)|&(?!(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);)",
+                  lambda m: m.group(1) or "&amp;", body)
     # <math> used round plain words: a browser shows the words, pandoc drops them
     if not re.search(r"(?i)<m(?:i|o|n|row|sup|sub|frac|text)\b", body):
         body = re.sub(r"(?i)</?math\b[^>]*>", "", body)
@@ -1062,6 +1147,7 @@ def convert(post, row, reg, name=None):
     # makes the link; pandoc drops it
     body = re.sub(r"(?is)(<a\b[^>]*>\s*<(i|em|b|strong)\b[^>]*>(?:(?!</?a\b|</?\2\b).)*)</a>\s*</\2>", r"\1</\2></a>", body)
     folder.mkdir(parents=True, exist_ok=True)
+    body = B.figures_in_tables(body)
     # a table with pictures and no words only laid them out side by side
     body = re.sub(r"(?is)<table\b(?:(?!</?table\b).)*</table>",
                   lambda m: "".join("<p>%s</p>" % i for i in re.findall(r'(?is)<a\b[^>]*>\s*<img\b[^>]*>\s*</a>|<img\b[^>]*>', m.group(0)))
@@ -1070,6 +1156,23 @@ def convert(post, row, reg, name=None):
     # the words are its caption, not a link
     body = re.sub(r'(?is)(<a\b[^>]*href="[^"]+"[^>]*>\s*<img\b[^>]*>)\s*(?:<br\b[^>]*>\s*)*((?:(?!</?(?:a|img|p|div|table)\b).){3,300}?)</a>',
                   lambda m: f"{m.group(1)}</a><p>{m.group(2)}</p>" if B.strip_tags(m.group(2)).strip() else m.group(0), body)
+    # a formula on its own lines, \\[ ... \\]: the old blog put a <br /> at each
+    # line's end, which is no part of the formula
+    body = re.sub(r"(?s)\\\[(.*?)\\\]", lambda m: m.group(0) if re.search(r"(?i)<(?!br\b)[a-z/]", m.group(1))
+                  else "\\[" + re.sub(r"(?i)\s*<br\b[^>]*>\s*", " ", m.group(1)).strip() + "\\]", body)
+    # italics inside italics (or bold inside bold): a browser shows one run
+    body = one_run(body)
+    # a list with nothing in it shows nothing in a browser; pandoc numbers it
+    body = re.sub(r"(?i)<(ol|ul)\b[^>]*>\s*(?:<br\b[^>]*>\s*)*</\1>", "", body)
+    # column widths that count fewer columns than the table has: pandoc drops
+    # the columns past the last one
+    def cols(m):
+        t = m.group(0)
+        wide = max([sum(int((re.search(r"""(?i)colspan\s*=\s*["']?(\d+)""", c) or [0, 1])[1]) for c in re.findall(r"(?i)<t[dh]\b[^>]*>", r))
+                    for r in re.split(r"(?i)<tr\b", t)[1:]] or [0])
+        n = len(re.findall(r"(?i)<col\b(?!group)", t))
+        return re.sub(r"(?i)</?col\b(?!group)[^>]*>", "", t) if 0 < n < wide and "<colgroup" not in t.lower() else t
+    body = re.sub(r"(?is)<table\b.*?</table>", cols, body)
     # a paragraph set in from the left margin is a quotation
     body = re.sub(r"""(?is)<p\b[^>]*style\s*=\s*["'][^"']*margin-left:\s*[1-9]\d+(?:px|pt)[^>]*>(.*?)</p>""", lambda m: f"<blockquote><p>{m.group(1)}</p></blockquote>" if len(B.strip_tags(re.sub(r"(?is)<a\b.*?</a>", "", m.group(1)))) > 60 else m.group(0), body)
     # a gap drawn with a row of spaces, and italics with nothing in them
@@ -1086,6 +1189,8 @@ def convert(post, row, reg, name=None):
         cap = re.sub(r"(?i)</?p\b[^>]*>", "", m.group(3)).strip()
         return f'<table class="tr-caption-container"><tr><td>{m.group(1)}</td></tr><tr><td class="tr-caption">{cap}</td></tr></table>' + "</div>" * m.group(2).lower().count("</div>")
     body = re.sub(r"(?is)((?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?)((?:\s|</div>|<br\b[^>]*>|<p>\s*</p>)*)<center>((?:(?!<(?:/?center|img|table|br|h\d)\b).){3,200})</center>", under, body)
+    # a centred "Figure N: ..." with more text right after it is a line of its own
+    body = re.sub(r"(?is)<center>\s*((?:Figure|Fig\.?|Table)\s*\d+\s*[:.](?:(?!<(?:/?center|img|table|br|p|h\d)\b).){3,200})</center>", r"<p>\1</p>", body)
     # a quotation set in italics, its last mark left outside them
     body = re.sub(r"""(?i)<(i|em)>(\s*["\u201c][^"<\u201c\u201d]*)</\1>(["\u201d])""", r"<\1>\2\3</\1>", body)
     body, n_img = pictures(body, folder)

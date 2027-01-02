@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/01/how-would-demonetisation-have-shaped-up.html",
+  "why": "A cell is opened again where it should close, which adds a column.",
+  "replace": [
+    [
+      "weeks of the meeting (Schedule 2, IFC)<td></tr>",
+      "weeks of the meeting (Schedule 2, IFC)</td></tr>"
+    ]
+  ]
+}

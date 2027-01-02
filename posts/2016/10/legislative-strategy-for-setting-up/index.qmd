@@ -1,0 +1,44 @@
+---
+title: "Legislative strategy for setting up an independent debt management agency"
+author:
+  - name:
+      given: Radhika
+      family: Pandey
+  - name:
+      given: Ila
+      family: Patnaik
+date: 2016-10-06
+description: "Taking the government's borrowing away from the RBI means changing laws already in force. We work out which ones, and in what order, so that an independent debt agency can take over."
+editors-abstract: >
+  The RBI manages the government's borrowing while also running monetary
+  policy and regulating the bond market, and these roles conflict. An
+  independent Public Debt Management Agency has often been proposed. We
+  describe how to legislate for it without assuming a clean slate: which laws
+  to amend, how to move from the present arrangement in stages and how to
+  merge the bond market with securities markets. This would lower the cost of
+  government borrowing and help the bond market grow.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Public Debt Management, Legal System]
+aliases:
+  - /2016/10/legislative-strategy-for-setting-up.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+Every government requires an institutional arrangement for its borrowing and debt management. The borrowing of the government, i.e. the sale of bonds, is enabled by a capable bond market. To the extent that the bond market is liquid and has wide ranging participation, it becomes easier for the government to obtain low cost financing. Just as resource-raising of a private firm has an \`investment banker' for advice and then execution, resource-raising for governments has a \`public debt manager' for advice and issuance.
+
+In India, RBI has traditionally been the public debt manager for the Government. RBI owns or controls bond market infrastructure (exchange, clearing house and depository), and also regulates the bond market.
+
+Historically, RBI managed government debt on paper based ledgers. However, following a scam in the government securities market in 1992 and recommendations by an RBI Committee on Repurchase Agreements, RBI set up an electronic ledger for holding government securities. This ledger, the Securities General Ledger, was legally mandated to be the only depository for government securities through the Government Securities Act. The Act gave RBI exclusive powers to oversee, govern and regulate participation in the depository.
+
+The RBI also set up a trading platform for government securities that was based on an order matching system known as NDS-OM and helped banks set up CCIL, a bank owned clearing and settlement system on which G-Secs could be settled.
+
+In its role as overseer of the G-Sec market, RBI also acquired powers to regulate the G-Sec spot market through a carve-out created through a government notification under Securities Contracts Regulation Act. In 2006 it was given additional powers to regulate derivatives on government securities, through an amendment to the RBI Act by adding a chapter (Chapter III-D) giving it these powers. The amendment mandated that all derivatives transactions on G-secs will be legal only if they are undertaken by RBI regulated entities. The amendment gave powers to RBI to issue directions to agencies dealing in Government securities. These steps ensured that RBI had full supervisory powers over any entity that participated in either G-sec markets or in their derivatives.
+
+In this period, RBI did not have a clear objective, as was emphasised by the preamble of the RBI Act which described the agency as a \`temporary provision'. This arrangement came under question from two points of view. On one hand, securities markets underwent legal and institutional reform that improved their market infrastructure and regulatory capacity. In parallel, the objective of inflation targeting was gaining currency as the predominant objective of RBI. This repeatedly led to the proposal that the debt management work, which conflicts with monetary policy, be placed in an independent Public Debt Management Agency, and the bond market be merged into securities markets. In a recent [paper](http://macrofinance.nipfp.org.in/releases/PP2016_independent_debt_management_agency.html) we describe the legislative aspects of implementation of the PDMA. We work out the intricacies of a PDMA Act which establishes the PDMA as an agency, and merges the bond market with securities markets.
+
+Existing thinking on the subject, such as the Financial Sector Legislative Reforms Commission, assumes a clean slate in which the PDMA is created as an agency and a unified financial market system is enacted at one go. We work out the complexities of amending existing laws, without the assumption of a clean slate. We also work out the issues of sequencing through which the existing institutional arrangements are transitioned into the new arrangements. In light of some [recent developments](http://finmin.nic.in/the_ministry/dept_eco_affairs/budget/setting_PDMC_Cell_Budget_Division.pdf) towards setting up of a PDMA, this paper is useful as laying the groundwork for implementing the PDMA reform.
+
+The establishment of PDMA would yield numerous gains for the Indian macroeconomic and financial system. It would free RBI of the conflict of interest of performing debt management work for the central and state governments. It would yield low cost financing for government debt. It would result in development of the bond market by harnessing the capabilities of the securities market infrastructure. Finally it would yield improvements in the government borrowing program by selling bonds to voluntary buyers in a deep and liquid government bond market.

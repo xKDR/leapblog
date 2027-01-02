@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/05/a-critique-of-rbis-proposal-to-regulate.html",
+  "why": "The heading of the references is typed in bold: it is a heading.",
+  "replace": [
+    [
+      "<b> References </b>:<br />",
+      "<h3>References</h3>"
+    ]
+  ]
+}

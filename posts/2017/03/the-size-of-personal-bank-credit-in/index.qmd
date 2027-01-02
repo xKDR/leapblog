@@ -1,0 +1,148 @@
+---
+title: "The size of personal bank credit in India"
+author:
+  - name:
+      given: Renuka
+      family: Sane
+  - name:
+      given: Anjali
+      family: Sharma
+date: 2017-03-07
+description: "Nearly every loan account at an Indian bank belongs to a household, and most loans are small. We use Reserve Bank data to ask how a personal insolvency law should be built to handle them."
+editors-abstract: >
+  India's bankruptcy law provides for personal insolvency, but those
+  provisions are not yet in force, and banks are likely to be their first
+  users. Reserve Bank data show that households hold nearly all loan accounts.
+  Their borrowing is large, varied and growing faster than other bank credit.
+  It leaves banks little margin for bad loans, and the means of recovery are
+  weak. So many small loans call for simple, cheap resolution. Tribunals,
+  insolvency professionals and credit records need careful planning before the
+  law is switched on.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Bankruptcy, Household Credit, Personal Insolvency]
+aliases:
+  - /2017/03/the-size-of-personal-bank-credit-in.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In May, 2016, the [Insolvency and Bankruptcy Code, 2016 (IBC)](http://www.mca.gov.in/Ministry/pdf/TheInsolvencyandBankruptcyofIndia.pdf) law was passed by Parliament and received Presidential assent. The law consists of provisions for both corporate and personal insolvency. However, only the [corporate insolvency provisions of the law](http://www.mca.gov.in/Ministry/pdf/CommencementNotification_01122016.pdf) have been notified and are being implemented. The rapid implementation of the corporate insolvency provisions is largely a response to the policy discourse on the non-performing asset (NPA) problem of the banking sector.
+
+In this article, we turn our attention to personal credit extended by banks, with a view to informing policy actions on the personal insolvency provisions of the IBC. While banks are just one source of personal credit amidst a variety of institutional and non-institutional sources, they are the largest "formal" source of credit, and therefore, the first likely users of the insolvency provisions. Understanding the nature and composition of personal credit extended by banks has implications for effectively designing the procedural aspects of [of insolvency resolution under the Code](https://ajayshahblog.blogspot.in/2015/12/treatment-of-individual-credit-in-draft.html), as well as the institutions that enable the resolution. The decisions surrounding personal insolvency can help [lay the foundations for a healthy market for individual credit](https://ajayshahblog.blogspot.in/2015/11/setting-up-ecosystem-for-personal-credit.html).
+
+## Bank credit to the HH sector
+
+We use the data from the [Quarterly BSR-1: Outstanding Credit of Scheduled Commercial Banks](https://dbie.rbi.org.in/DBIE/dbie.rbi?site=publications#!3) released by the RBI. This is a quarterly data series, from March, 2014 till September, 2016, which provides the composition of bank lending by organisation, occupation, loan size, interest rate bands and regions. RBI classifies household (HH) sector credit into three categories. These are credit to: (1) individual borrowers, (2) proprietary concerns, joint families and unregistered partnerships, and (3) joint liability groups (JLG), NGOs and trusts. The data gives us the following details on the size and composition of lending to this sector:
+
+1.  *HH sector credit is large, both in terms of value and accounts.*
+
+    In September, 2016, credit to the HH sector was Rs. 32.2 trillion, 44.3% of the total credit given by banks. In terms of number of loan accounts, HH sector accounts were 98% of the total accounts of the banking system (Table 1). Within the HH sector, credit to single individual borrowers was the largest component, both in terms of value and in terms of accounts.
+
+      -----------------------------------------------------------------------------------
+      Categories                              Loan accounts\            Loan value\
+                                                 (million)            (Rs. trillion)
+      ----------------------------------- ----------------------- -----------------------
+      Total bank credit                            143.7                   72.7
+
+      O/w credit to HH sector                      140.2                   32.2
+
+            - Individuals                          134.3                   25.2
+
+            - Proprietors/ partnerships             3.0                     6.3
+
+            - JLGs, NGO, Trusts                     2.9                     0.7
+
+      Source: RBI, Quarterly\                                     
+      BSR I, Table 1.6                                            
+      -----------------------------------------------------------------------------------
+
+      : Household sector credit in India {#tbl-1}
+
+2.  *Bank credit to HH sector is growing at a faster rate than credit to the corporate sector.*
+
+    In the last six quarters, from Q1 2015 to Q2 2016, bank credit to the HH sector has seen an average quarter-on-quarter (Q-o-Q) growth of 3%. By contrast, in the same period, bank credit to non-HH sectors has only seen an average Q-o-Q growth of 0.3%.
+
+3.  *Bulk of HH sector credit is given as agri loans and personal loans.*
+
+    Personal loans (mostly in the form of secured housing and vehicle loans) and agri loans account for Rs. 22 trillion or 67% of the total bank credit to the HH sector. Average loan sizes are relatively small, Rs. 1.2 lakhs per loan for agriculture and Rs. 2.6 lakhs per loan for personal loans.
+
+    The remaining 33% is spread mainly across three sectors: industries (12%), trade and transport (13%) and professional services (6%). These loans are in the nature of business loans. Within industries, most loans are given to proprietors and partnerships, and at an average of Rs. 9.3 lakhs loan size, are relatively large. In trade, transport and services, average loan size is between Rs. 3.5 to Rs. 5 lakhs per loan.
+
+4.  *Southern and western regions account for more than 60% of agri and personal loans, by value and by accounts.*
+
+    38% of agri and personal loans by value, and 46% of the loan accounts, are in the southern region. 24% of loan value and 19% of loan accounts are in the western region. Two states: Tamil Nadu and Maharashtra account for 40% of the loan accounts and 30% of the loan value.
+
+5.  *Agri loans are given mainly in rural and semi-urban centers while personal loans are given mainly in urban and metropolitan centers.*
+
+    Around 85% of agri loan accounts and 72% of the loans by value are given in rural and semi-urban centers. These are places with population less than 0.1 mn. In case of personal loans, 58% of loan accounts and 51% of loans by value are given in metropolitan areas. These are centers with population of 1 mn or more.
+
+6.  *Agri credit is largely short tenure whereas personal loans are medium to long tenure.*
+
+    70% of agri credit is given in the form of cash credit or as demand loans. In contrast, more than 80% of personal loans are medium to long tenure loans.
+
+7.  *The interest rate distribution of agri and personal loans suggests that, at an aggregate level, there is limited margin for NPAs*
+
+    Table 2 shows the distribution of agri and personal loans by interest rate ranges. A comparison of the lending rates with the [marginal cost of lending rate (MCLR) for State Bank of India from September, 2016](https://www.sbi.co.in/portal/documents/36873/14491011/MCLR_1.9.2016.pdf/ce53038f-f5bc-4e58-a5d8-201608b40168) shows that the margin available for NPAs is limited. The short term MCLR, relevant for agri loans, is 9.05%. Around 56% of agri loans, are in the 6 - 11% lending rate category, suggesting a less than 2% room for NPAs. Similarly, the MCLR relevant for personal loans is 9.25%. 67% of personal loans are in the 6 - 11% lending rate category, suggesting a less than 1.75% room for NPAs.
+
+      -------------------------------------------------------------------------
+      Lending rate                   \% agri-loans         \% personal loans
+      ------------------------- ----------------------- -----------------------
+      Less than 9%                        25%                     5%
+
+      9% - less than 11%                  31%                     62%
+
+      11% - less than 13%                 32%                     16%
+
+      Above 13%                           12%                     17%
+
+      Source: RBI, Quarterly\                           
+      BSR I, Table 3.3                                  
+      -------------------------------------------------------------------------
+
+      : Agri and personal loan lending rates {#tbl-2}
+
+8.  *Banks have limited mechanisms for enforcement.*
+
+    Currently, banks can avail of SARFAESI for resolving secured loans. However, for individual debtors it is used more as a deterrent than an actual enforcement mechanism. DRTs, with their threshold of Rs. 10 lakhs, are available only to the 6-7% of personal credit loan accounts which meet the threshold. For the remaining segments of personal credit, the only mechanism available is the slow and costly Civil Court system. Some banks use the provisions of the Arbitration and Conciliation Act, 1996 for recovery. However, the enforcement of arbitration awards relies on the Civil Court system. There is no collective resolution process available to deal with an individual with a portfolio of loans. Each lender has to pursue its recovery action separately. This proves to be inefficient and costly.
+
+In summary, the data tells us four important facts about personal credit given by banks. First that it is diverse, in terms of borrower profile, loan profile, and geographical spread. Second, it is growing at a faster rate than overall bank credit, given the slowdown in corporate credit and banks increased focus on extending personal credit. Third, the difference between lending rates and marginal cost of lending for this segment is narrow, leaving a limited margin for NPAs. Any deterioration in credit quality of these loans will spell trouble for the banks. Fourth, the mechanisms for recovery are inadequate.
+
+## Implications for IBC implementation
+
+The size, and nature of personal credit extended by banks implications for:
+
+**The design of IBC resolution procedures**:
+
+:   Most personal loans are secured loans, and banks might continue to use SARFAESI for recovery action on them. IBC may be used mostly in cases where a debtor has multiple unsecured loans, or where the debtor wishes to file for protection under the Code.
+
+    A large proportion of agricultural loans are given to low income households. It is possible that many of them will qualify for the fresh start. As most of these loans are in rural and semi-urban areas, design of access will be important for these households to be able to apply for such a waiver.
+
+    For those loans that do come to the IBC, the IRP needs to be aligned with the borrowers' profile. A resolution procedure for an individual borrower with low value loans, needs to be simple, low cost and time effective. A simple form-based resolution mechanism, that requires little or no adjudication, may be desirable here. In contrast, resolution procedure for a large borrower or a proprietor may be closer in design to the process for a small company.
+
+**On reach, procedure, cost structure and role of the DRTs**:
+
+:   The size of the loans, their complexity, and their geographical spread will need to shape resourcing decisions of the DRTs. This will, in turn, decide their effectiveness as the adjudicating authority for personal insolvency cases. Today DRTs are designed to deal with bank loans above Rs. 10 lakhs. There are only 65 lakh loan accounts in this size threshold in the entire banking system. In contrast, there are 14 crore HH loan accounts, and their average size is Rs. 2.3 lakhs. To effectively deal with resolution of such loans, the DRT rules of procedure, reach, infrastructure, as well as their use of technology for case management, will require a comprehensive re-think.
+
+**On how the market for RPs may develop**:
+
+:   The role of RPs, as well as how the RP profession evolves for personal insolvency cases, will be critical. It is likely that, for high value loans, a market for private RPs, concentrated in urban and metropolitan centers, will develop organically. However, for small sized loans, which are geographically dispersed, the question of who will be the RPs and what role they will perform will require assessment, and perhaps even policy action. Further, even when RPs are identified, the process for their licensing, training and monitoring will need to be carefully formulated.
+
+**On design of IUs, their accessibility and cost structures**:
+
+:   The institution of [Information Utilities](http://www.ibbi.gov.in/wg-04report.pdf) (IUs) is a core component of IBC design. The IUs are expected to facilitate the digitisation of credit transactions, and give such digital records sanctity as evidence in courts of law. Information in an IU can be used for establishing default, and initiating insolvency resolution processes. The structure of IUs, their mechanisms for accepting personal credit related information, and their standards of service will need to be aligned with the need to digitise a large number of small valued loan accounts given to individuals.
+
+**On the role of the Insolvency and Bankruptcy Board of India (IBBI)**:
+
+:   For personal insolvency, one of the biggest challenges for the IBBI, will be dealing with consumer protection issues. Individual debtors will be vulnerable to biased advice on whether to file for insolvency, the process guiding the filing, and the process for resolution. The IBBI will have to step up to the challenge of protecting customer interests from [misaligned incentives](http://ajayshahblog.blogspot.in/2013/04/mis-selling-from-impressions-to-evidence.html) that stem from high powered sales practices that have plagued other sectors of the retail financial market.
+
+## Conclusion
+
+The design of personal insolvency systems is a complex problem, with challenges that are completely different from those faced by corporate insolvency systems. This article has discussed only the market for bank credit. There will be a larger category of lenders, including money-lenders and friends and family, that may at some point wish to use the provisions under the IBC. Given the size and complexity of the personal credit market, and the paucity of effective recovery mechanisms, there is need for carefully planning and implementing the personal insolvency law sections of the IBC. This is unlike the [approach followed for implementing corporate insolvency provisions](https://thewire.in/86871/insolvency-and-bankruptcy-code/) where speed of implementation has been prioritised.
+
+::: {.leap-author-note}
+
+Renuka Sane is a researcher at the Indian Statistical Institute, Delhi and Anjali Sharma is a researcher at the Finance Research Group at IGIDR, Mumbai.
+
+:::

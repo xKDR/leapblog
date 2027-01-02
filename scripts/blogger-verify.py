@@ -75,6 +75,8 @@ def check(post, folder):
     _, front, body = qmd.split("---\n", 2)
     meta = yaml.safe_load(front)
     names, src = B.byline(post["html"])
+    src = B.same_letters(src, post["url"])
+    src = B.figures_in_tables(src)                          # pictures laid out in a table are figures
     src = B.table_notes(B.references_heading(src))          # the one rename, and a table's note under it
     # "Table 3:Average": the site prints a numbered caption's label itself, with
     # a space after the colon. The space is the only difference allowed.
@@ -200,8 +202,13 @@ def layout(src, target):
     """Faults the word check cannot see."""
     found = []
     want, have = header_rows(src), header_rows(target)
+    tables = [t for t in re.findall(r"(?is)<table\b.*?</table>", target) if "tr-caption" not in t]
     for i, (w, h) in enumerate(zip(want, have)):
-        lost = [x for x in w if x not in h]
+        # a title row that became the caption, or a heading lower down set in
+        # bold, is not lost
+        kept = words(" ".join(B.words_of_html(" ".join(
+            re.findall(r"(?is)<(?:caption|strong)\b[^>]*>(.*?)</(?:caption|strong)>", tables[i]))))) if i < len(tables) else []
+        lost = [x for x in w if x not in h and x not in kept]
         if lost:
             found.append(f"header  table {i + 1}: header cells of the post are not header cells here: " + " ".join(lost)[:120])
     if re.search(r"(?is)<h[1-6]\b[^>]*>\s*(?:<[^>]+>\s*)*</h[1-6]>", target):

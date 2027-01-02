@@ -1,0 +1,26 @@
+{
+  "old_url": "/2017/12/commercial-wisdom-to-judicial.html",
+  "why": "Two main headings are typed a size smaller than the three arguments under the second of them.",
+  "replace": [
+    [
+      "<h3>Background</h3>",
+      "<h2>Background</h2>"
+    ],
+    [
+      "<h3>Analysing the judgement</h3>",
+      "<h2>Analysing the judgement</h2>"
+    ],
+    [
+      "<h2>Argument 1</h2>",
+      "<h3>Argument 1</h3>"
+    ],
+    [
+      "<h2>Argument 2</h2>",
+      "<h3>Argument 2</h3>"
+    ],
+    [
+      "<h2>Argument 3</h2>",
+      "<h3>Argument 3</h3>"
+    ]
+  ]
+}

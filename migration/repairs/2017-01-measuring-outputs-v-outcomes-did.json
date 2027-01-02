@@ -1,0 +1,10 @@
+{
+  "old_url": "/2017/01/measuring-outputs-v-outcomes-did.html",
+  "why": "Table 1's number, its unit and its heading are typed as rows of the table: the first two are its caption, the third its heading row.",
+  "replace": [
+    [
+      "<table   align= \"center\"><tr><td colspan=3><center><b>Table:1</b></center></td></tr>\n<tr>   <td colspan=3><hr/></td> </tr>\n<tr>        <td></td>        <td colspan=2 align = \"right\"><i>(Rs. billion)</i></td> </tr>\n<tr>        <td></td>        <td colspan=2><hr/></td> </tr>\n<tr>        <td></td>        <td>Total size</td>        <td>CPs</td> </tr>\n<tr>        <td></td>        <td><hr/></td>        <td><hr/></td> </tr>\n",
+      "<table align=\"center\"><caption>Table 1: <i>(Rs. billion)</i></caption>\n<tr>        <th></th>        <th>Total size</th>        <th>CPs</th> </tr>\n"
+    ]
+  ]
+}

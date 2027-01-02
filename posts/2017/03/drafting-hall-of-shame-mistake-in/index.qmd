@@ -1,0 +1,57 @@
+---
+title: "Drafting hall of shame: A mistake in the Reserve Bank of India Act, 1934"
+author:
+  - name:
+      given: Aditya Singh
+      family: Rajput
+  - name:
+      given: Shubho
+      family: Roy
+date: 2017-03-30
+description: "The law that created the Monetary Policy Committee points to a sub-section that is not there. The slip is small, but it shows a weakness in how laws are drafted that could do real harm."
+editors-abstract: >
+  A 2016 amendment to the Reserve Bank of India Act, 1934 created a statutory
+  Monetary Policy Committee. The provision on publishing the committee's
+  minutes refers to a sub-section that does not exist. The mistake is minor
+  and unlikely to have much legal effect. But it shows a weakness in how laws
+  are drafted, one that could easily do real harm elsewhere. Software that
+  manages cross-references automatically can keep such errors to a minimum.
+image: thumbnail.png              # 16:9: link-preview cards only
+image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
+categories: [Drafting of Law, Legal System]
+aliases:
+  - /2017/03/drafting-hall-of-shame-mistake-in.html
+---
+
+<!-- Migrated from The Leap Blog (Blogger export of 2026-12-21). The text is the
+     published post, converted mechanically; the byline moved into the header. -->
+
+In the last two years, we have had a debate about [monetary policy reform](http://www.business-standard.com/article/opinion/what-powers-should-the-monetary-policy-committee-have-115080600644_1.html). On June 27, 2016, the Government, through the [Finance Act, 2016](http://www.cbec.gov.in/resources//htdocs-cbec/fin-act2016.pdf), amended the [Reserve Bank of India Act, 1934](https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/RBIA1934170510.PDF) and created a statutory Monetary Policy Committee (MPC). This is an 'executive MPC', which will control monetary policy. Section 222 of the Finance Act, 2016 introduced Chapter IIIF in the RBI Act titled *Monetary Policy*. In this Chapter, section 45ZL has a drafting error.
+
+Section 45ZL requires RBI to publish the proceedings of meetings of the MPC. RBI is obliged to publish MPC meeting minutes, with three documents: The resolution of the meeting, The votes of individual members, and the statement of each member explaining their vote. Here is the text of S.45ZL:
+
+> *The Bank shall publish, on the fourteenth day after every meeting of the Monetary Policy Committee, the minutes of the proceedings of the meeting which shall include the following, namely:-*
+
+> *(a) the resolution adopted at the meeting of the Monetary Policy Committee;*
+
+> *(b) the vote of each member of the Monetary Policy Committee, ascribed to such member, on resolutions adopted in the said meeting; and* 
+
+> *(c) the statement of each member of the Monetary Policy Committee under **sub-section (11) of section 45ZL** on the resolutions adopted in the said meeting.*
+
+> (Emphasis added)
+
+This has an error. There is *no subsection (11)* in Section 45ZL. The correct cross-reference should have been to subsection (11) of Section **45ZI** which reads:
+
+> *Each Member of the Monetary Policy Committee shall write a statement specifying the reasons for voting in favour of, or against the proposed resolution.*
+
+In this case, this drafting error is minor and is unlikely to have substantial legal effects. However, it reveals weaknesses of the process through which laws are drafted, which could easily have major legal effects in other cases. This is not an isolated problem. As an example, the recent Insolvency and Bankruptcy Code has numerous [cross-referencing mistakes](https://ajayshahblog.blogspot.in/2016/11/drafting-hall-of-shame-2-mistakes-in.html).
+
+## Solution
+
+Such errors can be minimised by the use of appropriate document processing software which automates cross-referencing. The files managed by human authors should have labels, cross-references should point to labels, and the software should map logical labels to physical section numbers.
+
+::: {.leap-author-note}
+
+The authors are researchers at the National Institute of Public Finance and policy, New Delhi. The authors thank Pratik Datta for valuable inputs.
+
+:::
