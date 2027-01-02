@@ -3653,11 +3653,10 @@ Bankruptcy process and the utilisation of assets
 Using the bankruptcy code for privatisation of state owned firms that have a negative value
 
 - Folder: `posts/2017/07/using-bankruptcy-code-for-privatisation/`
-- Paper: sage. Kind: real picture. In code: `scripts/thumbnail-drawings/using-bankruptcy-code-for-privatisation.py`.
+- Paper: sage. Kind: drawn idea. In code: `scripts/thumbnail-drawings/using-bankruptcy-code-for-privatisation.py`.
 - Idea: A state firm that owes more than it is worth has a price below zero, and the bankruptcy code gives a way to sell it.
-- Shows: A real engraving of an old factory standing on the zero line of a scale. Its price tag hangs three steps below, and each step is 50 rupees, so it hangs at minus 150 as in the article's example. The factory is an American refinery and stands for any factory.
+- Shows: A drawn steel mill standing on the zero line of a scale. Its price tag hangs three steps below, and each step is 50 rupees, so it hangs at minus 150 as in the article's example. The mill stands for any state owned works: the article names no steel firm.
 - Yellow: the price, which is less than nothing.
-- Picture from: LOSSING(1876) p179 Revere Sugar Refinery, Boston, engraved by John A. Lowell & Co., 1876, public domain, https://commons.wikimedia.org/wiki/File:LOSSING(1876)_p179_REVERE_SUGAR_REFINERY,_BOSTON,_MA.jpg
 - Drawn: 2027-01-02.
 
 ## 2017-07-01 · concerns-about-how-medical-council-of

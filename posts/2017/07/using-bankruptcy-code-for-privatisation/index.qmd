@@ -16,7 +16,6 @@ editors-abstract: >
   the loss differently.
 image: thumbnail.png              # 16:9: link-preview cards only
 image-square: thumbnail-square.png  # 1:1: the picture the site shows, everywhere
-thumbnail-credit: "The Revere Sugar Refinery, Boston. Engraving by John A. Lowell & Co., 1876, public domain, via Wikimedia Commons, changed."
 categories: [The Firm, Privatisation, Bankruptcy]
 aliases:
   - /2017/07/using-bankruptcy-code-for-privatisation.html
