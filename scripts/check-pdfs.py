@@ -491,7 +491,7 @@ def check_citation(first_page, meta, people, url, rel):
     g0, g1 = got.index("“"), got.rindex("”")
     if got[:g0] != want[:t0] or got[g1:] != want[t1:]:
         out.append(f"citation differs\n      pdf:  {got}\n      want: {want}")
-    elif CC.loose(got[g0:g1]) != CC.loose(want[t0:t1]):
+    elif CC.loose(got[g0:g1]) != CC.loose(re.sub(r"\*([^*]+)\*", r"\1", want[t0:t1])):
         out.append(f"title differs in the citation\n      pdf:  {got[g0:g1]}\n      want: {want[t0:t1]}")
     page = ROOT / "_site" / rel / "index.html"
     if page.exists():
