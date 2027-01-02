@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How each author's name is said</title>
+<style>
+body{font:17px/1.5 Georgia,serif;max-width:860px;margin:0 auto;padding:32px 16px 150px;background:#FFFEFA;color:#161615}
+h1{font-size:28px;margin:0 0 8px}ol{list-style:none;padding:0}li{display:grid;grid-template-columns:44px 210px 1fr;gap:4px 14px;align-items:center;border-top:1px solid #ddd;padding:10px 0}
+button{font:inherit;min-height:44px;border:1px solid #161615;background:#fff;color:#161615;cursor:pointer}li button{width:44px}li button.on{background:#FFCE00}
+span{display:flex;flex-wrap:wrap;gap:8px 16px}label{font-size:14px;color:#555}input{display:block;font:16px ui-monospace,monospace;width:170px;padding:6px;border:1px solid #aaa;background:#fff;color:#161615;box-sizing:border-box}
+input.new{border:2px solid #161615;background:#FFF3BF}.key{font-size:15px;color:#444}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#161615;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+#bar button{padding:0 16px;background:#FFCE00}#out{width:100%;max-width:860px;height:90px;font:14px ui-monospace,monospace}
+@media(max-width:640px){li{grid-template-columns:44px 1fr}span{grid-column:1/-1}input{width:150px}}
+</style></head><body>
+<h1>How each author's name is said</h1>
+<p>Press play to hear George say the name. If it is wrong, type how it should sound. Then copy your corrections and send them to Claude.</p>
+<p class="key">Put a hyphen between syllables and CAPITALS on the stressed one: <b>mas-kuh-REN-us</b>.<br>
+aa father · a cat · ay day · ai my · aw law · ee see · e bed · i sit · oo moon · u put · uh about, cup · oh go · o hot · or for · ow now · oy boy</p>
+<ol>
+<!--ROWS-->
+</ol>
+<div id="bar"><span id="n" role="status">No corrections yet</span><button id="copy" type="button">Copy corrections</button><textarea id="out" readonly hidden aria-label="Corrections"></textarea></div>
+<script>
+const key='leap-names', boxes=[...document.querySelectorAll('input')]; let saved={};
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+const show=()=>{const c={};boxes.forEach(b=>{const on=b.value.trim()!==b.dataset.was;b.classList.toggle('new',on);if(on)c[b.dataset.word]=b.value.trim()});
+  const k=Object.keys(c).length;n.textContent=k?k+(k>1?' corrections':' correction'):'No corrections yet';try{localStorage.setItem(key,JSON.stringify(c))}catch(e){}return c};
+boxes.forEach(b=>{if(b.dataset.word in saved)b.value=saved[b.dataset.word];
+  b.oninput=()=>{boxes.forEach(o=>{if(o!==b&&o.dataset.word===b.dataset.word)o.value=b.value});show()}});show();
+document.querySelectorAll('li button').forEach(b=>{const a=b.nextElementSibling;a.onended=a.onpause=()=>b.classList.remove('on');
+  b.onclick=()=>{document.querySelectorAll('audio').forEach(x=>x.pause());a.currentTime=0;a.play();b.classList.add('on')}});
+copy.onclick=async()=>{const t=Object.entries(show()).map(([w,s])=>w+': '+(s||'(as in English)')).join('\n');if(!t)return;
+  out.value=t;try{await navigator.clipboard.writeText(t);n.textContent='Copied'}catch(e){out.hidden=false;out.select();n.textContent='Select and copy the text below'}};
+</script></body></html>

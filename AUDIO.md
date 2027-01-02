@@ -45,27 +45,46 @@ The first recording downloads the voices (about 330 MB) into `_cache/kokoro/`.
 ```
 
 With no article named, the script says what is recorded, missing or out of
-date. `--latest 10` records the newest ten that need it, and `--all` does
+date. `--latest 5` records the newest five that need it, and `--all` does
 everything, which takes many hours. It can be stopped at any time, and starts
 again where it left off. Run one at a time: it needs a lot of memory. A Mac is
 kept awake while it records, as long as the lid is open and it is plugged in.
 
-What is read: the title, authors and date, a line saying the voice is computer
-generated, then the text. What is left out: the abstract, references,
-footnotes, pictures and their captions, and code. Where there is a table, the
-voice says so.
+What is read, in order: the title, the authors' names, the abstract, the
+article, and a last line saying the voice is computer-generated. What is left
+out: references, footnotes, pictures and their captions, and code. Where there
+is a table, or a formula on a line of its own, the voice says so.
 
 ## When an article is edited
 
 If its words change, the next build warns and leaves its player out, because the
 voice would no longer match the page. Record it again to bring it back. Changes
-to pictures, the abstract, topics or references do not matter.
+to pictures, topics or references do not matter.
 
-## When a word is said wrongly
+## Names, and words said wrongly
 
-Add it to `audio/pronunciation.yml`, check it with `--script`, and record again.
-Only articles that use the word count as out of date. **Every author's name
-should be checked once**, with the person if possible. None has been yet.
+`audio/pronunciation.yml` is a list anyone can edit. Each line has the word and
+how it sounds, in plain syllables with the stressed one in capitals:
+
+```
+Mascarenhas: mas-kuh-REN-us
+```
+
+The key to the sounds is at the top of that file. To check names by ear:
+
+```sh
+.venv-audio/bin/python scripts/make-audio.py --names
+```
+
+This makes `_cache/names.html`, a page where each author's name can be played,
+corrected in a box, and copied out as lines for the list. The list also holds Indian
+places, Indian words, and abbreviations: which are said as a word (SEBI) and
+which letter by letter (CoC). Names are said with the right syllables and stress
+in the voices' own British sounds, which was chosen by ear over Indian sounds.
+
+After a change, run `make-audio.py` on the article again. Only the paragraphs
+with the changed word are read again (the rest are kept in `_cache/audio/`), so
+it takes a minute, not ten. A new author needs a line before the first recording.
 
 ## Where the MP3s live
 

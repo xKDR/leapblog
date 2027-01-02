@@ -61,9 +61,9 @@ class Page(HTMLParser):
         cls = (a.get("class") or "").split()
         item = None
         if self.quiet or tag in ("script", "style", "nav", "footer", "figcaption", "pre") or "footnote-ref" in cls \
-                or "leap-article-extras" in cls or a.get("id") in ("refs", "footnotes", "quarto-appendix"):
+                or a.get("id") in ("refs", "footnotes", "quarto-appendix"):
             self.quiet += 1
-        elif tag in READ and not any(o[1] and o[1][1] == "table" for o in self.open):
+        elif (tag in READ or "leap-gist-body" in cls) and not any(o[1] and o[1][1] == "table" for o in self.open):
             line, col = self.getpos()
             item = [self.lines[line - 1] + col + 1 + len(tag), "byline" if "leap-authors" in cls else tag, ""]
             self.found.append(item)
@@ -124,7 +124,8 @@ def mark(text, parts):
         elif j < n and best[i][j] == best[i][j + 1]:
             j += 1
         else:
-            lost.append(i)
+            if parts[i][1] != L.CLOSING:                  # the closing line is only heard
+                lost.append(i)
             i += 1
     for pos in sorted(at, reverse=True):
         text = f'{text[:pos]} data-say="{at[pos]}"{text[pos:]}'

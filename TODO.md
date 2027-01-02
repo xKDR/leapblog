@@ -140,12 +140,12 @@ journal, read an article and cite it properly.
 A play button that reads the article aloud.
 
 - Now (2027-01-02): two voices, George and Lily, made once on our own computer
-  at no cost and stored as MP3s. `AUDIO.md` is the guide. One article is
-  recorded. The player is being built with the new design.
+  at no cost and stored as MP3s. `AUDIO.md` is the guide. Six articles
+  are recorded (the five newest, and the SEBI one of April 2025).
 - Tables are announced, not read; formulas are short or pointed to; footnotes,
   captions and references are left out.
 - [ ] Open a Cloudflare account for the MP3s (`AUDIO.md`, Where the MP3s live).
-- [ ] Check how every author's name is said (`audio/pronunciation.yml`).
+- [ ] Listen to the first five before recording more.
 - [ ] Record the rest, newest first. All of them take about 36 hours of
       computer time and 3.5 GB.
 - [ ] Try it on a real iPhone and Android phone with the screen locked.

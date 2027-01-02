@@ -14,7 +14,8 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUDIO = ROOT / "audio"
-PAUSE = {"heading": .9, "text": .55}                      # seconds of silence after each
+PAUSE = {"heading": .9, "text": .55, "end": 1.4}           # seconds of silence after each; "end": of the abstract
+CLOSING = "This article was narrated by a computer-generated voice."
 SKIP = {"posts/2026/12/platform-capabilities-demonstration"}   # a demonstration, not an article
 LISTS = re.compile(r"^(references?|bibliography|works cited|citations?|end ?notes|footnotes)\W*$", re.I)
 
@@ -89,14 +90,58 @@ def blocks(bs):
             yield "text", "There is a table here. Please see the article."
 
 
+LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "A biː siː diː iː ɛf ʤiː Aʧ I ʤA kA ɛl ɛm ɛn Q piː kjuː ɑː ɛs tiː juː viː dʌbᵊljuː ɛks wI zɛd".split()))
+# Plain spellings to sounds: (in an English mouth, in an Indian one)
+VOWELS = {"aai": ("ɑːɪ", "ɑːɪ"), "aaw": ("ɑːʊ", "ɑːʊ"), "aa": ("ɑː", "ɑː"), "ah": ("ɑː", "ɑː"), "ay": ("A", "eː"), "aw": ("ɔː", "ɔː"), "ai": ("I", "I"),
+          "ee": ("iː", "iː"), "oy": ("Y", "Y"), "ow": ("W", "W"), "oo": ("uː", "uː"), "uh": ("ʌ", "ʌ"), "oh": ("Q", "oː"), "eh": ("ɛ", "ɛ"),
+          "er": ("ɜː", "ɜː"), "a": ("a", "a"), "e": ("ɛ", "ɛ"), "i": ("ɪ", "ɪ"), "o": ("ɒ", "ɒ"), "u": ("ʊ", "ʊ")}
+CONSONANTS = {"ch": ("ʧ", "ʧ"), "sh": ("ʃ", "ʃ"), "zh": ("ʒ", "ʒ"), "ng": ("ŋ", "ŋ"), "ph": ("f", "f"), "th": ("t", "tʰ"), "bh": ("b", "bʰ"),
+              "dh": ("d", "dʰ"), "gh": ("ɡ", "ɡʰ"), "kh": ("k", "kʰ"), "jh": ("ʤ", "ʤʰ"), "c": ("k", "k"), "g": ("ɡ", "ɡ"), "j": ("ʤ", "ʤ"),
+              "q": ("k", "k"), "r": ("ɹ", "ɾ"), "v": ("v", "ʋ"), "w": ("w", "ʋ"), "x": ("ks", "ks"), "y": ("j", "j"), **{c: (c, c) for c in "bdfhklmnpstz"}}
+INDIAN = False      # chosen by ear, 2027-01-02: the right syllables and stress, in a British mouth
+_any = lambda d: "|".join(sorted(d, key=len, reverse=True))
+SYLLABLE = re.compile(f"((?:{_any(CONSONANTS)})*)(or|{_any(VOWELS)})((?:{_any(CONSONANTS)})*)")
+
+
+def sounds(spelling, word=""):
+    """A plain spelling (mas-kuh-REN-us) in the alphabet Kokoro reads."""
+    way = 1 if INDIAN else 0
+    part = lambda t: "".join(CONSONANTS[c][way] for c in re.findall(_any(CONSONANTS), t))
+    out = []
+    for one in spelling.split(" "):
+        syllables, got = one.split("-"), ""
+        for i, syl in enumerate(syllables):
+            m = SYLLABLE.fullmatch(syl.lower())
+            if not m:
+                sys.exit(f"audio/pronunciation.yml: cannot read {syl!r} in {word or spelling}. Each syllable needs one vowel sound from the list at the top.")
+            stressed = len(syllables) == 1 or syl.isupper()
+            v, tail = ("aw", "r" + m[3]) if m[2] == "or" else (m[2], m[3])
+            vowel = VOWELS[v][way]
+            if not stressed:
+                vowel = {"ʌ": "ə", "ɜː": "ə"}.get(vowel, vowel)
+                if v == "ee" and not tail and i == len(syllables) - 1:
+                    vowel = "i"                           # the lighter ee that ends "city"
+            got += part(m[1]) + ("ˈ" if stressed else "") + vowel + part(tail)
+        out.append(got)
+    return " ".join(out)
+
+
 def sayings():
+    """({word: its sounds}, a pattern that finds them) from audio/pronunciation.yml."""
     d = yaml.safe_load((AUDIO / "pronunciation.yml").read_text())
     say = {}
+    for word in d.pop("letters"):
+        names = [LETTERS[c.upper()] for c in str(word)]
+        mark = lambda s, m: re.sub(r"^([^AIQWYaɑɒɔəɛɜɪiʊuʌ]*)", r"\1" + m, s, count=1)
+        say[word] = "".join(mark(n, "ˈ" if i == len(names) - 1 else "ˌ") for i, n in enumerate(names))
+        say[word + "s"] = say[word] + "z"
     for group in d.values():
-        for word, sound in (group or {}).items():
-            say[word] = sound
-            if not word.endswith("s"):
-                say[word + "'s"] = sound + ("s" if sound[-1] in "ptkfθ" else "ɪz" if sound[-1] in "szʃʧʤ" else "z")
+        for word, spelling in (group or {}).items():
+            say[word] = sounds(str(spelling), word)
+    for word, sound in list(say.items()):
+        say[word + "'s"] = sound + ("s" if sound[-1] in "ptkfθ" else "ɪz" if sound[-1] in "szʃʧʤ" else "z")
+        if word.endswith("s"):
+            say[word + "'"] = sound
     pattern = "|".join(re.escape(w) for w in sorted(say, key=len, reverse=True))
     return say, re.compile(rf"(?<![\w\[])({pattern})(?![\w\]])")
 
@@ -119,12 +164,31 @@ def spoken(s, say):
     s = re.sub(r"\b(20)(\d\d)\s[-–]\s(\d\d)\b(?![%\d])", r"\1\2 to 20\3", s)
     s = re.sub(r"(\d%?)\s?[-–]\s?(\d[\d.,]*%)", r"\1 to \2", s)
     s = re.sub(r"(\d)–(\d)", r"\1 to \2", s)
+    s = re.sub(r"\b(20)(\d\d)-(\d\d)\b(?![%\d.-])", r"\1\2 to 20\3", s)
+    s = re.sub(r"(?<![\d.,-])(\d[\d,]*(?:\.\d+)?)-(\d[\d,]*(?:\.\d+)?)(?![\w-])", r"\1 to \2", s)
+    s = s.replace("nW/cm²/sr", "nanowatts per square centimetre per steradian").replace("24/7", "24 7")
+    for unit, full_ in {"km²": "square kilometres", "sq\\.? km": "square kilometres", "km": "kilometres", "kWh": "kilowatt hours", "MWh": "megawatt hours",
+                        "GWh": "gigawatt hours", "TWh": "terawatt hours", "kW": "kilowatts", "MW": "megawatts", "GW": "gigawatts",
+                        "bps": "basis points", "[xX]": "times"}.items():
+        s = re.sub(rf"(?<=\d)\s?{unit}(?!\w)", " " + full_, s)
+    s = re.sub(r"(?<![\d.,])1 (kilometre|megawatt|gigawatt|kilowatt)s\b", r"1 \1", s)
+    s = re.sub(r"\bvs\b\.?|(?<=[\w.)] )v\.(?= [A-Z])", "versus", s)
+    s = re.sub(r"\bpp\.\s?", "pages ", s)
+    s = re.sub(r"\b((?:19|20)\d\d)[a-rt-z]\b", r"\1", s)     # (Shah 2025b)
+    s = re.sub(r"(?<=[a-z]) ?/ (?=[a-z])|(?<=[a-z]{3})/(?=[a-z]{3})", " or ", s)
+    s = s.replace(".).", ").").replace("( ", "(")
     s = re.sub(r"between (\d[\d.,]*%?) to (\d)", r"between \1 and \2", s)
     s = re.sub(r"\s*—\s*|\s+[-–]+\s+", ", ", s)
     s = re.sub(r"\be\.g\.,?", "for example,", s)
     s = re.sub(r"\bi\.e\.,?", "that is,", s)
     s = re.sub(r"\bet al\b\.?", "and others", s)
     s = re.sub(r"\s*\((?:see )?the (?:figure|table|section)\)|\s*\(\s*\)", "", s)
+    s = re.sub(r"\bLtd\b\.?", "Limited", re.sub(r"\bPvt\b\.?", "Private", re.sub(r"\bGovt\b\.?", "Government", s)))
+    s = re.sub(r"\bOrs\b\.?", "others", re.sub(r"\bAnr\b\.?", "another", s))
+    number = {"II": "2", "III": "3", "IV": "4", "VI": "6", "VII": "7", "VIII": "8", "IX": "9", "XI": "11", "XII": "12"}
+    s = re.sub(r"\b(Parts?|Phases?|Sections?|Chapters?|Schedules?|Articles?|Annex(?:ure)?|Tables?|Figures?|Class|War|Basel|Tier|Category|Volume|Entry|List|Group|Stage|Type|Panel|Title) "
+               r"(II|III|IV|VI|VII|VIII|IX|XI|XII)\b", lambda m: f"{m[1]} {number[m[2]]}", s)
+    s = re.sub(r"\b(II|III|VI|VII|VIII)\b", lambda m: number[m[1]], s)
     words_, pattern = say
     s = pattern.sub(lambda m: f"[{m[1]}](/{words_[m[1]]}/)", s)
     s = re.sub(r"\s+([,.;:?!])", r"\1", " ".join(s.split())).rstrip(":;,")
@@ -142,7 +206,10 @@ def pieces(text, size=220):
 
 
 def header(meta):
-    val = lambda m: m["c"] if isinstance(m["c"], str) else words(m["c"])
+    """(title, authors' names, abstract as paragraphs)"""
+    def val(m):
+        return m["c"] if isinstance(m["c"], str) else words(m["c"])
+
     people = []
     for a in meta["author"]["c"] if meta["author"]["t"] == "MetaList" else [meta["author"]]:
         n = a["c"].get("name", a) if a["t"] == "MetaMap" else a
@@ -151,13 +218,18 @@ def header(meta):
             people.append(val(n["literal"]) if "literal" in n else f"{val(n['given'])} {val(n['family'])}" if "given" in n else val(n["family"]))
         else:
             people.append(val(n))
-    d = date.fromisoformat(val(meta["date"])[:10])
-    names = people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1]
-    return val(meta["title"]), f"By {names}. Published in The Leap Journal on {d.day} {d:%B %Y}. Narrated by a computer-generated voice."
+    ab = meta.get("abstract") or meta.get("editors-abstract")
+    if not ab:
+        abstract = []
+    elif ab["t"] == "MetaBlocks":
+        abstract = [t for _, t in blocks(ab["c"])]
+    else:
+        abstract = [val(ab)]
+    return val(meta["title"]), people, abstract
 
 
 def script(folder, say):
-    """(title, [(kind, words as they are to be said)])"""
+    """(title, [(kind, words as they are to be said)]): title, authors, abstract, article."""
     with tempfile.TemporaryDirectory() as tmp:            # through a file: a long article is cut short in a pipe
         js = pathlib.Path(tmp) / "article.json"
         r = subprocess.run(["quarto", "pandoc", str(ROOT / folder / "index.qmd"), "-f", "markdown", "-t", "json", "-o", str(js)],
@@ -165,14 +237,18 @@ def script(folder, say):
         if r.returncode:
             sys.exit(f"{folder}: pandoc could not read it\n{r.stderr}")
         doc = json.loads(js.read_text())
-    title, byline = header(doc["meta"])
-    parts = [("heading", title), ("text", byline), *blocks(doc["blocks"])]
+    title, people, abstract = header(doc["meta"])
+    names = people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1]
+    parts = [("heading", title), ("heading", f"By {names}")]
+    if abstract:
+        parts += [("heading", "Abstract"), *(("text", t) for t in abstract[:-1]), ("end", abstract[-1])]
+    parts += blocks(doc["blocks"])
     out = []
     for kind, s in parts:
         s = spoken(s, say)
         if re.search(r"\w", s) and not (out and s == out[-1][1]):
             out.append((kind, s))
-    return title, out
+    return title, out + [("end", CLOSING)]
 
 
 def plain(text):
