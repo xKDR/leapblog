@@ -251,7 +251,11 @@
       slower: function () { rate(-1); },
       faster: function () { rate(1); },
       voice: change,
-      options: function () { options(!ui.options.classList.contains("is-open")); },
+      options: function () {            // the box comes before its button: take the keyboard into it
+        var open = !ui.options.classList.contains("is-open");
+        options(open);
+        if (open) ui.slower.focus({ preventScroll: true });
+      },
       close: close
     };
     bar.addEventListener("click", function (e) {
