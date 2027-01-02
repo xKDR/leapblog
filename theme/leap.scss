@@ -3266,6 +3266,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     &::-webkit-scrollbar { display: none; }
+    &:empty { display: none; }
     a { flex: none; padding: 6px 10px; background: $chip; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 14px;
       color: $leap-black; text-decoration: none; white-space: nowrap;
       &:focus-visible { outline-offset: -2px; }
@@ -3305,7 +3306,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
 #quarto-content .leap-tile { position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid $line; background: $leap-white;
   h3 { margin: 0 0 8px; font-size: 19px; line-height: 25px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .leap-tile-body { display: flex; flex-direction: column; flex: 1 0 auto; padding: 20px; }
-  .leap-tile-foot { border-top: 1px solid $line; min-height: 35px; }
+  .leap-tile-foot { border-top: 1px solid $line; min-height: 35px; &[hidden] { display: none; } }
   .leap-tile-pic { display: block; min-width: 0; }
   &:has(.leap-cover:active) { background: $leap-yellow; color: $ink;
     .leap-date, .leap-say, .leap-strip a, .leap-who { color: $ink; } }
@@ -3359,7 +3360,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
   .leap-writer h3 { font-size: 27px; line-height: 36px; }
   .leap-writer.is-long h3 { font-size: 24.8px; }
   p.leap-writer-say { min-height: 44px; margin-top: 8px; -webkit-line-clamp: 2; }
-  .leap-writer li a { padding: 7px 0; }
+  .leap-writer li a { padding: 7px 0; > span { display: block; } }     // whole titles here
   p.leap-writer-all { padding-top: 6px; margin-bottom: -6px; a { padding: 9px 0; } }
 }
 

@@ -79,8 +79,7 @@ def say(a):
 
 
 def topics(a, cls="leap-strip", most=None):
-    if not a.topics:
-        return ""
+    # an article with no topics keeps the empty line: Shuffle may deal one with some
     return f'<p class="{cls}">' + "".join(
         f'<a href="{esc(t.url)}">{esc(t.name)}</a>' for t in a.topics[:most]) + "</p>"
 
@@ -113,7 +112,7 @@ def side_tile(a):
 def tile(a):
     """A card of words, its topics along the foot."""
     return (f'<article class="leap-tile"><div class="leap-tile-body">{date(a)}{title(a, 3)}{who(a)}{say(a)}</div>'
-            f'<div class="leap-tile-foot">{topics(a, "leap-strip is-foot")}</div></article>')
+            f'<div class="leap-tile-foot"{"" if a.topics else " hidden"}>{topics(a, "leap-strip is-foot")}</div></article>')
 
 
 def big_tile(a):

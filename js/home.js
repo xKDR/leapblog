@@ -119,7 +119,10 @@ document.addEventListener("DOMContentLoaded", function () {
       card.querySelector(".leap-date").textContent = d.date;
       var who = card.querySelector(".leap-who"), strip = card.querySelector(".leap-strip"), say = card.querySelector(".leap-say");
       if (who) links(who, d.by, true);
-      if (strip) { links(strip, d.topics, false); strip.scrollLeft = 0; }
+      if (strip) {                                 // a card dealt no topics has no strip
+        links(strip, d.topics, false); strip.scrollLeft = 0;
+        (strip.parentElement.classList.contains("leap-tile-foot") ? strip.parentElement : strip).hidden = !d.topics.length;
+      }
       if (say) say.textContent = d.say;
     }
     function picture(card, d) {
