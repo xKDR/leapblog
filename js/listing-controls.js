@@ -8,7 +8,8 @@ function leapSlug(s) {
 }
 
 // Lists of articles (.leap-stories; announcements are .leap-row-list): search,
-// topics, sort, ten to a page. The Articles page (.leap-browse) has its own
+// topics, sort, ten to a page. An author's page (.leap-person) has no pages: six,
+// then "Show all". The Articles page (.leap-browse) has its own
 // controls: the topics down the side (a panel below 992px) and Latest | Oldest.
 //
 //   search   words typed must each begin a word in the title, the authors, the
@@ -23,14 +24,15 @@ function leapSlug(s) {
 //            offers only topics that still leave something, with the number.
 //   address  the whole view is in it, so it can be shared and Back works:
 //            /articles/?find=land,lease&q=fin&topic=public-finance,cities&sort=oldest&page=2
-//            (find: the kept tags; q: what is in the field)
+//            (find: the kept tags; q: what is in the field; all=1: an author's page opened out)
 //
 // Every control is optional: a page uses the ones its bar contains.
 document.addEventListener("DOMContentLoaded", function () {
   var list = document.querySelector(".leap-stories, .leap-row-list");
   if (!list) return;
   var browse = document.querySelector(".leap-browse");
-  var PER_PAGE = 10;
+  var PER_PAGE = 10, FIRST = 6;
+  var person = document.querySelector(".leap-person");
   var qBox = document.getElementById("leap-q");
   var yearSel = document.getElementById("leap-year");
   var sortSel = document.getElementById("leap-sort");
@@ -76,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
   cards.forEach(function (c) { c.topics.forEach(function (t) { total[t] = (total[t] || 0) + 1; }); });
 
   // ---- the view ------------------------------------------------------------
-  var S = { q: "", terms: [], topics: [], year: "", sort: "latest", page: 1 };
+  var S = { q: "", terms: [], topics: [], year: "", sort: "latest", page: 1, all: false };
   var loose = false;                              // the list on screen shows near-misses
   function tokens(q) { return fold(q).split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 2; }); }
   // every word being searched for: the kept tags, then what is in the field
@@ -172,9 +174,22 @@ document.addEventListener("DOMContentLoaded", function () {
   pager.className = "leap-pager"; pager.setAttribute("aria-label", "Pages");
   var empty = document.createElement("div");
   empty.className = "leap-empty"; empty.hidden = true; empty.setAttribute("role", "status");
+  // an author's page: one button shows the rest
+  var showAll = null;
+  if (person) {
+    showAll = document.createElement("button");
+    showAll.type = "button"; showAll.className = "leap-show-all"; showAll.hidden = true;
+    showAll.addEventListener("click", function () {
+      S.all = true; changed();
+      // the button is gone: carry on from the first article it brought in
+      var next = list.querySelectorAll(".leap-story:not([style*='none']) .leap-story-link")[FIRST];
+      if (next) next.focus();
+    });
+  }
   list.insertAdjacentElement("afterend", pager);
   list.insertAdjacentElement("afterend", empty);
   pager.insertAdjacentElement("afterend", said);
+  if (showAll) list.insertAdjacentElement("afterend", showAll);
 
   if (yearSel) {
     var years = {};
@@ -412,12 +427,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var held = list.contains(document.activeElement) ? document.activeElement : null;   // moving a row drops the focus
     var hits = hitsFor(S, true);
-    var pages = Math.max(1, Math.ceil(hits.length / PER_PAGE));
+    var per = person ? (S.all ? hits.length : FIRST) : PER_PAGE;
+    var pages = person ? 1 : Math.max(1, Math.ceil(hits.length / per));
     S.page = Math.min(Math.max(1, S.page), pages);
+    if (showAll) {
+      showAll.hidden = S.all || hits.length <= FIRST;
+      showAll.textContent = "Show all " + hits.length + " " + noun(hits.length);
+    }
     cards.forEach(function (c) { c.el.style.display = "none"; });
     hits.forEach(function (c, i) {
       list.appendChild(c.el);
-      if (i < (S.page - 1) * PER_PAGE || i >= S.page * PER_PAGE) return;
+      if (i < (S.page - 1) * per || i >= S.page * per) return;
       c.el.style.display = "";
       if (c.titleEl) c.titleEl.innerHTML = marked(c.title, toks);
       if (c.authorsEl) c.authorsEl.innerHTML = marked(c.authors, toks);
@@ -591,6 +611,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (S.year) p.push("year=" + S.year);
     if (S.sort !== "latest" && S.sort !== "best") p.push("sort=" + S.sort);
     if (S.page > 1) p.push("page=" + S.page);
+    if (S.all) p.push("all=1");
     return location.pathname + (p.length ? "?" + p.join("&") : "") + location.hash;
   }
   function push() { try { history.pushState(null, "", address()); } catch (e) { /* no address to keep */ } }
@@ -603,6 +624,7 @@ document.addEventListener("DOMContentLoaded", function () {
     S.year = u.get("year") || "";
     S.sort = u.get("sort") || "latest";
     S.page = Math.max(1, parseInt(u.get("page") || "1", 10) || 1);
+    S.all = u.get("all") === "1";
     if (qBox) qBox.value = S.q;
   }
   function go(n) {

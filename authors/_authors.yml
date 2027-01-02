@@ -11,6 +11,7 @@
 #            (an initial only): printed as written, never inverted
 #   page     the author page, when it is not the key (two bylines, one person)
 #   role     the line under the name on the author page
+#   email    optional; adds "Email the author" to the author page
 #   bio      one or two sentences; those marked "old blog" in the tracker
 #            notes came from the old blog's author pages and may be dated
 #   photo    filled in by scripts/make-authors.py when authors/photos/ has one
@@ -60,6 +61,7 @@ authors:
   akshay-jaitly:
     given: "Akshay"
     family: "Jaitly"
+    role: "Co founder Trilegal and Co founder Trustbridge Rule of Law Foundation"
     bio: "Akshay Jaitly is Co founder Trilegal and Co founder Trustbridge Rule of Law Foundation."
   alok-prasanna-kumar:
     given: "Alok Prasanna"
@@ -77,6 +79,7 @@ authors:
   amol-kulkarni:
     given: "Amol"
     family: "Kulkarni"
+    role: "Researcher at TrustBridge Rule of Law Foundation"
   amol-phadke:
     given: "Amol"
     family: "Phadke"
@@ -89,6 +92,7 @@ authors:
   aneesha-chitgupi:
     given: "Aneesha"
     family: "Chitgupi"
+    role: "Researcher at XKDR Forum"
     bio: "Aneesha Chitgupi is a researcher at XKDR Forum."
   animesh-bordoloi:
     given: "Animesh"
@@ -102,6 +106,7 @@ authors:
   anjali-sharma:
     given: "Anjali"
     family: "Sharma"
+    role: "Research Director at TrustBridge"
     bio: "Anjali Sharma is a Research Director at TrustBridge."
   anshul-tayal:
     given: "Anshul"
@@ -167,13 +172,14 @@ authors:
     family: "Zaveri"
     page: bhargavi-zaveri-shah
     bio: "Bhargavi Zaveri is a researcher at the Indira Gandhi Institute for Development Research."
-    confirm: "earlier byline of Bhargavi Zaveri-Shah: one page"
   bhargavi-zaveri-shah:
     given: "Bhargavi"
     family: "Zaveri-Shah"
+    role: "Doctoral candidate at the National University of Singapore"
   bhavin-patel:
     given: "Bhavin"
     family: "Patel"
+    role: "Researcher at TrustBridge Rule of Law Foundation, New Delhi"
     bio: "Bhavin Patel is a Researcher at TrustBridge Rule of Law Foundation, New Delhi."
   bhavyaa-sharma:
     given: "Bhavyaa"
@@ -190,6 +196,7 @@ authors:
   charmi-mehta:
     given: "Charmi"
     family: "Mehta"
+    role: "Researcher at XKDR Forum, Mumbai"
     bio: "Charmi Mehta is a Researcher at XKDR Forum, Mumbai."
   chetna-batra:
     given: "Chetna"
@@ -218,10 +225,12 @@ authors:
   diya-uday:
     given: "Diya"
     family: "Uday"
+    role: "Senior researcher at the Finance Research Group, Mumbai and visiting faculty at the Tata Institute of Social Science, Mumbai"
     bio: "Diya Uday is a senior researcher at the Finance Research Group, Mumbai and visiting faculty at the Tata Institute of Social Science, Mumbai."
   faiza-rahman:
     given: "Faiza"
     family: "Rahman"
+    role: "Researcher at the National Institute of Public Finance and Policy"
     bio: "Faiza Rahman is a researcher at the National Institute of Public Finance and Policy."
   g-padmanabhan:
     given: "G."
@@ -253,10 +262,12 @@ authors:
   harleen-kaur:
     given: "Harleen"
     family: "Kaur"
+    role: "Regulatory affairs and public policy researcher and lawyer practising in a Delhi-based law firm"
     bio: "Harleen Kaur is a regulatory affairs and public policy researcher and lawyer practising in a Delhi-based law firm."
   harsh-vardhan:
     given: "Harsh"
     family: "Vardhan"
+    role: "Executive in Residence at the Center for Financial Studies, SP Jain Institute of Management and Research"
     confirm: "family name taken as Vardhan; it may be one given name"
   hasita-pattipaty:
     given: "Hasita"
@@ -265,6 +276,7 @@ authors:
   ila-patnaik:
     given: "Ila"
     family: "Patnaik"
+    role: "Researcher at the National Institute of Public Finance and Policy"
   indira-unninayar:
     given: "Indira"
     family: "Unninayar"
@@ -306,6 +318,7 @@ authors:
   karan-gulati:
     given: "Karan"
     family: "Gulati"
+    role: "Researcher at the TrustBridge Rule of Law Foundation, New Delhi"
     bio: "Karan Gulati is a Researcher at the TrustBridge Rule of Law Foundation, New Delhi."
   karan-singh:
     given: "Karan"
@@ -360,6 +373,7 @@ authors:
   manish-kumar-singh:
     given: "Manish Kumar"
     family: "Singh"
+    role: "Researcher at IIT Roorkee"
     bio: "Manish Kumar Singh is a researcher at IIT Roorkee."
   matthew-morris:
     given: "Matthew"
@@ -415,6 +429,7 @@ authors:
   natasha-aggarwal:
     given: "Natasha"
     family: "Aggarwal"
+    role: "Researcher at TrustBridge Rule of Law Foundation"
     bio: "Natasha Aggarwal is a researcher at TrustBridge Rule of Law Foundation."
   neha-sinha:
     given: "Neha"
@@ -484,6 +499,7 @@ authors:
   pratik-datta:
     given: "Pratik"
     family: "Datta"
+    role: "Lawyer"
     bio: "Pratik Datta is a lawyer"
   praveen-chakravarty:
     given: "Praveen"
@@ -499,6 +515,7 @@ authors:
   radhika-pandey:
     given: "Radhika"
     family: "Pandey"
+    role: "Researcher at the National Institute for Public Finance and Policy"
     bio: "Radhika Pandey is a researcher at the National Institute for Public Finance and Policy."
   raghunath-mashelkar:
     given: "Raghunath"
@@ -516,6 +533,7 @@ authors:
   rajeswari-sengupta:
     given: "Rajeswari"
     family: "Sengupta"
+    role: "Researcher at the Indira Gandhi Institute of Development Research"
     bio: "Rajeswari Sengupta is a researcher at the Indira Gandhi Institute of Development Research."
   rajiv-seturam:
     given: "Rajiv"
@@ -532,6 +550,7 @@ authors:
   renuka-sane:
     given: "Renuka"
     family: "Sane"
+    role: "Researcher at TrustBridge Rule of Law Foundation"
   richa-roy:
     given: "Richa"
     family: "Roy"
@@ -541,6 +560,7 @@ authors:
   rishab-bailey:
     given: "Rishab"
     family: "Bailey"
+    role: "Lawyer, Technology Policy Researcher and Visiting Fellow, XKDR Forum, Mumbai"
     bio: "Rishab Bailey is a Lawyer, Technology Policy Researcher and Visiting Fellow, XKDR Forum, Mumbai."
   rishika-r:
     literal: "Rishika R."
@@ -633,6 +653,7 @@ authors:
   shubho-roy:
     given: "Shubho"
     family: "Roy"
+    role: "Researcher at the National Institute for Public Finance and Policy"
     bio: "Shubho Roy is a researcher at the National Institute for Public Finance and Policy."
   shyama-nagarajan:
     given: "Shyama"
@@ -640,6 +661,7 @@ authors:
   siddarth-raman:
     given: "Siddarth"
     family: "Raman"
+    role: "Senior research lead at XKDR Forum"
     bio: "Siddarth Raman is a senior research lead at XKDR Forum."
   siddhartha-srivastava:
     given: "Siddhartha"
@@ -647,6 +669,7 @@ authors:
   smriti-parsheera:
     given: "Smriti"
     family: "Parsheera"
+    role: "Fellow with the CyberBRICS Project hosted by FGV Law School, Brazil"
     bio: "Smriti Parsheera is a Fellow with the CyberBRICS Project hosted by FGV Law School, Brazil. She was previously a researcher at the National Institute for Public Finance and Policy."
   smriti-sharma:
     given: "Smriti"
@@ -664,6 +687,7 @@ authors:
   srishti-sharma:
     given: "Srishti"
     family: "Sharma"
+    role: "PhD student at Texas A&M University"
   subhamoy-chakraborty:
     given: "Subhamoy"
     family: "Chakraborty"
@@ -673,6 +697,7 @@ authors:
   sudipto-banerjee:
     given: "Sudipto"
     family: "Banerjee"
+    role: "Researcher at the National Institute of Public Finance and Policy"
     bio: "Sudipto Banerjee is a researcher at the National Institute of Public Finance and Policy."
   suja-thomas:
     given: "Suja"
@@ -732,6 +757,7 @@ authors:
   upasa-borah:
     given: "Upasa"
     family: "Borah"
+    role: "Researcher at TrustBridge Rule of Law Foundation"
   utkarsh-narain:
     given: "Utkarsh"
     family: "Narain"
@@ -751,6 +777,7 @@ authors:
   vimal-balasubramaniam:
     given: "Vimal"
     family: "Balasubramaniam"
+    role: "Researcher at Queen Mary University of London"
   viral-acharya:
     given: "Viral"
     family: "Acharya"
@@ -766,4 +793,5 @@ authors:
   vrinda-bhandari:
     given: "Vrinda"
     family: "Bhandari"
+    role: "Practicing advocate in Delhi"
     bio: "Vrinda Bhandari is a practicing advocate in Delhi."

@@ -37,14 +37,8 @@ $deep: #0E0E0D;
 .leap-footer { background: $deep; color: $paper; border-top: 0.5px solid rgba($leap-grey, 0.5);
   .leap-footer-links a { color: $paper; }
   .leap-footer-links a:hover { color: $leap-yellow; } }
-.leap-hero .leap-hero-panel, .leap-hero .leap-hero-text { background: $deep; color: $paper;
-  h1, h2, p, a { color: $paper; } }
-.leap-hero .leap-hero-media .leap-hero-caption { color: $paper; }
 // the summary and the authors stand back from the title
-.leap-hero .leap-hero-media .leap-hero-summary, .leap-hero .leap-hero-media .leap-hero-authors { color: rgba($paper, 0.82); }
 // slide markers are drawn in "white" on the ink half: keep them light here
-.leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash { background: rgba($paper, 0.35); }
-.leap-hero .leap-hero-media .leap-hero-dashes .leap-hero-dash.is-active { background: $leap-yellow; }
 
 // ---- Line icons drawn in ink -----------------------------------------
 // (image files and data-URI carets with a #161615 stroke; the buttons' arrow
@@ -96,7 +90,6 @@ main.content .hx-carousel .hx-dot { border-color: $paper; background: transparen
 main.content .hx-carousel .hx-dot.is-on { background: $leap-yellow; }
 
 // ---- Home: the newest article's panel stays dark ------------------------
-.leap-newest-inner { background: $deep; }
 
 // ---- C. Article ---------------------------------------------------------
 // the copy icon stays light under the grey hover; ink only on the pressed yellow

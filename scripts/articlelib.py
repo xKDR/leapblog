@@ -1,5 +1,6 @@
 """Shared by the scripts that put articles beside one another
-(open-home.py, relate-articles.py): every article with its authors, topics and
+(build-home.py, make-authors.py,
+relate-articles.py): every article with its authors, topics and
 addresses, which other articles go with it, and the markup of a card.
 
 Everything comes from the articles' headers and from authors/_authors.yml, when
@@ -36,10 +37,11 @@ def typeset(text):
 # the page that shows what the platform can do: published, but never offered as reading
 DEMO = "posts/2026/12/platform-capabilities-demonstration"
 
-# url: "" without an author page; say: one line about them, or ""; bio: a sentence, or ""; photo: an address, or ""
-Author = collections.namedtuple("Author", "name role url key say bio photo", defaults=("", "", "", ""))
+# url: "" without an author page; say: one line about them, or ""; bio: a sentence, or ""; photo, email: an address, or ""
+Author = collections.namedtuple("Author", "name role url key say bio photo email", defaults=("", "", "", "", ""))
 Topic = collections.namedtuple("Topic", "name url")
-Article = collections.namedtuple("Article", "folder url title date summary authors topics image")
+# image: the square picture; wide: the 16:9 one, for the home page's lead
+Article = collections.namedtuple("Article", "folder url title date summary authors topics image wide")
 
 
 def topic_slug(name):
@@ -53,9 +55,9 @@ def topic_url(name):
 
 
 def one_line(name, bio, role):
-    """A line about an author for a card: their bio without its "NAME is a", else their role, else nothing."""
+    """A line about an author for a card: their role, else their bio without its "NAME is a", else nothing."""
     m = re.match(re.escape(name) + r"\s+is\s+(?:an?\s+)?(.+?)\.?$", bio)
-    line = m.group(1) if m else role
+    line = role or (m.group(1) if m else "")
     return line[:1].upper() + line[1:]
 
 
@@ -102,7 +104,8 @@ def articles():
         out.append(Article(folder, f"/{folder}/index.html", " ".join(str(meta["title"]).split()), day,
                            " ".join(str(meta.get("description") or "").split()), tuple(byline(meta)),
                            tuple(Topic(str(t), topic_url(str(t))) for t in meta.get("categories") or []),
-                           f"/{folder}/{meta.get('image-square') or meta.get('image')}"))
+                           f"/{folder}/{meta.get('image-square') or meta.get('image')}",
+                           f"/{folder}/{meta.get('image') or meta.get('image-square')}"))
     return sorted(out, key=lambda a: (a.date, a.folder), reverse=True)
 
 
@@ -209,7 +212,7 @@ def tags(topics, most=3):
 
 
 def card(a, why=""):
-    """A full card: the same markup as ejs/article-cards.ejs. Keep the two alike."""
+    """A full card, used after an article (scripts/relate-articles.py)."""
     return ('<article class="leap-card">'
             + (f'<p class="leap-card-why">{esc(why)}</p>' if why else "")
             + f'<a class="leap-card-link" href="{esc(a.url)}"><div class="leap-card-image">'
@@ -220,19 +223,21 @@ def card(a, why=""):
             + f'<p class="leap-card-date">{day(a.date)}</p></article>')
 
 
-def author_card(author, mine, show=3, say=False):
-    """An author's card: the name, their newest articles, and a link to them all.
-    The home page shows three articles and no more than the name; the Authors
-    page shows two, with a line about the author and a photograph where there is one."""
-    rows = "".join(
-        f'<li><a href="{esc(a.url)}"><span class="leap-writer-title">{typeset(a.title)}</span>'
-        f'<span class="leap-writer-date">{day(a.date)}</span></a></li>' for a in mine[:show])
-    pic = f'<img class="leap-writer-photo" src="{esc(author.photo)}" alt="">' if say and author.photo else ""
-    line = f'<p class="leap-writer-say">{typeset(author.say)}</p>' if say and author.say else ""
-    return (f'<article class="leap-writer{" is-listed" if say else ""}" data-name="{esc(author.name)}" data-say="{esc(author.say)}">'
-            f'<div class="leap-writer-head">{pic}<div><h3><a href="{esc(author.url)}">{esc(author.name)}</a></h3>{line}</div></div>'
-            f'<ul>{rows}</ul><p class="leap-writer-all"><a href="{esc(author.url)}" '
-            f'aria-label="All {len(mine)} articles by {esc(author.name)}">All {len(mine)} articles</a></p></article>')
+def author_card(author, mine, show=3, why="", title_level=3):
+    """An author's card: the name, one line about them, their latest titles and
+    a link to them all. The same on the home page and the Authors page; on an
+    author's page it says why that person is there, over one title."""
+    rows = "".join(f'<li><a href="{esc(a.url)}"><span data-fit>{typeset(a.title)}</span></a></li>' for a in mine[:show])
+    pic = f'<img class="leap-writer-photo" src="{esc(author.photo)}" alt="">' if author.photo else ""
+    line = f'<p class="leap-writer-say">{typeset(author.say)}</p>' if author.say else ""
+    over = f'<p class="leap-writer-why">{esc(why)}</p>' if why else ""
+    total = len(by(author))
+    every = f"All {total} articles" if total > 1 else "Author page"
+    label = f"All {total} articles by {author.name}" if total > 1 else f"Author page of {author.name}"
+    long = " is-long" if len(author.name) > 20 else ""      # the home page sets a long name smaller
+    return (f'<article class="leap-writer{long}" data-name="{esc(author.name)}" data-say="{esc(author.say)}">{over}'
+            f'<div class="leap-writer-head">{pic}<div><h{title_level}><a href="{esc(author.url)}">{esc(author.name)}</a></h{title_level}>{line}</div></div>'
+            f'<ul>{rows}</ul><p class="leap-writer-all"><a href="{esc(author.url)}" aria-label="{esc(label)}">{every}</a></p></article>')
 
 
 def main():
