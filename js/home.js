@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var slides = row.children, n = slides.length;
     if (n < 2) return;
     var path = pause.querySelector("path");
-    var off = still.matches, over = false, inside = false, ours = false, waited = 0, oursEnd = null, at = 0;
+    var off = still.matches, over = false, inside = false, byHand = false, waited = 0, at = 0;
 
     function mark() {
       path.setAttribute("d", off ? "M6 3.5v11l8.5-5.5z" : "M6.5 4v10M11.5 4v10");
@@ -32,9 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function to(i) {
       var next = (i + n) % n;
-      ours = true; waited = 0;
-      clearTimeout(oursEnd);
-      oursEnd = setTimeout(function () { ours = false; }, 1200);
+      byHand = false; waited = 0;
       row.scrollTo({ left: next * row.clientWidth, behavior: next === 0 || still.matches ? "auto" : "smooth" });
     }
     row.addEventListener("scroll", function () {
@@ -42,8 +40,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (i === at) return;
       only(i);
       waited = 0;
-      if (!ours) { off = true; mark(); }
+      if (byHand) { off = true; mark(); }
     }, { passive: true });
+    // a swipe, a sideways wheel or a drag takes it over; our own scrolling does not
+    row.addEventListener("pointerdown", function () { byHand = true; });
+    row.addEventListener("touchstart", function () { byHand = true; }, { passive: true });
+    row.addEventListener("wheel", function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) byHand = true; }, { passive: true });
     row.addEventListener("keydown", function (e) {
       if (e.target !== row || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
       e.preventDefault();
