@@ -293,63 +293,30 @@ main.content {
     }
   }
 
-  // Chart card — Figma "Leap Website", Desktop, 2095:150 (states: "Highlighted"
-  // 2187:374, "Options" 2190:929). Four bands joined by 0.5px grey rules:
-  // title, chart, notes, and a footer strip with the journal's mark and the
-  // download / share buttons (js/figure-download.js adds the strip).
-  // The card follows Figma (the user's call, 2026-12-21); what is drawn
-  // inside the plot follows the dataviz guide. Sizes are px, not rem.
+  // Chart card, from the owner's board "GraphArticle" (2027-01-02): title,
+  // chart, notes, and a strip with the journal's mark and the buttons
+  // (js/figure-download.js adds the strip). One set of sizes for every width,
+  // a step smaller on phones (section 11). What is drawn inside the plot
+  // follows the dataviz guide.
   .leap-figure {
-    max-width: 60rem;
-    margin: 3rem auto;
-    border: 0.5px solid rgba($leap-grey, 0.5);
-    position: relative;
-    // Title band — 2095:151: panel fill, 48px padding, 14px between the two
-    .leap-figure-head {
-      background: $leap-panel;
-      border-bottom: 0.5px solid rgba($leap-grey, 0.5);
-      padding: 48px;
-      display: flex; flex-direction: column; gap: 14px;
-      // 2187:376: Loretta Regular 36 / 120%. The licence covers Light, Medium
-      // and Bold, so 400 falls to Medium until Regular is added.
-      h4, .leap-figure-title {
-        display: block; font-family: $font-heading; font-weight: 400;
-        font-size: 36px; line-height: 1.2; letter-spacing: 0; color: $leap-black;
-        margin: 0; border: none; padding: 0; max-width: none;
-      }
-      // 2187:377: Spectral Light 18, line height auto (27px in the frame)
-      p { font-family: $font-body; font-style: normal; font-weight: 300;
-          font-size: 18px; line-height: 27px; letter-spacing: 0; color: $leap-black;
-          margin: 0; max-width: none; }
-    }
-    .leap-figure-body {
-      background: $leap-white;
-      padding: 24px 40px 12px 40px;
+    max-width: 60rem; margin: 32px auto; position: relative; border: 1px solid rgba($leap-grey, 0.5); font-family: $font-ui; letter-spacing: normal;
+    .leap-figure-head { padding: 20px 24px; background: $leap-panel; border-bottom: 1px solid rgba($leap-grey, 0.5);
+      h4, .leap-figure-title { display: block; margin: 0; border: none; padding: 0; max-width: none; color: $leap-black;
+        font-family: $font-ui; font-weight: 600; font-size: 21px; line-height: 27px; letter-spacing: -0.01em; }
+      p { margin: 4px 0 0; max-width: none; color: $leap-black;
+        font-family: $font-ui; font-style: normal; font-weight: 400; font-size: 15px; line-height: 21px; letter-spacing: normal; } }
+    .leap-figure-body { padding: 20px 36px; background: $leap-white;
       img { max-width: 100%; display: block; margin: 0 auto; }
       // Quarto cell/figure chrome inside the panel: no extra margins/captions
       .cell, .quarto-figure, p { margin: 0; max-width: none; }
-      figcaption { display: none; }
-    }
-    // Notes band — 2095:215: panel fill, 24/48 padding, Public Sans Light 16/19
-    .leap-figure-notes {
-      display: block;
-      background: $leap-panel;
-      border-top: 0.5px solid rgba($leap-grey, 0.5);
-      padding: 24px 48px;
-      font-family: $font-ui; font-weight: 300; font-size: 16px;
-      line-height: 19px; letter-spacing: 0; color: $leap-black;
-      max-width: none; margin: 0; text-align: left;
-      a { color: $leap-black; text-decoration: underline; }
-    }
-    // Footer strip (2187:616): panel fill, 24/48 padding, credit left (15l),
-    // buttons right
-    .leap-figure-foot {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      background: $leap-panel;
-      border-top: 0.5px solid rgba($leap-grey, 0.5);
-      padding: 24px 48px;
-    }
-    .leap-figure-actions { display: flex; align-items: center; gap: 8px; }        // 2187:644
+      figcaption { display: none; } }
+    .leap-figure-notes { display: block; margin: 0; padding: 14px 24px; max-width: none; text-align: left; background: $leap-panel;
+      border-top: 1px solid rgba($leap-grey, 0.5); font-family: $font-ui; font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: normal;
+      color: if($leap-dark, #B5B3A9, #5f5f59);
+      a { color: inherit; text-decoration: underline; } }
+    .leap-figure-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 2px 13px 2px 24px;
+      background: $leap-panel; border-top: 1px solid rgba($leap-grey, 0.5); }
+    .leap-figure-actions { display: flex; align-items: center; gap: 0; }
   }
 
   // Code starts folded (Quarto's `code-fold`; scripts/leap-article.lua for
@@ -879,80 +846,41 @@ html.leap-viewer-open, html.leap-viewer-open body { overflow: hidden; }
   .leap-viewer-hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; }
 }
 
-// The inside of a table (2187:115): cells 8/10 padding, Public Sans 16/19
-// (header Bold, body Regular); 1px grey-at-50% rules above every body row
-// (2187:83) and to the right of every column but the last (2187:91). Cards use
-// it, and so does a table with no card, which only lacks the title band.
+// The inside of a table (board "GraphArticle"): a thin line under every row,
+// none between columns. Cards use it, and so does a table with no card.
 @mixin leap-table-type {
   display: table; margin: 0; border: none; border-collapse: collapse;
-  font-family: $font-ui; font-weight: 400; font-size: 16px; line-height: 19px;
-  font-variant-numeric: normal; color: $leap-black; background: none;
+  font-family: $font-ui; font-weight: 400; font-size: 15px; line-height: 21px; color: $leap-black; background: none;
   thead, tbody, tfoot, tr { border: none; }
-  th, td {
-    padding: 8px 10px; border: none; background: none; box-shadow: none;
-    text-align: left; vertical-align: middle; font-weight: 400; color: $leap-black;
-    // Figma sets the figures as the face draws them (proportional): "1968"
-    // is 37px wide, not the 44.8px of tabular figures. The plain-table
-    // rule in section 9 asks for tabular figures on every td; not here.
-    font-variant-numeric: normal; font-feature-settings: normal;
-    letter-spacing: 0; word-spacing: 0;
-  }
+  th, td { padding: 9px 16px 9px 0; border: none; border-bottom: 1px solid rgba($leap-grey, 0.5); background: none; box-shadow: none;
+    text-align: left; vertical-align: top; font-weight: 400; color: $leap-black;
+    font-variant-numeric: tabular-nums; letter-spacing: normal; word-spacing: 0; }
   thead th { font-weight: 600; }
-  // the rules are drawn inside the cells (as Figma strokes are), so a row
-  // stays 35px: 8 + 19 + 8
-  $rule: rgba($leap-grey, 0.5);
-  tbody tr > *, tfoot tr > * { box-shadow: inset 0 1px 0 $rule; }
-  thead tr > *:not(:last-child) { box-shadow: inset -1px 0 0 $rule; }
-  tbody tr > *:not(:last-child), tfoot tr > *:not(:last-child) {
-    box-shadow: inset 0 1px 0 $rule, inset -1px 0 0 $rule; }
-  // the column rule has its own pixel beside the cell's 10px (2187:103 is
-  // 115 wide: 10 + 94 + 10 + the 1px rule)
-  tr > *:not(:last-child) { padding-right: 11px; }
+  tr > :last-child { padding-right: 0; }
+  > :last-child > tr:last-child > * { border-bottom: 0; }
 }
 
 // =====================================================================
 // 6g. Table card (js/table-card.js) — Figma "Table" 2184:276
 // =====================================================================
-// Every captioned table is a card in three bands, like the chart card:
-// title band, the table, sources band. Each value below is the Figma one,
-// tagged with its node. A table with no card takes the same type inside (section 9).
+// Every captioned table is a card like the chart's (board "GraphArticle"):
+// title, the table, sources. A table with no card takes the same type inside
+// (section 9).
 main.content .leap-table-card {
-  max-width: 60rem; margin: 48px auto;            // 48px between body blocks (2095:133)
+  max-width: 60rem; margin: 32px auto; border: 1px solid rgba($leap-grey, 0.5); font-family: $font-ui; letter-spacing: normal;
   figure { margin: 0; display: block; text-align: left; }
-  // Figma strokes take no room (they sit on or inside the frame edge); CSS
-  // borders add to the box. Each band's padding gives the border width
-  // back, so text sits 24/48px from the band's outer edge and the bands are
-  // the Figma heights (107 / 223 / 86 for the Hansalpur table).
-  // Title band — 2184:277: panel fill, 0.5px grey stroke, 24/48 padding,
-  // 14px between label and title
-  .leap-table-head {
-    display: flex; flex-direction: column; gap: 14px;
-    margin: 0; padding: 23.5px 47.5px; text-align: left;
-    background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5); color: $leap-black;
-  }
-  .leap-table-label {                             // 2184:278: Public Sans Light 14/17
-    font-family: $font-ui; font-weight: 300; font-size: 14px; line-height: 17px;
-    letter-spacing: 0; text-transform: uppercase;
-  }
-  .leap-table-title {                             // 2184:279: Loretta Medium 24/28
-    font-family: $font-heading; font-weight: 500; font-size: 24px; line-height: 28px;
-    letter-spacing: 0;
-  }
-  // Table band — 2184:280: 24/48 padding, 0.45px grey stroke left and right.
-  // Here the stroke does take room in Figma: the table starts at 48.45px
-  // and is 718.1px wide, so the padding is the full 48px beside the border.
-  .leap-table-body {
-    padding: 24px 48px; overflow-x: auto;
-    border-left: 0.5px solid rgba($leap-grey, 0.5); border-right: 0.5px solid rgba($leap-grey, 0.5);
-  }
-  &:not(.has-notes) .leap-table-body { border-bottom: 0.5px solid rgba($leap-grey, 0.5); }
+  .leap-table-head { display: block; margin: 0; padding: 20px 24px; text-align: left; background: $leap-panel; color: $leap-black;
+    border: 0; border-bottom: 1px solid rgba($leap-grey, 0.5); }
+  .leap-table-label { display: block; margin-bottom: 6px; font-family: $font-ui; font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0.72px;
+    text-transform: uppercase; color: if($leap-dark, #B5B3A9, #5f5f59); }
+  .leap-table-title { display: block; font-family: $font-ui; font-weight: 600; font-size: 21px; line-height: 27px; letter-spacing: -0.01em; }
+  .leap-table-body { padding: 8px 24px 12px; overflow-x: auto; }
   .leap-scroll::before, .leap-scroll::after { bottom: 1px; }
   .leap-scroll::before { left: 1px; }
   .leap-scroll::after { right: 1px; }
   // The table (2187:115) fills the band
   table, table.table { @include leap-table-type; width: 100%; caption { display: none; } }
-  // Column widths — 2187:115: the short columns hug their text (Land 2187:103,
-  // Built up since 2187:136) and the table still fills the band. When every
+  // Column widths: the short columns hug their text and the table still fills the band. When every
   // cell fits on one line (js/table-card.js checks), all columns hug and
   // the first takes what is left; otherwise the browser shares the width
   // out and long cells wrap.
@@ -960,24 +888,11 @@ main.content .leap-table-card {
     th, td { white-space: nowrap; }
     tr > :first-child { width: 100%; }
   }
-  // Sources band — 2184:341: panel fill, 0.5px grey stroke, 24/48 padding,
-  // Public Sans Light 16/19, links underlined in ink (2184:342)
-  .leap-table-notes {
-    padding: 23.5px 47.5px; background: $leap-panel; border: 0.5px solid rgba($leap-grey, 0.5);
-    text-align: left;
-    font-family: $font-ui; font-weight: 300; font-size: 16px; line-height: 19px;
-    letter-spacing: 0; color: $leap-black;
-    a { color: $leap-black; text-decoration: underline; }
+  .leap-table-notes { padding: 14px 24px; text-align: left; background: $leap-panel; border: 0; border-top: 1px solid rgba($leap-grey, 0.5);
+    font-family: $font-ui; font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: normal; color: if($leap-dark, #B5B3A9, #5f5f59);
+    a { color: inherit; text-decoration: underline; }
   }
 }
-// In the article column (863px, text inset 48px) the card is 815px wide:
-// 24px in from each column edge (2187:321, padding 0/24)
-@media (min-width: 1280px) {
-  body.leap-has-toc main.content .leap-table-card {
-    margin-left: -24px; margin-right: -24px; max-width: none;
-  }
-}
-
 // =====================================================================
 // 7. Listing pages (Articles, Announcements, Authors)
 // =====================================================================
@@ -1919,32 +1834,20 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
   }
 
   // ---- Chart card: Figma Mobile "Data" 2191:1123 ------------------------
-  // 10px in from the screen edge (300 of 320); every band 24px padding.
-  // Title Loretta 20/120%, subtitle Spectral Light 12/18, notes Public Sans
-  // Light 11/13; strip: logo 97 x 20, buttons 20 x 20, 8px apart.
+  // 10px in from the screen edge; the type a step smaller.
   main.content .leap-figure {
     margin-left: (10px - $m-pad); margin-right: (10px - $m-pad); max-width: none;
     width: auto;
-    border: 0.5px solid rgba($leap-grey, 0.5);
-    .leap-figure-head { padding: 24px; gap: 14px;
-      .leap-figure-title, h4 { font-size: 20px; line-height: 1.2; }
-      p { font-size: 12px; line-height: 18px; letter-spacing: 0; }
-    }
+    .leap-figure-head { .leap-figure-title, h4 { font-size: 18px; line-height: 23px; }
+      p { font-size: 14px; line-height: 20px; } }
     // the chart itself: fits the phone, never wider than the card
-    .leap-figure-body { padding: 12px 0 0 0; overflow: hidden;
+    .leap-figure-body { padding: 12px 11px; overflow: hidden;
       .cell, .cell-output, .cell-output-display, .cell-output-display > div,
       .plotly-graph-div, .js-plotly-plot, .plot-container, .svg-container {
         max-width: 100% !important; }
       img { width: 100%; height: auto; }
       // plotly's hover toolbar covers the legend at this width
       .modebar-container { display: none !important; }
-    }
-    .leap-figure-notes { padding: 24px; font-size: 11px; line-height: 13px; }
-    .leap-figure-foot { padding: 24px; }
-    // 2191:1299: 20 x 20 buttons, the glyph 12.69px (18px in the 32px export)
-    .leap-fig-btn { width: 20px; height: 20px; overflow: hidden; position: relative;
-      img { position: absolute; left: 50%; top: 50%; height: 22.56px; width: auto;
-        transform: translate(-50%, -50%); }
     }
   }
   .leap-figure > .leap-fig-expand { top: 12px; right: 12px; }
@@ -1956,13 +1859,11 @@ $m-media: 476px;     // largest hero / article image (the desktop Figma size)
   .leap-chart-tip-key { width: 8px; height: 8px; margin-top: 0.5px; }
 
   // ---- Table card -------------------------------------------------------
-  // Figma has no phone frame for the table. The card takes the phone chart
-  // card's frame (2191:1123): 10px in from the screen edge, 24px padding.
-  // Type stays as the desktop table; a wide table scrolls inside its band.
+  // 10px in from the screen edge, like the chart card; a wide table scrolls
+  // inside its band.
   main.content .leap-table-card {
     margin: 24px (10px - $m-pad); max-width: none;
-    .leap-table-head, .leap-table-notes { padding: 23.5px; }
-    .leap-table-body { padding: 24px; }
+    .leap-table-title { font-size: 18px; line-height: 23px; }
     table, table.table { width: max-content; min-width: 100%; }
     // a few columns of sentences wrap to the screen (js/table-card.js)
     &.leap-wrap table, &.leap-wrap table.table { width: 100%; }
@@ -2540,21 +2441,21 @@ main.content .leap-plate {
   > img, > a > img, > p > img { display: block; width: 100%; height: auto; margin: 0 auto; background: $paper;
     border: 0.5px solid rgba($leap-grey, 0.5); }
   .leap-figure-foot { display: flex; justify-content: space-between; align-items: center;
-    padding: 16px 0; background: transparent; border: 0; }
-  .leap-figure-actions { display: flex; align-items: center; gap: 8px; }
+    padding: 4px 0; background: transparent; border: 0; }
+  .leap-figure-actions { display: flex; align-items: center; margin-right: -12px; }
 }
 // one gap from any frame to its caption, whichever way the figure was written
 // (one kind frames a paragraph, which brought its own margin with it)
 main.content figure .leap-plate { margin-bottom: 0; }
 main.content figure:has(.leap-plate) > figcaption { margin: 0; padding-top: 12px; }
 @media (max-width: 991.98px) {
-  main.content .leap-plate { padding: 12px 12px 0 12px;
-    .leap-figure-foot { padding: 10px 0; } }
+  main.content .leap-plate { padding: 12px 12px 0 12px; }
 }
 @media print { main.content .leap-plate .leap-figure-actions { display: none !important; } }
 // in a frame or a chart card, the viewer's enlarge button joins the other two
 // in the strip (js/figure-download.js moves it there), clear of the picture
-main.content .leap-figure-actions .leap-fig-expand { position: static; width: 32px; height: 32px;
+main.content .leap-figure-actions .leap-fig-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+main.content .leap-figure-actions .leap-fig-expand { position: static; width: 44px; height: 44px;
   border: 0; background: transparent; opacity: 1; font-size: 18px;
   &:hover, &:focus-visible { background: $leap-yellow; color: $ink; } }
 
@@ -2932,15 +2833,6 @@ $row-thumb: 200px;
     .leap-figure, .quarto-figure { margin-top: $s3; margin-bottom: $s3; }
     figcaption, .footnotes, .csl-entry, table { font-size: 15px; }
     .footnotes li, .csl-entry { font-size: 15px; }
-    // the chart card: Figma's 48 / 24 / 14, three quarters size with the column it sits in
-    .leap-figure {
-      .leap-figure-head { padding: 36px; gap: $s1;
-        h4, .leap-figure-title { font-size: 26px; }
-        p { font-size: 16px; line-height: 24px; } }
-      .leap-figure-body { padding: $s2 36px $s1 36px; }
-      .leap-figure-notes { padding: 18px 36px; font-size: 14px; line-height: 19px; }
-      .leap-figure-foot { padding: 18px 36px; align-items: center; }
-    }
   }
   // the folded contents box (992-1279px, where there is no room beside the text): the bar's type
   main.content .leap-toc-mobile { font-size: $d-ui;
@@ -3297,6 +3189,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
 }
 
 // ---- the lead: four slides side by side
+// (!important: Quarto gives a section's first h2 a top margin, as in 17c)
 #quarto-content .leap-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: $lead-bg; color: $paper;
   &::-webkit-scrollbar { display: none; }
   &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
@@ -3304,7 +3197,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
   display: grid; grid-template-columns: minmax(0, 58.6%) minmax(0, 1fr); align-items: start;
   .leap-slide-text { align-self: center; min-width: 0; padding: 0 28px; }
   .leap-date { margin-bottom: 8px; color: rgba($paper, 0.74); }
-  h2 { margin: 0; font-weight: 500; font-size: 29px; line-height: 35px; color: $paper; overflow-wrap: break-word; }
+  h2 { margin: 0 !important; font-weight: 500; font-size: 29px; line-height: 35px; color: $paper; overflow-wrap: break-word; }
   .leap-who { margin-top: 8px; font-size: 16px; line-height: 22px; color: $paper; }
   .leap-say { margin: 12px 0 16px; font-size: 17px; line-height: 24px; color: rgba($paper, 0.84); }
   .leap-slide-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; max-width: none;
@@ -3317,7 +3210,7 @@ $lead-bg: if($leap-dark, #0E0E0D, #161615);            // the lead is dark day a
     h2, .leap-who, .leap-say, .leap-date { color: $ink; } }
 }
 // side by side, the picture fills the height of the tallest slide's words
-@media (min-width: 900px) { #quarto-content .leap-slide > .leap-pic { align-self: stretch; aspect-ratio: auto; min-height: 100%; } }
+@media (min-width: 900px) { #quarto-content .leap-slide > .leap-pic { align-self: stretch; height: auto; } }
 // the pause button is drawn only for the keyboard
 #quarto-content .leap-lead-tools { position: absolute; right: calc(#{$frame-pad} + 8px); bottom: 8px; z-index: 4; }
 #quarto-content .leap-pause { appearance: none; width: 36px; height: 40px; display: flex; align-items: center; justify-content: center;
