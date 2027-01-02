@@ -3071,8 +3071,9 @@ $chip:   rgba($leap-black, if($leap-dark, 0.14, 0.09));   // a topic's tag
   &:active { background: $leap-yellow; color: $ink; }
   &:focus-visible { outline: 2px solid $leap-black; outline-offset: 2px; } }
 @media (hover: hover) {
-  #quarto-content .leap-turn:not([aria-disabled="true"]):hover:not(:active), #quarto-content .leap-shuffle:hover:not(:active),
-  #quarto-content .leap-show-all:hover:not(:active), #quarto-content .leap-button:hover:not(:active) { background: $point; } }
+  #quarto-content .leap-turn:not([aria-disabled="true"]):hover:not(:active), #quarto-content .leap-shuffle:hover:not(:active) { background: $point; }
+  // a way to the whole list goes yellow (owner, 2027-01-03)
+  #quarto-content .leap-show-all:hover, #quarto-content .leap-button:hover { background: $leap-yellow; color: $ink; border-color: $ink; } }
 
 // an author's card (scripts/articlelib.py, author_card): the home page, the
 // Authors page, and beside an author's articles
