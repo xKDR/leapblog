@@ -156,7 +156,7 @@ def main():
                     bad.append("no citation on the page")
                 elif got[:g0] != want[:t0] or got[g1:] != want[t1:]:
                     bad.append(f"citation differs\n      page: {got}\n      want: {want}")
-                elif loose(got[g0:g1]) != loose(want[t0:t1]):
+                elif loose(got[g0:g1]) != loose(re.sub(r"\*([^*]+)\*", r"\1", want[t0:t1])):
                     bad.append(f"title differs in the citation\n      page: {got[g0:g1]}\n      want: {want[t0:t1]}")
         if rel in by_path:
             by_path[rel]["citation_checked"] = "no" if bad else ("yes" if built else by_path[rel]["citation_checked"])
