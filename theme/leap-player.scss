@@ -50,8 +50,7 @@ html.is-listening [data-say] { cursor: pointer; }
 .leap-player .leap-player-line { appearance: none; -webkit-appearance: none; position: absolute; z-index: 1; left: 0; right: 0; top: -14px;
   display: block; width: 100%; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; cursor: pointer;
   background: linear-gradient($leap-yellow, $leap-yellow) left center / var(--at, 0%) 4px no-repeat,
-    linear-gradient(rgba($leap-grey, 0.45), rgba($leap-grey, 0.45)) center / 100% 4px no-repeat,
-    linear-gradient($leap-white, $leap-white) center / 100% 4px no-repeat;
+    linear-gradient(rgba($leap-grey, 0.45), rgba($leap-grey, 0.45)) center / 100% 4px no-repeat;
   &::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border: 0; border-radius: 0; background: $leap-black; }
   &::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 0; background: $leap-black; }
   &:focus { outline: 0; }
@@ -67,12 +66,13 @@ html.is-listening [data-say] { cursor: pointer; }
   // the section's name, cut short where it does not fit
   .leap-player-where { display: block; flex: 0 1 auto; min-width: 0; height: 32px; overflow: hidden; text-overflow: ellipsis; text-align: left;
     &[hidden] { display: none; } }
-  .leap-player-clock { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .leap-player-where[hidden] + .leap-player-clock { margin-left: auto; }
+  .leap-player-clock { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
   // speed and voice: one joined strip on a computer
   .leap-player-options { display: flex; flex: none; align-self: center; margin-right: 8px; border: 1px solid $line; background-color: inherit;
     button { height: 32px; } }
   .leap-player-slower, .leap-player-faster { width: 32px; font-size: 17px; font-weight: 400; }
-  .leap-player-rate { width: 36px; text-align: center; font-weight: 500; line-height: 32px; border: solid $line; border-width: 0 1px; box-sizing: content-box; }
+  .leap-player-rate { width: 36px; text-align: center; font-weight: 500; line-height: 32px; border: solid $line; border-width: 0 1px; box-sizing: border-box; }
   .leap-player-voice { min-width: 84px; gap: 8px; justify-content: space-between; padding: 0 8px; border-left: 1px solid $line; }
   .leap-player-speed { display: none; width: 44px; border-left: 1px solid $line;
     &[aria-expanded="true"] { background: $leap-yellow; color: $ink; } }
