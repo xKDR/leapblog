@@ -152,24 +152,4 @@
     found.forEach(function (p) { io.observe(p.div); });
   }
   watch(document);
-
-  // an article unfolded on the home page (js/unfold-article.js): its formulas
-  // and its charts, the same way
-  document.addEventListener("leap:content", function (e) {
-    var root = e.detail.root;
-    if (root.querySelector(".math")) {
-      var had = window.MathJax && window.MathJax.version;     // else it typesets the whole page on arrival
-      document.documentElement.classList.add("leap-math-wait");
-      needMath().then(function () {
-        return window.MathJax.startup && window.MathJax.startup.promise;
-      }).then(function () {
-        return had ? window.MathJax.typesetPromise([root]) : null;
-      }).then(showMath, function (err) {
-        showMath();
-        console.error("Formulas failed to load:", err);
-      });
-    }
-    watch(root);
-  });
-
 })();

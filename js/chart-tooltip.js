@@ -11,12 +11,8 @@
 //
 // Charts without a unified hover (bars, scatter, heatmaps) keep Plotly's
 // own hover label.
-// Set up at load, and again for an article unfolded on the home page
-// (js/unfold-article.js): inside the element given, nothing else.
-(function (setUp) {
-  document.addEventListener("DOMContentLoaded", function () { setUp(document.querySelector("main.content")); });
-  document.addEventListener("leap:content", function (e) { setUp(e.detail.root); });
-})(function (main) {
+document.addEventListener("DOMContentLoaded", function () {
+  var main = document.querySelector("main.content");
   var plots = main ? main.querySelectorAll(".plotly-graph-div") : [];
   if (!plots.length) return;
 
